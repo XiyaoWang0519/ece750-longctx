@@ -43,27 +43,45 @@ class OffloadLayer(DynamicLayer):
         self.pin = keys.device.type == "cuda"
         self.n = 0
         self._k = self._v = None
+        self.keys = self.values = None  # not used; get_seq_length is overridden
         self._append(keys, values, reserve=4096)
         self.is_initialized = True
 
+    # Layouts: B3 keeps [b, h, cap, d] so each head's prefix is a strided matrix the CPU bmm reads directly.
+    # B2 keeps [cap, b, h, d] so the first n tokens are ONE contiguous pinned block: copying a strided view
+    # of a pinned buffer goes through a pageable staging copy and ran at ~2 GB/s in round 1.
+    def _seq_dim(self):
+        return 0 if self.mode == "b2" else 2
+
     def _alloc(self, like, cap):
         b, h, _, d = like.shape
-        return torch.empty(b, h, cap, d, dtype=self.store_dtype, pin_memory=self.pin)
+        shape = (cap, b, h, d) if self.mode == "b2" else (b, h, cap, d)
+        return torch.empty(shape, dtype=self.store_dtype, pin_memory=self.pin)
+
+    def _prefix(self, t, n):
+        return t[:n] if self.mode == "b2" else t[:, :, :n]
 
     def _append(self, k, v, reserve=0):
         q = k.shape[-2]
-        if self._k is None or self.n + q > self._k.shape[-2]:
+        sd = self._seq_dim()
+        if self._k is None or self.n + q > self._k.shape[sd]:
             cap = max(2 * (self.n + q), self.n + q + reserve)
             nk, nv = self._alloc(k, cap), self._alloc(v, cap)
             if self._k is not None:
-                nk[..., :self.n, :].copy_(self._k[..., :self.n, :])
-                nv[..., :self.n, :].copy_(self._v[..., :self.n, :])
+                self._prefix(nk, self.n).copy_(self._prefix(self._k, self.n))
+                self._prefix(nv, self.n).copy_(self._prefix(self._v, self.n))
             self._k, self._v = nk, nv
-        self._k[..., self.n:self.n + q, :].copy_(k)
-        self._v[..., self.n:self.n + q, :].copy_(v)
+        if self.mode == "b2":
+            k, v = k.permute(2, 0, 1, 3), v.permute(2, 0, 1, 3)  # [b,h,q,d] -> [q,b,h,d]
+            self._k[self.n:self.n + q].copy_(k)
+            self._v[self.n:self.n + q].copy_(v)
+        else:
+            self._k[:, :, self.n:self.n + q].copy_(k)
+            self._v[:, :, self.n:self.n + q].copy_(v)
         self.n += q
-        # views so DynamicLayer.get_seq_length / get_mask_sizes keep working
-        self.keys, self.values = self._k[..., :self.n, :], self._v[..., :self.n, :]
+
+    def get_seq_length(self):
+        return self.n
 
     def update(self, key_states, value_states, *args, **kwargs):
         _sync(self.device)
@@ -73,9 +91,9 @@ class OffloadLayer(DynamicLayer):
         t1 = time.perf_counter()
         STATS["kv_append"] += (t1 - t0) * 1e3
         if self.mode == "b3":
-            return self.keys, self.values  # CPU tensors; the wrapped attention handles them
-        kg = self.keys.to(self.device, non_blocking=True)
-        vg = self.values.to(self.device, non_blocking=True)
+            return self._prefix(self._k, self.n), self._prefix(self._v, self.n)  # CPU; wrapped attention handles them
+        kg = self._k[:self.n].to(self.device, non_blocking=True).permute(1, 2, 0, 3)  # -> [b, h, n, d]
+        vg = self._v[:self.n].to(self.device, non_blocking=True).permute(1, 2, 0, 3)
         _sync(self.device)
         STATS["transfer"] += (time.perf_counter() - t1) * 1e3
         return kg, vg

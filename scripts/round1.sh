@@ -39,7 +39,11 @@ step() {  # name, timeout, command...
   echo "-- $name exit ${PIPESTATUS[0]}"
 }
 
-step env   20m pip install -q flash-linear-attention causal-conv1d bitsandbytes
+# one package per pip call so one failed build does not take the others down
+step env   10m pip install -q flash-linear-attention
+step env   10m pip install -q bitsandbytes
+# causal-conv1d compiles CUDA code: build against the installed cu126 torch, not a fresh isolated one
+step env   30m pip install -q --no-build-isolation causal-conv1d
 step env   1m  bash -c 'pip freeze | grep -i -E "^(torch|transformers|flash.linear|fla|causal.conv1d|bitsandbytes|triton)" ; nproc; lscpu | grep "Model name"'
 step gdn   10m python bench/check_gdn.py
 step pcie  5m  python bench/check_pcie.py
