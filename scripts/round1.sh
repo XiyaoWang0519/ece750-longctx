@@ -2,6 +2,8 @@
 # Server round 1, run on eceubuntu2 (RTX 2080 Ti) from the repo root:
 #   bash scripts/round1.sh            # everything
 #   STEPS="pcie cpu" bash scripts/round1.sh
+# Long run: start it detached so an ssh drop does not kill it:
+#   setsid nohup bash scripts/round1.sh > results/round1.out 2>&1 < /dev/null &
 # Uses the Python env in $ECE750_ENV (default ~/ece750-venv); creates it if missing.
 # If you already have the env that ran 2B at 128K, point ECE750_ENV at it (or activate it and set ECE750_ENV=none).
 # Every step has a timeout and failures do not stop later steps. Results go to results/results.jsonl,
@@ -19,10 +21,11 @@ nvidia-smi --query-gpu=name,memory.used,memory.total,utilization.gpu --format=cs
 nvidia-smi --query-compute-apps=pid,used_memory --format=csv
 
 if [ "$ENV_DIR" != none ]; then
-  if [ ! -x "$ENV_DIR/bin/python" ]; then
-    python3 -m venv "$ENV_DIR"
-    "$ENV_DIR/bin/pip" install -q "torch>=2.7" --index-url https://download.pytorch.org/whl/cu126
-    "$ENV_DIR/bin/pip" install -q -r requirements.txt
+  # (re)install unless the env can already import torch and transformers (a killed install leaves a venv without torch)
+  if ! "$ENV_DIR/bin/python" -c "import torch, transformers" 2>/dev/null; then
+    [ -x "$ENV_DIR/bin/python" ] || python3 -m venv "$ENV_DIR"
+    "$ENV_DIR/bin/pip" install -q "torch>=2.7" --index-url https://download.pytorch.org/whl/cu126 || { echo "torch install failed"; exit 1; }
+    "$ENV_DIR/bin/pip" install -q -r requirements.txt || { echo "requirements install failed"; exit 1; }
   fi
   # shellcheck disable=SC1091
   source "$ENV_DIR/bin/activate"
