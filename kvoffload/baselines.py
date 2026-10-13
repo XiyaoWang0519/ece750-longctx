@@ -24,6 +24,7 @@ from transformers.integrations.sdpa_attention import sdpa_attention_forward
 from .cpu_attention import cpu_decode_attention
 
 STATS = defaultdict(float)  # milliseconds, reset by the caller each step
+CAPTURE = None  # set to a list to record (layer_idx, decode query [Hq, d]) for offline analysis
 
 
 def _sync(device):
@@ -81,6 +82,8 @@ class OffloadLayer(DynamicLayer):
 
 
 def _attention(module, query, key, value, attention_mask, dropout=0.0, scaling=None, **kwargs):
+    if CAPTURE is not None and query.shape[2] == 1:
+        CAPTURE.append((module.layer_idx, query[0, :, 0].float().cpu()))
     if not getattr(module, "_cpu_attn", False):
         return sdpa_attention_forward(module, query, key, value, attention_mask, dropout=dropout,
                                       scaling=scaling, **kwargs)

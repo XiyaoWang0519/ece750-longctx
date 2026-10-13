@@ -14,6 +14,7 @@ If the first GPU run disagrees with the proposal's Table II (B1, 2B at 128K = 13
 with the loading / prefill code of the pipeline that produced that table.
 """
 import argparse
+import gc
 import sys
 import time
 from pathlib import Path
@@ -91,14 +92,20 @@ def main():
     tok, model = load_model(a.model, a.quant)
     print("full-attention layers:", full_attention_layers(model))
     all_ids = tok(TEXT.read_text(), return_tensors="pt").input_ids
+    weights_gib = round(torch.cuda.memory_allocated() / 2**30, 3)
     for L in a.context:
         reps = -(-L // all_ids.shape[1])
         ids = all_ids.repeat(1, reps)[:, :L].cuda()  # repeat the novel if it is shorter than L
-        res = run(model, ids, a.chunk, a.decode, a.method)
-        res["ms_per_token"] = res.pop("decode_step_ms")
-        write_result({"bench": "decode", "model": a.model, "quant": a.quant, "context": L, "method": a.method,
-                      "chunk": a.chunk, "n_decode": a.decode, **res})
+        base = {"bench": "decode", "model": a.model, "quant": a.quant, "context": L, "method": a.method,
+                "chunk": a.chunk, "n_decode": a.decode, "weights_vram_gib": weights_gib}
+        try:
+            res = run(model, ids, a.chunk, a.decode, a.method)
+            res["ms_per_token"] = res.pop("decode_step_ms")
+            write_result({**base, **res})
+        except torch.cuda.OutOfMemoryError as e:  # record it: "longest context that fits" is a metric
+            write_result({**base, "oom": True, "error": str(e).splitlines()[0][:200]})
         del ids
+        gc.collect()  # drop the cache held by an OOM traceback before the next context
         torch.cuda.empty_cache()
 
 

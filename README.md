@@ -14,8 +14,11 @@ bench/
 kvoffload/
   cpu_attention.py   CPU 上的单 query GQA attention，返回 LSE，带 merge_partial（Stage 3 合并用）
   baselines.py       B2（每步整份拷回 GPU）和 B3（CPU 上 FP32 算 attention），挂在 transformers 的 cache 和 sdpa 上
+accuracy/ruler_lite.py   RULER 子集（multi-key needle、variable tracking、QA）：gen 生成样本，eval 跑 dense 精度
+analysis/kmeans_coverage.py  dump KV 和 decode query，离线 k-means，看 top cluster 覆盖多少 attention mass（对比 oracle）
 tests/test_baselines.py  小随机 Qwen3.5 上检查 B2/B3 的 decode 输出和 B1 一致（CPU 就能跑）
 scripts/round1.sh    服务器第一轮：环境、GDN、PCIe、CPU attention、B1/B2/B3，一条命令跑完
+scripts/round2.sh    服务器第二轮：9B NF4、RULER（1.7B 和 2B，8K–32K）、k-means 覆盖率
 scripts/summarize.py 把 results.jsonl 打印成 markdown 表
 data/get_text.sh     下载 War and Peace
 ```
@@ -32,7 +35,9 @@ eceubuntu2（2080 Ti）为准，War and Peace，batch 1，FP16，2048 chunked pr
 ```bash
 bash scripts/round1.sh                      # 全部
 STEPS="pcie cpu" bash scripts/round1.sh     # 只跑其中几步
-python tests/test_baselines.py              # 改了 kvoffload/ 之后先跑这个
+python accuracy/ruler_lite.py   RULER 子集（multi-key needle、variable tracking、QA）：gen 生成样本，eval 跑 dense 精度
+analysis/kmeans_coverage.py  dump KV 和 decode query，离线 k-means，看 top cluster 覆盖多少 attention mass（对比 oracle）
+tests/test_baselines.py              # 改了 kvoffload/ 之后先跑这个
 ```
 
 `results/results.jsonl` 不进 git，跑完把 `python scripts/summarize.py` 的输出贴出来。

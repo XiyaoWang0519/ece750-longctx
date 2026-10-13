@@ -4,3 +4,7 @@ data/*.txt
 results/*.jsonl
 results/dumps/
 *.pt
+accuracy/data/
+results/preds/
+results/logs/
+data/*.json
