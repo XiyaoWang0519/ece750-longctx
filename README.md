@@ -8,44 +8,38 @@
 bench/
   common.py          统一结果格式：每次运行往 results/results.jsonl 追加一行 JSON（机器、版本、git commit 自动带上）
   check_pcie.py      核实 PCIe 带宽（同时给 GB/s 和 GiB/s）和负载下协商的链路宽度
+  check_gdn.py       fused GDN kernel（flash-linear-attention / causal-conv1d）在这张卡上能不能跑
   cpu_attn_micro.py  CPU decode attention 微基准（FP32 vs FP16 存储，1%/5% 预算或整段 context）
-  run_decode.py      端到端：chunked prefill + N 步 decode，B1 已写，B2/B3 待实现
+  run_decode.py      端到端：chunked prefill + N 步 decode，--method b1/b2/b3，带分项计时
 kvoffload/
   cpu_attention.py   CPU 上的单 query GQA attention，返回 LSE，带 merge_partial（Stage 3 合并用）
-scripts/summarize.py 把 results.jsonl 打印成 markdown 表，周五贴数字用
+  baselines.py       B2（每步整份拷回 GPU）和 B3（CPU 上 FP32 算 attention），挂在 transformers 的 cache 和 sdpa 上
+tests/test_baselines.py  小随机 Qwen3.5 上检查 B2/B3 的 decode 输出和 B1 一致（CPU 就能跑）
+scripts/round1.sh    服务器第一轮：环境、GDN、PCIe、CPU attention、B1/B2/B3，一条命令跑完
+scripts/summarize.py 把 results.jsonl 打印成 markdown 表
 data/get_text.sh     下载 War and Peace
 ```
 
-后面 Stage 2 的聚类取回、Stage 3 的分工都放进 `kvoffload/`，每条线开自己的 branch，合 main 前让另一个人看一眼。
+## 环境
 
-## 环境（所有人用同一个）
-
-```bash
-conda create -n ece750 python=3.11 -y && conda activate ece750
-pip install torch==2.7.* --index-url https://download.pytorch.org/whl/cu126
-pip install -r requirements.txt
-```
-
-装好后把 `pip freeze | grep -i -E "torch|transformers|fla|conv1d|bitsandbytes"` 的结果贴到这里，锁住 transformers 的 commit。
+transformers 正式版（5.19.0）已经支持 Qwen3.5，不用源码装。`scripts/round1.sh` 会在 `~/ece750-venv` 建 venv（torch cu126 wheel，支持 2080 Ti），已有能跑 2B 128K 的环境就设 `ECE750_ENV=那个路径`。
 
 ## 统一测量口径
 
 eceubuntu2（2080 Ti）为准，War and Peace，batch 1，FP16，2048 chunked prefill，seed 0，decode 32 步，去掉前 2 步取平均。
-服务器是共享的：跑之前 `nvidia-smi` 看一眼有没有人在用，命令前加 `timeout 30m`。
+服务器是共享的：脚本开头会打印 `nvidia-smi`，有人在用就先别跑；每一步都有 timeout。
 
 ```bash
-bash data/get_text.sh
-python bench/check_pcie.py
-python bench/cpu_attn_micro.py --threads 10
-python bench/run_decode.py --model Qwen/Qwen3.5-2B --context 32768 65536 131072 --method b1
-python scripts/summarize.py
+bash scripts/round1.sh                      # 全部
+STEPS="pcie cpu" bash scripts/round1.sh     # 只跑其中几步
+python tests/test_baselines.py              # 改了 kvoffload/ 之后先跑这个
 ```
 
-`results/results.jsonl` 不进 git（各人机器上各一份），周五把 `summarize.py` 的输出贴到群里/进度表。
+`results/results.jsonl` 不进 git，跑完把 `python scripts/summarize.py` 的输出贴出来。
 
-## B2 / B3 实现思路（线 B）
+## B2 / B3 怎么挂进模型
 
-- 用 `full_attention_layers(model)` 拿到 full-attention 层号（2B 是 3, 7, 11, 15, 19, 23），只动这些层，GDN 层不动。
-- **B2**：prefill 后把这些层的 K/V 挪到 pinned CPU 内存；每步 decode 前把整份拷回 GPU（单独计时为 `transfer`），算完把新 token 的 K/V 追加到 CPU 那份。注意只算时间，不能用这个方案报显存。
-- **B3**：给这些层的 attention 模块换 forward：q/k/v 投影和 RoPE 照常在 GPU 上算，新 k/v 追加到 CPU 的 FP32 cache，attention 调 `kvoffload/cpu_attention.py`，输出送回 GPU 再过 o_proj。分项计时 `cpu_attn` / `sync`。
-- Qwen3.5 的 cache 类在 transformers 源码里（hybrid cache），先读一遍它怎么存 full-attention 层的 K/V，再决定是 patch cache 还是 patch attention forward。
+prefill 和 B1 完全一样（GPU 上），之后 `offload_full_attention(model, cache, mode)` 把 6 个 full-attention 层（2B 是 3, 7, 11, 15, 19, 23）的 KV 挪到 CPU，GDN 层不动：
+- cache 里这些层的 `DynamicLayer` 换成 `OffloadLayer`：B2 存 pinned FP16，每步整份拷回 GPU（计入 `transfer_ms`）；B3 存 FP32。
+- 全局 `sdpa` 换成一个包装：只有带 `_cpu_attn` 标记的层（B3）走 CPU attention（计入 `cpu_attn_ms`，含 q 和输出的来回），其他层照常。
+- 新 token 的 K/V 追加到 CPU 计入 `kv_append_ms`。B2 的显存数字不代表真实卸载后的显存（每步还要把整份拷回来）。
