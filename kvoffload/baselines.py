@@ -1,0 +1,118 @@
+"""Baselines B2 and B3 for Qwen3.5 in Hugging Face Transformers (written against transformers 5.19).
+
+Both start from a normal GPU prefill (same as B1), then move the KV of the full-attention layers to
+CPU memory with `offload_full_attention(model, cache, mode)`. The GDN layers and their states are
+untouched.
+
+  b2: KV kept in pinned CPU memory (FP16). Every decode step copies the whole cache of each
+      full-attention layer back to the GPU, then attention runs on the GPU as usual.
+  b3: KV kept in CPU memory as FP32 (the Xeon has no fast FP16 math). Each decode step sends q to the
+      CPU, computes attention there (kvoffload/cpu_attention.py), and sends the output back.
+
+How it hooks in: the full-attention entries of the DynamicCache (cache.layers[i], a DynamicLayer) are
+replaced by `OffloadLayer`, and the global "sdpa" attention function is wrapped so that layers flagged
+`_cpu_attn` take the CPU path. Time spent in transfer / CPU attention is accumulated in `STATS`.
+"""
+import time
+from collections import defaultdict
+
+import torch
+from transformers import AttentionInterface
+from transformers.cache_utils import DynamicLayer
+from transformers.integrations.sdpa_attention import sdpa_attention_forward
+
+from .cpu_attention import cpu_decode_attention
+
+STATS = defaultdict(float)  # milliseconds, reset by the caller each step
+
+
+def _sync(device):
+    if device.type == "cuda":
+        torch.cuda.synchronize(device)
+
+
+class OffloadLayer(DynamicLayer):
+    def __init__(self, keys, values, mode):
+        super().__init__()
+        assert mode in ("b2", "b3")
+        self.mode = mode
+        self.device = keys.device  # the GPU the model runs on
+        self.dtype = keys.dtype
+        self.store_dtype = torch.float32 if mode == "b3" else keys.dtype
+        self.pin = keys.device.type == "cuda"
+        self.n = 0
+        self._k = self._v = None
+        self._append(keys, values, reserve=4096)
+        self.is_initialized = True
+
+    def _alloc(self, like, cap):
+        b, h, _, d = like.shape
+        return torch.empty(b, h, cap, d, dtype=self.store_dtype, pin_memory=self.pin)
+
+    def _append(self, k, v, reserve=0):
+        q = k.shape[-2]
+        if self._k is None or self.n + q > self._k.shape[-2]:
+            cap = max(2 * (self.n + q), self.n + q + reserve)
+            nk, nv = self._alloc(k, cap), self._alloc(v, cap)
+            if self._k is not None:
+                nk[..., :self.n, :].copy_(self._k[..., :self.n, :])
+                nv[..., :self.n, :].copy_(self._v[..., :self.n, :])
+            self._k, self._v = nk, nv
+        self._k[..., self.n:self.n + q, :].copy_(k)
+        self._v[..., self.n:self.n + q, :].copy_(v)
+        self.n += q
+        # views so DynamicLayer.get_seq_length / get_mask_sizes keep working
+        self.keys, self.values = self._k[..., :self.n, :], self._v[..., :self.n, :]
+
+    def update(self, key_states, value_states, *args, **kwargs):
+        _sync(self.device)
+        t0 = time.perf_counter()
+        self._append(key_states, value_states)  # device -> host copy of the new token
+        _sync(self.device)
+        t1 = time.perf_counter()
+        STATS["kv_append"] += (t1 - t0) * 1e3
+        if self.mode == "b3":
+            return self.keys, self.values  # CPU tensors; the wrapped attention handles them
+        kg = self.keys.to(self.device, non_blocking=True)
+        vg = self.values.to(self.device, non_blocking=True)
+        _sync(self.device)
+        STATS["transfer"] += (time.perf_counter() - t1) * 1e3
+        return kg, vg
+
+
+def _attention(module, query, key, value, attention_mask, dropout=0.0, scaling=None, **kwargs):
+    if not getattr(module, "_cpu_attn", False):
+        return sdpa_attention_forward(module, query, key, value, attention_mask, dropout=dropout,
+                                      scaling=scaling, **kwargs)
+    b, hq, qlen, d = query.shape
+    assert b == 1 and qlen == 1, "B3 CPU attention is decode-only (batch 1, one query token)"
+    _sync(query.device)
+    t0 = time.perf_counter()
+    out = cpu_decode_attention(query[0, :, 0], key[0], value[0], scale=scaling)  # [Hq, d] on CPU
+    out = out.to(query.device, query.dtype, non_blocking=True)
+    _sync(query.device)
+    STATS["cpu_attn"] += (time.perf_counter() - t0) * 1e3
+    return out.view(1, 1, hq, d), None
+
+
+AttentionInterface.register("sdpa", _attention)  # only changes behaviour for layers flagged _cpu_attn
+
+
+def full_attention_layers(model):
+    cfg = getattr(model.config, "text_config", model.config)
+    return [i for i, t in enumerate(cfg.layer_types) if t == "full_attention"]
+
+
+def offload_full_attention(model, cache, mode):
+    """Call once after prefill. Moves full-attention KV to CPU and frees it on the GPU."""
+    idx = set(full_attention_layers(model))
+    for i in idx:
+        old = cache.layers[i]
+        cache.layers[i] = OffloadLayer(old.keys, old.values, mode)
+        del old
+    for m in model.modules():
+        if hasattr(m, "k_norm") and getattr(m, "layer_idx", None) in idx:
+            m._cpu_attn = mode == "b3"
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+    return sorted(idx)

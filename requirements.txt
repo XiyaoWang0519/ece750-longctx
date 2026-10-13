@@ -1,0 +1,9 @@
+# Qwen3.5 is in released transformers (checked 5.19.0 on 2026-10-13); no source build needed.
+# Torch: use a CUDA 12.6 wheel so Turing (2080 Ti, sm_75) is supported:
+#   pip install "torch>=2.7" --index-url https://download.pytorch.org/whl/cu126
+transformers==5.19.0
+accelerate
+numpy
+# Optional, installed by scripts/round1.sh and checked by bench/check_gdn.py:
+#   flash-linear-attention, causal-conv1d  (fused GDN kernels)
+#   bitsandbytes                           (9B in NF4)

@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+data/*.txt
+results/*.jsonl
+results/dumps/
+*.pt
