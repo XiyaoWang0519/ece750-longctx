@@ -43,6 +43,8 @@ step() {  # name, timeout, command...
 step env   10m pip install -q flash-linear-attention
 step env   10m pip install -q bitsandbytes
 # causal-conv1d compiles CUDA code: build against the installed cu126 torch, not a fresh isolated one
+# CUDA 12.0's nvcc only accepts g++ < 13; use g++-12 if the server has it
+if command -v g++-12 >/dev/null; then export CC=gcc-12 CXX=g++-12 NVCC_CCBIN=g++-12; fi
 step env   30m pip install -q --no-build-isolation causal-conv1d
 step env   1m  bash -c 'pip freeze | grep -i -E "^(torch|transformers|flash.linear|fla|causal.conv1d|bitsandbytes|triton)" ; nproc; lscpu | grep "Model name"'
 step gdn   10m python bench/check_gdn.py
