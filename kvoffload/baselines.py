@@ -33,19 +33,34 @@ def _sync(device):
 
 
 class OffloadLayer(DynamicLayer):
-    def __init__(self, keys, values, mode):
+    def __init__(self, keys=None, values=None, mode="b2"):
         super().__init__()
         assert mode in ("b2", "b3")
         self.mode = mode
-        self.device = keys.device  # the GPU the model runs on
-        self.dtype = keys.dtype
-        self.store_dtype = torch.float32 if mode == "b3" else keys.dtype
-        self.pin = keys.device.type == "cuda"
         self.n = 0
         self._k = self._v = None
         self.keys = self.values = None  # not used; get_seq_length is overridden
-        self._append(keys, values, reserve=4096)
         self.is_initialized = True
+        if keys is not None:
+            self._append(keys, values, reserve=4096)
+
+    def _setup(self, like):
+        self.device = like.device  # the GPU the model runs on
+        self.dtype = like.dtype
+        self.store_dtype = torch.float32 if self.mode == "b3" else like.dtype
+        self.pin = like.device.type == "cuda"
+
+    def set_mode(self, mode):
+        """Switch between b2 and b3 after prefill (re-lays out the CPU copy once)."""
+        if mode == self.mode:
+            return
+        k, v = self._prefix(self._k, self.n), self._prefix(self._v, self.n)
+        if self.mode == "b2":  # [n, b, h, d] -> [b, h, n, d]
+            k, v = k.permute(1, 2, 0, 3), v.permute(1, 2, 0, 3)
+        n = self.n
+        self.mode, self.n, self._k, self._v = mode, 0, None, None
+        self._append(k, v, reserve=4096)
+        assert self.n == n
 
     # Layouts: B3 keeps [b, h, cap, d] so each head's prefix is a strided matrix the CPU bmm reads directly.
     # B2 keeps [cap, b, h, d] so the first n tokens are ONE contiguous pinned block: copying a strided view
@@ -62,6 +77,8 @@ class OffloadLayer(DynamicLayer):
         return t[:n] if self.mode == "b2" else t[:, :, :n]
 
     def _append(self, k, v, reserve=0):
+        if self._k is None:
+            self._setup(k)
         q = k.shape[-2]
         sd = self._seq_dim()
         if self._k is None or self.n + q > self._k.shape[sd]:
@@ -84,6 +101,8 @@ class OffloadLayer(DynamicLayer):
         return self.n
 
     def update(self, key_states, value_states, *args, **kwargs):
+        if self._k is None:
+            self._setup(key_states)
         _sync(self.device)
         t0 = time.perf_counter()
         self._append(key_states, value_states)  # device -> host copy of the new token
@@ -124,12 +143,33 @@ def full_attention_layers(model):
     return [i for i, t in enumerate(cfg.layer_types) if t == "full_attention"]
 
 
+def offloaded_cache(model, mode="b2"):
+    """A cache whose full-attention layers live in CPU memory from the first prefill chunk on.
+    During prefill each chunk streams that layer's earlier KV back to the GPU (one layer at a time),
+    so GPU memory holds the weights, the GDN states and at most one layer's KV. Use it when the whole
+    KV does not fit next to the weights (9B at 32K+). Call set_decode_mode() after prefill."""
+    from transformers import DynamicCache
+    cache = DynamicCache(config=model.config)
+    for i in full_attention_layers(model):
+        cache.layers[i] = OffloadLayer(mode=mode)
+    return cache
+
+
+def set_decode_mode(model, cache, mode):
+    idx = set(full_attention_layers(model))
+    for i in idx:
+        cache.layers[i].set_mode(mode)
+    for m in model.modules():
+        if hasattr(m, "k_norm") and getattr(m, "layer_idx", None) in idx:
+            m._cpu_attn = mode == "b3"
+
+
 def offload_full_attention(model, cache, mode):
     """Call once after prefill. Moves full-attention KV to CPU and frees it on the GPU."""
     idx = set(full_attention_layers(model))
     for i in idx:
         old = cache.layers[i]
-        cache.layers[i] = OffloadLayer(old.keys, old.values, mode)
+        cache.layers[i] = OffloadLayer(old.keys, old.values, mode=mode)
         del old
     for m in model.modules():
         if hasattr(m, "k_norm") and getattr(m, "layer_idx", None) in idx:

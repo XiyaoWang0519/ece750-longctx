@@ -44,7 +44,9 @@ TEMPLATES = {
         "given documents. Only give me the answer and do not output any other words.\n\nQuestion: {query}",
         "Answer:"),
 }
-MAX_NEW = {"niah_multikey": 32, "vt": 30, "qa": 32}
+# RULER's limits (32/30/32) assume terse base models. Qwen's chat models format answers as markdown lists,
+# and in the 2026-10-13 run vt answers were cut off after 1-2 of 5 names, so allow more room (EOS still stops early).
+MAX_NEW = {"niah_multikey": 64, "vt": 128, "qa": 64}
 VT_NOISE = "The grass is green. The sky is blue. The sun is yellow. Here we go. There and back again."
 WORDS = ("apple banana cherry delta echo falcon garden harbor island jungle kettle lantern meadow nectar "
          "orchard pepper quartz river saddle timber umbrella valley willow yonder zephyr").split()
@@ -189,7 +191,8 @@ def decode_greedy(model, tok, prompt, max_new, chunk, method):
     cache = None
     with torch.inference_mode():
         for s in range(0, ids.shape[1], chunk):
-            out = model(input_ids=ids[:, s:s + chunk], past_key_values=cache, use_cache=True)
+            out = model(input_ids=ids[:, s:s + chunk], past_key_values=cache, use_cache=True,
+                              logits_to_keep=1)  # full-vocab logits for a whole chunk are ~1 GiB on 9B
             cache = out.past_key_values
         if method != "dense":
             raise NotImplementedError(method)  # Stage 2: retrieval over the offloaded KV goes here

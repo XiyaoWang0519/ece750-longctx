@@ -19,6 +19,7 @@ analysis/kmeans_coverage.py  dump KV 和 decode query，离线 k-means，看 top
 tests/test_baselines.py  小随机 Qwen3.5 上检查 B2/B3 的 decode 输出和 B1 一致（CPU 就能跑）
 scripts/round1.sh    服务器第一轮：环境、GDN、PCIe、CPU attention、B1/B2/B3，一条命令跑完
 scripts/round2.sh    服务器第二轮：9B NF4、RULER（1.7B 和 2B，8K–32K）、k-means 覆盖率
+scripts/round3.sh    服务器第三轮：9B 用 --offload-prefill（prefill 时 KV 就在 CPU 上）跑 B2/B3；重跑 variable tracking
 scripts/summarize.py 把 results.jsonl 打印成 markdown 表
 data/get_text.sh     下载 War and Peace
 ```

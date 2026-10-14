@@ -29,7 +29,8 @@ def cmd_dump(a):
     cache = None
     with torch.inference_mode():
         for s in range(0, ids.shape[1], a.chunk):
-            out = model(input_ids=ids[:, s:s + a.chunk], past_key_values=cache, use_cache=True)
+            out = model(input_ids=ids[:, s:s + a.chunk], past_key_values=cache, use_cache=True,
+                              logits_to_keep=1)  # full-vocab logits for a whole chunk are ~1 GiB on 9B
             cache = out.past_key_values
         B.CAPTURE = []
         nxt = out.logits[:, -1:].argmax(-1)
