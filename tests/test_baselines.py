@@ -31,3 +31,17 @@ p2=run("b2", offload_prefill=True); p3=run("b3", offload_prefill=True)
 assert (r1-p2).abs().max() < 1e-4 and (r1-p3).abs().max() < 1e-4, "offloaded prefill differs from B1"
 print("offloaded prefill: b2 maxdiff", (r1-p2).abs().max().item(), "b3 maxdiff", (r1-p3).abs().max().item())
 print("b2 maxdiff", (r1-r2).abs().max().item(), "b3 maxdiff", (r1-r3).abs().max().item(), dict(STATS))
+
+# blockwise prefill attention (used for long offloaded prefills) equals sdpa with repeated KV + causal mask
+import kvoffload.baselines as B
+q = torch.randn(1, 8, 70, 32); k = torch.randn(1, 2, 300, 32); v = torch.randn(1, 2, 300, 32)
+mask = torch.ones(70, 300, dtype=torch.bool).tril(300 - 70)
+ref = torch.nn.functional.scaled_dot_product_attention(q, k.repeat_interleave(4, 1), v.repeat_interleave(4, 1),
+                                                       attn_mask=mask).transpose(1, 2)
+got = B.blockwise_prefill_attention(q, k, v, 32 ** -0.5, block=64)
+assert (ref - got).abs().max() < 1e-4, (ref - got).abs().max()
+B.BLOCKWISE_MIN_KEYS = 100
+pb = run("b2", offload_prefill=True)
+B.BLOCKWISE_MIN_KEYS = None
+assert (r1 - pb).abs().max() < 1e-4, "blockwise prefill differs from B1"
+print("blockwise prefill maxdiff", (ref - got).abs().max().item(), "model", (r1 - pb).abs().max().item())

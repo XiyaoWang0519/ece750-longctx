@@ -23,6 +23,7 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from bench.common import Timer, peak_vram_gib, write_result  # noqa: E402
+import kvoffload.baselines as B  # noqa: E402
 from kvoffload.baselines import (STATS, full_attention_layers, offload_full_attention,  # noqa: E402
                                  offloaded_cache, set_decode_mode)
 
@@ -94,7 +95,11 @@ def main():
     p.add_argument("--quant", choices=["nf4"], default=None)
     p.add_argument("--offload-prefill", action="store_true",
                    help="keep full-attention KV on the CPU during prefill too (needed for 9B at 32K+)")
+    p.add_argument("--blockwise-min-keys", type=int, default=None,
+                   help="prefill chunks attending to more keys than this use blockwise GQA attention "
+                        "(no K/V repeat per query head; needed for 9B at 128K)")
     a = p.parse_args()
+    B.BLOCKWISE_MIN_KEYS = a.blockwise_min_keys
 
     torch.manual_seed(0)
     if not TEXT.exists():
@@ -107,7 +112,7 @@ def main():
         reps = -(-L // all_ids.shape[1])
         ids = all_ids.repeat(1, reps)[:, :L].cuda()  # repeat the novel if it is shorter than L
         base = {"bench": "decode", "model": a.model, "quant": a.quant, "context": L, "method": a.method,
-                "offload_prefill": a.offload_prefill,
+                "offload_prefill": a.offload_prefill, "blockwise_min_keys": a.blockwise_min_keys,
                 "chunk": a.chunk, "n_decode": a.decode, "weights_vram_gib": weights_gib}
         try:
             res = run(model, ids, a.chunk, a.decode, a.method, a.offload_prefill)

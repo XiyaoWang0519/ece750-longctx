@@ -25,6 +25,10 @@ from .cpu_attention import cpu_decode_attention
 
 STATS = defaultdict(float)  # milliseconds, reset by the caller each step
 CAPTURE = None  # set to a list to record (layer_idx, decode query [Hq, d]) for offline analysis
+# Prefill chunks attending to more than this many keys use blockwise_prefill_attention (None = never).
+# Transformers' sdpa path repeats K/V to every query head under GQA; on 9B at ~112K keys that is 872 MiB
+# per tensor, which is what OOMed the 128K offloaded prefill in round 3.
+BLOCKWISE_MIN_KEYS = None
 
 
 def _sync(device):
@@ -118,9 +122,41 @@ class OffloadLayer(DynamicLayer):
         return kg, vg
 
 
+@torch.no_grad()
+def blockwise_prefill_attention(query, key, value, scale, block=2048):
+    """Causal attention of a prefill chunk against all keys so far, without repeating K/V per query head.
+    query [1, Hq, Lq, d]; key/value [1, Hkv, Lk, d] with the chunk's own keys last (batch 1, no padding).
+    Runs over key blocks with an online softmax (running max and sum in FP32), so the extra memory is one
+    [Hq, Lq, block] score tile. Returns [1, Lq, Hq, d] like sdpa_attention_forward."""
+    _, hq, lq, d = query.shape
+    hkv, lk = key.shape[1], key.shape[2]
+    g = hq // hkv
+    q = query[0].reshape(hkv, g * lq, d)  # query heads h*g..h*g+g-1 share KV head h
+    qpos = (lk - lq + torch.arange(lq, device=q.device)).repeat(g)  # absolute position of each query row
+    m = torch.full((hkv, g * lq, 1), float("-inf"), device=q.device)
+    l = torch.zeros_like(m)
+    acc = torch.zeros(hkv, g * lq, d, device=q.device)
+    for s in range(0, lk, block):
+        kb, vb = key[0, :, s:s + block], value[0, :, s:s + block]
+        sc = (q @ kb.transpose(1, 2)).float() * scale  # [Hkv, g*Lq, B]
+        if s + kb.shape[1] > lk - lq:  # block reaches into the chunk itself: apply the causal mask
+            kpos = torch.arange(s, s + kb.shape[1], device=q.device)
+            sc.masked_fill_(kpos[None, None, :] > qpos[None, :, None], float("-inf"))
+        m_new = torch.maximum(m, sc.amax(-1, keepdim=True))  # finite after block 0 (key 0 is visible to all)
+        p = torch.exp(sc - m_new)
+        corr = torch.exp(m - m_new)
+        l = l * corr + p.sum(-1, keepdim=True)
+        acc = acc * corr + p @ vb.float()
+        m = m_new
+    out = (acc / l).to(query.dtype).view(hkv, g, lq, d).reshape(hq, lq, d)
+    return out.transpose(0, 1).unsqueeze(0).contiguous()
+
+
 def _attention(module, query, key, value, attention_mask, dropout=0.0, scaling=None, **kwargs):
     if CAPTURE is not None and query.shape[2] == 1:
         CAPTURE.append((module.layer_idx, query[0, :, 0].float().cpu()))
+    if BLOCKWISE_MIN_KEYS is not None and query.shape[2] > 1 and key.shape[2] > BLOCKWISE_MIN_KEYS:
+        return blockwise_prefill_attention(query, key, value, scaling), None
     if not getattr(module, "_cpu_attn", False):
         return sdpa_attention_forward(module, query, key, value, attention_mask, dropout=dropout,
                                       scaling=scaling, **kwargs)
