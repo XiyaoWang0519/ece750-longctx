@@ -1,6 +1,18 @@
-# ECE 750 Group 1：Qwen3.5 full-attention KV 卸载
+# ECE 750 Group 1：Kimi Linear full-attention KV 卸载
 
 课程要求代码不要放公开仓库，这个仓库请建成 **private**（GitHub 私有或 git.uwaterloo.ca）。
+
+## 当前执行计划（2026-10-31）
+
+主实验已切换到 **Kimi Linear 48B-A3B，BF16，单张 RTX PRO 6000 96 GB，batch 1**。完整范围、已完成证据和下一步见 [执行计划](PLAN.md)。Qwen 保留为历史 baseline。
+
+最新真实 1M 同轮对比：完整 absorbed 基线 4.32 token/s，fine10 7.89 token/s，decode 约提速 1.83 倍，应用层 KV 搬运量减少约 90%。四道近 1M 合成题两种方法均为 3/4，**质量门槛未通过**；不能宣称普遍无损。约 110 分钟的共同 prefill、重置和索引上传未包含在 decode 提速中。
+
+CPU 搬运在 Kimi 中已实现并测量；CPU attention 仅在历史 Qwen B3 跑过。Kimi CPU attention 和 CPU/GPU 动态分工尚未实现／验证；fine10 是 query-dependent 选块、固定约 10% 预算。
+
+接下来先核实质量协议和失败样本，再冻结补充配对评测、归档可复现版本与结果；团队分工和实验规模待确定。本次仅更新执行计划，已提交 proposal 保留原样。下述旧实现说明按其历史环境阅读，不作为当前 Kimi 待办或当前实验状态。
+
+## 历史 Qwen baseline 说明
 
 ## 目录
 
