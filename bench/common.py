@@ -12,7 +12,7 @@ from pathlib import Path
 
 import torch
 
-RESULTS = Path(__file__).resolve().parent.parent / "results" / "results.jsonl"
+RESULTS = Path(os.environ.get("ECE750_RESULTS", Path(__file__).resolve().parent.parent / "results" / "results.jsonl"))
 
 
 def git_rev():

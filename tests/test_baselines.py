@@ -4,6 +4,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from transformers import Qwen3_5ForCausalLM
 from transformers.models.qwen3_5.configuration_qwen3_5 import Qwen3_5TextConfig
 from kvoffload.baselines import offload_full_attention, offloaded_cache, set_decode_mode, STATS, full_attention_layers
+from cpu_gdn import force_cpu_gdn
+force_cpu_gdn()
 torch.manual_seed(0)
 cfg = Qwen3_5TextConfig(vocab_size=500, hidden_size=128, intermediate_size=256, num_hidden_layers=8,
     num_attention_heads=8, num_key_value_heads=2, head_dim=32, linear_num_key_heads=2, linear_num_value_heads=4,

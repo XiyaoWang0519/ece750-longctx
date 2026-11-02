@@ -153,6 +153,10 @@ def blockwise_prefill_attention(query, key, value, scale, block=2048):
 
 
 def _attention(module, query, key, value, attention_mask, dropout=0.0, scaling=None, **kwargs):
+    if getattr(module, "_retrieval", None) is not None:
+        if attention_mask is not None:
+            raise ValueError("cluster retrieval requires unpadded decode with no attention mask")
+        return module._retrieval.attend(query, scaling), None
     if CAPTURE is not None and query.shape[2] == 1:
         CAPTURE.append((module.layer_idx, query[0, :, 0].float().cpu()))
     if BLOCKWISE_MIN_KEYS is not None and query.shape[2] > 1 and key.shape[2] > BLOCKWISE_MIN_KEYS:

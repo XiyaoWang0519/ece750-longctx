@@ -22,6 +22,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+from kvoffload.retrieval import (add_retrieval_args, config_from_args, config_record,
+                                 install_retrieval, reset_retrieval)
+
 DATA = ROOT / "accuracy" / "data"
 TEXT = ROOT / "data" / "war_and_peace.txt"
 SQUAD_URL = "https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json"
@@ -185,7 +188,7 @@ def score(task, pred, answers):
     return max(hits) * 1.0 if task == "qa" else sum(hits) / len(answers)  # RULER string_match_part / _all
 
 
-def decode_greedy(model, tok, prompt, max_new, chunk, method):
+def _decode_greedy(model, tok, prompt, max_new, chunk, method, retrieval_config=None):
     import torch
     ids = tok(prompt, return_tensors="pt", add_special_tokens=False).input_ids.to(model.device)
     cache = None
@@ -194,8 +197,13 @@ def decode_greedy(model, tok, prompt, max_new, chunk, method):
             out = model(input_ids=ids[:, s:s + chunk], past_key_values=cache, use_cache=True,
                               logits_to_keep=1)  # full-vocab logits for a whole chunk are ~1 GiB on 9B
             cache = out.past_key_values
-        if method != "dense":
-            raise NotImplementedError(method)  # Stage 2: retrieval over the offloaded KV goes here
+        if method in ("cluster", "cluster_centroid"):
+            install_retrieval(model, cache, method, retrieval_config)
+        elif method in ("b2", "b3"):
+            from kvoffload.baselines import offload_full_attention
+            offload_full_attention(model, cache, method)
+        elif method != "dense":
+            raise ValueError(method)
         gen = []
         nxt = out.logits[:, -1:].argmax(-1)
         for _ in range(max_new):
@@ -207,23 +215,41 @@ def decode_greedy(model, tok, prompt, max_new, chunk, method):
     return tok.decode(gen, skip_special_tokens=True)
 
 
+def decode_greedy(model, *args, **kwargs):
+    reset_retrieval(model)
+    try:
+        return _decode_greedy(model, *args, **kwargs)
+    finally:
+        reset_retrieval(model)
+        for module in model.modules():
+            if hasattr(module, "_cpu_attn"):
+                module._cpu_attn = False
+
+
 def cmd_eval(a):
     from bench.common import write_result
     from bench.run_decode import load_model
     tok, model = load_model(a.model, a.quant)
+    config = config_from_args(a)
+    tag = (f"{a.method}_b{config.budget}_c{config.cluster_size}_i{config.iters}"
+           f"_s{config.sink}_r{config.recent}_seed{config.seed}_storage{config.storage}_cache{config.cache_tokens}") if a.method.startswith("cluster") else a.method
     for L in a.lengths:
         for task in a.tasks:
             path = DATA / a.model.replace("/", "__") / f"{task}_{L}.jsonl"
             samples = [json.loads(x) for x in path.read_text().splitlines()][: a.limit]
+            if not samples:
+                raise ValueError(f"no evaluation samples in {path}")
             scores, preds = [], []
             for s in samples:
-                pred = decode_greedy(model, tok, s["prompt"], MAX_NEW[task], a.chunk, a.method)
+                pred = decode_greedy(model, tok, s["prompt"], MAX_NEW[task], a.chunk, a.method, config)
                 scores.append(score(task, pred, s["answers"]))
                 preds.append({"id": s["id"], "pred": pred, "answers": s["answers"], "score": scores[-1]})
-            pred_file = ROOT / "results" / "preds" / f"{a.model.replace('/', '__')}_{a.method}_{task}_{L}.jsonl"
+            pred_file = ROOT / "results" / "preds" / f"{a.model.replace('/', '__')}_{tag}_{task}_{L}.jsonl"
             pred_file.parent.mkdir(parents=True, exist_ok=True)
             pred_file.write_text("\n".join(json.dumps(p) for p in preds) + "\n")
             write_result({"bench": "ruler", "model": a.model, "method": a.method, "task": task, "context": L,
+                          "pred_file": str(pred_file),
+                          **(config_record(config) if a.method.startswith("cluster") else {}),
                           "n": len(scores), "score": round(100 * sum(scores) / len(scores), 1)})
 
 
@@ -235,10 +261,11 @@ def main(argv=None):
     p.add_argument("--tasks", nargs="+", default=["niah_multikey", "vt", "qa"])
     p.add_argument("--n", type=int, default=25, help="samples per task and length (gen)")
     p.add_argument("--limit", type=int, default=None, help="evaluate only the first N samples")
-    p.add_argument("--method", default="dense")
+    p.add_argument("--method", default="dense", choices=["dense", "b2", "b3", "cluster", "cluster_centroid"])
     p.add_argument("--chunk", type=int, default=2048)
     p.add_argument("--quant", choices=["nf4"], default=None)
     p.add_argument("--seed", type=int, default=0)
+    add_retrieval_args(p)
     a = p.parse_args(argv)
     cmd_gen(a) if a.cmd == "gen" else cmd_eval(a)
 
