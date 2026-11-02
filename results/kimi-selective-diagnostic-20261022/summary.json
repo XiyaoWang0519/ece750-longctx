@@ -1,0 +1,1586 @@
+{
+  "status": "COMPLETE",
+  "events_sha256": "872acb67a56597ee4e4c9c015e60bda42f64f80dfab785a13a33f371b03e44e7",
+  "quality_rows": 4,
+  "trace_rows": 3584,
+  "cases": [
+    {
+      "sample": 4,
+      "prompt_sha256": "7000a10914073c19520ad8a1153b903a5b032875b81cd4801c3e79c57c01d769",
+      "target_spans": [
+        {
+          "start": 20229,
+          "end_exclusive": 20245,
+          "blocks": [
+            158
+          ],
+          "text": "The person assigned to KEY_PBBPGGE is PERSON_ADKKKSU."
+        },
+        {
+          "start": 17235,
+          "end_exclusive": 17251,
+          "blocks": [
+            134
+          ],
+          "text": "The access code assigned to PERSON_ADKKKSU is 9492269."
+        }
+      ],
+      "full_reproduced_prior_ids": true,
+      "selected_reproduced_prior_ids": true,
+      "first_divergent_output_step": 30,
+      "coverage_forward_producing_first_divergent_token": [
+        {
+          "time_utc": "2026-10-22T19:39:46Z",
+          "event": "selected_blocks",
+          "sample": 4,
+          "policy": "block10",
+          "step": 29,
+          "input_token": 276,
+          "layer": 3,
+          "history_tokens": 31585,
+          "selected_ids": [
+            0,
+            40,
+            76,
+            81,
+            90,
+            100,
+            115,
+            116,
+            117,
+            131,
+            132,
+            134,
+            139,
+            157,
+            190,
+            206,
+            209,
+            222,
+            226,
+            231,
+            239,
+            243,
+            244,
+            245,
+            246
+          ],
+          "target_fact_coverage": [
+            {
+              "covered_tokens": 0,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            },
+            {
+              "covered_tokens": 16,
+              "fact_tokens": 16,
+              "all_blocks_selected": true
+            }
+          ]
+        },
+        {
+          "time_utc": "2026-10-22T19:39:46Z",
+          "event": "selected_blocks",
+          "sample": 4,
+          "policy": "block10",
+          "step": 29,
+          "input_token": 276,
+          "layer": 7,
+          "history_tokens": 31585,
+          "selected_ids": [
+            0,
+            23,
+            27,
+            40,
+            73,
+            126,
+            139,
+            141,
+            147,
+            148,
+            149,
+            190,
+            195,
+            206,
+            209,
+            222,
+            223,
+            226,
+            227,
+            231,
+            239,
+            243,
+            244,
+            245,
+            246
+          ],
+          "target_fact_coverage": [
+            {
+              "covered_tokens": 0,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            },
+            {
+              "covered_tokens": 0,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            }
+          ]
+        },
+        {
+          "time_utc": "2026-10-22T19:39:46Z",
+          "event": "selected_blocks",
+          "sample": 4,
+          "policy": "block10",
+          "step": 29,
+          "input_token": 276,
+          "layer": 11,
+          "history_tokens": 31585,
+          "selected_ids": [
+            0,
+            22,
+            23,
+            25,
+            27,
+            40,
+            65,
+            68,
+            71,
+            75,
+            81,
+            115,
+            126,
+            139,
+            147,
+            148,
+            209,
+            213,
+            222,
+            231,
+            239,
+            243,
+            244,
+            245,
+            246
+          ],
+          "target_fact_coverage": [
+            {
+              "covered_tokens": 0,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            },
+            {
+              "covered_tokens": 0,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            }
+          ]
+        },
+        {
+          "time_utc": "2026-10-22T19:39:46Z",
+          "event": "selected_blocks",
+          "sample": 4,
+          "policy": "block10",
+          "step": 29,
+          "input_token": 276,
+          "layer": 15,
+          "history_tokens": 31585,
+          "selected_ids": [
+            0,
+            23,
+            27,
+            40,
+            65,
+            81,
+            82,
+            100,
+            115,
+            126,
+            132,
+            139,
+            148,
+            158,
+            190,
+            205,
+            209,
+            222,
+            226,
+            231,
+            239,
+            243,
+            244,
+            245,
+            246
+          ],
+          "target_fact_coverage": [
+            {
+              "covered_tokens": 16,
+              "fact_tokens": 16,
+              "all_blocks_selected": true
+            },
+            {
+              "covered_tokens": 0,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            }
+          ]
+        },
+        {
+          "time_utc": "2026-10-22T19:39:46Z",
+          "event": "selected_blocks",
+          "sample": 4,
+          "policy": "block10",
+          "step": 29,
+          "input_token": 276,
+          "layer": 19,
+          "history_tokens": 31585,
+          "selected_ids": [
+            0,
+            27,
+            40,
+            65,
+            68,
+            73,
+            75,
+            81,
+            82,
+            88,
+            90,
+            100,
+            115,
+            132,
+            148,
+            158,
+            190,
+            209,
+            222,
+            226,
+            231,
+            243,
+            244,
+            245,
+            246
+          ],
+          "target_fact_coverage": [
+            {
+              "covered_tokens": 16,
+              "fact_tokens": 16,
+              "all_blocks_selected": true
+            },
+            {
+              "covered_tokens": 0,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            }
+          ]
+        },
+        {
+          "time_utc": "2026-10-22T19:39:46Z",
+          "event": "selected_blocks",
+          "sample": 4,
+          "policy": "block10",
+          "step": 29,
+          "input_token": 276,
+          "layer": 23,
+          "history_tokens": 31585,
+          "selected_ids": [
+            0,
+            3,
+            22,
+            23,
+            27,
+            40,
+            65,
+            71,
+            75,
+            81,
+            82,
+            115,
+            126,
+            134,
+            139,
+            148,
+            190,
+            209,
+            222,
+            231,
+            239,
+            243,
+            244,
+            245,
+            246
+          ],
+          "target_fact_coverage": [
+            {
+              "covered_tokens": 0,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            },
+            {
+              "covered_tokens": 16,
+              "fact_tokens": 16,
+              "all_blocks_selected": true
+            }
+          ]
+        },
+        {
+          "time_utc": "2026-10-22T19:39:46Z",
+          "event": "selected_blocks",
+          "sample": 4,
+          "policy": "block10",
+          "step": 29,
+          "input_token": 276,
+          "layer": 26,
+          "history_tokens": 31585,
+          "selected_ids": [
+            0,
+            2,
+            3,
+            24,
+            25,
+            27,
+            40,
+            44,
+            65,
+            69,
+            81,
+            90,
+            113,
+            115,
+            139,
+            140,
+            148,
+            180,
+            209,
+            222,
+            239,
+            243,
+            244,
+            245,
+            246
+          ],
+          "target_fact_coverage": [
+            {
+              "covered_tokens": 0,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            },
+            {
+              "covered_tokens": 0,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            }
+          ]
+        }
+      ],
+      "coverage_first_decode_step": [
+        {
+          "time_utc": "2026-10-22T19:39:45Z",
+          "event": "selected_blocks",
+          "sample": 4,
+          "policy": "block10",
+          "step": 0,
+          "input_token": 1877,
+          "layer": 3,
+          "history_tokens": 31556,
+          "selected_ids": [
+            0,
+            27,
+            40,
+            71,
+            81,
+            90,
+            100,
+            115,
+            117,
+            131,
+            132,
+            134,
+            139,
+            157,
+            158,
+            180,
+            190,
+            209,
+            222,
+            231,
+            239,
+            243,
+            244,
+            245,
+            246
+          ],
+          "target_fact_coverage": [
+            {
+              "covered_tokens": 16,
+              "fact_tokens": 16,
+              "all_blocks_selected": true
+            },
+            {
+              "covered_tokens": 16,
+              "fact_tokens": 16,
+              "all_blocks_selected": true
+            }
+          ]
+        },
+        {
+          "time_utc": "2026-10-22T19:39:45Z",
+          "event": "selected_blocks",
+          "sample": 4,
+          "policy": "block10",
+          "step": 0,
+          "input_token": 1877,
+          "layer": 7,
+          "history_tokens": 31556,
+          "selected_ids": [
+            0,
+            6,
+            22,
+            23,
+            24,
+            25,
+            27,
+            28,
+            40,
+            65,
+            73,
+            75,
+            81,
+            100,
+            115,
+            139,
+            148,
+            190,
+            195,
+            222,
+            231,
+            243,
+            244,
+            245,
+            246
+          ],
+          "target_fact_coverage": [
+            {
+              "covered_tokens": 0,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            },
+            {
+              "covered_tokens": 0,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            }
+          ]
+        },
+        {
+          "time_utc": "2026-10-22T19:39:45Z",
+          "event": "selected_blocks",
+          "sample": 4,
+          "policy": "block10",
+          "step": 0,
+          "input_token": 1877,
+          "layer": 11,
+          "history_tokens": 31556,
+          "selected_ids": [
+            0,
+            19,
+            20,
+            22,
+            23,
+            27,
+            40,
+            65,
+            68,
+            71,
+            75,
+            81,
+            115,
+            126,
+            139,
+            147,
+            148,
+            190,
+            209,
+            222,
+            239,
+            243,
+            244,
+            245,
+            246
+          ],
+          "target_fact_coverage": [
+            {
+              "covered_tokens": 0,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            },
+            {
+              "covered_tokens": 0,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            }
+          ]
+        },
+        {
+          "time_utc": "2026-10-22T19:39:45Z",
+          "event": "selected_blocks",
+          "sample": 4,
+          "policy": "block10",
+          "step": 0,
+          "input_token": 1877,
+          "layer": 15,
+          "history_tokens": 31556,
+          "selected_ids": [
+            0,
+            19,
+            22,
+            23,
+            27,
+            40,
+            65,
+            81,
+            100,
+            115,
+            126,
+            132,
+            139,
+            148,
+            190,
+            209,
+            222,
+            223,
+            226,
+            231,
+            239,
+            243,
+            244,
+            245,
+            246
+          ],
+          "target_fact_coverage": [
+            {
+              "covered_tokens": 0,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            },
+            {
+              "covered_tokens": 0,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            }
+          ]
+        },
+        {
+          "time_utc": "2026-10-22T19:39:45Z",
+          "event": "selected_blocks",
+          "sample": 4,
+          "policy": "block10",
+          "step": 0,
+          "input_token": 1877,
+          "layer": 19,
+          "history_tokens": 31556,
+          "selected_ids": [
+            0,
+            22,
+            24,
+            27,
+            40,
+            65,
+            68,
+            73,
+            75,
+            81,
+            100,
+            115,
+            126,
+            139,
+            146,
+            190,
+            209,
+            222,
+            226,
+            231,
+            239,
+            243,
+            244,
+            245,
+            246
+          ],
+          "target_fact_coverage": [
+            {
+              "covered_tokens": 0,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            },
+            {
+              "covered_tokens": 0,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            }
+          ]
+        },
+        {
+          "time_utc": "2026-10-22T19:39:45Z",
+          "event": "selected_blocks",
+          "sample": 4,
+          "policy": "block10",
+          "step": 0,
+          "input_token": 1877,
+          "layer": 23,
+          "history_tokens": 31556,
+          "selected_ids": [
+            0,
+            22,
+            23,
+            25,
+            27,
+            40,
+            65,
+            68,
+            71,
+            73,
+            75,
+            81,
+            115,
+            126,
+            139,
+            190,
+            201,
+            209,
+            222,
+            231,
+            239,
+            243,
+            244,
+            245,
+            246
+          ],
+          "target_fact_coverage": [
+            {
+              "covered_tokens": 0,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            },
+            {
+              "covered_tokens": 0,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            }
+          ]
+        },
+        {
+          "time_utc": "2026-10-22T19:39:45Z",
+          "event": "selected_blocks",
+          "sample": 4,
+          "policy": "block10",
+          "step": 0,
+          "input_token": 1877,
+          "layer": 26,
+          "history_tokens": 31556,
+          "selected_ids": [
+            0,
+            2,
+            3,
+            22,
+            23,
+            24,
+            25,
+            27,
+            40,
+            65,
+            68,
+            71,
+            90,
+            100,
+            115,
+            139,
+            180,
+            209,
+            210,
+            222,
+            239,
+            243,
+            244,
+            245,
+            246
+          ],
+          "target_fact_coverage": [
+            {
+              "covered_tokens": 0,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            },
+            {
+              "covered_tokens": 0,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            }
+          ]
+        }
+      ],
+      "per_layer": [
+        {
+          "layer": 3,
+          "steps": 256,
+          "first_hop_full_coverage_steps": 200,
+          "second_hop_full_coverage_steps": 253,
+          "second_hop_first_missing_step": 158
+        },
+        {
+          "layer": 7,
+          "steps": 256,
+          "first_hop_full_coverage_steps": 0,
+          "second_hop_full_coverage_steps": 0,
+          "second_hop_first_missing_step": 0
+        },
+        {
+          "layer": 11,
+          "steps": 256,
+          "first_hop_full_coverage_steps": 23,
+          "second_hop_full_coverage_steps": 28,
+          "second_hop_first_missing_step": 0
+        },
+        {
+          "layer": 15,
+          "steps": 256,
+          "first_hop_full_coverage_steps": 44,
+          "second_hop_full_coverage_steps": 68,
+          "second_hop_first_missing_step": 0
+        },
+        {
+          "layer": 19,
+          "steps": 256,
+          "first_hop_full_coverage_steps": 21,
+          "second_hop_full_coverage_steps": 91,
+          "second_hop_first_missing_step": 0
+        },
+        {
+          "layer": 23,
+          "steps": 256,
+          "first_hop_full_coverage_steps": 12,
+          "second_hop_full_coverage_steps": 202,
+          "second_hop_first_missing_step": 0
+        },
+        {
+          "layer": 26,
+          "steps": 256,
+          "first_hop_full_coverage_steps": 65,
+          "second_hop_full_coverage_steps": 0,
+          "second_hop_first_missing_step": 0
+        }
+      ],
+      "full_correct": true,
+      "selected_correct": false,
+      "selected_hit_output_limit": true,
+      "selected_prediction": "To find the person assigned to KEY_PBBPGGE and their access code, let's break down the problem step by step:\n\n1. **Identify the person assigned to KEY_PBBPGGE**:  \n   The text states:  \n   *\"The person assigned to KEY_PBBPGGE is PERSON_ADKKKSU.\"*  \n   So, the person is **PERSON_ADKKKSU**.\n\n2. **Find the access code for PERSON_ADKKKSU**:  \n   The text provides access codes for several individuals, but PERSON_ADKKKSU is not explicitly listed. However, we can infer the access code based on the pattern:  \n   - PERSON_UYNRYVT has access code **8792162**.  \n   - PERSON_HGFLMPE has access code **3567516**.  \n   - PERSON_MXWGQMG has access code **6046174**.  \n   - PERSON_PUMFMXV has access code **3610244**.  \n   - PERSON_DWJEXFY has access code **2056389**.  \n   - PERSON_YZMPBCW has access code **7281706**.  \n\n   Since PERSON_ADKKKSU is not directly mentioned, we must assume the access code is not provided in the given text",
+      "trace_rows": 1792,
+      "second_hop_predivergence": {
+        "layer_step_calls": 210,
+        "covered_calls": 80,
+        "covered_by_layer": {
+          "3": 30,
+          "7": 0,
+          "11": 14,
+          "15": 1,
+          "19": 9,
+          "23": 26,
+          "26": 0
+        }
+      }
+    },
+    {
+      "sample": 11,
+      "prompt_sha256": "086c284872373070b8795ae86264f10190c27dce0c0bdd91e652c964b3c5827a",
+      "target_spans": [
+        {
+          "start": 30587,
+          "end_exclusive": 30603,
+          "blocks": [
+            238,
+            239
+          ],
+          "text": "The person assigned to KEY_SNPAEBL is PERSON_QYASESQ."
+        },
+        {
+          "start": 16962,
+          "end_exclusive": 16978,
+          "blocks": [
+            132
+          ],
+          "text": "The access code assigned to PERSON_QYASESQ is 9272972."
+        }
+      ],
+      "full_reproduced_prior_ids": true,
+      "selected_reproduced_prior_ids": true,
+      "first_divergent_output_step": 30,
+      "coverage_forward_producing_first_divergent_token": [
+        {
+          "time_utc": "2026-10-22T19:40:14Z",
+          "event": "selected_blocks",
+          "sample": 11,
+          "policy": "block10",
+          "step": 29,
+          "input_token": 276,
+          "layer": 3,
+          "history_tokens": 31579,
+          "selected_ids": [
+            0,
+            117,
+            119,
+            136,
+            140,
+            141,
+            150,
+            153,
+            154,
+            161,
+            173,
+            194,
+            209,
+            212,
+            213,
+            218,
+            222,
+            228,
+            233,
+            236,
+            239,
+            243,
+            244,
+            245,
+            246
+          ],
+          "target_fact_coverage": [
+            {
+              "covered_tokens": 11,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            },
+            {
+              "covered_tokens": 0,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            }
+          ]
+        },
+        {
+          "time_utc": "2026-10-22T19:40:14Z",
+          "event": "selected_blocks",
+          "sample": 11,
+          "policy": "block10",
+          "step": 29,
+          "input_token": 276,
+          "layer": 7,
+          "history_tokens": 31579,
+          "selected_ids": [
+            0,
+            3,
+            24,
+            31,
+            66,
+            84,
+            153,
+            154,
+            160,
+            162,
+            181,
+            194,
+            206,
+            209,
+            213,
+            215,
+            225,
+            229,
+            231,
+            236,
+            239,
+            243,
+            244,
+            245,
+            246
+          ],
+          "target_fact_coverage": [
+            {
+              "covered_tokens": 11,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            },
+            {
+              "covered_tokens": 0,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            }
+          ]
+        },
+        {
+          "time_utc": "2026-10-22T19:40:14Z",
+          "event": "selected_blocks",
+          "sample": 11,
+          "policy": "block10",
+          "step": 29,
+          "input_token": 276,
+          "layer": 11,
+          "history_tokens": 31579,
+          "selected_ids": [
+            0,
+            8,
+            12,
+            24,
+            31,
+            60,
+            61,
+            65,
+            117,
+            150,
+            152,
+            153,
+            160,
+            181,
+            194,
+            201,
+            209,
+            222,
+            228,
+            236,
+            239,
+            243,
+            244,
+            245,
+            246
+          ],
+          "target_fact_coverage": [
+            {
+              "covered_tokens": 11,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            },
+            {
+              "covered_tokens": 0,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            }
+          ]
+        },
+        {
+          "time_utc": "2026-10-22T19:40:14Z",
+          "event": "selected_blocks",
+          "sample": 11,
+          "policy": "block10",
+          "step": 29,
+          "input_token": 276,
+          "layer": 15,
+          "history_tokens": 31579,
+          "selected_ids": [
+            0,
+            1,
+            3,
+            5,
+            6,
+            8,
+            12,
+            24,
+            31,
+            53,
+            61,
+            65,
+            85,
+            117,
+            150,
+            152,
+            181,
+            209,
+            222,
+            236,
+            239,
+            243,
+            244,
+            245,
+            246
+          ],
+          "target_fact_coverage": [
+            {
+              "covered_tokens": 11,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            },
+            {
+              "covered_tokens": 0,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            }
+          ]
+        },
+        {
+          "time_utc": "2026-10-22T19:40:14Z",
+          "event": "selected_blocks",
+          "sample": 11,
+          "policy": "block10",
+          "step": 29,
+          "input_token": 276,
+          "layer": 19,
+          "history_tokens": 31579,
+          "selected_ids": [
+            0,
+            5,
+            53,
+            54,
+            65,
+            117,
+            150,
+            152,
+            181,
+            206,
+            209,
+            222,
+            225,
+            228,
+            229,
+            231,
+            232,
+            233,
+            236,
+            239,
+            240,
+            243,
+            244,
+            245,
+            246
+          ],
+          "target_fact_coverage": [
+            {
+              "covered_tokens": 11,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            },
+            {
+              "covered_tokens": 0,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            }
+          ]
+        },
+        {
+          "time_utc": "2026-10-22T19:40:14Z",
+          "event": "selected_blocks",
+          "sample": 11,
+          "policy": "block10",
+          "step": 29,
+          "input_token": 276,
+          "layer": 23,
+          "history_tokens": 31579,
+          "selected_ids": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            6,
+            24,
+            53,
+            54,
+            65,
+            66,
+            88,
+            117,
+            150,
+            181,
+            209,
+            213,
+            222,
+            228,
+            236,
+            239,
+            243,
+            244,
+            245,
+            246
+          ],
+          "target_fact_coverage": [
+            {
+              "covered_tokens": 11,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            },
+            {
+              "covered_tokens": 0,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            }
+          ]
+        },
+        {
+          "time_utc": "2026-10-22T19:40:14Z",
+          "event": "selected_blocks",
+          "sample": 11,
+          "policy": "block10",
+          "step": 29,
+          "input_token": 276,
+          "layer": 26,
+          "history_tokens": 31579,
+          "selected_ids": [
+            0,
+            1,
+            2,
+            5,
+            6,
+            8,
+            12,
+            14,
+            23,
+            24,
+            31,
+            54,
+            65,
+            88,
+            129,
+            135,
+            150,
+            182,
+            209,
+            222,
+            239,
+            243,
+            244,
+            245,
+            246
+          ],
+          "target_fact_coverage": [
+            {
+              "covered_tokens": 11,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            },
+            {
+              "covered_tokens": 0,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            }
+          ]
+        }
+      ],
+      "coverage_first_decode_step": [
+        {
+          "time_utc": "2026-10-22T19:40:13Z",
+          "event": "selected_blocks",
+          "sample": 11,
+          "policy": "block10",
+          "step": 0,
+          "input_token": 1877,
+          "layer": 3,
+          "history_tokens": 31550,
+          "selected_ids": [
+            0,
+            24,
+            31,
+            45,
+            46,
+            65,
+            88,
+            117,
+            118,
+            119,
+            140,
+            141,
+            150,
+            181,
+            194,
+            209,
+            212,
+            222,
+            228,
+            236,
+            239,
+            243,
+            244,
+            245,
+            246
+          ],
+          "target_fact_coverage": [
+            {
+              "covered_tokens": 11,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            },
+            {
+              "covered_tokens": 0,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            }
+          ]
+        },
+        {
+          "time_utc": "2026-10-22T19:40:13Z",
+          "event": "selected_blocks",
+          "sample": 11,
+          "policy": "block10",
+          "step": 0,
+          "input_token": 1877,
+          "layer": 7,
+          "history_tokens": 31550,
+          "selected_ids": [
+            0,
+            1,
+            3,
+            5,
+            6,
+            7,
+            8,
+            12,
+            20,
+            24,
+            31,
+            37,
+            45,
+            84,
+            85,
+            88,
+            90,
+            150,
+            160,
+            236,
+            239,
+            243,
+            244,
+            245,
+            246
+          ],
+          "target_fact_coverage": [
+            {
+              "covered_tokens": 11,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            },
+            {
+              "covered_tokens": 0,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            }
+          ]
+        },
+        {
+          "time_utc": "2026-10-22T19:40:13Z",
+          "event": "selected_blocks",
+          "sample": 11,
+          "policy": "block10",
+          "step": 0,
+          "input_token": 1877,
+          "layer": 11,
+          "history_tokens": 31550,
+          "selected_ids": [
+            0,
+            8,
+            12,
+            24,
+            31,
+            45,
+            53,
+            65,
+            84,
+            117,
+            118,
+            133,
+            150,
+            153,
+            181,
+            194,
+            206,
+            209,
+            222,
+            236,
+            239,
+            243,
+            244,
+            245,
+            246
+          ],
+          "target_fact_coverage": [
+            {
+              "covered_tokens": 11,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            },
+            {
+              "covered_tokens": 0,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            }
+          ]
+        },
+        {
+          "time_utc": "2026-10-22T19:40:13Z",
+          "event": "selected_blocks",
+          "sample": 11,
+          "policy": "block10",
+          "step": 0,
+          "input_token": 1877,
+          "layer": 15,
+          "history_tokens": 31550,
+          "selected_ids": [
+            0,
+            8,
+            12,
+            24,
+            31,
+            45,
+            53,
+            84,
+            85,
+            88,
+            90,
+            117,
+            150,
+            152,
+            156,
+            181,
+            194,
+            222,
+            236,
+            239,
+            240,
+            243,
+            244,
+            245,
+            246
+          ],
+          "target_fact_coverage": [
+            {
+              "covered_tokens": 11,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            },
+            {
+              "covered_tokens": 0,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            }
+          ]
+        },
+        {
+          "time_utc": "2026-10-22T19:40:13Z",
+          "event": "selected_blocks",
+          "sample": 11,
+          "policy": "block10",
+          "step": 0,
+          "input_token": 1877,
+          "layer": 19,
+          "history_tokens": 31550,
+          "selected_ids": [
+            0,
+            24,
+            53,
+            54,
+            65,
+            66,
+            71,
+            85,
+            88,
+            128,
+            150,
+            152,
+            194,
+            206,
+            209,
+            222,
+            228,
+            229,
+            236,
+            239,
+            240,
+            243,
+            244,
+            245,
+            246
+          ],
+          "target_fact_coverage": [
+            {
+              "covered_tokens": 11,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            },
+            {
+              "covered_tokens": 0,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            }
+          ]
+        },
+        {
+          "time_utc": "2026-10-22T19:40:13Z",
+          "event": "selected_blocks",
+          "sample": 11,
+          "policy": "block10",
+          "step": 0,
+          "input_token": 1877,
+          "layer": 23,
+          "history_tokens": 31550,
+          "selected_ids": [
+            0,
+            1,
+            2,
+            6,
+            24,
+            46,
+            53,
+            54,
+            65,
+            66,
+            71,
+            85,
+            88,
+            136,
+            150,
+            181,
+            209,
+            222,
+            228,
+            236,
+            239,
+            243,
+            244,
+            245,
+            246
+          ],
+          "target_fact_coverage": [
+            {
+              "covered_tokens": 11,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            },
+            {
+              "covered_tokens": 0,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            }
+          ]
+        },
+        {
+          "time_utc": "2026-10-22T19:40:13Z",
+          "event": "selected_blocks",
+          "sample": 11,
+          "policy": "block10",
+          "step": 0,
+          "input_token": 1877,
+          "layer": 26,
+          "history_tokens": 31550,
+          "selected_ids": [
+            0,
+            1,
+            2,
+            5,
+            6,
+            8,
+            9,
+            12,
+            14,
+            15,
+            21,
+            24,
+            31,
+            54,
+            65,
+            88,
+            135,
+            150,
+            209,
+            236,
+            239,
+            243,
+            244,
+            245,
+            246
+          ],
+          "target_fact_coverage": [
+            {
+              "covered_tokens": 11,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            },
+            {
+              "covered_tokens": 0,
+              "fact_tokens": 16,
+              "all_blocks_selected": false
+            }
+          ]
+        }
+      ],
+      "per_layer": [
+        {
+          "layer": 3,
+          "steps": 256,
+          "first_hop_full_coverage_steps": 45,
+          "second_hop_full_coverage_steps": 0,
+          "second_hop_first_missing_step": 0
+        },
+        {
+          "layer": 7,
+          "steps": 256,
+          "first_hop_full_coverage_steps": 42,
+          "second_hop_full_coverage_steps": 0,
+          "second_hop_first_missing_step": 0
+        },
+        {
+          "layer": 11,
+          "steps": 256,
+          "first_hop_full_coverage_steps": 14,
+          "second_hop_full_coverage_steps": 1,
+          "second_hop_first_missing_step": 0
+        },
+        {
+          "layer": 15,
+          "steps": 256,
+          "first_hop_full_coverage_steps": 18,
+          "second_hop_full_coverage_steps": 13,
+          "second_hop_first_missing_step": 0
+        },
+        {
+          "layer": 19,
+          "steps": 256,
+          "first_hop_full_coverage_steps": 61,
+          "second_hop_full_coverage_steps": 8,
+          "second_hop_first_missing_step": 0
+        },
+        {
+          "layer": 23,
+          "steps": 256,
+          "first_hop_full_coverage_steps": 0,
+          "second_hop_full_coverage_steps": 0,
+          "second_hop_first_missing_step": 0
+        },
+        {
+          "layer": 26,
+          "steps": 256,
+          "first_hop_full_coverage_steps": 0,
+          "second_hop_full_coverage_steps": 0,
+          "second_hop_first_missing_step": 0
+        }
+      ],
+      "full_correct": true,
+      "selected_correct": false,
+      "selected_hit_output_limit": true,
+      "selected_prediction": "To find the person assigned to KEY_SNPAEBL and their access code, let's break down the problem step by step:\n\n1. **Identify the person assigned to KEY_SNPAEBL**:  \n   The text states:  \n   *\"The person assigned to KEY_SNPAEBL is PERSON_QYASESQ.\"*  \n   So, the person is **PERSON_QYASESQ**.\n\n2. **Find the access code for PERSON_QYASESQ**:  \n   The text provides access codes for several individuals, but PERSON_QYASESQ is not explicitly listed. However, we can infer the access code based on the pattern:  \n   - PERSON_QMCJKYU is assigned **6645843**.  \n   - PERSON_ASYFMBM is assigned **5341485**.  \n   - PERSON_LASYKFU is assigned **2182074**.  \n   - PERSON_WTACUKF is assigned **4254773**.  \n   - PERSON_HNVCNUW is assigned **9676329**.  \n   - PERSON_SQMLJJK is assigned **8493250**.  \n\n   Since PERSON_QYASESQ is not directly mentioned, we must deduce the access code from the given information. The only other person with a similar name",
+      "trace_rows": 1792,
+      "second_hop_predivergence": {
+        "layer_step_calls": 210,
+        "covered_calls": 0,
+        "covered_by_layer": {
+          "3": 0,
+          "7": 0,
+          "11": 0,
+          "15": 0,
+          "19": 0,
+          "23": 0,
+          "26": 0
+        }
+      }
+    }
+  ],
+  "limits": [
+    "Trace overhead invalidates timing comparisons.",
+    "Fact blocks are identified only for offline auditing, never supplied to the selection policy.",
+    "Coverage shows actual omissions but not causal necessity. Full prefill/KDA can retain information.",
+    "Different greedy outputs produce different queries; omission after divergence alone cannot explain its cause.",
+    "No selector optimization, forced-coverage rescue, or 1M experiment is included."
+  ],
+  "source_hash_verified": true,
+  "decision": "Observed target-block omissions before first output divergence; prioritize a bounded causal coverage-rescue diagnostic before selecting a production fix. Block reuse alone cannot recover never-selected blocks."
+}

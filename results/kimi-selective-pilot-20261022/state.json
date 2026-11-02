@@ -1,0 +1,136 @@
+{
+  "status": "PILOT_RUNNING_GPU_COMPONENT_CHECKS_PASSED",
+  "remote_snapshot": "/home/group1/ece750-kimi-selective-20261022-v1",
+  "source_sha256": {
+    "bench/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench/kimi_capacity_probe.py": "ea0191c6fb4bf794ef83f8511fd0aa25d6c7588c06b836c4accd22f9cb7f8af8",
+    "bench/kimi_selective_experiment.py": "9f376fafe80cb05b54c388ee198a762727872f3d1b370f2a5de2f52cd7ae3e35",
+    "kvoffload/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kvoffload/kimi_capacity.py": "043c020698a3b88823a951d4d0dddb370e0561077d5c2583a93c4b40fcf66dd5",
+    "kvoffload/kimi_latent.py": "bc51f033e32938b97f5491f8ff1f761c284432563b8b4d3d57b9c1c781efc2e3",
+    "kvoffload/kimi_selective.py": "9fd9b7fc028f3e0ca7878cc29de2ade8cecadfd53d4727d3eb96edcbefe855c0",
+    "kvoffload/kimi_profiling.py": "f19624b752db341373743d2ee9a5d7593999eb3fed17b9c11b21be59da46c2d6",
+    "accuracy/kimi_protocol.py": "a6c9f843e413d7185bb87799f42c53c2e57a5e2547521ce7f7e979323225dcce",
+    "scripts/kimi_selective_job.sh": "7083ac1f776471bf5b1c66b01d88d3d0829c4328c85db8bf0835fc15e13fc32c"
+  },
+  "cpu_tests_passed": 17,
+  "real_tokenizer_prompt_checks": 48,
+  "contexts": [
+    32768,
+    131072
+  ],
+  "quality_cases": 48,
+  "quality_policy_rows_expected": 192,
+  "performance_rows_expected": 48,
+  "policies": [
+    "full",
+    "block50",
+    "block25",
+    "block10"
+  ],
+  "block_tokens": 128,
+  "repeats": 3,
+  "samples_per_task_per_length": 12,
+  "stop_ids_local": [
+    163585,
+    163586
+  ],
+  "index": "GPU FP32 latent+shared coordinate bounds; shared across heads; causal append updates",
+  "traffic": "Only selected BF16 CPU blocks copied to pinned staging then GPU; gather/index cost included in decode timing",
+  "one_million_authorization": "Conditional only after pilot source hashes and strict gate pass. No1M has been submitted.",
+  "gate": {
+    "128k_median_speedup_min": 1.1,
+    "128k_each_repeat_speedup_strict_min": 1.05,
+    "both_modes": [
+      "teacher_forced",
+      "greedy"
+    ],
+    "payload_saving_min": 0.25,
+    "full_quality_min_per_task_length": 0.8,
+    "paired_lost_correct_max": 0,
+    "all_stops_valid_required": true
+  },
+  "limitations": [
+    "Synthetic screening, not formalRULER or quality equivalence.",
+    "Complete common prefill; selection applies only to decode; first token shared.",
+    "Baseline has small unused index resident for paired resets.",
+    "Application transfer payload accounting; not hardwarePCIe counters."
+  ],
+  "pilot_task": "6de0522b-0532-4e8c-a9e7-1c299d8c5dc1",
+  "pilot_queue_log": "/home/group1/ece750-kimi-selective-20261022-v1/gpu_job_101342.log",
+  "pilot_run": "/home/group1/ece750-kimi-selective-20261022-v1/results/selective/20261022T073302Z-101348",
+  "gpu_component_checks_passed": 7,
+  "automation_id": "kimi-32k-128k",
+  "one_million_submitted": false,
+  "last_checked_utc": "2026-10-22T08:54:19Z",
+  "last_connection": "ok",
+  "pilot_status": "COMPLETE",
+  "performance_rows": 48,
+  "quality_rows": 192,
+  "last_event": "experiment_complete",
+  "current_quality_case": {
+    "context_budget": 131072,
+    "case": "two_hop/11",
+    "policy": "block50"
+  },
+  "latest_quality_observation": {
+    "context_budget": 131072,
+    "task": "two_hop",
+    "sample": 9,
+    "policy": "block10",
+    "hit_output_limit": true,
+    "correct": false,
+    "time_utc": "2026-10-22T08:43:57Z"
+  },
+  "terminal": true,
+  "source_hash_verified": true,
+  "conditional_1m_gate": {
+    "pass": false,
+    "winner": null,
+    "candidates": [
+      {
+        "policy": "block50",
+        "pass": false,
+        "reasons": [
+          "128K speedup not >=10% median and >5% every pair in both timing modes",
+          "paired answer loss or invalid/capped termination"
+        ],
+        "median_128k_greedy_speedup": 0.7768164065777504
+      },
+      {
+        "policy": "block25",
+        "pass": false,
+        "reasons": [
+          "128K speedup not >=10% median and >5% every pair in both timing modes",
+          "paired answer loss or invalid/capped termination"
+        ],
+        "median_128k_greedy_speedup": 1.021544442362143
+      },
+      {
+        "policy": "block10",
+        "pass": false,
+        "reasons": [
+          "paired answer loss or invalid/capped termination"
+        ],
+        "median_128k_greedy_speedup": 1.3079747868816414
+      }
+    ],
+    "requires_external_source_hash_verification": true
+  },
+  "completion_reason": "No candidate passes both performance and quality gate",
+  "summary_path": "results/kimi-selective-pilot-20261022/pilot-summary.json",
+  "reported_events": [
+    "pilot_complete_gate_failed_20261022T084941Z"
+  ],
+  "raw_stop_schema_verified": "generated_ids excludes terminal stop; stop_id recorded separately",
+  "quality_scores_recomputed": true,
+  "failure_analysis": {
+    "path": "results/kimi-selective-pilot-20261022/failure-analysis.json",
+    "flagged_policy_rows": 8,
+    "distinct_questions": 5,
+    "conclusion": "128K target facts present; 32K two second-hop failures unresolved without selection trace",
+    "selector_modified": false,
+    "additional_gpu_jobs_submitted": false,
+    "original_gate_unchanged": true
+  }
+}

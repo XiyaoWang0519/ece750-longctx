@@ -1,0 +1,55 @@
+[
+  {
+    "sample": 4,
+    "prompt_sha256": "7000a10914073c19520ad8a1153b903a5b032875b81cd4801c3e79c57c01d769",
+    "spans": [
+      {
+        "start": 20229,
+        "end_exclusive": 20245,
+        "blocks": [
+          158
+        ],
+        "text": "The person assigned to KEY_PBBPGGE is PERSON_ADKKKSU."
+      },
+      {
+        "start": 17235,
+        "end_exclusive": 17251,
+        "blocks": [
+          134
+        ],
+        "text": "The access code assigned to PERSON_ADKKKSU is 9492269."
+      }
+    ],
+    "target_key": "KEY_PBBPGGE",
+    "target_person": "PERSON_ADKKKSU",
+    "target_code": "9492269",
+    "positions_kind": "exact final chat-template token offsets, zero based"
+  },
+  {
+    "sample": 11,
+    "prompt_sha256": "086c284872373070b8795ae86264f10190c27dce0c0bdd91e652c964b3c5827a",
+    "spans": [
+      {
+        "start": 30587,
+        "end_exclusive": 30603,
+        "blocks": [
+          238,
+          239
+        ],
+        "text": "The person assigned to KEY_SNPAEBL is PERSON_QYASESQ."
+      },
+      {
+        "start": 16962,
+        "end_exclusive": 16978,
+        "blocks": [
+          132
+        ],
+        "text": "The access code assigned to PERSON_QYASESQ is 9272972."
+      }
+    ],
+    "target_key": "KEY_SNPAEBL",
+    "target_person": "PERSON_QYASESQ",
+    "target_code": "9272972",
+    "positions_kind": "exact final chat-template token offsets, zero based"
+  }
+]

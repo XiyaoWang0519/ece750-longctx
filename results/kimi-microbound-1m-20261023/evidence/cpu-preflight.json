@@ -1,0 +1,98 @@
+{
+  "cpu_index_and_cache_branch_integration_passed": true,
+  "suite": {
+    "seed": 20261023,
+    "common_tokens": 1048064,
+    "source_tokens": 786425,
+    "corpus_repeated": true,
+    "cache_replay": false,
+    "source_note": "Repeated corpus token stream is fully processed by the model; no KV replay.",
+    "case_count": 4,
+    "independent_passages": 1
+  },
+  "prefix_sha256": "14e21e0756a343eff8b722d4de6bbdd789d468d5175d2cc468d60e4742da11e6",
+  "cases": [
+    {
+      "task": "needle",
+      "sample": 0,
+      "answer": "8860937",
+      "target_spans": [
+        {
+          "start": 464414,
+          "end_exclusive": 464430,
+          "blocks": [
+            3628
+          ],
+          "text": "The access code for KEY_VHHQPWB is 8860937."
+        }
+      ],
+      "prompt_tokens": 1048087
+    },
+    {
+      "task": "needle",
+      "sample": 1,
+      "answer": "6507323",
+      "target_spans": [
+        {
+          "start": 397123,
+          "end_exclusive": 397140,
+          "blocks": [
+            3102
+          ],
+          "text": "The access code for KEY_HSAUDYF is 6507323."
+        }
+      ],
+      "prompt_tokens": 1048088
+    },
+    {
+      "task": "two_hop",
+      "sample": 0,
+      "answer": "1920980",
+      "target_spans": [
+        {
+          "start": 180959,
+          "end_exclusive": 180977,
+          "blocks": [
+            1413
+          ],
+          "text": "The person assigned to KEY_WEHEGNW is PERSON_EKJUUYR."
+        },
+        {
+          "start": 447400,
+          "end_exclusive": 447418,
+          "blocks": [
+            3495
+          ],
+          "text": "The access code assigned to PERSON_EKJUUYR is 1920980."
+        }
+      ],
+      "prompt_tokens": 1048091
+    },
+    {
+      "task": "two_hop",
+      "sample": 1,
+      "answer": "9203083",
+      "target_spans": [
+        {
+          "start": 830711,
+          "end_exclusive": 830728,
+          "blocks": [
+            6489,
+            6490
+          ],
+          "text": "The person assigned to KEY_FDLAURA is PERSON_SBASFXY."
+        },
+        {
+          "start": 109305,
+          "end_exclusive": 109322,
+          "blocks": [
+            853,
+            854
+          ],
+          "text": "The access code assigned to PERSON_SBASFXY is 9203083."
+        }
+      ],
+      "prompt_tokens": 1048091
+    }
+  ]
+}

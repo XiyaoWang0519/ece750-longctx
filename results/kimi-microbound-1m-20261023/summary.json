@@ -1,0 +1,258 @@
+{
+  "audit": {
+    "complete": true,
+    "performance_rows": 12,
+    "quality_rows": 8,
+    "all_cells": true,
+    "no_duplicates": true,
+    "real_1m_milestone": true
+  },
+  "events_sha256": "45ff6ed5c837051f6528dd00fa4254e5d5c59e2ffa8564817595c1475a137cc8",
+  "suite": {
+    "seed": 20261023,
+    "common_tokens": 1048064,
+    "source_tokens": 786425,
+    "corpus_repeated": true,
+    "cache_replay": false,
+    "source_note": "Repeated corpus token stream is fully processed by the model; no KV replay.",
+    "case_count": 4,
+    "independent_passages": 1
+  },
+  "common_prefill": {
+    "time_utc": "2026-10-23T09:49:19Z",
+    "event": "common_prefill_complete",
+    "tokens": 1048064,
+    "seconds": 6598.077610746026,
+    "cache_replay": false,
+    "index_cpu_bytes": 2113929216,
+    "index_gpu_bytes": 0,
+    "memory": {
+      "allocated_bytes": 98304818688,
+      "reserved_bytes": 99419684864,
+      "peak_allocated_bytes": 99323035136,
+      "peak_reserved_bytes": 100938022912,
+      "device_free_bytes": 1750663168,
+      "device_total_bytes": 101975851008
+    }
+  },
+  "timings": [
+    {
+      "mode": "teacher_forced",
+      "paired_speedups": [
+        1.8742115829021244,
+        1.8442167315718507,
+        1.829858848782603
+      ],
+      "median_speedup": 1.8442167315718507,
+      "full_median_ms": 231.4260964303685,
+      "fine_median_ms": 125.36996838753112,
+      "full_median_tps": 4.321026330742862,
+      "fine_median_tps": 7.976335360633758,
+      "payload_fraction": 0.10007062170465822,
+      "full_payload_bytes_per_token": 8455462848.0,
+      "fine_payload_bytes_per_token": 846143424.0,
+      "index_gpu_bytes": 2113929216,
+      "max_peak_allocated_bytes": 100640709632
+    },
+    {
+      "mode": "greedy",
+      "paired_speedups": [
+        1.8274757772604984,
+        1.8174786508559868,
+        1.9935490243322167
+      ],
+      "median_speedup": 1.8274757772604984,
+      "full_median_ms": 231.3592627288017,
+      "fine_median_ms": 126.73836012982065,
+      "full_median_tps": 4.322275023031519,
+      "fine_median_tps": 7.8902105691064035,
+      "payload_fraction": 0.10007062170465822,
+      "full_payload_bytes_per_token": 8455462848.0,
+      "fine_payload_bytes_per_token": 846143424.0,
+      "index_gpu_bytes": 2113929216,
+      "max_peak_allocated_bytes": 100728527872
+    }
+  ],
+  "cases": [
+    {
+      "task": "needle",
+      "sample": 0,
+      "prompt_tokens": 1048087,
+      "answer": "8860937",
+      "full_correct": true,
+      "fine_correct": true,
+      "paired_lost_correct": false,
+      "full_normal_stop": true,
+      "fine_normal_stop": true,
+      "full_generated_tokens": 14,
+      "fine_generated_tokens": 14,
+      "full_prediction": "The access code for KEY_VHHQPWB is 8860937",
+      "fine_prediction": "The access code for KEY_VHHQPWB is 8860937",
+      "fine_coverage": [
+        {
+          "covered_layer_calls": 98,
+          "layer_calls": 98
+        }
+      ],
+      "target_spans": [
+        {
+          "start": 464414,
+          "end_exclusive": 464430,
+          "blocks": [
+            3628
+          ],
+          "text": "The access code for KEY_VHHQPWB is 8860937."
+        }
+      ]
+    },
+    {
+      "task": "needle",
+      "sample": 1,
+      "prompt_tokens": 1048088,
+      "answer": "6507323",
+      "full_correct": true,
+      "fine_correct": true,
+      "paired_lost_correct": false,
+      "full_normal_stop": true,
+      "fine_normal_stop": true,
+      "full_generated_tokens": 15,
+      "fine_generated_tokens": 15,
+      "full_prediction": "The access code for KEY_HSAUDYF is 6507323",
+      "fine_prediction": "The access code for KEY_HSAUDYF is 6507323",
+      "fine_coverage": [
+        {
+          "covered_layer_calls": 105,
+          "layer_calls": 105
+        }
+      ],
+      "target_spans": [
+        {
+          "start": 397123,
+          "end_exclusive": 397140,
+          "blocks": [
+            3102
+          ],
+          "text": "The access code for KEY_HSAUDYF is 6507323."
+        }
+      ]
+    },
+    {
+      "task": "two_hop",
+      "sample": 0,
+      "prompt_tokens": 1048091,
+      "answer": "1920980",
+      "full_correct": true,
+      "fine_correct": true,
+      "paired_lost_correct": false,
+      "full_normal_stop": true,
+      "fine_normal_stop": true,
+      "full_generated_tokens": 26,
+      "fine_generated_tokens": 26,
+      "full_prediction": "The person assigned to KEY_WEHEGNW is PERSON_EKJUUYR, and their access code is 1920980",
+      "fine_prediction": "The person assigned to KEY_WEHEGNW is PERSON_EKJUUYR, and their access code is 1920980",
+      "fine_coverage": [
+        {
+          "covered_layer_calls": 180,
+          "layer_calls": 182
+        },
+        {
+          "covered_layer_calls": 182,
+          "layer_calls": 182
+        }
+      ],
+      "target_spans": [
+        {
+          "start": 180959,
+          "end_exclusive": 180977,
+          "blocks": [
+            1413
+          ],
+          "text": "The person assigned to KEY_WEHEGNW is PERSON_EKJUUYR."
+        },
+        {
+          "start": 447400,
+          "end_exclusive": 447418,
+          "blocks": [
+            3495
+          ],
+          "text": "The access code assigned to PERSON_EKJUUYR is 1920980."
+        }
+      ]
+    },
+    {
+      "task": "two_hop",
+      "sample": 1,
+      "prompt_tokens": 1048091,
+      "answer": "9203083",
+      "full_correct": false,
+      "fine_correct": false,
+      "paired_lost_correct": false,
+      "full_normal_stop": true,
+      "fine_normal_stop": true,
+      "full_generated_tokens": 16,
+      "fine_generated_tokens": 16,
+      "full_prediction": "The person assigned to KEY_FDLAURA is PERSON_SBASFXY.",
+      "fine_prediction": "The person assigned to KEY_FDLAURA is PERSON_SBASFXY.",
+      "fine_coverage": [
+        {
+          "covered_layer_calls": 112,
+          "layer_calls": 112
+        },
+        {
+          "covered_layer_calls": 77,
+          "layer_calls": 112
+        }
+      ],
+      "target_spans": [
+        {
+          "start": 830711,
+          "end_exclusive": 830728,
+          "blocks": [
+            6489,
+            6490
+          ],
+          "text": "The person assigned to KEY_FDLAURA is PERSON_SBASFXY."
+        },
+        {
+          "start": 109305,
+          "end_exclusive": 109322,
+          "blocks": [
+            853,
+            854
+          ],
+          "text": "The access code assigned to PERSON_SBASFXY is 9203083."
+        }
+      ]
+    }
+  ],
+  "assessment": {
+    "full_correct": 3,
+    "fine_correct": 3,
+    "questions": 4,
+    "quality_gate_pass": false,
+    "speed_gate_pass": true,
+    "both_pass": false
+  },
+  "limits": [
+    "Four questions, one shared near1M passage; no broad quality or official benchmark claim.",
+    "Actual quality prompt token counts reported; performance physically processes1048576 tokens.",
+    "First answer token shared after full question prefill; only decode is sparse.",
+    "Corpus token repetition is full real model processing, not KV replay.",
+    "GPU index storage uses only fine16 bounds; CPU construction/CPU checkpoints differ from smaller-context implementation but ranking is unchanged.",
+    "All decode update/selection/packing/H2D costs included; index upload, reset and full prefill excluded from decodeTPS.",
+    "Both controls retain the same GPU index. No GPU index snapshot.",
+    "Application KV byte payload, not PCIe bus counter.",
+    "Quality coverage instrumentation is not timed as a speed result."
+  ],
+  "source_hash_verified": true,
+  "gpu_component_checks_passed": 7,
+  "paired_quality_ids_identical_all_four": true,
+  "derived": {
+    "common_prefill_minutes": 109.96796017910043,
+    "index_gpu_GiB": 1.96875,
+    "peak_allocated_GiB": 93.81075191497803,
+    "full_payload_GiB_per_token": 7.8747634291648865,
+    "fine_payload_GiB_per_token": 0.7880324721336365
+  },
+  "conclusion": "Measured real1M decode performance improved about1.83x with~90% less KV copy payload. All four paired quality outputs were token-identical and normally stopped, but both methods solved only3/4; the predeclared quality gate fails because the full baseline is not4/4. No broad quality-preservation or end-to-end prefill speedup claim."
+}

@@ -1,0 +1,170 @@
+== GPU status (check nobody else is running before continuing) ==
+name, memory.used [MiB], memory.total [MiB], utilization.gpu [%]
+NVIDIA GeForce RTX 2080 Ti, 0 MiB, 11264 MiB, 0 %
+pid, used_gpu_memory [MiB]
+== env (12:02:14) ==
+-- env exit 0
+== env (12:02:18) ==
+-- env exit 0
+== env (12:02:21) ==
+          super().run_command(command)
+        File "/tmp/x2524wan/venv/lib/python3.12/site-packages/setuptools/_distutils/dist.py", line 1021, in run_command
+          cmd_obj.run()
+        File "/tmp/x2524wan/venv/lib/python3.12/site-packages/setuptools/_distutils/command/build.py", line 135, in run
+          self.run_command(cmd_name)
+        File "/tmp/x2524wan/venv/lib/python3.12/site-packages/setuptools/_distutils/cmd.py", line 357, in run_command
+          self.distribution.run_command(command)
+        File "/tmp/x2524wan/venv/lib/python3.12/site-packages/setuptools/dist.py", line 1104, in run_command
+          super().run_command(command)
+        File "/tmp/x2524wan/venv/lib/python3.12/site-packages/setuptools/_distutils/dist.py", line 1021, in run_command
+          cmd_obj.run()
+        File "/tmp/x2524wan/venv/lib/python3.12/site-packages/setuptools/command/build_ext.py", line 99, in run
+          _build_ext.run(self)
+        File "/tmp/x2524wan/venv/lib/python3.12/site-packages/setuptools/_distutils/command/build_ext.py", line 368, in run
+          self.build_extensions()
+        File "/tmp/x2524wan/venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py", line 822, in build_extensions
+          _check_cuda_version(compiler_name, compiler_version)
+        File "/tmp/x2524wan/venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py", line 680, in _check_cuda_version
+          raise RuntimeError(
+      RuntimeError: The current installed version of x86_64-linux-gnu-g++ (13.3.0) is greater than the maximum required version by CUDA 12.0. Please make sure to use an adequate version of x86_64-linux-gnu-g++ (>=6.0.0, <13.0).
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  ERROR: Failed building wheel for causal-conv1d
+ERROR: Could not build wheels for causal-conv1d, which is required to install pyproject.toml-based projects
+-- env exit 1
+== env (12:02:31) ==
+bitsandbytes==0.50.2
+fla-core==0.5.2
+flash-linear-attention==0.5.2
+torch==2.14.1+cu126
+transformers==5.19.0
+triton==3.8.0
+20
+Model name:                              Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz
+-- env exit 0
+== gdn (12:02:32) ==
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+{
+ "date": "2026-10-13T12:04:17",
+ "user": "x2524wan",
+ "git": "876bac6",
+ "host": "eceubuntu2",
+ "torch": "2.14.1+cu126",
+ "python": "3.12.3",
+ "cpu_threads": 10,
+ "gpu": "NVIDIA GeForce RTX 2080 Ti",
+ "transformers": "5.19.0",
+ "bench": "gdn_kernel",
+ "gpu_cc": "7.5",
+ "import_fla": "ok",
+ "import_causal_conv1d": "ModuleNotFoundError: No module named 'causal_conv1d'",
+ "forward": "ok",
+ "fallback_to_reference": [
+  "causal_conv1d_fn",
+  "causal_conv1d_update"
+ ],
+ "fused_gdn": false
+}
+-- gdn exit 0
+== b1 (12:04:19) ==
+ "ms_per_token": 54.75
+}
+{
+ "date": "2026-10-13T12:07:47",
+ "user": "x2524wan",
+ "git": "876bac6",
+ "host": "eceubuntu2",
+ "torch": "2.14.1+cu126",
+ "python": "3.12.3",
+ "cpu_threads": 10,
+ "gpu": "NVIDIA GeForce RTX 2080 Ti",
+ "transformers": "5.19.0",
+ "bench": "decode",
+ "model": "Qwen/Qwen3.5-2B",
+ "quant": null,
+ "context": 131072,
+ "method": "b1",
+ "chunk": 2048,
+ "n_decode": 32,
+ "weights_vram_gib": 3.505,
+ "ttft_ms": 48215.9,
+ "peak_vram_prefill_gib": 7.793,
+ "peak_vram_decode_gib": 6.105,
+ "ms_per_token": 96.12
+}
+-- b1 exit 0
+== b2 (12:07:49) ==
+{
+ "date": "2026-10-13T12:09:40",
+ "user": "x2524wan",
+ "git": "876bac6",
+ "host": "eceubuntu2",
+ "torch": "2.14.1+cu126",
+ "python": "3.12.3",
+ "cpu_threads": 10,
+ "gpu": "NVIDIA GeForce RTX 2080 Ti",
+ "transformers": "5.19.0",
+ "bench": "decode",
+ "model": "Qwen/Qwen3.5-2B",
+ "quant": null,
+ "context": 131072,
+ "method": "b2",
+ "chunk": 2048,
+ "n_decode": 32,
+ "weights_vram_gib": 3.505,
+ "ttft_ms": 48616.5,
+ "peak_vram_prefill_gib": 7.793,
+ "peak_vram_decode_gib": 4.73,
+ "transfer_ms": 205.12,
+ "kv_append_ms": 0.35,
+ "ms_per_token": 295.68
+}
+-- b2 exit 0
+== b3 (12:09:43) ==
+{
+ "date": "2026-10-13T12:11:35",
+ "user": "x2524wan",
+ "git": "876bac6",
+ "host": "eceubuntu2",
+ "torch": "2.14.1+cu126",
+ "python": "3.12.3",
+ "cpu_threads": 10,
+ "gpu": "NVIDIA GeForce RTX 2080 Ti",
+ "transformers": "5.19.0",
+ "bench": "decode",
+ "model": "Qwen/Qwen3.5-2B",
+ "quant": null,
+ "context": 131072,
+ "method": "b3",
+ "chunk": 2048,
+ "n_decode": 32,
+ "weights_vram_gib": 3.505,
+ "ttft_ms": 48649.1,
+ "peak_vram_prefill_gib": 7.793,
+ "peak_vram_decode_gib": 4.481,
+ "kv_append_ms": 0.7,
+ "cpu_attn_ms": 127.75,
+ "ms_per_token": 178.28
+}
+-- b3 exit 0
+== summary ==
+
+## gdn_kernel
+| date | host | gpu | gpu_cc | import_fla | import_causal_conv1d | forward | fallback_to_reference | fused_gdn |
+|---|---|---|---|---|---|---|---|---|
+| 2026-10-13T12:04:17 | eceubuntu2 | NVIDIA GeForce RTX 2080 Ti | 7.5 | ok | ModuleNotFoundError: No module named 'causal_conv1d' | ok | ['causal_conv1d_fn', 'causal_conv1d_update'] | False |
+
+## decode
+| date | host | gpu | model | quant | context | method | chunk | n_decode | weights_vram_gib | ttft_ms | peak_vram_prefill_gib | peak_vram_decode_gib | ms_per_token | transfer_ms | kv_append_ms | cpu_attn_ms |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-10-13T12:06:36 | eceubuntu2 | NVIDIA GeForce RTX 2080 Ti | Qwen/Qwen3.5-2B | None | 32768 | b1 | 2048 | 32 | 3.505 | 119814.9 | 5.809 | 4.885 | 36.97 |  |  |  |
+| 2026-10-13T12:06:55 | eceubuntu2 | NVIDIA GeForce RTX 2080 Ti | Qwen/Qwen3.5-2B | None | 65536 | b1 | 2048 | 32 | 3.505 | 17358.8 | 6.184 | 5.292 | 54.75 |  |  |  |
+| 2026-10-13T12:07:47 | eceubuntu2 | NVIDIA GeForce RTX 2080 Ti | Qwen/Qwen3.5-2B | None | 131072 | b1 | 2048 | 32 | 3.505 | 48215.9 | 7.793 | 6.105 | 96.12 |  |  |  |
+| 2026-10-13T12:08:16 | eceubuntu2 | NVIDIA GeForce RTX 2080 Ti | Qwen/Qwen3.5-2B | None | 32768 | b2 | 2048 | 32 | 3.505 | 9242.9 | 5.809 | 4.542 | 87.35 | 51.42 | 0.33 |  |
+| 2026-10-13T12:08:40 | eceubuntu2 | NVIDIA GeForce RTX 2080 Ti | Qwen/Qwen3.5-2B | None | 65536 | b2 | 2048 | 32 | 3.505 | 17527.5 | 6.184 | 4.604 | 155.02 | 102.54 | 0.34 |  |
+| 2026-10-13T12:09:40 | eceubuntu2 | NVIDIA GeForce RTX 2080 Ti | Qwen/Qwen3.5-2B | None | 131072 | b2 | 2048 | 32 | 3.505 | 48616.5 | 7.793 | 4.73 | 295.68 | 205.12 | 0.35 |  |
+| 2026-10-13T12:10:11 | eceubuntu2 | NVIDIA GeForce RTX 2080 Ti | Qwen/Qwen3.5-2B | None | 32768 | b3 | 2048 | 32 | 3.505 | 9243.7 | 5.809 | 4.48 | 81.38 |  | 0.68 | 32.5 |
+| 2026-10-13T12:10:35 | eceubuntu2 | NVIDIA GeForce RTX 2080 Ti | Qwen/Qwen3.5-2B | None | 65536 | b3 | 2048 | 32 | 3.505 | 17551.6 | 6.184 | 4.48 | 118.4 |  | 0.71 | 66.77 |
+| 2026-10-13T12:11:35 | eceubuntu2 | NVIDIA GeForce RTX 2080 Ti | Qwen/Qwen3.5-2B | None | 131072 | b3 | 2048 | 32 | 3.505 | 48649.1 | 7.793 | 4.481 | 178.28 |  | 0.7 | 127.75 |

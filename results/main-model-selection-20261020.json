@@ -1,0 +1,13 @@
+{
+  "decision": "Kimi Linear BF16 selected as primary experiment model by user",
+  "model": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
+  "revision": "e1df551a447157d4658b573f9a695d57658590e9",
+  "batch_size": 1,
+  "gpu": "RTX PRO 6000 96 GB",
+  "weights": "GPU resident BF16 with original FP32 decay parameters",
+  "state": "GPU resident FP32 KDA states",
+  "kv": "BF16 compressed MLA; CPU offload baseline",
+  "capacity_evidence": "results/kimi-capacity-preparation-20261019/decode-tps/summary.json",
+  "next_step": "Measure 1M bottlenecks before choosing optimization",
+  "accuracy_and_speedup_validated": false
+}

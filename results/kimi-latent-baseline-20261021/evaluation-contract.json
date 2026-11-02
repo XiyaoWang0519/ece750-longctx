@@ -1,0 +1,74 @@
+{
+  "model": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
+  "revision": "e1df551a447157d4658b573f9a695d57658590e9",
+  "baseline": {
+    "full_history": true,
+    "decode": "weight-absorbed latent-space attention, FP32 accumulation, BF16 weights/cache",
+    "prefill": "unchanged complete expanded causal reference, chunk512/keytile4096",
+    "decode_key_tile": 32768,
+    "KDA": "FP32 recurrent state on GPU",
+    "KV": "BF16 compressed latent + shared key in pinned CPU memory",
+    "quantization": false,
+    "not_claimed": [
+      "native fused FlashMLA performance",
+      "bitwise equality after BF16 reassociation",
+      "optimized prefill"
+    ]
+  },
+  "stage1": {
+    "lengths": [
+      4096,
+      32768
+    ],
+    "real_MLA_layers": 7,
+    "same_input_teacher_forced_steps": 64,
+    "warmup_steps": 16,
+    "synthetic_tasks": [
+      "single fact retrieval, 3 needle depths",
+      "two-hop fact retrieval"
+    ],
+    "samples_per_task_per_length": 3,
+    "access_per_head": [
+      1,
+      0.5,
+      0.25,
+      0.1
+    ],
+    "full_scan_selector": true,
+    "quality_scope": "Decode-only sparsification after identical complete prefill; first generated token identical",
+    "purpose": "Reject numerical errors and large quality regressions before longer benchmark runs"
+  },
+  "stage2": {
+    "length": 1048576,
+    "full_history_baseline": true,
+    "warmup_steps": 16,
+    "measured_greedy_steps": 64,
+    "gates": [
+      "real-weight MLA component relative L2 <=0.015",
+      "same-input complete-model relative L2 <=0.05",
+      "no nonfinite/OOM",
+      "frozen source hash verification"
+    ],
+    "pass": [
+      "status COMPLETE",
+      "1048576 milestone",
+      "probe_complete.real_checkpoint_1M_pass true"
+    ]
+  },
+  "research_decision": {
+    "must_measure": [
+      "paired full-baseline quality",
+      "quality vs unique history access fraction",
+      "selector and gather overhead",
+      "cache residency and actual H2D bytes",
+      "end-to-end uninstrumented generation latency"
+    ],
+    "no_claim_from": [
+      "capacity/stability alone",
+      "per-head fraction without union",
+      "oracle full-score timing",
+      "tiny synthetic sample alone"
+    ],
+    "next_if_promising": "Larger paired retrieval and long-context QA suite; shared block selection; exact dense absorbed baseline for all speed claims"
+  }
+}

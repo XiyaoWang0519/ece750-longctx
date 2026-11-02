@@ -1,0 +1,80 @@
+{
+  "status": "BASELINE_AND_BOUNDED_QUALITY_DIAGNOSTIC_COMPLETE",
+  "source_sha256": {
+    "bench/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench/kimi_capacity_probe.py": "ea0191c6fb4bf794ef83f8511fd0aa25d6c7588c06b836c4accd22f9cb7f8af8",
+    "bench/kimi_latent_validation.py": "520bcd76dd2e42aed840e322fef201d4d9c7e946acd2984ebd26a06e597d908c",
+    "kvoffload/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kvoffload/kimi_capacity.py": "cb0a9b839e1815e646d7566e35627e6047aff65c2b62cd829d27e544c3f9af04",
+    "kvoffload/kimi_latent.py": "bc51f033e32938b97f5491f8ff1f761c284432563b8b4d3d57b9c1c781efc2e3",
+    "kvoffload/kimi_profiling.py": "f19624b752db341373743d2ee9a5d7593999eb3fed17b9c11b21be59da46c2d6",
+    "scripts/kimi_latent_validation_job.sh": "747c653b8f3396aa7729203be2b131ec312c2cd7ea9f6b89a55077af2a486c38",
+    "scripts/kimi_capacity_job.sh": "c03e064ef127744f5247bef8c0fe1fd3cae54f2ec6796885796a24ef4007189e"
+  },
+  "cpu_tests_passed": 10,
+  "remote_snapshot": "/home/group1/ece750-kimi-latent-20261021-v4",
+  "scope": "Complete absorbed MLA decode then full-score per-head top-k synthetic quality pilot; identical complete prefill; no deployable selective speed claim",
+  "gates": {
+    "component_relative_l2_max": 0.015,
+    "whole_model_teacher_forced_relative_l2_max": 0.05
+  },
+  "pending": [
+    "Correct stop-ID handling and raw generated IDs/per-step selection logs in a new version.",
+    "Larger representative paired retrieval, QA and longer-context quality tests, including1M.",
+    "Deployable shared/block selector with measured trueH2D bytes and net end-to-end latency against absorbed complete baseline."
+  ],
+  "tokenizer_prompt_checks_passed": 12,
+  "baseline_numerical_gates_passed": true,
+  "quality_task": "f6f58b22-1fbf-4d29-8ae5-f3f1bdb3aa0d",
+  "quality_queue_log": "/home/group1/ece750-kimi-latent-20261021-v4/gpu_job_89666.log",
+  "full_1m_task": "862788a3-2ff0-4aaa-a70e-a1d4148f0356",
+  "full_1m_queue_log": "/home/group1/ece750-kimi-latent-20261021-v3/gpu_job_89122.log",
+  "full_1m_config": {
+    "target": 1048576,
+    "decode_steps": 80,
+    "warmup": 16,
+    "measured": 64,
+    "backend": "absorbed",
+    "full_history": true,
+    "prefill_chunk": 512,
+    "prefill_key_tile": 4096,
+    "decode_key_tile": 32768
+  },
+  "monitor": "deleted after both queued experiments completed; no additional GPU jobs submitted",
+  "quality_partial": {
+    "rows": 40,
+    "unique_4k_questions": 6,
+    "correct_4k_each_policy": 6,
+    "mean_unique_union_at_per_head_10pct_4k": 0.322,
+    "complete": false
+  },
+  "full_1m_source_sha256": {
+    "bench/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench/kimi_capacity_probe.py": "ea0191c6fb4bf794ef83f8511fd0aa25d6c7588c06b836c4accd22f9cb7f8af8",
+    "bench/kimi_latent_validation.py": "0ae85375034ed976e881e8666d1d5d45eb6e12d90f792392db60ec4b8b81f204",
+    "kvoffload/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kvoffload/kimi_capacity.py": "cb0a9b839e1815e646d7566e35627e6047aff65c2b62cd829d27e544c3f9af04",
+    "kvoffload/kimi_latent.py": "bc51f033e32938b97f5491f8ff1f761c284432563b8b4d3d57b9c1c781efc2e3",
+    "kvoffload/kimi_profiling.py": "f19624b752db341373743d2ee9a5d7593999eb3fed17b9c11b21be59da46c2d6",
+    "scripts/kimi_latent_validation_job.sh": "747c653b8f3396aa7729203be2b131ec312c2cd7ea9f6b89a55077af2a486c38",
+    "scripts/kimi_capacity_job.sh": "c03e064ef127744f5247bef8c0fe1fd3cae54f2ec6796885796a24ef4007189e"
+  },
+  "full_1m_remote_snapshot": "/home/group1/ece750-kimi-latent-20261021-v3",
+  "initial_quality_complete": true,
+  "initial_quality_limitation": "32-token output truncation in 2/3 32K two-hop samples across all policies; repeat identical prompts with budget256.",
+  "quality_max_new": 256,
+  "full_1m_run": "/home/group1/ece750-kimi-latent-20261021-v3/results/real-1m/20261021T222524Z-89376",
+  "last_checked_utc": "2026-10-22T00:32:47Z",
+  "full_1m_status": "COMPLETE",
+  "full_1m_progress_tokens": 1048576,
+  "quality_v4_status": "COMPLETE",
+  "full_1m_summary": "results/kimi-latent-baseline-20261021/full-1m-summary.json",
+  "full_1m_source_hashes_verified": true,
+  "quality_v4_run": "/home/group1/ece750-kimi-latent-20261021-v4/results/validation/20261022T001707Z-91971",
+  "quality_v4_rows": 60,
+  "quality_v4_source_hashes_verified": true,
+  "quality_preservation_established": false,
+  "quality_stop_audit_required": true,
+  "summary": "results/kimi-latent-baseline-20261021/experiment-summary.json",
+  "queued_or_running_experiment_jobs": []
+}

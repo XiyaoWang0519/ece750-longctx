@@ -1,0 +1,198 @@
+{
+  "torch": "2.14.1",
+  "transformers": "5.19.0",
+  "cuda_available": false,
+  "models": {
+    "Qwen3.5-27B": {
+      "source_urls": [
+        "https://huggingface.co/Qwen/Qwen3.5-27B/resolve/main/config.json",
+        "https://huggingface.co/Qwen/Qwen3.5-27B/resolve/main/model.safetensors.index.json",
+        "https://huggingface.co/Qwen/Qwen3.5-27B/resolve/main/chat_template.jinja"
+      ],
+      "metadata_sha256": {
+        "config.json": "f8d190c5b89c1521220f935d2567a587d6e291ed69066a45a106560b05a2174c",
+        "model.safetensors.index.json": "b3737e9d00bda0e37f0b873629d98bf9b407bef35735b9193c23d9844bcc96a6",
+        "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+      },
+      "runtime_class": "Qwen3_5ForCausalLM",
+      "text_parameters_meta": 26895998464,
+      "text_weights_2byte_gib": 50.09770107269287,
+      "checkpoint_total_bytes": 55562872800,
+      "full_attention_layers": [
+        3,
+        7,
+        11,
+        15,
+        19,
+        23,
+        27,
+        31,
+        35,
+        39,
+        43,
+        47,
+        51,
+        55,
+        59,
+        63
+      ],
+      "kv_256k_gib": 16.0,
+      "gdn_recurrent_fp32_mib": 144.0,
+      "gdn_conv_2byte_mib": 3.75,
+      "text_weights_plus_kv_plus_states_gib": 66.24198818206787,
+      "cpu_fixture": {
+        "full_attention_geometry": [
+          24,
+          4,
+          256
+        ],
+        "fixture_layers": 8,
+        "prompt_tokens": 12,
+        "decode_tokens": 3,
+        "dtype": "float32",
+        "max_abs_logit_error_vs_dense": {
+          "b2": 0.0,
+          "b3": 2.086162567138672e-07,
+          "indexed": 1.862645149230957e-07,
+          "packed": 1.7881393432617188e-07,
+          "packed_cached": 1.7881393432617188e-07
+        }
+      }
+    },
+    "Qwen3.8-27B": {
+      "source_urls": [
+        "https://huggingface.co/Qwen/Qwen3.8-27B/resolve/main/config.json",
+        "https://huggingface.co/Qwen/Qwen3.8-27B/resolve/main/model.safetensors.index.json",
+        "https://huggingface.co/Qwen/Qwen3.8-27B/resolve/main/chat_template.jinja"
+      ],
+      "metadata_sha256": {
+        "config.json": "191e0af232104ed8b65258cf3fb2b842e288008baca7633c11b82a1ac7203aab",
+        "model.safetensors.index.json": "77042094076611b69791a610065f28b7013b8c621795fa86ddccc8bac7d1b9df",
+        "chat_template.jinja": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041"
+      },
+      "runtime_class": "Qwen3_5ForCausalLM",
+      "text_parameters_meta": 26895998464,
+      "text_weights_2byte_gib": 50.09770107269287,
+      "checkpoint_total_bytes": 55562855904.0,
+      "full_attention_layers": [
+        3,
+        7,
+        11,
+        15,
+        19,
+        23,
+        27,
+        31,
+        35,
+        39,
+        43,
+        47,
+        51,
+        55,
+        59,
+        63
+      ],
+      "kv_256k_gib": 16.0,
+      "gdn_recurrent_fp32_mib": 144.0,
+      "gdn_conv_2byte_mib": 3.75,
+      "text_weights_plus_kv_plus_states_gib": 66.24198818206787,
+      "cpu_fixture": {
+        "full_attention_geometry": [
+          24,
+          4,
+          256
+        ],
+        "fixture_layers": 8,
+        "prompt_tokens": 12,
+        "decode_tokens": 3,
+        "dtype": "float32",
+        "max_abs_logit_error_vs_dense": {
+          "b2": 0.0,
+          "b3": 2.086162567138672e-07,
+          "indexed": 1.862645149230957e-07,
+          "packed": 1.7881393432617188e-07,
+          "packed_cached": 1.7881393432617188e-07
+        }
+      }
+    }
+  },
+  "limits": [
+    "No checkpoint weights loaded",
+    "No CUDA/BF16/256K execution",
+    "Random reduced CPU fixtures do not validate checkpoint quality"
+  ],
+  "raw_config_differences": [
+    {
+      "field": "language_model_only",
+      "3.5": null,
+      "3.8": false
+    },
+    {
+      "field": "text_config.bos_token_id",
+      "3.5": null,
+      "3.8": 248044
+    },
+    {
+      "field": "text_config.mlp_only_layers",
+      "3.5": [],
+      "3.8": null
+    },
+    {
+      "field": "text_config.output_gate_type",
+      "3.5": null,
+      "3.8": "swish"
+    },
+    {
+      "field": "text_config.pad_token_id",
+      "3.5": null,
+      "3.8": null
+    },
+    {
+      "field": "text_config.partial_rotary_factor",
+      "3.5": null,
+      "3.8": 0.25
+    },
+    {
+      "field": "text_config.tie_word_embeddings",
+      "3.5": null,
+      "3.8": false
+    },
+    {
+      "field": "transformers_version",
+      "3.5": "4.57.0.dev0",
+      "3.8": "5.8.0.dev0"
+    }
+  ],
+  "same_seed_reduced_model_cross_config_max_abs_error": 0.0,
+  "single_turn_non_thinking_template_probe_equal": true,
+  "256k_setup_estimates": {
+    "cluster_count_per_kv_head": 16380,
+    "cdist_16384_by_16380_fp32_gib": 0.999755859375,
+    "pairwise_distances_per_iteration_all_64_kv_streams": 274739512320,
+    "centroids_plus_value_means_fp32_gib": 1.99951171875,
+    "gpu_cache_2048tokens_2byte_gib": 0.125,
+    "b3_fp32_host_kv_logical_gib": 32,
+    "b3_fp32_host_kv_initial_allocation_capacity_gib": 64,
+    "offload_layer_initial_reserved_host_kv_2byte_gib": 32,
+    "sdpa_explicit_repeat_kv_pair_6x_gqa_gib": 6,
+    "prefill_chunk_2048_math_attention_one_fp32_score_matrix_gib": 48,
+    "note": "SDPA allocations depend on actual CUDA backend; 48 GiB is a math-path risk, not a measured peak."
+  },
+  "attention_gate_source": {
+    "sigmoid_call": true,
+    "reads_output_gate_type": false
+  },
+  "recommendation": "Qwen3.5-27B BF16 main experiment; Qwen3.8-27B optional paired generalization check",
+  "common_changes_needed_before_formal_run": [
+    "Expose model dtype; loader currently hardcodes float16, not BF16",
+    "Parameterize the 2B/32K runner and model-specific accuracy datasets",
+    "Use gpu-submit instead of the old detached GPU admission launcher",
+    "Verify actual SM120 torch/FLA/causal-conv1d kernels; do not reuse cu126 setup blindly",
+    "Profile 256K clustering cost and CUDA prefill backend/peak memory",
+    "Keep prompt tokens plus generated tokens within 262144 for native-context claims"
+  ],
+  "selected_primary_model": "Qwen/Qwen3.8-27B",
+  "selected_primary_dtype": "bfloat16",
+  "selection_basis": "User selected Qwen3.8-27B on 2026-10-19 after reviewing the compatibility audit; recommendation above is the original audit recommendation, not the final project decision.",
+  "primary_capacity_workload_status": "Under review: single-request 256K probably fits fully; see larger-hybrid-capacity-20261019.json"
+}

@@ -1,0 +1,80 @@
+[
+  {
+    "local_archive": "results/kimi-bottleneck-20261020/snapshot-v2.tar.gz",
+    "archive_sha256": "9a9cb0203ea2137958905052b97a8cd0363ae13a14cf524bfa8fad369b224f1a",
+    "tracked_sources": "results/kimi-bottleneck-20261020/frozen-sources/snapshot-v2",
+    "files": 7
+  },
+  {
+    "local_archive": "results/kimi-bottleneck-20261020/snapshot.tar.gz",
+    "archive_sha256": "12b8053475159286f5a65b957c86702446e99b7910a24e6d776e63d4cfb75aa4",
+    "tracked_sources": "results/kimi-bottleneck-20261020/frozen-sources/snapshot",
+    "files": 7
+  },
+  {
+    "local_archive": "results/kimi-capacity-preparation-20261019/decode-tps/snapshot.tar.gz",
+    "archive_sha256": "63df4c27e2ea6df4b7e0961bbdfc1d8c3980b119ee47e65c738a7bbbe7557c51",
+    "tracked_sources": "results/kimi-capacity-preparation-20261019/decode-tps/frozen-sources/snapshot",
+    "files": 7
+  },
+  {
+    "local_archive": "results/kimi-latent-baseline-20261021/snapshot-v2.tar.gz",
+    "archive_sha256": "30c5cb346108e6b3b9c6fcedd366cff432004ed3c5345e4895b320ba73d93ef0",
+    "tracked_sources": "results/kimi-latent-baseline-20261021/frozen-sources/snapshot-v2",
+    "files": 10
+  },
+  {
+    "local_archive": "results/kimi-latent-baseline-20261021/snapshot-v3.tar.gz",
+    "archive_sha256": "c8bcc9a4ca9225fdaaca8df8f132c27eab111891bd1d80f85c3a4aa9b5822481",
+    "tracked_sources": "results/kimi-latent-baseline-20261021/frozen-sources/snapshot-v3",
+    "files": 10
+  },
+  {
+    "local_archive": "results/kimi-latent-baseline-20261021/snapshot-v4.tar.gz",
+    "archive_sha256": "0551407ab844d01954828466065e3291d85fe7f45264b9ed4c1de32ba60cdd85",
+    "tracked_sources": "results/kimi-latent-baseline-20261021/frozen-sources/snapshot-v4",
+    "files": 10
+  },
+  {
+    "local_archive": "results/kimi-latent-baseline-20261021/snapshot.tar.gz",
+    "archive_sha256": "236686de5548d6a5ff776984f0c8327eaa85ab4852774f0701a30277b3076e09",
+    "tracked_sources": "results/kimi-latent-baseline-20261021/frozen-sources/snapshot",
+    "files": 10
+  },
+  {
+    "local_archive": "results/kimi-microbound-1m-20261023/snapshot-v1.tar.gz",
+    "archive_sha256": "dadc704e0e0101a63fddba67dc6ebfb0bff16c6e4118adf377af068d0856d37c",
+    "tracked_sources": "results/kimi-microbound-1m-20261023/snapshot",
+    "files": 21
+  },
+  {
+    "local_archive": "results/kimi-microbound-20261022/snapshot-v1.tar.gz",
+    "archive_sha256": "d7b35a4c22ce39525ea8a721e0f6476ce0285db6f66a5239e70563248a1f2195",
+    "tracked_sources": "results/kimi-microbound-20261022/snapshot",
+    "files": 16
+  },
+  {
+    "local_archive": "results/kimi-selective-diagnostic-20261022/snapshot-v2.tar.gz",
+    "archive_sha256": "dbe5bdb8dae0dc8da0033e3a1a8ab5413eeee0c10352fa6bc71db8a891263d61",
+    "tracked_sources": "results/kimi-selective-diagnostic-20261022/snapshot",
+    "files": 13
+  },
+  {
+    "local_archive": "results/kimi-selective-diagnostic-20261022/snapshot.tar.gz",
+    "archive_sha256": "bf7c46d8e751472bad317eceb1cadbcae4500340afa2f9183bbb8b9dbafb4c3a",
+    "tracked_sources": "results/kimi-selective-diagnostic-20261022/frozen-sources/snapshot",
+    "files": 13
+  },
+  {
+    "local_archive": "results/kimi-selective-pilot-20261022/snapshot-v1.tar.gz",
+    "archive_sha256": "973d747427687fb7288a2be41d3504239fef97e1783e4fa5e03fabe1bef66ee8",
+    "tracked_sources": "results/kimi-selective-pilot-20261022/frozen-sources/snapshot-v1",
+    "files": 11
+  },
+  {
+    "local_archive": "results/kimi-selective-rescue-20261022/snapshot-v1.tar.gz",
+    "archive_sha256": "cffd53802647ca5f4a4d410e2d1396c2b23d14ebb70d9519f0b220a759d17b53",
+    "tracked_sources": "results/kimi-selective-rescue-20261022/snapshot",
+    "files": 15
+  }
+]

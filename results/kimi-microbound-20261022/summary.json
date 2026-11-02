@@ -1,0 +1,613 @@
+{
+  "audit": {
+    "complete": true,
+    "performance_rows": 36,
+    "quality_rows": 156,
+    "all_cells": true,
+    "no_duplicates": true
+  },
+  "events_sha256": "21d719425e6625a30a881ca6b99c425ff4f2522303ebae421122a0e3e7fba07d",
+  "timings": [
+    {
+      "context_budget": 32768,
+      "mode": "teacher_forced",
+      "policy": "old10",
+      "paired_speedups": [
+        1.029700482916916,
+        1.0288850733402013,
+        1.0374189807045755
+      ],
+      "median_speedup": 1.029700482916916,
+      "full_ms": 37.342344294302166,
+      "selected_ms": 36.22011938205105,
+      "payload_fraction": 0.10069799764788538,
+      "index_bytes": 297271296,
+      "max_peak_allocated_bytes": 99010714624
+    },
+    {
+      "context_budget": 32768,
+      "mode": "teacher_forced",
+      "policy": "fine10",
+      "paired_speedups": [
+        1.0240838888191428,
+        1.0168232746956998,
+        1.0216843630156145
+      ],
+      "median_speedup": 1.0216843630156145,
+      "full_ms": 37.342344294302166,
+      "selected_ms": 36.553259888023604,
+      "payload_fraction": 0.10069799764788538,
+      "index_bytes": 297271296,
+      "max_peak_allocated_bytes": 99010714624
+    },
+    {
+      "context_budget": 32768,
+      "mode": "greedy",
+      "policy": "old10",
+      "paired_speedups": [
+        1.0412655050716106,
+        1.0479131050867136,
+        1.0396349065367336
+      ],
+      "median_speedup": 1.0412655050716106,
+      "full_ms": 37.556355229753535,
+      "selected_ms": 35.90193681520759,
+      "payload_fraction": 0.10069799764788538,
+      "index_bytes": 297271296,
+      "max_peak_allocated_bytes": 99010714624
+    },
+    {
+      "context_budget": 32768,
+      "mode": "greedy",
+      "policy": "fine10",
+      "paired_speedups": [
+        1.036212862623577,
+        1.0368080888803097,
+        1.030401453901313
+      ],
+      "median_speedup": 1.036212862623577,
+      "full_ms": 37.556355229753535,
+      "selected_ms": 36.22370507946471,
+      "payload_fraction": 0.10069799764788538,
+      "index_bytes": 297271296,
+      "max_peak_allocated_bytes": 99010714624
+    },
+    {
+      "context_budget": 131072,
+      "mode": "teacher_forced",
+      "policy": "old10",
+      "paired_speedups": [
+        1.271211112002507,
+        1.273821319997981,
+        1.2662720724838958
+      ],
+      "median_speedup": 1.271211112002507,
+      "full_ms": 56.348279598751105,
+      "selected_ms": 44.23521787975915,
+      "payload_fraction": 0.10036973302147047,
+      "index_bytes": 297271296,
+      "max_peak_allocated_bytes": 99035076608
+    },
+    {
+      "context_budget": 131072,
+      "mode": "teacher_forced",
+      "policy": "fine10",
+      "paired_speedups": [
+        1.1856234531753291,
+        1.2600127747113863,
+        1.2548682525649613
+      ],
+      "median_speedup": 1.2548682525649613,
+      "full_ms": 56.348279598751105,
+      "selected_ms": 44.9203666903486,
+      "payload_fraction": 0.10036973302147047,
+      "index_bytes": 297271296,
+      "max_peak_allocated_bytes": 99035076608
+    },
+    {
+      "context_budget": 131072,
+      "mode": "greedy",
+      "policy": "old10",
+      "paired_speedups": [
+        1.270386861985961,
+        1.2616812021304602,
+        1.2674183875965317
+      ],
+      "median_speedup": 1.2674183875965317,
+      "full_ms": 56.35295250976924,
+      "selected_ms": 44.53888949501561,
+      "payload_fraction": 0.10036973302147047,
+      "index_bytes": 297271296,
+      "max_peak_allocated_bytes": 99035076608
+    },
+    {
+      "context_budget": 131072,
+      "mode": "greedy",
+      "policy": "fine10",
+      "paired_speedups": [
+        1.2589883826689947,
+        1.2575163605036752,
+        1.2537566828495765
+      ],
+      "median_speedup": 1.2575163605036752,
+      "full_ms": 56.35295250976924,
+      "selected_ms": 44.812498690589564,
+      "payload_fraction": 0.10036973302147047,
+      "index_bytes": 297271296,
+      "max_peak_allocated_bytes": 99035076608
+    }
+  ],
+  "quality": [
+    {
+      "context_budget": 32768,
+      "task": "needle",
+      "cohort": "heldout",
+      "policy": "full",
+      "samples": 12,
+      "full_correct": 12,
+      "correct": 12,
+      "lost_full_correct": 0,
+      "target_present": 12,
+      "capped": 0,
+      "normal_stops": 12
+    },
+    {
+      "context_budget": 32768,
+      "task": "needle",
+      "cohort": "heldout",
+      "policy": "old10",
+      "samples": 12,
+      "full_correct": 12,
+      "correct": 12,
+      "lost_full_correct": 0,
+      "target_present": 12,
+      "capped": 0,
+      "normal_stops": 12
+    },
+    {
+      "context_budget": 32768,
+      "task": "needle",
+      "cohort": "heldout",
+      "policy": "fine10",
+      "samples": 12,
+      "full_correct": 12,
+      "correct": 12,
+      "lost_full_correct": 0,
+      "target_present": 12,
+      "capped": 0,
+      "normal_stops": 12
+    },
+    {
+      "context_budget": 32768,
+      "task": "two_hop",
+      "cohort": "development",
+      "policy": "full",
+      "samples": 2,
+      "full_correct": 2,
+      "correct": 2,
+      "lost_full_correct": 0,
+      "target_present": 2,
+      "capped": 0,
+      "normal_stops": 2
+    },
+    {
+      "context_budget": 32768,
+      "task": "two_hop",
+      "cohort": "development",
+      "policy": "old10",
+      "samples": 2,
+      "full_correct": 2,
+      "correct": 0,
+      "lost_full_correct": 2,
+      "target_present": 0,
+      "capped": 2,
+      "normal_stops": 0
+    },
+    {
+      "context_budget": 32768,
+      "task": "two_hop",
+      "cohort": "development",
+      "policy": "fine10",
+      "samples": 2,
+      "full_correct": 2,
+      "correct": 2,
+      "lost_full_correct": 0,
+      "target_present": 2,
+      "capped": 0,
+      "normal_stops": 2
+    },
+    {
+      "context_budget": 32768,
+      "task": "two_hop",
+      "cohort": "heldout",
+      "policy": "full",
+      "samples": 12,
+      "full_correct": 12,
+      "correct": 12,
+      "lost_full_correct": 0,
+      "target_present": 12,
+      "capped": 0,
+      "normal_stops": 12
+    },
+    {
+      "context_budget": 32768,
+      "task": "two_hop",
+      "cohort": "heldout",
+      "policy": "old10",
+      "samples": 12,
+      "full_correct": 12,
+      "correct": 11,
+      "lost_full_correct": 1,
+      "target_present": 11,
+      "capped": 0,
+      "normal_stops": 12
+    },
+    {
+      "context_budget": 32768,
+      "task": "two_hop",
+      "cohort": "heldout",
+      "policy": "fine10",
+      "samples": 12,
+      "full_correct": 12,
+      "correct": 12,
+      "lost_full_correct": 0,
+      "target_present": 12,
+      "capped": 0,
+      "normal_stops": 12
+    },
+    {
+      "context_budget": 131072,
+      "task": "needle",
+      "cohort": "heldout",
+      "policy": "full",
+      "samples": 12,
+      "full_correct": 12,
+      "correct": 12,
+      "lost_full_correct": 0,
+      "target_present": 12,
+      "capped": 0,
+      "normal_stops": 12
+    },
+    {
+      "context_budget": 131072,
+      "task": "needle",
+      "cohort": "heldout",
+      "policy": "old10",
+      "samples": 12,
+      "full_correct": 12,
+      "correct": 12,
+      "lost_full_correct": 0,
+      "target_present": 12,
+      "capped": 0,
+      "normal_stops": 12
+    },
+    {
+      "context_budget": 131072,
+      "task": "needle",
+      "cohort": "heldout",
+      "policy": "fine10",
+      "samples": 12,
+      "full_correct": 12,
+      "correct": 12,
+      "lost_full_correct": 0,
+      "target_present": 12,
+      "capped": 0,
+      "normal_stops": 12
+    },
+    {
+      "context_budget": 131072,
+      "task": "two_hop",
+      "cohort": "development",
+      "policy": "full",
+      "samples": 2,
+      "full_correct": 2,
+      "correct": 2,
+      "lost_full_correct": 0,
+      "target_present": 2,
+      "capped": 0,
+      "normal_stops": 2
+    },
+    {
+      "context_budget": 131072,
+      "task": "two_hop",
+      "cohort": "development",
+      "policy": "old10",
+      "samples": 2,
+      "full_correct": 2,
+      "correct": 2,
+      "lost_full_correct": 0,
+      "target_present": 2,
+      "capped": 0,
+      "normal_stops": 2
+    },
+    {
+      "context_budget": 131072,
+      "task": "two_hop",
+      "cohort": "development",
+      "policy": "fine10",
+      "samples": 2,
+      "full_correct": 2,
+      "correct": 2,
+      "lost_full_correct": 0,
+      "target_present": 2,
+      "capped": 0,
+      "normal_stops": 2
+    },
+    {
+      "context_budget": 131072,
+      "task": "two_hop",
+      "cohort": "heldout",
+      "policy": "full",
+      "samples": 12,
+      "full_correct": 12,
+      "correct": 12,
+      "lost_full_correct": 0,
+      "target_present": 12,
+      "capped": 1,
+      "normal_stops": 11
+    },
+    {
+      "context_budget": 131072,
+      "task": "two_hop",
+      "cohort": "heldout",
+      "policy": "old10",
+      "samples": 12,
+      "full_correct": 12,
+      "correct": 11,
+      "lost_full_correct": 1,
+      "target_present": 12,
+      "capped": 1,
+      "normal_stops": 11
+    },
+    {
+      "context_budget": 131072,
+      "task": "two_hop",
+      "cohort": "heldout",
+      "policy": "fine10",
+      "samples": 12,
+      "full_correct": 12,
+      "correct": 12,
+      "lost_full_correct": 0,
+      "target_present": 12,
+      "capped": 0,
+      "normal_stops": 12
+    }
+  ],
+  "development": [
+    {
+      "context_budget": 32768,
+      "sample": 0,
+      "original_sample": 4,
+      "policy": "old10",
+      "correct": false,
+      "capped": true,
+      "coverage": [
+        {
+          "target_blocks": [
+            158
+          ],
+          "covered_calls": 365,
+          "layer_calls": 1792
+        },
+        {
+          "target_blocks": [
+            134
+          ],
+          "covered_calls": 642,
+          "layer_calls": 1792
+        }
+      ],
+      "old_control_reproduced": true,
+      "full_control_reproduced": true
+    },
+    {
+      "context_budget": 32768,
+      "sample": 0,
+      "original_sample": 4,
+      "policy": "fine10",
+      "correct": true,
+      "capped": false,
+      "coverage": [
+        {
+          "target_blocks": [
+            158
+          ],
+          "covered_calls": 1213,
+          "layer_calls": 1288
+        },
+        {
+          "target_blocks": [
+            134
+          ],
+          "covered_calls": 909,
+          "layer_calls": 1288
+        }
+      ],
+      "old_control_reproduced": null,
+      "full_control_reproduced": true
+    },
+    {
+      "context_budget": 32768,
+      "sample": 1,
+      "original_sample": 11,
+      "policy": "old10",
+      "correct": false,
+      "capped": true,
+      "coverage": [
+        {
+          "target_blocks": [
+            238,
+            239
+          ],
+          "covered_calls": 180,
+          "layer_calls": 1792
+        },
+        {
+          "target_blocks": [
+            132
+          ],
+          "covered_calls": 22,
+          "layer_calls": 1792
+        }
+      ],
+      "old_control_reproduced": true,
+      "full_control_reproduced": true
+    },
+    {
+      "context_budget": 32768,
+      "sample": 1,
+      "original_sample": 11,
+      "policy": "fine10",
+      "correct": true,
+      "capped": false,
+      "coverage": [
+        {
+          "target_blocks": [
+            238,
+            239
+          ],
+          "covered_calls": 111,
+          "layer_calls": 1281
+        },
+        {
+          "target_blocks": [
+            132
+          ],
+          "covered_calls": 1017,
+          "layer_calls": 1281
+        }
+      ],
+      "old_control_reproduced": null,
+      "full_control_reproduced": true
+    },
+    {
+      "context_budget": 131072,
+      "sample": 0,
+      "original_sample": 4,
+      "policy": "old10",
+      "correct": true,
+      "capped": false,
+      "coverage": [
+        {
+          "target_blocks": [
+            715
+          ],
+          "covered_calls": 1260,
+          "layer_calls": 1260
+        },
+        {
+          "target_blocks": [
+            686
+          ],
+          "covered_calls": 963,
+          "layer_calls": 1260
+        }
+      ],
+      "old_control_reproduced": null,
+      "full_control_reproduced": null
+    },
+    {
+      "context_budget": 131072,
+      "sample": 0,
+      "original_sample": 4,
+      "policy": "fine10",
+      "correct": true,
+      "capped": false,
+      "coverage": [
+        {
+          "target_blocks": [
+            715
+          ],
+          "covered_calls": 1252,
+          "layer_calls": 1253
+        },
+        {
+          "target_blocks": [
+            686
+          ],
+          "covered_calls": 1253,
+          "layer_calls": 1253
+        }
+      ],
+      "old_control_reproduced": null,
+      "full_control_reproduced": null
+    },
+    {
+      "context_budget": 131072,
+      "sample": 1,
+      "original_sample": 11,
+      "policy": "old10",
+      "correct": true,
+      "capped": false,
+      "coverage": [
+        {
+          "target_blocks": [
+            949
+          ],
+          "covered_calls": 1136,
+          "layer_calls": 1435
+        },
+        {
+          "target_blocks": [
+            526
+          ],
+          "covered_calls": 1227,
+          "layer_calls": 1435
+        }
+      ],
+      "old_control_reproduced": null,
+      "full_control_reproduced": null
+    },
+    {
+      "context_budget": 131072,
+      "sample": 1,
+      "original_sample": 11,
+      "policy": "fine10",
+      "correct": true,
+      "capped": false,
+      "coverage": [
+        {
+          "target_blocks": [
+            949
+          ],
+          "covered_calls": 1394,
+          "layer_calls": 1435
+        },
+        {
+          "target_blocks": [
+            526
+          ],
+          "covered_calls": 1354,
+          "layer_calls": 1435
+        }
+      ],
+      "old_control_reproduced": null,
+      "full_control_reproduced": null
+    }
+  ],
+  "assessment": {
+    "heldout_gate_pass": true,
+    "speed_gate_pass": true,
+    "both_pass": true,
+    "automatic_1m_allowed": false
+  },
+  "limits": [
+    "Synthetic decode-only, common complete prefill and shared first output token.",
+    "16token bounds add GPU index memory and score/update work; measured decode includes them.",
+    "All policies retain both indexes for paired resets; original10% updates coarse only, new10% updates both.",
+    "Development cases and heldout cases reported separately. Same seeds reused across lengths.",
+    "Development trace overhead is excluded from separate performance measurement. No quality-loop timing claim.",
+    "Answer-presence is diagnostic only, original distinct-code and normal-stop requirements unchanged.",
+    "No answer/fact positions passed to selector; recorded development spans are used offline.",
+    "128K heldout full two-hop has one output capped at256 although its distinct-code answer is correct; fine10 stops normally on all cases. This is not proof of broad quality equivalence."
+  ],
+  "source_hash_verified": true,
+  "index_memory": {
+    "coarse_bytes": 33030144,
+    "micro_additional_bytes": 264241152,
+    "combined_bytes": 297271296,
+    "micro_additional_mib": 252.0,
+    "all_policies_keep_same_indexes_for_control": true
+  },
+  "conclusion": "Fine10 restores both development failures without answer information,48/48 heldout context-cases correct with normal termination;128K total decode throughput improves about25.5-25.8% versus paired full,32K about2.2-3.6%. All predeclared gates passed within this synthetic decode-only evaluation. No1M authorized or submitted."
+}

@@ -1,0 +1,338 @@
+[
+  {
+    "length": 32768,
+    "task": "needle",
+    "sample": 0,
+    "actual_tokens": 31398,
+    "answer": "7086856"
+  },
+  {
+    "length": 32768,
+    "task": "needle",
+    "sample": 1,
+    "actual_tokens": 31397,
+    "answer": "7339517"
+  },
+  {
+    "length": 32768,
+    "task": "needle",
+    "sample": 2,
+    "actual_tokens": 31393,
+    "answer": "3524650"
+  },
+  {
+    "length": 32768,
+    "task": "needle",
+    "sample": 3,
+    "actual_tokens": 31396,
+    "answer": "4511713"
+  },
+  {
+    "length": 32768,
+    "task": "needle",
+    "sample": 4,
+    "actual_tokens": 31398,
+    "answer": "9492269"
+  },
+  {
+    "length": 32768,
+    "task": "needle",
+    "sample": 5,
+    "actual_tokens": 31394,
+    "answer": "9099139"
+  },
+  {
+    "length": 32768,
+    "task": "needle",
+    "sample": 6,
+    "actual_tokens": 31395,
+    "answer": "1296667"
+  },
+  {
+    "length": 32768,
+    "task": "needle",
+    "sample": 7,
+    "actual_tokens": 31399,
+    "answer": "1845570"
+  },
+  {
+    "length": 32768,
+    "task": "needle",
+    "sample": 8,
+    "actual_tokens": 31399,
+    "answer": "5284503"
+  },
+  {
+    "length": 32768,
+    "task": "needle",
+    "sample": 9,
+    "actual_tokens": 31398,
+    "answer": "9588193"
+  },
+  {
+    "length": 32768,
+    "task": "needle",
+    "sample": 10,
+    "actual_tokens": 31398,
+    "answer": "2263771"
+  },
+  {
+    "length": 32768,
+    "task": "needle",
+    "sample": 11,
+    "actual_tokens": 31396,
+    "answer": "9272972"
+  },
+  {
+    "length": 32768,
+    "task": "two_hop",
+    "sample": 0,
+    "actual_tokens": 31554,
+    "answer": "7086856"
+  },
+  {
+    "length": 32768,
+    "task": "two_hop",
+    "sample": 1,
+    "actual_tokens": 31550,
+    "answer": "7339517"
+  },
+  {
+    "length": 32768,
+    "task": "two_hop",
+    "sample": 2,
+    "actual_tokens": 31549,
+    "answer": "3524650"
+  },
+  {
+    "length": 32768,
+    "task": "two_hop",
+    "sample": 3,
+    "actual_tokens": 31554,
+    "answer": "4511713"
+  },
+  {
+    "length": 32768,
+    "task": "two_hop",
+    "sample": 4,
+    "actual_tokens": 31555,
+    "answer": "9492269"
+  },
+  {
+    "length": 32768,
+    "task": "two_hop",
+    "sample": 5,
+    "actual_tokens": 31551,
+    "answer": "9099139"
+  },
+  {
+    "length": 32768,
+    "task": "two_hop",
+    "sample": 6,
+    "actual_tokens": 31549,
+    "answer": "1296667"
+  },
+  {
+    "length": 32768,
+    "task": "two_hop",
+    "sample": 7,
+    "actual_tokens": 31550,
+    "answer": "1845570"
+  },
+  {
+    "length": 32768,
+    "task": "two_hop",
+    "sample": 8,
+    "actual_tokens": 31552,
+    "answer": "5284503"
+  },
+  {
+    "length": 32768,
+    "task": "two_hop",
+    "sample": 9,
+    "actual_tokens": 31542,
+    "answer": "9588193"
+  },
+  {
+    "length": 32768,
+    "task": "two_hop",
+    "sample": 10,
+    "actual_tokens": 31547,
+    "answer": "2263771"
+  },
+  {
+    "length": 32768,
+    "task": "two_hop",
+    "sample": 11,
+    "actual_tokens": 31549,
+    "answer": "9272972"
+  },
+  {
+    "length": 131072,
+    "task": "needle",
+    "sample": 0,
+    "actual_tokens": 129701,
+    "answer": "7086856"
+  },
+  {
+    "length": 131072,
+    "task": "needle",
+    "sample": 1,
+    "actual_tokens": 129698,
+    "answer": "7339517"
+  },
+  {
+    "length": 131072,
+    "task": "needle",
+    "sample": 2,
+    "actual_tokens": 129698,
+    "answer": "3524650"
+  },
+  {
+    "length": 131072,
+    "task": "needle",
+    "sample": 3,
+    "actual_tokens": 129700,
+    "answer": "4511713"
+  },
+  {
+    "length": 131072,
+    "task": "needle",
+    "sample": 4,
+    "actual_tokens": 129702,
+    "answer": "9492269"
+  },
+  {
+    "length": 131072,
+    "task": "needle",
+    "sample": 5,
+    "actual_tokens": 129697,
+    "answer": "9099139"
+  },
+  {
+    "length": 131072,
+    "task": "needle",
+    "sample": 6,
+    "actual_tokens": 129698,
+    "answer": "1296667"
+  },
+  {
+    "length": 131072,
+    "task": "needle",
+    "sample": 7,
+    "actual_tokens": 129703,
+    "answer": "1845570"
+  },
+  {
+    "length": 131072,
+    "task": "needle",
+    "sample": 8,
+    "actual_tokens": 129702,
+    "answer": "5284503"
+  },
+  {
+    "length": 131072,
+    "task": "needle",
+    "sample": 9,
+    "actual_tokens": 129700,
+    "answer": "9588193"
+  },
+  {
+    "length": 131072,
+    "task": "needle",
+    "sample": 10,
+    "actual_tokens": 129698,
+    "answer": "2263771"
+  },
+  {
+    "length": 131072,
+    "task": "needle",
+    "sample": 11,
+    "actual_tokens": 129701,
+    "answer": "9272972"
+  },
+  {
+    "length": 131072,
+    "task": "two_hop",
+    "sample": 0,
+    "actual_tokens": 129858,
+    "answer": "7086856"
+  },
+  {
+    "length": 131072,
+    "task": "two_hop",
+    "sample": 1,
+    "actual_tokens": 129852,
+    "answer": "7339517"
+  },
+  {
+    "length": 131072,
+    "task": "two_hop",
+    "sample": 2,
+    "actual_tokens": 129850,
+    "answer": "3524650"
+  },
+  {
+    "length": 131072,
+    "task": "two_hop",
+    "sample": 3,
+    "actual_tokens": 129853,
+    "answer": "4511713"
+  },
+  {
+    "length": 131072,
+    "task": "two_hop",
+    "sample": 4,
+    "actual_tokens": 129857,
+    "answer": "9492269"
+  },
+  {
+    "length": 131072,
+    "task": "two_hop",
+    "sample": 5,
+    "actual_tokens": 129854,
+    "answer": "9099139"
+  },
+  {
+    "length": 131072,
+    "task": "two_hop",
+    "sample": 6,
+    "actual_tokens": 129847,
+    "answer": "1296667"
+  },
+  {
+    "length": 131072,
+    "task": "two_hop",
+    "sample": 7,
+    "actual_tokens": 129851,
+    "answer": "1845570"
+  },
+  {
+    "length": 131072,
+    "task": "two_hop",
+    "sample": 8,
+    "actual_tokens": 129858,
+    "answer": "5284503"
+  },
+  {
+    "length": 131072,
+    "task": "two_hop",
+    "sample": 9,
+    "actual_tokens": 129842,
+    "answer": "9588193"
+  },
+  {
+    "length": 131072,
+    "task": "two_hop",
+    "sample": 10,
+    "actual_tokens": 129853,
+    "answer": "2263771"
+  },
+  {
+    "length": 131072,
+    "task": "two_hop",
+    "sample": 11,
+    "actual_tokens": 129850,
+    "answer": "9272972"
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "status": "QUALITY_RUNNING_FULL_1M_QUEUED",
+  "source_sha256": {
+    "bench/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench/kimi_capacity_probe.py": "ea0191c6fb4bf794ef83f8511fd0aa25d6c7588c06b836c4accd22f9cb7f8af8",
+    "bench/kimi_latent_validation.py": "0ae85375034ed976e881e8666d1d5d45eb6e12d90f792392db60ec4b8b81f204",
+    "kvoffload/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kvoffload/kimi_capacity.py": "cb0a9b839e1815e646d7566e35627e6047aff65c2b62cd829d27e544c3f9af04",
+    "kvoffload/kimi_latent.py": "bc51f033e32938b97f5491f8ff1f761c284432563b8b4d3d57b9c1c781efc2e3",
+    "kvoffload/kimi_profiling.py": "f19624b752db341373743d2ee9a5d7593999eb3fed17b9c11b21be59da46c2d6",
+    "scripts/kimi_latent_validation_job.sh": "747c653b8f3396aa7729203be2b131ec312c2cd7ea9f6b89a55077af2a486c38",
+    "scripts/kimi_capacity_job.sh": "c03e064ef127744f5247bef8c0fe1fd3cae54f2ec6796885796a24ef4007189e"
+  },
+  "cpu_tests_passed": 10,
+  "remote_snapshot": "/home/group1/ece750-kimi-latent-20261021-v3",
+  "scope": "Complete absorbed MLA decode then full-score per-head top-k synthetic quality pilot; identical complete prefill; no deployable selective speed claim",
+  "gates": {
+    "component_relative_l2_max": 0.015,
+    "whole_model_teacher_forced_relative_l2_max": 0.05
+  },
+  "pending": [
+    "real-weight validation",
+    "real 1M full baseline",
+    "quality vs access fraction"
+  ],
+  "tokenizer_prompt_checks_passed": 12,
+  "baseline_numerical_gates_passed": true,
+  "quality_task": "0b5ad4f2-d786-46b6-a1d0-155d27d41089",
+  "quality_queue_log": "/home/group1/ece750-kimi-latent-20261021-v3/gpu_job_88968.log",
+  "full_1m_task": "862788a3-2ff0-4aaa-a70e-a1d4148f0356",
+  "full_1m_queue_log": "/home/group1/ece750-kimi-latent-20261021-v3/gpu_job_89122.log",
+  "full_1m_config": {
+    "target": 1048576,
+    "decode_steps": 80,
+    "warmup": 16,
+    "measured": 64,
+    "backend": "absorbed",
+    "full_history": true,
+    "prefill_chunk": 512,
+    "prefill_key_tile": 4096,
+    "decode_key_tile": 32768
+  },
+  "monitor": "kimi-bf16-1m-tps ACTIVE every5min, read-only, completion/anomaly notifications only",
+  "quality_partial": {
+    "rows": 40,
+    "unique_4k_questions": 6,
+    "correct_4k_each_policy": 6,
+    "mean_unique_union_at_per_head_10pct_4k": 0.322,
+    "complete": false
+  }
+}

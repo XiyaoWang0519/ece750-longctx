@@ -1,0 +1,107 @@
+{
+  "completed_utc": "2026-10-20T04:38:56Z",
+  "model": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
+  "revision": "e1df551a447157d4658b573f9a695d57658590e9",
+  "capacity_1M_pass": true,
+  "decode_measurement_complete": true,
+  "weight_dtype": "BF16 with original FP32 decay parameters",
+  "kv_dtype": "BF16",
+  "gpu_resident": "all weights and FP32 KDA states",
+  "cpu_offload": "all compressed MLA KV",
+  "batch_size": 1,
+  "sampling": "greedy fixed count",
+  "warmup_tokens": 16,
+  "measured_tokens_per_context": 64,
+  "includes": [
+    "greedy token selection",
+    "model forward",
+    "CPU/GPU KV transfers",
+    "Python generation loop",
+    "CUDA completion synchronization"
+  ],
+  "excludes": [
+    "checkpoint loading",
+    "prefill",
+    "warmup tokens",
+    "tokenizer decoding",
+    "per-token memory sampling",
+    "log writes",
+    "after-loop state validation"
+  ],
+  "results": [
+    {
+      "total_tokens": 32768,
+      "input_context_tokens": 32688,
+      "context_start_tokens": 32704,
+      "context_end_tokens": 32768,
+      "wall_seconds": 3.774996014079079,
+      "tokens_per_second": 16.95366028501966,
+      "latency_ms": {
+        "mean": 58.983514511055546,
+        "p50": 57.864760514348745,
+        "p95": 65.18561679404229,
+        "min": 57.61327804066241,
+        "max": 65.72323897853494
+      }
+    },
+    {
+      "total_tokens": 131072,
+      "input_context_tokens": 130992,
+      "context_start_tokens": 131008,
+      "context_end_tokens": 131072,
+      "wall_seconds": 9.276409593876451,
+      "tokens_per_second": 6.899221013510196,
+      "latency_ms": {
+        "mean": 144.94311855378328,
+        "p50": 144.25365743227303,
+        "p95": 150.87263772729784,
+        "min": 143.07188894599676,
+        "max": 151.7064159270376
+      }
+    },
+    {
+      "total_tokens": 524288,
+      "input_context_tokens": 524208,
+      "context_start_tokens": 524224,
+      "context_end_tokens": 524288,
+      "wall_seconds": 32.0222232369706,
+      "tokens_per_second": 1.998612011614175,
+      "latency_ms": {
+        "mean": 500.34646461426746,
+        "p50": 499.7791345231235,
+        "p95": 505.1161148934625,
+        "min": 498.43950499780476,
+        "max": 509.5404868479818
+      }
+    },
+    {
+      "total_tokens": 1048576,
+      "input_context_tokens": 1048496,
+      "context_start_tokens": 1048512,
+      "context_end_tokens": 1048576,
+      "wall_seconds": 62.39710724493489,
+      "tokens_per_second": 1.0256885747727549,
+      "latency_ms": {
+        "mean": 974.9540340817475,
+        "p50": 975.1405660063028,
+        "p95": 977.9955549980514,
+        "min": 969.8401971254498,
+        "max": 982.737269019708
+      }
+    }
+  ],
+  "tps_run_peak_allocated_bytes": 99323055104,
+  "tps_run_peak_reserved_bytes": 100938022912,
+  "tps_run_peak_allocated_GiB": 92.50180339813232,
+  "tps_run_peak_reserved_GiB": 94.005859375,
+  "source_hashes": {
+    "bench/kimi_capacity_probe.py": "9a3f4fcfab5c5eff1d502b3420ecc9c03ecddb9c04c525e880fe94ca60808e52",
+    "kvoffload/kimi_capacity.py": "b79c11f6dc9e73aa3a5fe3ff613e3ba87f363ad596027d3e7152e95861177919"
+  },
+  "limitations": [
+    "One timed 64-token batch-one sample per context; not independent repeated trials.",
+    "Capacity and numerical stability; no long-context task accuracy or speedup comparison.",
+    "TPS for this CPU-offload reference, not native model serving throughput.",
+    "1M is total context including generation, not a 1M-token prompt plus additional output."
+  ]
+}

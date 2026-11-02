@@ -1,0 +1,56 @@
+{
+  "updated_utc": "2026-10-20T14:08:04.380475+00:00",
+  "state": "REAL_1M_PROFILE_COMPLETE",
+  "model": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
+  "revision": "e1df551a447157d4658b573f9a695d57658590e9",
+  "server_snapshot": "/home/group1/ece750-kimi-bottleneck-20261020-v2",
+  "source_sha256": {
+    "bench/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench/kimi_capacity_probe.py": "f05adecc68cf8b666666394e6e65a1f9c92d3085adc958283bb5403a15283805",
+    "kvoffload/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kvoffload/kimi_capacity.py": "e8c445bd9a9976b5ae637fa1447ba5b7629eb8303be2798464323c8edae1133c",
+    "kvoffload/kimi_profiling.py": "f19624b752db341373743d2ee9a5d7593999eb3fed17b9c11b21be59da46c2d6",
+    "scripts/kimi_capacity_job.sh": "7f734bf16ca96e0bbfbf97560dabedb83185a6155ab2b97b9165eb961e9fd472"
+  },
+  "stages": [
+    "GPU small-model CUPTI trace smoke",
+    "Real weights, physical 1M CPU KV shape replay; not real 1M history",
+    "Confirm using actual 1M prefill/decode activity trace"
+  ],
+  "optimization_chosen": null,
+  "cpu_regression_tests_passed": 6,
+  "cpu_profile_integration_passed": true,
+  "smoke_v1_caveat": "Kineto GPU user annotation ranges include idle gaps; v2 counts only kernel/memcpy/memset activity and CPU scope linked device times.",
+  "gpu_profiler_smoke_passed": true,
+  "smoke_v2_task": "25c9d205-ddd6-4480-929f-834ab9e7cecb",
+  "replay_task": "5b196896-f7cb-4bb3-b630-c68e49934050",
+  "replay_completed": true,
+  "replay_summary": "replay-summary.json",
+  "real_task": "546ceb30-add7-416e-a8d2-36592d766c11",
+  "real_runs": "/home/group1/ece750-kimi-bottleneck-20261020-v2/results/real",
+  "real_queue_log": "/home/group1/ece750-kimi-bottleneck-20261020-v2/gpu_job_74944.log",
+  "real_profile_complete": true,
+  "optimization_implemented": false,
+  "provisional_priority": [
+    "Decode: avoid per-token full-history MLA KV expansion and BF16/FP32 materialization",
+    "Assess fused/latent-space attention while preserving BF16 numerical validation",
+    "Then assess asynchronous H2D overlap and retrieval/cache schemes; do not assume PCIe dominates"
+  ],
+  "real_run": "/home/group1/ece750-kimi-bottleneck-20261020-v2/results/real/20261020T051316Z-74946",
+  "followup_automation": "kimi-bf16-1m-tps",
+  "real_profile_summary": "real-summary.json",
+  "source_hashes_verified": true,
+  "confirmed_findings": {
+    "decode_control_ms_per_token": 971.760016816136,
+    "decode_control_tokens": 14,
+    "decode_cuda_activity_shares": {
+      "attention_and_casts": 0.4491322432,
+      "MLA_expansion": 0.3660722645,
+      "KV_H2D": 0.1733649223,
+      "other": 0.01143057
+    },
+    "prefill_final_chunk_tokens": 480,
+    "prefill_final_chunk_attention_activity_share": 0.8988425889,
+    "recommendation": "First evaluate exact MLA latent-space/weight absorption for decode and fused attention/cast reduction; prefill attention dominates, so validate phases separately. Then evaluate H2D overlap. Do not claim activity fractions are wall fractions or replay is real history."
+  }
+}

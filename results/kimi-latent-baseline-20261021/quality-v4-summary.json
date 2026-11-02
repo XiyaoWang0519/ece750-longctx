@@ -1,0 +1,413 @@
+{
+  "status": "COMPLETE",
+  "scoring": "Target seven-digit answer occurs anywhere in bounded decoded output; not strict answer-only accuracy.",
+  "output_limit_audit": {
+    "reported_rows": 60,
+    "hit_output_limit_rows": 60,
+    "all_outputs_hit_limit": true,
+    "quality_preservation_established": false,
+    "note": "All-cap runs require a stop-token audit. Saved outputs omit special tokens and raw generated IDs are unavailable; answer presence remains inspectable but termination and useful-answer access statistics cannot be reconstructed exactly."
+  },
+  "quality_sample_rows": 60,
+  "quality_groups": [
+    {
+      "tokens": 4096,
+      "task": "needle",
+      "samples": [
+        0,
+        1,
+        2
+      ],
+      "rows": 15
+    },
+    {
+      "tokens": 4096,
+      "task": "two_hop",
+      "samples": [
+        0,
+        1,
+        2
+      ],
+      "rows": 15
+    },
+    {
+      "tokens": 32768,
+      "task": "needle",
+      "samples": [
+        0,
+        1,
+        2
+      ],
+      "rows": 15
+    },
+    {
+      "tokens": 32768,
+      "task": "two_hop",
+      "samples": [
+        0,
+        1,
+        2
+      ],
+      "rows": 15
+    }
+  ],
+  "complete_event": true,
+  "events_sha256": "e1f4ab32c15bb8485372159c0a601e126ca826afa9dc1c712f4e96837d324615",
+  "components": [
+    {
+      "time_utc": "2026-10-22T00:18:31Z",
+      "event": "absorbed_component",
+      "layer": 3,
+      "relative_l2": 0.0018984029302373528,
+      "max_abs": 0.000244140625
+    },
+    {
+      "time_utc": "2026-10-22T00:18:31Z",
+      "event": "absorbed_component",
+      "layer": 7,
+      "relative_l2": 0.0034052813425660133,
+      "max_abs": 0.001953125
+    },
+    {
+      "time_utc": "2026-10-22T00:18:31Z",
+      "event": "absorbed_component",
+      "layer": 11,
+      "relative_l2": 0.0051508876495063305,
+      "max_abs": 0.0078125
+    },
+    {
+      "time_utc": "2026-10-22T00:18:31Z",
+      "event": "absorbed_component",
+      "layer": 15,
+      "relative_l2": 0.0039004108402878046,
+      "max_abs": 0.00390625
+    },
+    {
+      "time_utc": "2026-10-22T00:18:31Z",
+      "event": "absorbed_component",
+      "layer": 19,
+      "relative_l2": 0.0035727564245462418,
+      "max_abs": 0.001953125
+    },
+    {
+      "time_utc": "2026-10-22T00:18:31Z",
+      "event": "absorbed_component",
+      "layer": 23,
+      "relative_l2": 0.002318155486136675,
+      "max_abs": 0.00390625
+    },
+    {
+      "time_utc": "2026-10-22T00:18:31Z",
+      "event": "absorbed_component",
+      "layer": 26,
+      "relative_l2": 0.0026830313727259636,
+      "max_abs": 0.0078125
+    }
+  ],
+  "teacher_forced_performance": [],
+  "paired_logits": [],
+  "synthetic_decode_quality": [
+    {
+      "tokens": 4096,
+      "task": "needle",
+      "per_head_fraction": 1.0,
+      "paired_samples": 3,
+      "correct": 3,
+      "hit_output_limit": 3,
+      "full_correct": 3,
+      "lost_full_correct": 0,
+      "recovered_full_incorrect": 0,
+      "mean_union_fraction": 1.0,
+      "min_union_fraction": 1.0,
+      "max_union_fraction": 1.0,
+      "mean_retained_mass": 1.0,
+      "min_retained_mass": 1.0
+    },
+    {
+      "tokens": 4096,
+      "task": "needle",
+      "per_head_fraction": 0.5,
+      "paired_samples": 3,
+      "correct": 3,
+      "hit_output_limit": 3,
+      "full_correct": 3,
+      "lost_full_correct": 0,
+      "recovered_full_incorrect": 0,
+      "mean_union_fraction": 0.9133165520188831,
+      "min_union_fraction": 0.6480769230769231,
+      "max_union_fraction": 0.9957839262187088,
+      "mean_retained_mass": 0.9880797494690687,
+      "min_retained_mass": 0.7704461812973022
+    },
+    {
+      "tokens": 4096,
+      "task": "needle",
+      "per_head_fraction": 0.25,
+      "paired_samples": 3,
+      "correct": 3,
+      "hit_output_limit": 3,
+      "full_correct": 3,
+      "lost_full_correct": 0,
+      "recovered_full_incorrect": 0,
+      "mean_union_fraction": 0.6515415523598627,
+      "min_union_fraction": 0.44884488448844884,
+      "max_union_fraction": 0.8100396301188904,
+      "mean_retained_mass": 0.9656104602451835,
+      "min_retained_mass": 0.5644367933273315
+    },
+    {
+      "tokens": 4096,
+      "task": "needle",
+      "per_head_fraction": 0.1,
+      "paired_samples": 3,
+      "correct": 3,
+      "hit_output_limit": 3,
+      "full_correct": 3,
+      "lost_full_correct": 0,
+      "recovered_full_incorrect": 0,
+      "mean_union_fraction": 0.3293241349111795,
+      "min_union_fraction": 0.19944979367262725,
+      "max_union_fraction": 0.461963674651224,
+      "mean_retained_mass": 0.9237703347379076,
+      "min_retained_mass": 0.3429921865463257
+    },
+    {
+      "tokens": 4096,
+      "task": "needle",
+      "comparison": "expanded_full_vs_absorbed_full",
+      "paired_samples": 3,
+      "expanded_correct": 3,
+      "absorbed_correct": 3,
+      "lost_expanded_correct": 0
+    },
+    {
+      "tokens": 4096,
+      "task": "two_hop",
+      "per_head_fraction": 1.0,
+      "paired_samples": 3,
+      "correct": 3,
+      "hit_output_limit": 3,
+      "full_correct": 3,
+      "lost_full_correct": 0,
+      "recovered_full_incorrect": 0,
+      "mean_union_fraction": 1.0,
+      "min_union_fraction": 1.0,
+      "max_union_fraction": 1.0,
+      "mean_retained_mass": 1.0,
+      "min_retained_mass": 1.0
+    },
+    {
+      "tokens": 4096,
+      "task": "two_hop",
+      "per_head_fraction": 0.5,
+      "paired_samples": 3,
+      "correct": 3,
+      "hit_output_limit": 3,
+      "full_correct": 3,
+      "lost_full_correct": 0,
+      "recovered_full_incorrect": 0,
+      "mean_union_fraction": 0.9036281128334916,
+      "min_union_fraction": 0.6572834107679694,
+      "max_union_fraction": 0.9952842546502488,
+      "mean_retained_mass": 0.9883278760881651,
+      "min_retained_mass": 0.7781066298484802
+    },
+    {
+      "tokens": 4096,
+      "task": "two_hop",
+      "per_head_fraction": 0.25,
+      "paired_samples": 3,
+      "correct": 3,
+      "hit_output_limit": 3,
+      "full_correct": 3,
+      "lost_full_correct": 0,
+      "recovered_full_incorrect": 0,
+      "mean_union_fraction": 0.6502871926141278,
+      "min_union_fraction": 0.4481532147742818,
+      "max_union_fraction": 0.8214941022280472,
+      "mean_retained_mass": 0.9650644140229339,
+      "min_retained_mass": 0.567882776260376
+    },
+    {
+      "tokens": 4096,
+      "task": "two_hop",
+      "per_head_fraction": 0.1,
+      "paired_samples": 3,
+      "correct": 3,
+      "hit_output_limit": 3,
+      "full_correct": 3,
+      "lost_full_correct": 0,
+      "recovered_full_incorrect": 0,
+      "mean_union_fraction": 0.3355435381897166,
+      "min_union_fraction": 0.2074235807860262,
+      "max_union_fraction": 0.4771443246019517,
+      "mean_retained_mass": 0.9199155983958571,
+      "min_retained_mass": 0.34214431047439575
+    },
+    {
+      "tokens": 4096,
+      "task": "two_hop",
+      "comparison": "expanded_full_vs_absorbed_full",
+      "paired_samples": 3,
+      "expanded_correct": 3,
+      "absorbed_correct": 3,
+      "lost_expanded_correct": 0
+    },
+    {
+      "tokens": 32768,
+      "task": "needle",
+      "per_head_fraction": 1.0,
+      "paired_samples": 3,
+      "correct": 3,
+      "hit_output_limit": 3,
+      "full_correct": 3,
+      "lost_full_correct": 0,
+      "recovered_full_incorrect": 0,
+      "mean_union_fraction": 1.0,
+      "min_union_fraction": 1.0,
+      "max_union_fraction": 1.0,
+      "mean_retained_mass": 1.0,
+      "min_retained_mass": 1.0
+    },
+    {
+      "tokens": 32768,
+      "task": "needle",
+      "per_head_fraction": 0.5,
+      "paired_samples": 3,
+      "correct": 3,
+      "hit_output_limit": 3,
+      "full_correct": 3,
+      "lost_full_correct": 0,
+      "recovered_full_incorrect": 0,
+      "mean_union_fraction": 0.9187127857187303,
+      "min_union_fraction": 0.8153742040665661,
+      "max_union_fraction": 0.9859643734643735,
+      "mean_retained_mass": 0.9832683644102266,
+      "min_retained_mass": 0.7822913527488708
+    },
+    {
+      "tokens": 32768,
+      "task": "needle",
+      "per_head_fraction": 0.25,
+      "paired_samples": 3,
+      "correct": 3,
+      "hit_output_limit": 3,
+      "full_correct": 3,
+      "lost_full_correct": 0,
+      "recovered_full_incorrect": 0,
+      "mean_union_fraction": 0.7248347474671148,
+      "min_union_fraction": 0.558178232466412,
+      "max_union_fraction": 0.8652824277421138,
+      "mean_retained_mass": 0.955646203498223,
+      "min_retained_mass": 0.5704939961433411
+    },
+    {
+      "tokens": 32768,
+      "task": "needle",
+      "per_head_fraction": 0.1,
+      "paired_samples": 3,
+      "correct": 3,
+      "hit_output_limit": 3,
+      "full_correct": 3,
+      "lost_full_correct": 0,
+      "recovered_full_incorrect": 0,
+      "mean_union_fraction": 0.4414024147895592,
+      "min_union_fraction": 0.28628236744759555,
+      "max_union_fraction": 0.588737935698039,
+      "mean_retained_mass": 0.9152615497753557,
+      "min_retained_mass": 0.36132094264030457
+    },
+    {
+      "tokens": 32768,
+      "task": "needle",
+      "comparison": "expanded_full_vs_absorbed_full",
+      "paired_samples": 3,
+      "expanded_correct": 3,
+      "absorbed_correct": 3,
+      "lost_expanded_correct": 0
+    },
+    {
+      "tokens": 32768,
+      "task": "two_hop",
+      "per_head_fraction": 1.0,
+      "paired_samples": 3,
+      "correct": 3,
+      "hit_output_limit": 3,
+      "full_correct": 3,
+      "lost_full_correct": 0,
+      "recovered_full_incorrect": 0,
+      "mean_union_fraction": 1.0,
+      "min_union_fraction": 1.0,
+      "max_union_fraction": 1.0,
+      "mean_retained_mass": 1.0,
+      "min_retained_mass": 1.0
+    },
+    {
+      "tokens": 32768,
+      "task": "two_hop",
+      "per_head_fraction": 0.5,
+      "paired_samples": 3,
+      "correct": 3,
+      "hit_output_limit": 3,
+      "full_correct": 3,
+      "lost_full_correct": 0,
+      "recovered_full_incorrect": 0,
+      "mean_union_fraction": 0.9066628947681415,
+      "min_union_fraction": 0.784205153586785,
+      "max_union_fraction": 0.989843028624192,
+      "mean_retained_mass": 0.9863840446452654,
+      "min_retained_mass": 0.7441532611846924
+    },
+    {
+      "tokens": 32768,
+      "task": "two_hop",
+      "per_head_fraction": 0.25,
+      "paired_samples": 3,
+      "correct": 3,
+      "hit_output_limit": 3,
+      "full_correct": 3,
+      "lost_full_correct": 0,
+      "recovered_full_incorrect": 0,
+      "mean_union_fraction": 0.7044035443100063,
+      "min_union_fraction": 0.5217512032580526,
+      "max_union_fraction": 0.8715926941201836,
+      "mean_retained_mass": 0.9640573647338897,
+      "min_retained_mass": 0.49325311183929443
+    },
+    {
+      "tokens": 32768,
+      "task": "two_hop",
+      "per_head_fraction": 0.1,
+      "paired_samples": 3,
+      "correct": 3,
+      "hit_output_limit": 3,
+      "full_correct": 3,
+      "lost_full_correct": 0,
+      "recovered_full_incorrect": 0,
+      "mean_union_fraction": 0.41624785889284066,
+      "min_union_fraction": 0.2764491410208874,
+      "max_union_fraction": 0.5932702935036227,
+      "mean_retained_mass": 0.9321837164350741,
+      "min_retained_mass": 0.28384673595428467
+    },
+    {
+      "tokens": 32768,
+      "task": "two_hop",
+      "comparison": "expanded_full_vs_absorbed_full",
+      "paired_samples": 3,
+      "expanded_correct": 3,
+      "absorbed_correct": 3,
+      "lost_expanded_correct": 0
+    }
+  ],
+  "limitations": [
+    "Synthetic pilot is not official RULER or 1M task accuracy.",
+    "Selection begins only after identical complete prefill; first generated token is shared.",
+    "Top-k scans full history and does not establish deployable selective throughput.",
+    "Per-head selected fractions do not equal unique latent transfer fractions.",
+    "Selection statistics span the entire generated interval, potentially including tokens after a chat stop marker; they are not measured H2D savings.",
+    "Teacher-forced timings exclude token selection and logits copies; compare only the paired paths.",
+    "Reported CUDA peak memory is cumulative across prior stages, not isolated per backend.",
+    "Weight absorption changes BF16 rounding; it is not bitwise identical to expanded BF16 KV."
+  ]
+}

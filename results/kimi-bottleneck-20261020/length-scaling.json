@@ -1,0 +1,9 @@
+{
+  "data": "one 64-token sample per context",
+  "fit": "decode_ms = intercept_ms + slope_ms_per_1M * (context_tokens/1048576)",
+  "intercept_ms": 27.863673264311387,
+  "slope_ms_per_1M": 946.5795856323673,
+  "r_squared_descriptive": 0.9999907258778931,
+  "context_dependent_fraction_at_1M": 0.97140554566937,
+  "limitation": "Length scaling cannot distinguish KV transfer, MLA expansion and attention because all scale with context length."
+}

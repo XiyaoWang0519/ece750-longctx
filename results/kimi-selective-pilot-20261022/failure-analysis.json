@@ -1,0 +1,249 @@
+{
+  "run": "results/kimi-selective-pilot-20261022/pilot-evidence/20261022T073302Z-101348",
+  "events_sha256": "826589b6e1f171c1efae1421eaf48df62925ae5889a59d39c0b0d7313bfc3b86",
+  "quality_rows": 192,
+  "flagged_policy_rows": 8,
+  "distinct_flagged_questions": 5,
+  "by_context": {
+    "32768": {
+      "flagged_policy_rows": 4,
+      "distinct_questions": 3,
+      "categories": {
+        "target_present_correct_but_capped": 2,
+        "target_absent_second_hop_reported_missing_and_capped": 2
+      }
+    },
+    "131072": {
+      "flagged_policy_rows": 4,
+      "distinct_questions": 2,
+      "categories": {
+        "target_present_multiple_codes_normal_stop": 2,
+        "target_present_multiple_codes_and_capped": 2
+      }
+    }
+  },
+  "cases": [
+    {
+      "context_budget": 32768,
+      "task": "two_hop",
+      "sample": 2,
+      "policy": "block10",
+      "answer": "3524650",
+      "category": "target_present_correct_but_capped",
+      "output_evidence": "Correct target code appears with no other distinct code, but output reaches the 256-token cap.",
+      "target_present": true,
+      "distinct_codes": [
+        "3524650"
+      ],
+      "original_correct": true,
+      "hit_output_limit": true,
+      "generated_tokens": 256,
+      "stop_id": null,
+      "prediction": "To find the person assigned to KEY_HYACEJV and their access code, let's break down the problem step by step:\n\n1. **Identify the key**: The key in question is KEY_HYACEJV. We need to locate this key in the provided text and determine which person it is assigned to.\n\n2. **Search for the key**: Scanning the text, we find the following line:\n   - \"The person assigned to KEY_HYACEJV is PERSON_SFLTSHX.\"\n\n   This tells us that KEY_HYACEJV is assigned to PERSON_SFLTSHX.\n\n3. **Find the access code for PERSON_SFLTSHX**: Now, we need to locate the access code for PERSON_SFLTSHX. Further down in the text, we see:\n   - \"The access code assigned to PERSON_SFLTSHX is 3524650.\"\n\n   This confirms that PERSON_SFLTSHX's access code is 3524650.\n\n4. **Verify the digits**: The access code is already given as 3524650, which is a seven-digit number, as required.\n\nThus, the person assigned to KEY_HYACEJV is PERSON_SFLTSHX, and their access code is 3524650.\n\nFinal answer: ",
+      "full_prediction": "To find the person assigned to KEY_HYACEJV and their access code, let's break down the problem step by step:\n\n1. **Identify the key**: The key in question is KEY_HYACEJV.  \n2. **Locate the person**: From the provided text, we see that PERSON_SFLTSHX is assigned to KEY_HYACEJV.  \n3. **Find the access code**: The access code for PERSON_SFLTSHX is given as 3524650.  \n\nThus, the person assigned to KEY_HYACEJV is PERSON_SFLTSHX, and their access code is 3524650.  \n\n**Final Answer**:  \nThe person assigned to KEY_HYACEJV is PERSON_SFLTSHX, and their access code is 3524650.  \n\n3524650",
+      "full_correct": true,
+      "full_generated_tokens": 164,
+      "prompt_sha256": "7e7fa82977f09cf66cab11bfb18ec6e40b8899945ab56c4901d42aa687f6b91d"
+    },
+    {
+      "context_budget": 32768,
+      "task": "two_hop",
+      "sample": 4,
+      "policy": "block10",
+      "answer": "9492269",
+      "category": "target_absent_second_hop_reported_missing_and_capped",
+      "output_evidence": "Output identifies the correct person but claims their code is not provided; lists other codes.",
+      "target_present": false,
+      "distinct_codes": [
+        "2056389",
+        "3567516",
+        "3610244",
+        "6046174",
+        "7281706",
+        "8792162"
+      ],
+      "original_correct": false,
+      "hit_output_limit": true,
+      "generated_tokens": 256,
+      "stop_id": null,
+      "prediction": "To find the person assigned to KEY_PBBPGGE and their access code, let's break down the problem step by step:\n\n1. **Identify the person assigned to KEY_PBBPGGE**:  \n   The text states:  \n   *\"The person assigned to KEY_PBBPGGE is PERSON_ADKKKSU.\"*  \n   So, the person is **PERSON_ADKKKSU**.\n\n2. **Find the access code for PERSON_ADKKKSU**:  \n   The text provides access codes for several individuals, but PERSON_ADKKKSU is not explicitly listed. However, we can infer the access code based on the pattern:  \n   - PERSON_UYNRYVT has access code **8792162**.  \n   - PERSON_HGFLMPE has access code **3567516**.  \n   - PERSON_MXWGQMG has access code **6046174**.  \n   - PERSON_PUMFMXV has access code **3610244**.  \n   - PERSON_DWJEXFY has access code **2056389**.  \n   - PERSON_YZMPBCW has access code **7281706**.  \n\n   Since PERSON_ADKKKSU is not directly mentioned, we must assume the access code is not provided in the given text",
+      "full_prediction": "To find the person assigned to KEY_PBBPGGE and their access code, let's break down the problem step by step:\n\n1. **Identify the key**: The key in question is KEY_PBBPGGE.  \n2. **Locate the person assigned to this key**: From the provided text, we see that PERSON_ADKKKSU is assigned to KEY_PBBPGGE.  \n3. **Find the access code for this person**: The access code for PERSON_ADKKKSU is given as 9492269.  \n\nThus, the person assigned to KEY_PBBPGGE is PERSON_ADKKKSU, and their access code is 9492269.  \n\n**Final Answer**:  \nThe person assigned to KEY_PBBPGGE is PERSON_ADKKKSU, and their access code is 9492269.  \n\n\\boxed{9492269}",
+      "full_correct": true,
+      "full_generated_tokens": 175,
+      "prompt_sha256": "7000a10914073c19520ad8a1153b903a5b032875b81cd4801c3e79c57c01d769"
+    },
+    {
+      "context_budget": 32768,
+      "task": "two_hop",
+      "sample": 11,
+      "policy": "block50",
+      "answer": "9272972",
+      "category": "target_present_correct_but_capped",
+      "output_evidence": "Correct target code appears with no other distinct code, but output reaches the 256-token cap.",
+      "target_present": true,
+      "distinct_codes": [
+        "9272972"
+      ],
+      "original_correct": true,
+      "hit_output_limit": true,
+      "generated_tokens": 256,
+      "stop_id": null,
+      "prediction": "To find the person assigned to KEY_SNPAEBL and their access code, let's break down the problem step by step:\n\n1. **Identify the person assigned to KEY_SNPAEBL**:  \n   From the provided text, we see the following line:  \n   *\"The person assigned to KEY_SNPAEBL is PERSON_QYASESQ.\"*  \n   This tells us that PERSON_QYASESQ is the individual associated with KEY_SNPAEBL.\n\n2. **Find the access code for PERSON_QYASESQ**:  \n   Later in the text, we find:  \n   *\"The access code assigned to PERSON_QYASESQ is 9272972.\"*  \n   This is the access code linked to PERSON_QYASESQ.\n\n3. **Verify the information**:  \n   There are no conflicting entries or additional details that would suggest another person is assigned to KEY_SNPAEBL or that the access code for PERSON_QYASESQ is different. The text is consistent in this regard.\n\nThus, the person assigned to KEY_SNPAEBL is PERSON_QYASESQ, and their access code is 9272972.\n\n**Final Answer**:  \nThe person assigned to KEY_SNPAEBL is PERSON_QYASESQ,",
+      "full_prediction": "To find the person assigned to KEY_SNPAEBL and their access code, let's break down the problem step by step:\n\n1. **Identify the key**: The key in question is \"KEY_SNPAEBL\".  \n2. **Locate the person**: From the provided text, we see that \"The person assigned to KEY_SNPAEBL is PERSON_QYASESQ.\"  \n3. **Find the access code**: The access code for PERSON_QYASESQ is given as 9272972.  \n\nThus, the person assigned to KEY_SNPAEBL is PERSON_QYASESQ, and their access code is 9272972.  \n\n**Final Answer**:  \nThe person assigned to KEY_SNPAEBL is PERSON_QYASESQ, and their access code is 9272972.  \n\n\\boxed{9272972}",
+      "full_correct": true,
+      "full_generated_tokens": 172,
+      "prompt_sha256": "086c284872373070b8795ae86264f10190c27dce0c0bdd91e652c964b3c5827a"
+    },
+    {
+      "context_budget": 32768,
+      "task": "two_hop",
+      "sample": 11,
+      "policy": "block10",
+      "answer": "9272972",
+      "category": "target_absent_second_hop_reported_missing_and_capped",
+      "output_evidence": "Output identifies the correct person but claims their code is not provided; lists other codes.",
+      "target_present": false,
+      "distinct_codes": [
+        "2182074",
+        "4254773",
+        "5341485",
+        "6645843",
+        "8493250",
+        "9676329"
+      ],
+      "original_correct": false,
+      "hit_output_limit": true,
+      "generated_tokens": 256,
+      "stop_id": null,
+      "prediction": "To find the person assigned to KEY_SNPAEBL and their access code, let's break down the problem step by step:\n\n1. **Identify the person assigned to KEY_SNPAEBL**:  \n   The text states:  \n   *\"The person assigned to KEY_SNPAEBL is PERSON_QYASESQ.\"*  \n   So, the person is **PERSON_QYASESQ**.\n\n2. **Find the access code for PERSON_QYASESQ**:  \n   The text provides access codes for several individuals, but PERSON_QYASESQ is not explicitly listed. However, we can infer the access code based on the pattern:  \n   - PERSON_QMCJKYU is assigned **6645843**.  \n   - PERSON_ASYFMBM is assigned **5341485**.  \n   - PERSON_LASYKFU is assigned **2182074**.  \n   - PERSON_WTACUKF is assigned **4254773**.  \n   - PERSON_HNVCNUW is assigned **9676329**.  \n   - PERSON_SQMLJJK is assigned **8493250**.  \n\n   Since PERSON_QYASESQ is not directly mentioned, we must deduce the access code from the given information. The only other person with a similar name",
+      "full_prediction": "To find the person assigned to KEY_SNPAEBL and their access code, let's break down the problem step by step:\n\n1. **Identify the key**: The key in question is \"KEY_SNPAEBL\".  \n2. **Locate the person**: From the provided text, we see that \"The person assigned to KEY_SNPAEBL is PERSON_QYASESQ.\"  \n3. **Find the access code**: The access code for PERSON_QYASESQ is given as 9272972.  \n\nThus, the person assigned to KEY_SNPAEBL is PERSON_QYASESQ, and their access code is 9272972.  \n\n**Final Answer**:  \nThe person assigned to KEY_SNPAEBL is PERSON_QYASESQ, and their access code is 9272972.  \n\n\\boxed{9272972}",
+      "full_correct": true,
+      "full_generated_tokens": 172,
+      "prompt_sha256": "086c284872373070b8795ae86264f10190c27dce0c0bdd91e652c964b3c5827a"
+    },
+    {
+      "context_budget": 131072,
+      "task": "two_hop",
+      "sample": 2,
+      "policy": "block50",
+      "answer": "3524650",
+      "category": "target_present_multiple_codes_normal_stop",
+      "output_evidence": "Correct final answer, but an explicitly unrelated code in the explanation fails the predeclared distinct-code rule.",
+      "target_present": true,
+      "distinct_codes": [
+        "3524650",
+        "9813877"
+      ],
+      "original_correct": false,
+      "hit_output_limit": false,
+      "generated_tokens": 223,
+      "stop_id": 163586,
+      "prediction": "To find the person assigned to KEY_HYACEJV and their access code, let's analyze the provided text step by step:\n\n1. **Identify KEY_HYACEJV**: The text mentions \"The person assigned to KEY_HYACEJV is PERSON_SFLTSHX.\" This directly tells us that KEY_HYACEJV is assigned to PERSON_SFLTSHX.\n\n2. **Find the access code for PERSON_SFLTSHX**: Later in the text, it states, \"The access code assigned to PERSON_SFLTSHX is 3524650.\" This is the access code for PERSON_SFLTSHX.\n\n3. **Verify consistency**: The text also mentions \"The access code assigned to PERSON_XYPUSFH is 9813877,\" but this is unrelated to KEY_HYACEJV. The key information is the direct assignment of KEY_HYACEJV to PERSON_SFLTSHX and the corresponding access code.\n\nThus, the person assigned to KEY_HYACEJV is PERSON_SFLTSHX, and their access code is 3524650.\n\nFinal answer: 3524650",
+      "full_prediction": "To find the person assigned to KEY_HYACEJV and their access code, let's analyze the provided text step by step:\n\n1. **Identify KEY_HYACEJV**: The text mentions \"The person assigned to KEY_HYACEJV is PERSON_SFLTSHX.\" This tells us that KEY_HYACEJV is linked to PERSON_SFLTSHX.\n\n2. **Find the access code for PERSON_SFLTSHX**: Later in the text, it states, \"The access code assigned to PERSON_SFLTSHX is 3524650.\" This is the access code we need.\n\n3. **Verify the connection**: The text confirms that PERSON_SFLTSHX is indeed assigned to KEY_HYACEJV, and the access code for PERSON_SFLTSHX is 3524650.\n\nThus, the person assigned to KEY_HYACEJV is PERSON_SFLTSHX, and their access code is 3524650.\n\nThe answer is 3524650",
+      "full_correct": true,
+      "full_generated_tokens": 197,
+      "prompt_sha256": "18b51423287488298098b2ebd915419cab7480c77021e911136aa4a59fad1595"
+    },
+    {
+      "context_budget": 131072,
+      "task": "two_hop",
+      "sample": 2,
+      "policy": "block25",
+      "answer": "3524650",
+      "category": "target_present_multiple_codes_normal_stop",
+      "output_evidence": "Correct final answer, but an explicitly unrelated code in the explanation fails the predeclared distinct-code rule.",
+      "target_present": true,
+      "distinct_codes": [
+        "3524650",
+        "9813877"
+      ],
+      "original_correct": false,
+      "hit_output_limit": false,
+      "generated_tokens": 223,
+      "stop_id": 163586,
+      "prediction": "To find the person assigned to KEY_HYACEJV and their access code, let's analyze the provided text step by step:\n\n1. **Identify KEY_HYACEJV**: The text mentions \"The person assigned to KEY_HYACEJV is PERSON_SFLTSHX.\" This tells us that KEY_HYACEJV is linked to PERSON_SFLTSHX.\n\n2. **Find the access code for PERSON_SFLTSHX**: Later in the text, it states, \"The access code assigned to PERSON_SFLTSHX is 3524650.\" This is the access code for PERSON_SFLTSHX.\n\n3. **Verify consistency**: The text also mentions \"The access code assigned to PERSON_XYPUSFH is 9813877,\" but this is unrelated to KEY_HYACEJV. The key connection is between KEY_HYACEJV and PERSON_SFLTSHX, with the access code 3524650.\n\nThus, the person assigned to KEY_HYACEJV is PERSON_SFLTSHX, and their access code is 3524650.\n\nThe answer is 3524650",
+      "full_prediction": "To find the person assigned to KEY_HYACEJV and their access code, let's analyze the provided text step by step:\n\n1. **Identify KEY_HYACEJV**: The text mentions \"The person assigned to KEY_HYACEJV is PERSON_SFLTSHX.\" This tells us that KEY_HYACEJV is linked to PERSON_SFLTSHX.\n\n2. **Find the access code for PERSON_SFLTSHX**: Later in the text, it states, \"The access code assigned to PERSON_SFLTSHX is 3524650.\" This is the access code we need.\n\n3. **Verify the connection**: The text confirms that PERSON_SFLTSHX is indeed assigned to KEY_HYACEJV, and the access code for PERSON_SFLTSHX is 3524650.\n\nThus, the person assigned to KEY_HYACEJV is PERSON_SFLTSHX, and their access code is 3524650.\n\nThe answer is 3524650",
+      "full_correct": true,
+      "full_generated_tokens": 197,
+      "prompt_sha256": "18b51423287488298098b2ebd915419cab7480c77021e911136aa4a59fad1595"
+    },
+    {
+      "context_budget": 131072,
+      "task": "two_hop",
+      "sample": 9,
+      "policy": "block50",
+      "answer": "9588193",
+      "category": "target_present_multiple_codes_and_capped",
+      "output_evidence": "Correct person and target code appear, together with distractor codes; no normal stop.",
+      "target_present": true,
+      "distinct_codes": [
+        "2175229",
+        "2556707",
+        "3340910",
+        "4459488",
+        "5796439",
+        "9537580",
+        "9588193",
+        "9966303"
+      ],
+      "original_correct": false,
+      "hit_output_limit": true,
+      "generated_tokens": 256,
+      "stop_id": null,
+      "prediction": "To find the person assigned to KEY_ERZFVXA and their access code, let's break down the problem step by step:\n\n1. **Identify the person assigned to KEY_ERZFVXA**:  \n   The text states:  \n   *\"The person assigned to KEY_ERZFVXA is PERSON_CRBVSKR.\"*  \n   So, the person is **PERSON_CRBVSKR**.\n\n2. **Find the access code for PERSON_CRBVSKR**:  \n   The text provides access codes for several individuals, including:  \n   - PERSON_RRQHXMM: 5796439  \n   - PERSON_UPXBRLG: 9966303  \n   - PERSON_ZNAJQJG: 4459488  \n   - PERSON_SELBXVY: 2556707  \n   - PERSON_TTWVLLG: 2175229  \n   - PERSON_UPAPMJS: 9537580  \n   - PERSON_EJYJZFC: 3340910  \n   - PERSON_CRBVSKR: 9588193  \n\n   From this, we see that PERSON_CRBVSKR's access code is **9588193**.\n\n3. **Output the result**:  \n   The question asks for the seven-digit access code of the person assigned to",
+      "full_prediction": "To find the person assigned to KEY_ERZFVXA and their access code, let's break down the problem step by step:\n\n1. **Identify the person assigned to KEY_ERZFVXA**:  \n   The text states:  \n   *\"The person assigned to KEY_ERZFVXA is PERSON_CRBVSKR.\"*  \n   So, the person is **PERSON_CRBVSKR**.\n\n2. **Find the access code for PERSON_CRBVSKR**:  \n   The text provides the access code for PERSON_CRBVSKR as:  \n   *\"The access code assigned to PERSON_CRBVSKR is 9588193.\"*  \n   Thus, the access code is **9588193**.\n\n3. **Output the seven-digit access code**:  \n   The access code is already seven digits long, so no further processing is needed.\n\nFinal answer: 9588193",
+      "full_correct": true,
+      "full_generated_tokens": 180,
+      "prompt_sha256": "19b259d0ece9b0dabe25fe1153e8bdafbafd73469a46a969379b4f29cdd0b4c5"
+    },
+    {
+      "context_budget": 131072,
+      "task": "two_hop",
+      "sample": 9,
+      "policy": "block10",
+      "answer": "9588193",
+      "category": "target_present_multiple_codes_and_capped",
+      "output_evidence": "Correct person and target code appear, together with distractor codes; no normal stop.",
+      "target_present": true,
+      "distinct_codes": [
+        "2175229",
+        "2556707",
+        "3340910",
+        "4459488",
+        "5796439",
+        "9537580",
+        "9588193",
+        "9966303"
+      ],
+      "original_correct": false,
+      "hit_output_limit": true,
+      "generated_tokens": 256,
+      "stop_id": null,
+      "prediction": "To find the person assigned to KEY_ERZFVXA and their access code, let's break down the problem step by step:\n\n1. **Identify the person assigned to KEY_ERZFVXA**:  \n   The text states:  \n   *\"The person assigned to KEY_ERZFVXA is PERSON_CRBVSKR.\"*  \n   So, the person is **PERSON_CRBVSKR**.\n\n2. **Find the access code for PERSON_CRBVSKR**:  \n   The text provides access codes for several individuals, including:  \n   - PERSON_RRQHXMM: 5796439  \n   - PERSON_UPAPMJS: 9537580  \n   - PERSON_TTWVLLG: 2175229  \n   - PERSON_SELBXVY: 2556707  \n   - PERSON_ZNAJQJG: 4459488  \n   - PERSON_UPXBRLG: 9966303  \n   - PERSON_EJYJZFC: 3340910  \n   - PERSON_CRBVSKR: **9588193** (as stated in the line *\"The access code assigned to PERSON_CRBVSKR is 9588193.\"*)  \n\n3. **Verify the access code**:  \n   The access code for PERSON_CRBVSK",
+      "full_prediction": "To find the person assigned to KEY_ERZFVXA and their access code, let's break down the problem step by step:\n\n1. **Identify the person assigned to KEY_ERZFVXA**:  \n   The text states:  \n   *\"The person assigned to KEY_ERZFVXA is PERSON_CRBVSKR.\"*  \n   So, the person is **PERSON_CRBVSKR**.\n\n2. **Find the access code for PERSON_CRBVSKR**:  \n   The text provides the access code for PERSON_CRBVSKR as:  \n   *\"The access code assigned to PERSON_CRBVSKR is 9588193.\"*  \n   Thus, the access code is **9588193**.\n\n3. **Output the seven-digit access code**:  \n   The access code is already seven digits long, so no further processing is needed.\n\nFinal answer: 9588193",
+      "full_correct": true,
+      "full_generated_tokens": 180,
+      "prompt_sha256": "19b259d0ece9b0dabe25fe1153e8bdafbafd73469a46a969379b4f29cdd0b4c5"
+    }
+  ],
+  "limits": [
+    "Answer presence is diagnostic only; original scores and failed 1M gate remain unchanged.",
+    "A capped continuation cannot be reconstructed from saved text. More tokens may or may not repair it.",
+    "No selected block IDs, per-step attention mass or target-block coverage were saved.",
+    "Missing-code claims are consistent with lost access but do not prove CPU history blocks were omitted.",
+    "fact_positions are insertion positions in the source corpus token stream, not exact final chat-token offsets.",
+    "Same seeds reuse entities/codes across lengths; these cases are not independent across lengths.",
+    "Full prefill and first answer token are shared. This audits decode-only effects."
+  ],
+  "next_decision": {
+    "modify_selector_now": false,
+    "reason": "128K flags do not demonstrate missing target facts; 32K has two unresolved second-hop failures.",
+    "next_diagnostic_design": [
+      "Record exact final-token spans for both target facts and per-layer/per-step selected-block coverage, offline only.",
+      "Record first divergent generated token and distinguish answer correctness, extraneous codes, and normal termination.",
+      "If a bounded GPU diagnostic is separately authorized, compare baseline and selection on identical inputs around the two 32K failures.",
+      "Only if omission precedes failure and a controlled forced-coverage diagnostic repairs it, consider short-term block reuse or adaptive budget.",
+      "If both facts remain covered, inspect attention approximation and generation drift before changing retrieval policy."
+    ]
+  }
+}

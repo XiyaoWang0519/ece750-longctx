@@ -1,0 +1,388 @@
+{
+  "status": "COMPLETE",
+  "quality_sample_rows": 60,
+  "quality_groups": [
+    {
+      "tokens": 4096,
+      "task": "needle",
+      "samples": [
+        0,
+        1,
+        2
+      ],
+      "rows": 15
+    },
+    {
+      "tokens": 4096,
+      "task": "two_hop",
+      "samples": [
+        0,
+        1,
+        2
+      ],
+      "rows": 15
+    },
+    {
+      "tokens": 32768,
+      "task": "needle",
+      "samples": [
+        0,
+        1,
+        2
+      ],
+      "rows": 15
+    },
+    {
+      "tokens": 32768,
+      "task": "two_hop",
+      "samples": [
+        0,
+        1,
+        2
+      ],
+      "rows": 15
+    }
+  ],
+  "complete_event": true,
+  "events_sha256": "f3630f9f72911628a0746ae9ba1e5cbbb5b55635325543f7111070885fe7e2aa",
+  "components": [
+    {
+      "time_utc": "2026-10-21T22:22:42Z",
+      "event": "absorbed_component",
+      "layer": 3,
+      "relative_l2": 0.0018984029302373528,
+      "max_abs": 0.000244140625
+    },
+    {
+      "time_utc": "2026-10-21T22:22:42Z",
+      "event": "absorbed_component",
+      "layer": 7,
+      "relative_l2": 0.0034052813425660133,
+      "max_abs": 0.001953125
+    },
+    {
+      "time_utc": "2026-10-21T22:22:42Z",
+      "event": "absorbed_component",
+      "layer": 11,
+      "relative_l2": 0.0051508876495063305,
+      "max_abs": 0.0078125
+    },
+    {
+      "time_utc": "2026-10-21T22:22:42Z",
+      "event": "absorbed_component",
+      "layer": 15,
+      "relative_l2": 0.0039004108402878046,
+      "max_abs": 0.00390625
+    },
+    {
+      "time_utc": "2026-10-21T22:22:42Z",
+      "event": "absorbed_component",
+      "layer": 19,
+      "relative_l2": 0.0035727564245462418,
+      "max_abs": 0.001953125
+    },
+    {
+      "time_utc": "2026-10-21T22:22:42Z",
+      "event": "absorbed_component",
+      "layer": 23,
+      "relative_l2": 0.002318155486136675,
+      "max_abs": 0.00390625
+    },
+    {
+      "time_utc": "2026-10-21T22:22:42Z",
+      "event": "absorbed_component",
+      "layer": 26,
+      "relative_l2": 0.0026830313727259636,
+      "max_abs": 0.0078125
+    }
+  ],
+  "teacher_forced_performance": [],
+  "paired_logits": [],
+  "synthetic_decode_quality": [
+    {
+      "tokens": 4096,
+      "task": "needle",
+      "per_head_fraction": 1.0,
+      "paired_samples": 3,
+      "correct": 3,
+      "full_correct": 3,
+      "lost_full_correct": 0,
+      "recovered_full_incorrect": 0,
+      "mean_union_fraction": 1.0,
+      "min_union_fraction": 1.0,
+      "max_union_fraction": 1.0,
+      "mean_retained_mass": 1.0,
+      "min_retained_mass": 1.0
+    },
+    {
+      "tokens": 4096,
+      "task": "needle",
+      "per_head_fraction": 0.5,
+      "paired_samples": 3,
+      "correct": 3,
+      "full_correct": 3,
+      "lost_full_correct": 0,
+      "recovered_full_incorrect": 0,
+      "mean_union_fraction": 0.8776420564549496,
+      "min_union_fraction": 0.6480769230769231,
+      "max_union_fraction": 0.9882094872497944,
+      "mean_retained_mass": 0.990840421723468,
+      "min_retained_mass": 0.8419957160949707
+    },
+    {
+      "tokens": 4096,
+      "task": "needle",
+      "per_head_fraction": 0.25,
+      "paired_samples": 3,
+      "correct": 3,
+      "full_correct": 3,
+      "lost_full_correct": 0,
+      "recovered_full_incorrect": 0,
+      "mean_union_fraction": 0.605269279922506,
+      "min_union_fraction": 0.44884488448844884,
+      "max_union_fraction": 0.7700520120448946,
+      "mean_retained_mass": 0.9712188199517273,
+      "min_retained_mass": 0.6512858867645264
+    },
+    {
+      "tokens": 4096,
+      "task": "needle",
+      "per_head_fraction": 0.1,
+      "paired_samples": 3,
+      "correct": 3,
+      "full_correct": 3,
+      "lost_full_correct": 0,
+      "recovered_full_incorrect": 0,
+      "mean_union_fraction": 0.32202009282717203,
+      "min_union_fraction": 0.19944979367262725,
+      "max_union_fraction": 0.4380821917808219,
+      "mean_retained_mass": 0.9322554318323022,
+      "min_retained_mass": 0.4636930227279663
+    },
+    {
+      "tokens": 4096,
+      "task": "needle",
+      "comparison": "expanded_full_vs_absorbed_full",
+      "paired_samples": 3,
+      "expanded_correct": 3,
+      "absorbed_correct": 3,
+      "lost_expanded_correct": 0
+    },
+    {
+      "tokens": 4096,
+      "task": "two_hop",
+      "per_head_fraction": 1.0,
+      "paired_samples": 3,
+      "correct": 3,
+      "full_correct": 3,
+      "lost_full_correct": 0,
+      "recovered_full_incorrect": 0,
+      "mean_union_fraction": 1.0,
+      "min_union_fraction": 1.0,
+      "max_union_fraction": 1.0,
+      "mean_retained_mass": 1.0,
+      "min_retained_mass": 1.0
+    },
+    {
+      "tokens": 4096,
+      "task": "two_hop",
+      "per_head_fraction": 0.5,
+      "paired_samples": 3,
+      "correct": 3,
+      "full_correct": 3,
+      "lost_full_correct": 0,
+      "recovered_full_incorrect": 0,
+      "mean_union_fraction": 0.8488795684311831,
+      "min_union_fraction": 0.6572834107679694,
+      "max_union_fraction": 0.9910350448247759,
+      "mean_retained_mass": 0.991924688663511,
+      "min_retained_mass": 0.8596899509429932
+    },
+    {
+      "tokens": 4096,
+      "task": "two_hop",
+      "per_head_fraction": 0.25,
+      "paired_samples": 3,
+      "correct": 3,
+      "full_correct": 3,
+      "lost_full_correct": 0,
+      "recovered_full_incorrect": 0,
+      "mean_union_fraction": 0.5896864715302871,
+      "min_union_fraction": 0.4481532147742818,
+      "max_union_fraction": 0.7748506246605106,
+      "mean_retained_mass": 0.9727776973020463,
+      "min_retained_mass": 0.6706506013870239
+    },
+    {
+      "tokens": 4096,
+      "task": "two_hop",
+      "per_head_fraction": 0.1,
+      "paired_samples": 3,
+      "correct": 3,
+      "full_correct": 3,
+      "lost_full_correct": 0,
+      "recovered_full_incorrect": 0,
+      "mean_union_fraction": 0.32204108557405575,
+      "min_union_fraction": 0.2074235807860262,
+      "max_union_fraction": 0.4600760456273764,
+      "mean_retained_mass": 0.932609171207462,
+      "min_retained_mass": 0.4497482478618622
+    },
+    {
+      "tokens": 4096,
+      "task": "two_hop",
+      "comparison": "expanded_full_vs_absorbed_full",
+      "paired_samples": 3,
+      "expanded_correct": 3,
+      "absorbed_correct": 3,
+      "lost_expanded_correct": 0
+    },
+    {
+      "tokens": 32768,
+      "task": "needle",
+      "per_head_fraction": 1.0,
+      "paired_samples": 3,
+      "correct": 3,
+      "full_correct": 3,
+      "lost_full_correct": 0,
+      "recovered_full_incorrect": 0,
+      "mean_union_fraction": 1.0,
+      "min_union_fraction": 1.0,
+      "max_union_fraction": 1.0,
+      "mean_retained_mass": 1.0,
+      "min_retained_mass": 1.0
+    },
+    {
+      "tokens": 32768,
+      "task": "needle",
+      "per_head_fraction": 0.5,
+      "paired_samples": 3,
+      "correct": 3,
+      "full_correct": 3,
+      "lost_full_correct": 0,
+      "recovered_full_incorrect": 0,
+      "mean_union_fraction": 0.9266863987134099,
+      "min_union_fraction": 0.8423901277332756,
+      "max_union_fraction": 0.9831295465098282,
+      "mean_retained_mass": 0.9833073724238646,
+      "min_retained_mass": 0.7822913527488708
+    },
+    {
+      "tokens": 32768,
+      "task": "needle",
+      "per_head_fraction": 0.25,
+      "paired_samples": 3,
+      "correct": 3,
+      "full_correct": 3,
+      "lost_full_correct": 0,
+      "recovered_full_incorrect": 0,
+      "mean_union_fraction": 0.733352868567281,
+      "min_union_fraction": 0.5875220390361595,
+      "max_union_fraction": 0.8300340241261985,
+      "mean_retained_mass": 0.9560213314280623,
+      "min_retained_mass": 0.5704939961433411
+    },
+    {
+      "tokens": 32768,
+      "task": "needle",
+      "per_head_fraction": 0.1,
+      "paired_samples": 3,
+      "correct": 3,
+      "full_correct": 3,
+      "lost_full_correct": 0,
+      "recovered_full_incorrect": 0,
+      "mean_union_fraction": 0.4428604124587975,
+      "min_union_fraction": 0.2996780983038257,
+      "max_union_fraction": 0.5505910019184356,
+      "mean_retained_mass": 0.9163145785707802,
+      "min_retained_mass": 0.37055158615112305
+    },
+    {
+      "tokens": 32768,
+      "task": "needle",
+      "comparison": "expanded_full_vs_absorbed_full",
+      "paired_samples": 3,
+      "expanded_correct": 3,
+      "absorbed_correct": 3,
+      "lost_expanded_correct": 0
+    },
+    {
+      "tokens": 32768,
+      "task": "two_hop",
+      "per_head_fraction": 1.0,
+      "paired_samples": 3,
+      "correct": 1,
+      "full_correct": 1,
+      "lost_full_correct": 0,
+      "recovered_full_incorrect": 0,
+      "mean_union_fraction": 1.0,
+      "min_union_fraction": 1.0,
+      "max_union_fraction": 1.0,
+      "mean_retained_mass": 1.0,
+      "min_retained_mass": 1.0
+    },
+    {
+      "tokens": 32768,
+      "task": "two_hop",
+      "per_head_fraction": 0.5,
+      "paired_samples": 3,
+      "correct": 1,
+      "full_correct": 1,
+      "lost_full_correct": 0,
+      "recovered_full_incorrect": 0,
+      "mean_union_fraction": 0.8928138962511749,
+      "min_union_fraction": 0.784205153586785,
+      "max_union_fraction": 0.98392183538433,
+      "mean_retained_mass": 0.9872811077428716,
+      "min_retained_mass": 0.7441532611846924
+    },
+    {
+      "tokens": 32768,
+      "task": "two_hop",
+      "per_head_fraction": 0.25,
+      "paired_samples": 3,
+      "correct": 1,
+      "full_correct": 1,
+      "lost_full_correct": 0,
+      "recovered_full_incorrect": 0,
+      "mean_union_fraction": 0.6799367051835409,
+      "min_union_fraction": 0.530124578812328,
+      "max_union_fraction": 0.834904931210388,
+      "mean_retained_mass": 0.9665132736166319,
+      "min_retained_mass": 0.49325311183929443
+    },
+    {
+      "tokens": 32768,
+      "task": "two_hop",
+      "per_head_fraction": 0.1,
+      "paired_samples": 3,
+      "correct": 1,
+      "full_correct": 1,
+      "lost_full_correct": 0,
+      "recovered_full_incorrect": 0,
+      "mean_union_fraction": 0.3969612119435275,
+      "min_union_fraction": 0.2786125023186793,
+      "max_union_fraction": 0.5556517169968782,
+      "mean_retained_mass": 0.9352254560660749,
+      "min_retained_mass": 0.28384673595428467
+    },
+    {
+      "tokens": 32768,
+      "task": "two_hop",
+      "comparison": "expanded_full_vs_absorbed_full",
+      "paired_samples": 3,
+      "expanded_correct": 1,
+      "absorbed_correct": 1,
+      "lost_expanded_correct": 0
+    }
+  ],
+  "limitations": [
+    "Synthetic pilot is not official RULER or 1M task accuracy.",
+    "Selection begins only after identical complete prefill; first generated token is shared.",
+    "Top-k scans full history and does not establish deployable selective throughput.",
+    "Per-head selected fractions do not equal unique latent transfer fractions.",
+    "Teacher-forced timings exclude token selection and logits copies; compare only the paired paths.",
+    "Reported CUDA peak memory is cumulative across prior stages, not isolated per backend.",
+    "Weight absorption changes BF16 rounding; it is not bitwise identical to expanded BF16 KV."
+  ]
+}

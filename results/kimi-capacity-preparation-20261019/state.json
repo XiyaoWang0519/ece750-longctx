@@ -1,0 +1,331 @@
+{
+  "updated_utc": "2026-10-20T04:42:06.758175+00:00",
+  "state": "CAPACITY_AND_DECODE_TPS_COMPLETE",
+  "model": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
+  "revision": "e1df551a447157d4658b573f9a695d57658590e9",
+  "gpu_jobs_submitted": true,
+  "checkpoint_download_started": true,
+  "real_checkpoint_1M_pass": true,
+  "checks": {
+    "cpu_numerical_tests": 4,
+    "cpu_tests_passed": true,
+    "cpu_smoke_passed": true,
+    "cpu_smoke_max_abs_logit_error": 5.960464477539063e-08,
+    "native_checkpoint_tensor_elements": 49122681728,
+    "native_checkpoint_element_count_match": true,
+    "bash_syntax_passed": true,
+    "python_compile_passed": true,
+    "gpu_kernel_preflight_passed": true,
+    "gpu_tiny_bf16_model_preflight_passed": true,
+    "server_cpu_tests_passed": true,
+    "bf16_reload_preserves_fp32_decay_test_passed": true,
+    "tokenizer_roundtrip_passed": true,
+    "real_bf16_short_4k_passed": true,
+    "real_bf16_multitile_components_passed": true
+  },
+  "remaining": [],
+  "course_guide": "https://learn.uwaterloo.ca/d2l/le/content/1296554/viewContent/6741509/View",
+  "source_sha256": {
+    "kvoffload/kimi_capacity.py": "b79c11f6dc9e73aa3a5fe3ff613e3ba87f363ad596027d3e7152e95861177919",
+    "bench/kimi_capacity_probe.py": "160cab45d5ca0eadc5faf164eedd4f86fd6b0b7d194eb4b4f32778b9513b6197",
+    "tests/test_kimi_capacity.py": "ed314500c25687d7093702d6033bf7e865cc9c09b0549606f5b347ae40e04e51",
+    "scripts/prepare_kimi_checkpoint.py": "1364f62689615807c7fa137c376abcbb575edad00da69a0c5154c98e402274db",
+    "scripts/kimi_capacity_job.sh": "fc3304c14c1addc23abca0fba0887d4f07ee8aebfe10cba98072b133c1c4d6ff",
+    "scripts/setup_course_group_key.py": "9868cfee8b0d3561a5b308eb31d273139b8dccef64bf229503cac6c60d3e3fbb",
+    "scripts/kimi_capacity_sequence.py": "e51eb35162221cae33cb45c5e10c10b743672ff2244f083573b56906098633d9"
+  },
+  "server": {
+    "host": "ece-nebula20.eng.uwaterloo.ca",
+    "user": "group1",
+    "project": "/home/group1/ece750-kimi-capacity",
+    "download_pid": 64268,
+    "preflight_task_id": "9aaf329a-4bf7-4962-a848-98b89076e923",
+    "device_total_bytes": 101975851008,
+    "device_initial_free_bytes": 101390548992,
+    "checkpoint_download_bytes": 98253032706,
+    "quota_hard_kib": 104857600,
+    "quota_soft_kib": 95000000,
+    "sequence_pid": null,
+    "sequence_state": "/home/group1/ece750-kimi-capacity/results/capacity-sequence/state.json",
+    "download_observed_gib": 40,
+    "short_task_id": "d8c91757-55d9-4532-8fcf-0848e33d36a6",
+    "short_run": "/home/group1/ece750-kimi-capacity/results/capacity-sequence/short/20261020T004051Z-65681",
+    "short_v2_task_id": "95a92791-8bd7-479a-9076-e268fba059e4",
+    "short_v2_run": "/home/group1/ece750-kimi-capacity/results/short-v2/20261020T005053Z-67284",
+    "long_v2_task_id": "53f03023-cfa5-4bee-b76a-a0110959e49a",
+    "long_v2_runs": "/home/group1/ece750-kimi-capacity/results/long-v2",
+    "original_sequence": "Stopped on short v1 numerical oracle failure; superseded by inspected manual v2 submissions"
+  },
+  "sequence": {
+    "stages": [
+      {
+        "name": "short",
+        "total_tokens": [
+          4096
+        ]
+      },
+      {
+        "name": "long",
+        "total_tokens": [
+          4096,
+          32768,
+          131072,
+          262144,
+          524288,
+          786432,
+          1048576
+        ]
+      }
+    ],
+    "query_tile": 512,
+    "key_tile": 4096,
+    "prefill_chunk": 512,
+    "decode_steps_per_milestone": 32,
+    "failure_policy": "stop; inspect before any retry",
+    "gpu_admission": "gpu-submit",
+    "started": true,
+    "execution": "v2 manually submitted after diagnostic and successful short v2",
+    "sdpa_math_numerical_oracle": true,
+    "source": "long v2 started after inspected short v2 pass; previous automatic sequence stopped and not restarted"
+  },
+  "capacity_estimate": {
+    "compressed_mla_kv_bytes_per_token": 8064,
+    "compressed_mla_kv_at_1M_bytes": 8455716864,
+    "note": "Analytical model-config estimate, not a real checkpoint pass"
+  },
+  "real_weights_loaded": {
+    "time_utc": "2026-10-20T00:41:56Z",
+    "event": "weights_loaded",
+    "parameter_count": 49122675072,
+    "parameter_bytes": 98245515264,
+    "buffer_elements": 6656,
+    "buffer_bytes": 13312,
+    "parameter_dtypes": {
+      "torch.bfloat16": 471,
+      "torch.float32": 40
+    },
+    "memory": {
+      "allocated_bytes": 98304818688,
+      "reserved_bytes": 98331262976,
+      "peak_allocated_bytes": 98304818688,
+      "peak_reserved_bytes": 98331262976,
+      "device_free_bytes": 2855862272,
+      "device_total_bytes": 101975851008
+    }
+  },
+  "checkpoint_download_complete": true,
+  "short_v2": {
+    "mla_multitile_components_passed": {
+      "time_utc": "2026-10-20T00:52:09Z",
+      "event": "mla_multitile_components_passed",
+      "comparisons": [
+        {
+          "layer": 3,
+          "max_abs": 0.00048828125,
+          "relative_l2": 0.0001235497766174376
+        },
+        {
+          "layer": 7,
+          "max_abs": 0.001953125,
+          "relative_l2": 0.0002294092992087826
+        },
+        {
+          "layer": 11,
+          "max_abs": 0.00390625,
+          "relative_l2": 0.0003047491190955043
+        },
+        {
+          "layer": 15,
+          "max_abs": 0.00390625,
+          "relative_l2": 0.00023257019347511232
+        },
+        {
+          "layer": 19,
+          "max_abs": 0.0078125,
+          "relative_l2": 0.0002194949920522049
+        },
+        {
+          "layer": 23,
+          "max_abs": 0.0078125,
+          "relative_l2": 0.0002800249494612217
+        },
+        {
+          "layer": 26,
+          "max_abs": 0.03125,
+          "relative_l2": 0.00018172297859564424
+        }
+      ],
+      "query_tile": 64,
+      "key_tile": 64,
+      "tokens": 257
+    },
+    "oracle_comparisons": {
+      "time_utc": "2026-10-20T00:52:09Z",
+      "event": "oracle_comparisons",
+      "comparisons": {
+        "native_chunked_vs_whole": {
+          "max_abs": 0.671875,
+          "relative_l2": 0.0290797408670187,
+          "top1_same": true,
+          "finite": true
+        },
+        "offload_whole_vs_native_whole": {
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "top1_same": true,
+          "finite": true
+        },
+        "offload_chunked_vs_native_chunked": {
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "top1_same": true,
+          "finite": true
+        },
+        "offload_chunked_vs_native_whole": {
+          "max_abs": 0.671875,
+          "relative_l2": 0.0290797408670187,
+          "top1_same": true,
+          "finite": true
+        }
+      }
+    },
+    "probe_complete": {
+      "time_utc": "2026-10-20T00:52:12Z",
+      "event": "probe_complete",
+      "completed_lengths": [
+        4096
+      ],
+      "real_checkpoint_1M_pass": false,
+      "limitations": [
+        "Capacity/numerical stability only, not long-context task accuracy or speedup.",
+        "Milestones continue one cache, interleaving corpus prefill and greedy decode.",
+        "All MLA tokens attended; no sparse retrieval, KV quantization, or weight offload."
+      ]
+    },
+    "milestone": {
+      "time_utc": "2026-10-20T00:52:12Z",
+      "event": "milestone_passed",
+      "total_tokens": 4096,
+      "cumulative_text_tokens": 4064,
+      "decode_steps": 32,
+      "generated_token_ids": [
+        1815,
+        6144,
+        34008,
+        295,
+        472,
+        43229,
+        13,
+        4133,
+        462,
+        25436,
+        473,
+        276,
+        66381,
+        11678,
+        7469,
+        2213,
+        1688,
+        1479,
+        20115,
+        308,
+        3637,
+        473,
+        2187,
+        1590,
+        462,
+        319,
+        27151,
+        276,
+        79886,
+        318,
+        276,
+        5952
+      ],
+      "generated_text": " her face glowed with enthusiasm. She\r\nadded that the Dowager Empress had been pleased to say that she would\r\nentrust the destiny of the whole",
+      "stage_seconds": 2.205142572056502,
+      "elapsed_seconds": 2.205144675914198,
+      "cpu_kv_allocated_bytes": 33030144,
+      "memory": {
+        "allocated_bytes": 98353794048,
+        "reserved_bytes": 100904468480,
+        "peak_allocated_bytes": 99272413184,
+        "peak_reserved_bytes": 100904468480,
+        "device_free_bytes": 280559616,
+        "device_total_bytes": 101975851008
+      }
+    }
+  },
+  "numerical_diagnostics": {
+    "initial_global_oracle_failed": true,
+    "original_native_chunking_relative_l2": 0.03283388912677765,
+    "native_math_chunking_relative_l2": 0.0290797408670187,
+    "fix": "Use native SDPA for a bounded single key tile; force real-layer multi-tile component validation; compare offload/native with matching chunking and math backend. Original error thresholds retained.",
+    "short_v2_matching_native_max_abs": 0.0
+  },
+  "long_v2": {
+    "run": "/home/group1/ece750-kimi-capacity/results/long-v2/20261020T005238Z-67584",
+    "snapshot_latest_event": {
+      "time_utc": "2026-10-20T02:45:21Z",
+      "event": "probe_complete",
+      "completed_lengths": [
+        4096,
+        32768,
+        131072,
+        262144,
+        524288,
+        786432,
+        1048576
+      ],
+      "real_checkpoint_1M_pass": true,
+      "limitations": [
+        "Capacity/numerical stability only, not long-context task accuracy or speedup.",
+        "Milestones continue one cache, interleaving corpus prefill and greedy decode.",
+        "All MLA tokens attended; no sparse retrieval, KV quantization, or weight offload."
+      ]
+    },
+    "completed_lengths": [
+      4096,
+      32768,
+      131072,
+      262144,
+      524288,
+      786432,
+      1048576
+    ],
+    "real_checkpoint_1M_pass": true,
+    "latest_observed_peak_allocated_bytes": 99323055104,
+    "device_weights_and_kda_resident": true,
+    "status": "COMPLETE",
+    "completed_utc": "2026-10-20T02:45:21Z",
+    "elapsed_prefill_and_decode_seconds": 6683.820048502181,
+    "source_hash_verified": true,
+    "peak_allocated_bytes": 99323055104,
+    "peak_reserved_bytes": 100904468480
+  },
+  "last_observed_utc": "2026-10-20T04:42:06.758175+00:00",
+  "decode_tps_followup": {
+    "state": "COMPLETE",
+    "task_id": "caabee3f-2a67-412d-b688-8ee4ecfd0a8d",
+    "plan": "decode-tps/plan.json",
+    "current_validation_untouched": true,
+    "original_source_hashes_unchanged_verified": true,
+    "requires_rebuild_context": true,
+    "gpu_tps_available": true,
+    "completed_measurement_lengths": [
+      32768,
+      131072,
+      524288,
+      1048576
+    ],
+    "summary": "decode-tps/summary.json",
+    "completed_utc": "2026-10-20T04:38:56Z"
+  },
+  "monitor": {
+    "automation_id": "kimi-bf16-1m-tps",
+    "status": "PAUSED",
+    "interval_minutes": 5,
+    "created_utc": "2026-10-20T02:41:01.872027+00:00",
+    "event_log": "monitor-state.json"
+  }
+}

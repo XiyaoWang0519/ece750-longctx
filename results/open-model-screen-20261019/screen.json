@@ -1,0 +1,176 @@
+{
+  "method": "Public configs and meta parameter counts only. No full weights/CUDA execution. Quantization estimates exclude overhead. MLA latent cache estimate requires an implementation that caches compressed latents.",
+  "models": [
+    {
+      "model": "zai-org/GLM-4.7-Flash",
+      "source": "https://huggingface.co/zai-org/GLM-4.7-Flash/resolve/main/config.json",
+      "parameters": 29943390976,
+      "bf16_weights_GiB": 55.77391195297241,
+      "ideal_8bit_weights_GiB": 27.886955976486206,
+      "ideal_4bit_weights_GiB": 13.943477988243103,
+      "configured_context": 202752,
+      "attention": "MLA",
+      "compressed_latent_cache_estimate_GiB": 10.223876953125
+    },
+    {
+      "model": "zai-org/GLM-4.5-Air",
+      "source": "https://huggingface.co/zai-org/GLM-4.5-Air/resolve/main/config.json",
+      "parameters": 106852245504,
+      "bf16_weights_GiB": 199.02781677246094,
+      "ideal_8bit_weights_GiB": 99.51390838623047,
+      "ideal_4bit_weights_GiB": 49.756954193115234,
+      "configured_context": 131072,
+      "attention": "GQA",
+      "full_2byte_KV_at_config_context_GiB": 23.0
+    },
+    {
+      "model": "zai-org/GLM-4-32B-0414",
+      "source": "https://huggingface.co/zai-org/GLM-4-32B-0414/resolve/main/config.json",
+      "parameters": 32566081536,
+      "bf16_weights_GiB": 60.659053802490234,
+      "ideal_8bit_weights_GiB": 30.329526901245117,
+      "ideal_4bit_weights_GiB": 15.164763450622559,
+      "configured_context": 32768,
+      "attention": "GQA",
+      "full_2byte_KV_at_config_context_GiB": 1.90625
+    },
+    {
+      "model": "deepseek-ai/DeepSeek-R1-Distill-Llama-70B",
+      "source": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-70B/resolve/main/config.json",
+      "parameters": 70553706496,
+      "bf16_weights_GiB": 131.41651916503906,
+      "ideal_8bit_weights_GiB": 65.70825958251953,
+      "ideal_4bit_weights_GiB": 32.854129791259766,
+      "configured_context": 131072,
+      "attention": "GQA",
+      "full_2byte_KV_at_config_context_GiB": 40.0
+    },
+    {
+      "model": "mistralai/Mistral-Large-Instruct-2411",
+      "source": "https://huggingface.co/mistralai/Mistral-Large-Instruct-2411/resolve/main/config.json",
+      "parameters": 122610069504,
+      "bf16_weights_GiB": 228.3790512084961,
+      "ideal_8bit_weights_GiB": 114.18952560424805,
+      "ideal_4bit_weights_GiB": 57.09476280212402,
+      "configured_context": 131072,
+      "attention": "GQA",
+      "full_2byte_KV_at_config_context_GiB": 44.0
+    },
+    {
+      "model": "RedHatAI/DeepSeek-R1-Distill-Llama-70B-FP8-dynamic",
+      "configured_context": 131072,
+      "quantization_config": {
+        "config_groups": {
+          "group_0": {
+            "input_activations": {
+              "actorder": null,
+              "block_structure": null,
+              "dynamic": true,
+              "group_size": null,
+              "num_bits": 8,
+              "observer": null,
+              "observer_kwargs": {},
+              "strategy": "token",
+              "symmetric": true,
+              "type": "float"
+            },
+            "output_activations": null,
+            "targets": [
+              "Linear"
+            ],
+            "weights": {
+              "actorder": null,
+              "block_structure": null,
+              "dynamic": false,
+              "group_size": null,
+              "num_bits": 8,
+              "observer": "mse",
+              "observer_kwargs": {},
+              "strategy": "channel",
+              "symmetric": true,
+              "type": "float"
+            }
+          }
+        },
+        "format": "float-quantized",
+        "global_compression_ratio": 1.5343121209820911,
+        "ignore": [
+          "lm_head"
+        ],
+        "kv_cache_scheme": null,
+        "quant_method": "compressed-tensors",
+        "quantization_status": "compressed"
+      },
+      "checkpoint_payload_GiB": 67.67903137207031
+    },
+    {
+      "model": "RedHatAI/Llama-3.3-70B-Instruct-FP8-dynamic",
+      "configured_context": 131072,
+      "quantization_config": {
+        "config_groups": {
+          "group_0": {
+            "input_activations": {
+              "actorder": null,
+              "block_structure": null,
+              "dynamic": true,
+              "group_size": null,
+              "num_bits": 8,
+              "observer": null,
+              "observer_kwargs": {},
+              "strategy": "token",
+              "symmetric": true,
+              "type": "float"
+            },
+            "output_activations": null,
+            "targets": [
+              "Linear"
+            ],
+            "weights": {
+              "actorder": null,
+              "block_structure": null,
+              "dynamic": false,
+              "group_size": null,
+              "num_bits": 8,
+              "observer": "mse",
+              "observer_kwargs": {},
+              "strategy": "channel",
+              "symmetric": true,
+              "type": "float"
+            }
+          }
+        },
+        "format": "float-quantized",
+        "global_compression_ratio": 1.463543865167781,
+        "ignore": [
+          "lm_head"
+        ],
+        "kv_cache_scheme": null,
+        "quant_method": "compressed-tensors",
+        "quantization_status": "compressed"
+      },
+      "checkpoint_payload_GiB": 67.67903137207031
+    }
+  ],
+  "context_policy": "Do not use Qwen3.8-27B at 1M as a default: official config caps at 262144; advertised extension requires separate positional configuration and quality validation.",
+  "capacity_probe_candidate": {
+    "model": "RedHatAI/DeepSeek-R1-Distill-Llama-70B-FP8-dynamic",
+    "base_model": "deepseek-ai/DeepSeek-R1-Distill-Llama-70B",
+    "architecture": "Llama GQA, not DeepSeek MLA",
+    "checkpoint_payload_gib": 67.67903137207031,
+    "configured_context": 131072,
+    "bf16_kv_64k_gib": 20,
+    "bf16_kv_128k_gib": 40,
+    "payload_plus_bf16_kv_64k_gib": 87.67903137207031,
+    "payload_plus_bf16_kv_128k_gib": 107.67903137207031,
+    "fp8_kv_128k_gib": 20,
+    "critical_baseline": "FP8 KV may restore full residency; assess actual allocation, backend and quality before claiming offload necessity."
+  },
+  "migration_impact": [
+    "General KV offload/retrieval/cache and CPU-vs-GPU questions remain",
+    "GDN-specific contribution becomes a secondary hybrid-model comparison",
+    "Layer selection and hook flags currently assume Qwen config.layer_types and k_norm; not plug-and-play for Llama/GLM",
+    "R1 generation/scoring must handle thinking and list-valued EOS; current short answer limits and Qwen-specific template assumptions need review",
+    "FP8 compressed-tensors loader/kernel support must be tested; checkpoint payload is not measured runtime VRAM",
+    "No main model replacement or server experiment started"
+  ]
+}

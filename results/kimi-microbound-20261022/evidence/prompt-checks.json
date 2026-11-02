@@ -1,0 +1,567 @@
+[
+  {
+    "context_budget": 32768,
+    "task": "needle",
+    "sample": 0,
+    "seed": 9101,
+    "cohort": "heldout",
+    "prompt_sha256": "866650af58d3b2396ca218f1b47f3838a07e8591275d817cf1c0f79bfecdcad5",
+    "tokens": 31396
+  },
+  {
+    "context_budget": 32768,
+    "task": "needle",
+    "sample": 1,
+    "seed": 9102,
+    "cohort": "heldout",
+    "prompt_sha256": "b5b700ad624472a7896c55b06a9401fb7e40781d5ce0b42e75991a1cdd66355b",
+    "tokens": 31397
+  },
+  {
+    "context_budget": 32768,
+    "task": "needle",
+    "sample": 2,
+    "seed": 9103,
+    "cohort": "heldout",
+    "prompt_sha256": "dbf1b06b6fd431be910ea8548fea4c798192e08a3aa0f1ca074c49ad14a200ee",
+    "tokens": 31402
+  },
+  {
+    "context_budget": 32768,
+    "task": "needle",
+    "sample": 3,
+    "seed": 9104,
+    "cohort": "heldout",
+    "prompt_sha256": "7d14645d22ea32bec120da80c4298e2d7ac6d6b1590c264459da3bcf2693109e",
+    "tokens": 31398
+  },
+  {
+    "context_budget": 32768,
+    "task": "needle",
+    "sample": 4,
+    "seed": 9105,
+    "cohort": "heldout",
+    "prompt_sha256": "5dc7bce2e4d068f4208f786b268fb7a0a456ed86bd9ccae0e0c183f6a25c58a1",
+    "tokens": 31400
+  },
+  {
+    "context_budget": 32768,
+    "task": "needle",
+    "sample": 5,
+    "seed": 9106,
+    "cohort": "heldout",
+    "prompt_sha256": "dddbe16231fa6435641581e48d79e3e7f650fc0908401e2dcf3bfa4d99e2f01b",
+    "tokens": 31397
+  },
+  {
+    "context_budget": 32768,
+    "task": "needle",
+    "sample": 6,
+    "seed": 9107,
+    "cohort": "heldout",
+    "prompt_sha256": "d387a26e353ecc0a34e0684cdfc5f19f470ce02eda6b5cf50e560682f08ec799",
+    "tokens": 31394
+  },
+  {
+    "context_budget": 32768,
+    "task": "needle",
+    "sample": 7,
+    "seed": 9108,
+    "cohort": "heldout",
+    "prompt_sha256": "deef9398763ddc6f1cb0e3a96e594673471a57810fd157cd490fc44f20fa8a00",
+    "tokens": 31398
+  },
+  {
+    "context_budget": 32768,
+    "task": "needle",
+    "sample": 8,
+    "seed": 9109,
+    "cohort": "heldout",
+    "prompt_sha256": "655026e14f35241b103a2017db3b519ed41ea0db026e755c860348322b56a857",
+    "tokens": 31398
+  },
+  {
+    "context_budget": 32768,
+    "task": "needle",
+    "sample": 9,
+    "seed": 9110,
+    "cohort": "heldout",
+    "prompt_sha256": "e0e5b29ac3d30954451dbb91a424cd63d91f6d40f5430e3d2eb3e6322b813cc4",
+    "tokens": 31395
+  },
+  {
+    "context_budget": 32768,
+    "task": "needle",
+    "sample": 10,
+    "seed": 9111,
+    "cohort": "heldout",
+    "prompt_sha256": "1efca04cbf0171e5f589070c79c8e45f7be01a96bebc8a5de419b6036439b190",
+    "tokens": 31395
+  },
+  {
+    "context_budget": 32768,
+    "task": "needle",
+    "sample": 11,
+    "seed": 9112,
+    "cohort": "heldout",
+    "prompt_sha256": "98671910d9238a7b9e4575f83cf78f22696ae0e6f372cb49f2cedee49758173a",
+    "tokens": 31399
+  },
+  {
+    "context_budget": 32768,
+    "task": "two_hop",
+    "sample": 0,
+    "seed": 527,
+    "cohort": "development",
+    "prompt_sha256": "7000a10914073c19520ad8a1153b903a5b032875b81cd4801c3e79c57c01d769",
+    "tokens": 31555,
+    "target_spans": {
+      "spans": [
+        {
+          "start": 20229,
+          "end_exclusive": 20245,
+          "blocks": [
+            158
+          ],
+          "text": "The person assigned to KEY_PBBPGGE is PERSON_ADKKKSU."
+        },
+        {
+          "start": 17235,
+          "end_exclusive": 17251,
+          "blocks": [
+            134
+          ],
+          "text": "The access code assigned to PERSON_ADKKKSU is 9492269."
+        }
+      ],
+      "target_key": "KEY_PBBPGGE",
+      "target_person": "PERSON_ADKKKSU",
+      "target_code": "9492269",
+      "positions_kind": "exact final chat-template token offsets, zero based"
+    }
+  },
+  {
+    "context_budget": 32768,
+    "task": "two_hop",
+    "sample": 1,
+    "seed": 534,
+    "cohort": "development",
+    "prompt_sha256": "086c284872373070b8795ae86264f10190c27dce0c0bdd91e652c964b3c5827a",
+    "tokens": 31549,
+    "target_spans": {
+      "spans": [
+        {
+          "start": 30587,
+          "end_exclusive": 30603,
+          "blocks": [
+            238,
+            239
+          ],
+          "text": "The person assigned to KEY_SNPAEBL is PERSON_QYASESQ."
+        },
+        {
+          "start": 16962,
+          "end_exclusive": 16978,
+          "blocks": [
+            132
+          ],
+          "text": "The access code assigned to PERSON_QYASESQ is 9272972."
+        }
+      ],
+      "target_key": "KEY_SNPAEBL",
+      "target_person": "PERSON_QYASESQ",
+      "target_code": "9272972",
+      "positions_kind": "exact final chat-template token offsets, zero based"
+    }
+  },
+  {
+    "context_budget": 32768,
+    "task": "two_hop",
+    "sample": 2,
+    "seed": 9001,
+    "cohort": "heldout",
+    "prompt_sha256": "37d8f5227c608e0f694aef389cdc48c57257d37678403e8bd51028faa1e61186",
+    "tokens": 31546
+  },
+  {
+    "context_budget": 32768,
+    "task": "two_hop",
+    "sample": 3,
+    "seed": 9002,
+    "cohort": "heldout",
+    "prompt_sha256": "4a90f4471d91de657360489bee5137935c266ddb53e09428214febc2ed3c8501",
+    "tokens": 31550
+  },
+  {
+    "context_budget": 32768,
+    "task": "two_hop",
+    "sample": 4,
+    "seed": 9003,
+    "cohort": "heldout",
+    "prompt_sha256": "1a27c72edde9ec9680af409f599ae5bf6643a5cbdeb5be83149ef081bf5be5b5",
+    "tokens": 31542
+  },
+  {
+    "context_budget": 32768,
+    "task": "two_hop",
+    "sample": 5,
+    "seed": 9004,
+    "cohort": "heldout",
+    "prompt_sha256": "4ba936dedffe31ebdac299583bc98bc30c3c909d93edcd4cb3469bb24006bb12",
+    "tokens": 31548
+  },
+  {
+    "context_budget": 32768,
+    "task": "two_hop",
+    "sample": 6,
+    "seed": 9005,
+    "cohort": "heldout",
+    "prompt_sha256": "74439c40054a08c208587d22f0cf0719f55c3c13e85587956e074a3cd89a76e4",
+    "tokens": 31553
+  },
+  {
+    "context_budget": 32768,
+    "task": "two_hop",
+    "sample": 7,
+    "seed": 9006,
+    "cohort": "heldout",
+    "prompt_sha256": "d04800a6fafb95cfc49bba4bd974988c750fee8003228ada715be17e885d6b81",
+    "tokens": 31549
+  },
+  {
+    "context_budget": 32768,
+    "task": "two_hop",
+    "sample": 8,
+    "seed": 9007,
+    "cohort": "heldout",
+    "prompt_sha256": "dd43e6f27bf47040f05d683dd7f408918e0da2d9e95564081008c52c200c3b50",
+    "tokens": 31550
+  },
+  {
+    "context_budget": 32768,
+    "task": "two_hop",
+    "sample": 9,
+    "seed": 9008,
+    "cohort": "heldout",
+    "prompt_sha256": "df4d18911655a730a747909763683b1ba8545aefe7ef0e7ee60811f62bb031a1",
+    "tokens": 31548
+  },
+  {
+    "context_budget": 32768,
+    "task": "two_hop",
+    "sample": 10,
+    "seed": 9009,
+    "cohort": "heldout",
+    "prompt_sha256": "33ec33da38cfddb5b5e079fed7c6a9a988d8d23f92fdfe6a5656e2a3340fa7a7",
+    "tokens": 31547
+  },
+  {
+    "context_budget": 32768,
+    "task": "two_hop",
+    "sample": 11,
+    "seed": 9010,
+    "cohort": "heldout",
+    "prompt_sha256": "1b62ea769d49e493a080c707576aca5e47527d3d49d28bf30958f7fe552c5d29",
+    "tokens": 31559
+  },
+  {
+    "context_budget": 32768,
+    "task": "two_hop",
+    "sample": 12,
+    "seed": 9011,
+    "cohort": "heldout",
+    "prompt_sha256": "045749b57905960d9817a0abcefd928acc68d7f6c76c40d2d550d016ec910885",
+    "tokens": 31556
+  },
+  {
+    "context_budget": 32768,
+    "task": "two_hop",
+    "sample": 13,
+    "seed": 9012,
+    "cohort": "heldout",
+    "prompt_sha256": "1fb063a8041b053053978ff47f20e8be6cd3fccd76f7eb203039f7743421c239",
+    "tokens": 31543
+  },
+  {
+    "context_budget": 131072,
+    "task": "needle",
+    "sample": 0,
+    "seed": 9101,
+    "cohort": "heldout",
+    "prompt_sha256": "5461d7c1092a8819c6f45600356b96115368cd33f7401ca08f72e65eaa819ad0",
+    "tokens": 129698
+  },
+  {
+    "context_budget": 131072,
+    "task": "needle",
+    "sample": 1,
+    "seed": 9102,
+    "cohort": "heldout",
+    "prompt_sha256": "10db41532eba9c8316394b8752103c1845688ae1324971d277138fdc94765061",
+    "tokens": 129701
+  },
+  {
+    "context_budget": 131072,
+    "task": "needle",
+    "sample": 2,
+    "seed": 9103,
+    "cohort": "heldout",
+    "prompt_sha256": "28a4b025fc5966fd6777f7c45a1db211bebf59d85bd80bc422108d9a9c5f7832",
+    "tokens": 129705
+  },
+  {
+    "context_budget": 131072,
+    "task": "needle",
+    "sample": 3,
+    "seed": 9104,
+    "cohort": "heldout",
+    "prompt_sha256": "39d362d90fdf3d99814ee4dfc401f69eec750525d82fc8b056343dfc5e98cf95",
+    "tokens": 129703
+  },
+  {
+    "context_budget": 131072,
+    "task": "needle",
+    "sample": 4,
+    "seed": 9105,
+    "cohort": "heldout",
+    "prompt_sha256": "5b9df67b36e15cf552c2a49685f11ff51badaec4509979f8caf643c14704e71e",
+    "tokens": 129703
+  },
+  {
+    "context_budget": 131072,
+    "task": "needle",
+    "sample": 5,
+    "seed": 9106,
+    "cohort": "heldout",
+    "prompt_sha256": "3bd1ec77e85fa44c4ecc186370e1249323af0b25a89c0aafe29de2e67eb21893",
+    "tokens": 129698
+  },
+  {
+    "context_budget": 131072,
+    "task": "needle",
+    "sample": 6,
+    "seed": 9107,
+    "cohort": "heldout",
+    "prompt_sha256": "d93ca5f3c726ddfc4693666cfe40412663b1baecf6447ca459f860c97e391bb0",
+    "tokens": 129699
+  },
+  {
+    "context_budget": 131072,
+    "task": "needle",
+    "sample": 7,
+    "seed": 9108,
+    "cohort": "heldout",
+    "prompt_sha256": "c8460eddd3cf19190b1baf6b44effbbcc98460c62887ff44b051522aef5735c6",
+    "tokens": 129699
+  },
+  {
+    "context_budget": 131072,
+    "task": "needle",
+    "sample": 8,
+    "seed": 9109,
+    "cohort": "heldout",
+    "prompt_sha256": "6a71e68f3ebdab50dc5bd94cacbcfe7242051838c08e78e2c8b3f64ce7386ac7",
+    "tokens": 129698
+  },
+  {
+    "context_budget": 131072,
+    "task": "needle",
+    "sample": 9,
+    "seed": 9110,
+    "cohort": "heldout",
+    "prompt_sha256": "806f74dad7e00185970f3c308264ea273b20bb7ae10cc661dee619b1204a04f7",
+    "tokens": 129699
+  },
+  {
+    "context_budget": 131072,
+    "task": "needle",
+    "sample": 10,
+    "seed": 9111,
+    "cohort": "heldout",
+    "prompt_sha256": "a1c774d63457631f378db018d005687ff56535afc0c44b426051db15c6df1aec",
+    "tokens": 129699
+  },
+  {
+    "context_budget": 131072,
+    "task": "needle",
+    "sample": 11,
+    "seed": 9112,
+    "cohort": "heldout",
+    "prompt_sha256": "277cd5fed5784e211dc67b136ddc5ff3443e50a76c63449aa035fdf81ac846e0",
+    "tokens": 129699
+  },
+  {
+    "context_budget": 131072,
+    "task": "two_hop",
+    "sample": 0,
+    "seed": 527,
+    "cohort": "development",
+    "prompt_sha256": "1ad3f4f34c2de334e812af741f42309feb544836a2779f444e8cb484cf2b1ae0",
+    "tokens": 129857,
+    "target_spans": {
+      "spans": [
+        {
+          "start": 91527,
+          "end_exclusive": 91543,
+          "blocks": [
+            715
+          ],
+          "text": "The person assigned to KEY_PBBPGGE is PERSON_ADKKKSU."
+        },
+        {
+          "start": 87895,
+          "end_exclusive": 87911,
+          "blocks": [
+            686
+          ],
+          "text": "The access code assigned to PERSON_ADKKKSU is 9492269."
+        }
+      ],
+      "target_key": "KEY_PBBPGGE",
+      "target_person": "PERSON_ADKKKSU",
+      "target_code": "9492269",
+      "positions_kind": "exact final chat-template token offsets, zero based"
+    }
+  },
+  {
+    "context_budget": 131072,
+    "task": "two_hop",
+    "sample": 1,
+    "seed": 534,
+    "cohort": "development",
+    "prompt_sha256": "d6f549b6528bfdd3d3f77d7a8c3549bbc8ab9691e2f7d269ace70c34ac562ac1",
+    "tokens": 129850,
+    "target_spans": {
+      "spans": [
+        {
+          "start": 121521,
+          "end_exclusive": 121537,
+          "blocks": [
+            949
+          ],
+          "text": "The person assigned to KEY_SNPAEBL is PERSON_QYASESQ."
+        },
+        {
+          "start": 67388,
+          "end_exclusive": 67404,
+          "blocks": [
+            526
+          ],
+          "text": "The access code assigned to PERSON_QYASESQ is 9272972."
+        }
+      ],
+      "target_key": "KEY_SNPAEBL",
+      "target_person": "PERSON_QYASESQ",
+      "target_code": "9272972",
+      "positions_kind": "exact final chat-template token offsets, zero based"
+    }
+  },
+  {
+    "context_budget": 131072,
+    "task": "two_hop",
+    "sample": 2,
+    "seed": 9001,
+    "cohort": "heldout",
+    "prompt_sha256": "14f646ef094538b42fe334efa794dfab33fc55ef7500c0f99734e71c5ecff4c3",
+    "tokens": 129852
+  },
+  {
+    "context_budget": 131072,
+    "task": "two_hop",
+    "sample": 3,
+    "seed": 9002,
+    "cohort": "heldout",
+    "prompt_sha256": "cd729482db3c9773d78ed29d6ef2ec6d602401a22abe94c272ff375f1d3e55c9",
+    "tokens": 129856
+  },
+  {
+    "context_budget": 131072,
+    "task": "two_hop",
+    "sample": 4,
+    "seed": 9003,
+    "cohort": "heldout",
+    "prompt_sha256": "50639a4d38d86d9cb8822e28620fd69c2432371d7240749d92628267043ddde8",
+    "tokens": 129845
+  },
+  {
+    "context_budget": 131072,
+    "task": "two_hop",
+    "sample": 5,
+    "seed": 9004,
+    "cohort": "heldout",
+    "prompt_sha256": "c4339aad6c82b566beb54ce8b269c850d65a36fa56457f02cdb06c966725fa93",
+    "tokens": 129851
+  },
+  {
+    "context_budget": 131072,
+    "task": "two_hop",
+    "sample": 6,
+    "seed": 9005,
+    "cohort": "heldout",
+    "prompt_sha256": "abacdf80ab5e85ff20fbe34145fd8a0e0efef15327964552604efa68b8cd8e4f",
+    "tokens": 129859
+  },
+  {
+    "context_budget": 131072,
+    "task": "two_hop",
+    "sample": 7,
+    "seed": 9006,
+    "cohort": "heldout",
+    "prompt_sha256": "ed8c0c247738afc67c4df347f631db8d5d84387c726975d63bf4e782eb3a8427",
+    "tokens": 129855
+  },
+  {
+    "context_budget": 131072,
+    "task": "two_hop",
+    "sample": 8,
+    "seed": 9007,
+    "cohort": "heldout",
+    "prompt_sha256": "9fc88cad09b596e19221f32488d406185a68eb9ac4fbf9433b0548ec51842b03",
+    "tokens": 129855
+  },
+  {
+    "context_budget": 131072,
+    "task": "two_hop",
+    "sample": 9,
+    "seed": 9008,
+    "cohort": "heldout",
+    "prompt_sha256": "3a258a9636405a330dbf93ae18e146fd8e7b7318f8fb69920d6a0414da47a09c",
+    "tokens": 129853
+  },
+  {
+    "context_budget": 131072,
+    "task": "two_hop",
+    "sample": 10,
+    "seed": 9009,
+    "cohort": "heldout",
+    "prompt_sha256": "a0570cd4798169daa235735abb3dc2bb907ec5356d98282a21333c1dbd43a511",
+    "tokens": 129851
+  },
+  {
+    "context_budget": 131072,
+    "task": "two_hop",
+    "sample": 11,
+    "seed": 9010,
+    "cohort": "heldout",
+    "prompt_sha256": "92b84c3ba26a084574e5037c96db37f27756ab27ac889abd881f28535e9a41f0",
+    "tokens": 129860
+  },
+  {
+    "context_budget": 131072,
+    "task": "two_hop",
+    "sample": 12,
+    "seed": 9011,
+    "cohort": "heldout",
+    "prompt_sha256": "36cc8caccc79a4e1df10fb4e088b33256f693cf16b386b276a3d51251d318f4c",
+    "tokens": 129859
+  },
+  {
+    "context_budget": 131072,
+    "task": "two_hop",
+    "sample": 13,
+    "seed": 9012,
+    "cohort": "heldout",
+    "prompt_sha256": "3696818771d32096ed7e5455f5c8405e79175bc5e40f79f64e6c5574ade354cf",
+    "tokens": 129852
+  }
+]

@@ -1,0 +1,112 @@
+{
+  "repo": "inclusionAI/Ling-3.0-flash-fp8",
+  "revision": "88d48c5a46e1b2f609144e83d95b8ac47528b12e",
+  "createdAt": "2026-08-04T03:59:52.000Z",
+  "safetensors": {
+    "parameters": {
+      "F32": 165472,
+      "BF16": 909354368,
+      "F8_E4M3": 126576885760
+    },
+    "total": 127486405600
+  },
+  "shard_file_bytes_sum": 128443021752,
+  "shards": [
+    {
+      "file": "model-00001-of-00024.safetensors",
+      "bytes": 6268733928
+    },
+    {
+      "file": "model-00002-of-00024.safetensors",
+      "bytes": 5263178280
+    },
+    {
+      "file": "model-00003-of-00024.safetensors",
+      "bytes": 5263178744
+    },
+    {
+      "file": "model-00004-of-00024.safetensors",
+      "bytes": 5357585384
+    },
+    {
+      "file": "model-00005-of-00024.safetensors",
+      "bytes": 5263178280
+    },
+    {
+      "file": "model-00006-of-00024.safetensors",
+      "bytes": 5263182272
+    },
+    {
+      "file": "model-00007-of-00024.safetensors",
+      "bytes": 5263184096
+    },
+    {
+      "file": "model-00008-of-00024.safetensors",
+      "bytes": 5357590832
+    },
+    {
+      "file": "model-00009-of-00024.safetensors",
+      "bytes": 5263183632
+    },
+    {
+      "file": "model-00010-of-00024.safetensors",
+      "bytes": 5263183632
+    },
+    {
+      "file": "model-00011-of-00024.safetensors",
+      "bytes": 5263184096
+    },
+    {
+      "file": "model-00012-of-00024.safetensors",
+      "bytes": 5357590832
+    },
+    {
+      "file": "model-00013-of-00024.safetensors",
+      "bytes": 5263183632
+    },
+    {
+      "file": "model-00014-of-00024.safetensors",
+      "bytes": 5263183632
+    },
+    {
+      "file": "model-00015-of-00024.safetensors",
+      "bytes": 5263184096
+    },
+    {
+      "file": "model-00016-of-00024.safetensors",
+      "bytes": 5357590832
+    },
+    {
+      "file": "model-00017-of-00024.safetensors",
+      "bytes": 5263183632
+    },
+    {
+      "file": "model-00018-of-00024.safetensors",
+      "bytes": 5263183632
+    },
+    {
+      "file": "model-00019-of-00024.safetensors",
+      "bytes": 5263184096
+    },
+    {
+      "file": "model-00020-of-00024.safetensors",
+      "bytes": 5357590832
+    },
+    {
+      "file": "model-00021-of-00024.safetensors",
+      "bytes": 5263183632
+    },
+    {
+      "file": "model-00022-of-00024.safetensors",
+      "bytes": 5263183632
+    },
+    {
+      "file": "model-00023-of-00024.safetensors",
+      "bytes": 5263184096
+    },
+    {
+      "file": "model-00024-of-00024.safetensors",
+      "bytes": 5912232000
+    }
+  ]
+}

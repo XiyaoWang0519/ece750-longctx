@@ -1,0 +1,74 @@
+{
+  "method": "Official configs; meta model parameter counts. Quantized weight estimates exclude scales, packing, and unquantized tensors. No checkpoint or CUDA run.",
+  "models": [
+    {
+      "model": "Qwen3.5-35B-A3B",
+      "source": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B/resolve/main/config.json",
+      "text_parameters": 34660610688,
+      "bf16_weights_GiB": 64.56041836738586,
+      "ideal_8bit_weights_GiB": 32.28020918369293,
+      "ideal_4bit_weights_GiB": 16.140104591846466,
+      "full_attention_layers": 10,
+      "kv_256K_GiB": 5.0
+    },
+    {
+      "model": "Qwen3.5-122B-A10B",
+      "source": "https://huggingface.co/Qwen/Qwen3.5-122B-A10B/resolve/main/config.json",
+      "text_parameters": 122111526912,
+      "bf16_weights_GiB": 227.45044326782227,
+      "ideal_8bit_weights_GiB": 113.72522163391113,
+      "ideal_4bit_weights_GiB": 56.862610816955566,
+      "full_attention_layers": 12,
+      "kv_256K_GiB": 6.0
+    },
+    {
+      "model": "Qwen3-Next-80B-A3B-Instruct",
+      "source": "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct/resolve/main/config.json",
+      "text_parameters": 79674391296,
+      "bf16_weights_GiB": 148.40511846542358,
+      "ideal_8bit_weights_GiB": 74.20255923271179,
+      "ideal_4bit_weights_GiB": 37.101279616355896,
+      "full_attention_layers": 12,
+      "kv_256K_GiB": 6.0
+    }
+  ],
+  "qwen3.8_27b_capacity": {
+    "weights_gib": 50.09770107269287,
+    "states_gib_per_session": 0.144287109375,
+    "single_request": [
+      {
+        "tokens": 262144,
+        "kv_gib": 16.0,
+        "resident_lower_bound_gib": 66.24198818206787,
+        "within_native_context": true
+      },
+      {
+        "tokens": 524288,
+        "kv_gib": 32.0,
+        "resident_lower_bound_gib": 82.24198818206787,
+        "within_native_context": false
+      },
+      {
+        "tokens": 786432,
+        "kv_gib": 48.0,
+        "resident_lower_bound_gib": 98.24198818206787,
+        "within_native_context": false
+      },
+      {
+        "tokens": 1000000,
+        "kv_gib": 61.03515625,
+        "resident_lower_bound_gib": 111.27714443206787,
+        "within_native_context": false
+      }
+    ],
+    "three_256k_sessions_resident_lower_bound_gib": 98.53056240081787,
+    "limits": [
+      "No actual CUDA allocation or checkpoint run",
+      "Longer than 262144 requires context extension and quality validation",
+      "Three sessions require extending current batch-one code",
+      "Resident lower bounds exclude temporary workspaces and allocator overhead"
+    ]
+  },
+  "decision_status": "Qwen3.8-27B retained as integration model; main capacity workload under review. No larger model or workload migration committed.",
+  "ssh_probe": "Read-only probe stopped by unknown host key with strict verification; no trust settings changed and no GPU measurement obtained."
+}

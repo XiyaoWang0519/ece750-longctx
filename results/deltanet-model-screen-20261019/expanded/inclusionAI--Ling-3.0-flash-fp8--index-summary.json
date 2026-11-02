@@ -1,0 +1,10 @@
+{
+  "repo": "inclusionAI/Ling-3.0-flash-fp8",
+  "revision": "88d48c5a46e1b2f609144e83d95b8ac47528b12e",
+  "index_url": "https://huggingface.co/inclusionAI/Ling-3.0-flash-fp8/resolve/88d48c5a46e1b2f609144e83d95b8ac47528b12e/model.safetensors.index.json",
+  "index_sha256": "c5b0212d2f4af850363f3b0a1ce76c5b5809c4d4a3a1f9f20db9c57e6e72fea6",
+  "metadata": {
+    "total_size": 254973142144
+  },
+  "tensor_count": 127115
+}

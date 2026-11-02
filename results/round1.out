@@ -1,0 +1,141 @@
+== GPU status (check nobody else is running before continuing) ==
+name, memory.used [MiB], memory.total [MiB], utilization.gpu [%]
+NVIDIA GeForce RTX 2080 Ti, 0 MiB, 11264 MiB, 0 %
+pid, used_gpu_memory [MiB]
+== env (11:51:11) ==
+-- env exit 0
+== env (11:51:14) ==
+-- env exit 0
+== env (11:51:16) ==
+-- env exit 0
+== env (12:00:16) ==
+bitsandbytes==0.50.2
+causal_conv1d==1.7.0
+fla-core==0.5.2
+flash-linear-attention==0.5.2
+torch==2.14.1+cu126
+transformers==5.19.0
+triton==3.8.0
+20
+Model name:                              Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz
+-- env exit 0
+== gdn (12:00:17) ==
+{
+ "date": "2026-10-14T12:00:30",
+ "user": "x2524wan",
+ "git": "53561fc",
+ "host": "eceubuntu2",
+ "torch": "2.14.1+cu126",
+ "python": "3.12.3",
+ "cpu_threads": 10,
+ "gpu": "NVIDIA GeForce RTX 2080 Ti",
+ "transformers": "5.19.0",
+ "bench": "gdn_kernel",
+ "gpu_cc": "7.5",
+ "import_fla": "ok",
+ "import_causal_conv1d": "ok",
+ "forward": "ok",
+ "fallback_to_reference": [],
+ "fused_gdn": true
+}
+-- gdn exit 0
+== b1 (12:00:32) ==
+ "ms_per_token": 54.89
+}
+{
+ "date": "2026-10-14T12:02:10",
+ "user": "x2524wan",
+ "git": "53561fc",
+ "host": "eceubuntu2",
+ "torch": "2.14.1+cu126",
+ "python": "3.12.3",
+ "cpu_threads": 10,
+ "gpu": "NVIDIA GeForce RTX 2080 Ti",
+ "transformers": "5.19.0",
+ "bench": "decode",
+ "model": "Qwen/Qwen3.5-2B",
+ "quant": null,
+ "context": 131072,
+ "method": "b1",
+ "chunk": 2048,
+ "n_decode": 32,
+ "weights_vram_gib": 3.505,
+ "ttft_ms": 47422.1,
+ "peak_vram_prefill_gib": 7.793,
+ "peak_vram_decode_gib": 6.105,
+ "ms_per_token": 94.91
+}
+-- b1 exit 0
+== b2 (12:02:12) ==
+{
+ "date": "2026-10-14T12:04:02",
+ "user": "x2524wan",
+ "git": "53561fc",
+ "host": "eceubuntu2",
+ "torch": "2.14.1+cu126",
+ "python": "3.12.3",
+ "cpu_threads": 10,
+ "gpu": "NVIDIA GeForce RTX 2080 Ti",
+ "transformers": "5.19.0",
+ "bench": "decode",
+ "model": "Qwen/Qwen3.5-2B",
+ "quant": null,
+ "context": 131072,
+ "method": "b2",
+ "chunk": 2048,
+ "n_decode": 32,
+ "weights_vram_gib": 3.505,
+ "ttft_ms": 48197.9,
+ "peak_vram_prefill_gib": 7.793,
+ "peak_vram_decode_gib": 4.73,
+ "transfer_ms": 207.98,
+ "kv_append_ms": 0.4,
+ "ms_per_token": 298.69
+}
+-- b2 exit 0
+== b3 (12:04:05) ==
+{
+ "date": "2026-10-14T12:05:54",
+ "user": "x2524wan",
+ "git": "53561fc",
+ "host": "eceubuntu2",
+ "torch": "2.14.1+cu126",
+ "python": "3.12.3",
+ "cpu_threads": 10,
+ "gpu": "NVIDIA GeForce RTX 2080 Ti",
+ "transformers": "5.19.0",
+ "bench": "decode",
+ "model": "Qwen/Qwen3.5-2B",
+ "quant": null,
+ "context": 131072,
+ "method": "b3",
+ "chunk": 2048,
+ "n_decode": 32,
+ "weights_vram_gib": 3.505,
+ "ttft_ms": 48305.2,
+ "peak_vram_prefill_gib": 7.793,
+ "peak_vram_decode_gib": 4.481,
+ "cpu_attn_ms": 112.58,
+ "kv_append_ms": 0.64,
+ "ms_per_token": 158.22
+}
+-- b3 exit 0
+== summary ==
+
+## gdn_kernel
+| date | host | gpu | gpu_cc | import_fla | import_causal_conv1d | forward | fallback_to_reference | fused_gdn |
+|---|---|---|---|---|---|---|---|---|
+| 2026-10-14T12:00:30 | eceubuntu2 | NVIDIA GeForce RTX 2080 Ti | 7.5 | ok | ok | ok | [] | True |
+
+## decode
+| date | host | gpu | model | quant | context | method | chunk | n_decode | weights_vram_gib | ttft_ms | peak_vram_prefill_gib | peak_vram_decode_gib | ms_per_token | transfer_ms | kv_append_ms | cpu_attn_ms |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-10-14T12:01:00 | eceubuntu2 | NVIDIA GeForce RTX 2080 Ti | Qwen/Qwen3.5-2B | None | 32768 | b1 | 2048 | 32 | 3.505 | 8947.8 | 5.809 | 4.885 | 41.76 |  |  |  |
+| 2026-10-14T12:01:19 | eceubuntu2 | NVIDIA GeForce RTX 2080 Ti | Qwen/Qwen3.5-2B | None | 65536 | b1 | 2048 | 32 | 3.505 | 17046.9 | 6.184 | 5.292 | 54.89 |  |  |  |
+| 2026-10-14T12:02:10 | eceubuntu2 | NVIDIA GeForce RTX 2080 Ti | Qwen/Qwen3.5-2B | None | 131072 | b1 | 2048 | 32 | 3.505 | 47422.1 | 7.793 | 6.105 | 94.91 |  |  |  |
+| 2026-10-14T12:02:39 | eceubuntu2 | NVIDIA GeForce RTX 2080 Ti | Qwen/Qwen3.5-2B | None | 32768 | b2 | 2048 | 32 | 3.505 | 8717.5 | 5.809 | 4.542 | 87.09 | 52.2 | 0.33 |  |
+| 2026-10-14T12:03:02 | eceubuntu2 | NVIDIA GeForce RTX 2080 Ti | Qwen/Qwen3.5-2B | None | 65536 | b2 | 2048 | 32 | 3.505 | 17379.9 | 6.184 | 4.604 | 156.42 | 104.11 | 0.34 |  |
+| 2026-10-14T12:04:02 | eceubuntu2 | NVIDIA GeForce RTX 2080 Ti | Qwen/Qwen3.5-2B | None | 131072 | b2 | 2048 | 32 | 3.505 | 48197.9 | 7.793 | 4.73 | 298.69 | 207.98 | 0.4 |  |
+| 2026-10-14T12:04:33 | eceubuntu2 | NVIDIA GeForce RTX 2080 Ti | Qwen/Qwen3.5-2B | None | 32768 | b3 | 2048 | 32 | 3.505 | 8734.7 | 5.809 | 4.48 | 76.76 |  | 0.64 | 32.09 |
+| 2026-10-14T12:04:56 | eceubuntu2 | NVIDIA GeForce RTX 2080 Ti | Qwen/Qwen3.5-2B | None | 65536 | b3 | 2048 | 32 | 3.505 | 17448.8 | 6.184 | 4.48 | 104.65 |  | 0.63 | 59.03 |
+| 2026-10-14T12:05:54 | eceubuntu2 | NVIDIA GeForce RTX 2080 Ti | Qwen/Qwen3.5-2B | None | 131072 | b3 | 2048 | 32 | 3.505 | 48305.2 | 7.793 | 4.481 | 158.22 |  | 0.64 | 112.58 |

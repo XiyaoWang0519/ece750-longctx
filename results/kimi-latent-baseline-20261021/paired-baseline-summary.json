@@ -1,0 +1,118 @@
+{
+  "status": "FAILED exit=1",
+  "quality_sample_rows": 0,
+  "quality_groups": [],
+  "complete_event": false,
+  "events_sha256": "0befcce46880d8710efb3bd7a44eeca70edbd7cde47359203683cf52721e4849",
+  "components": [
+    {
+      "time_utc": "2026-10-21T22:18:14Z",
+      "event": "absorbed_component",
+      "layer": 3,
+      "relative_l2": 0.0018984029302373528,
+      "max_abs": 0.000244140625
+    },
+    {
+      "time_utc": "2026-10-21T22:18:14Z",
+      "event": "absorbed_component",
+      "layer": 7,
+      "relative_l2": 0.0034052813425660133,
+      "max_abs": 0.001953125
+    },
+    {
+      "time_utc": "2026-10-21T22:18:14Z",
+      "event": "absorbed_component",
+      "layer": 11,
+      "relative_l2": 0.0051508876495063305,
+      "max_abs": 0.0078125
+    },
+    {
+      "time_utc": "2026-10-21T22:18:14Z",
+      "event": "absorbed_component",
+      "layer": 15,
+      "relative_l2": 0.0039004108402878046,
+      "max_abs": 0.00390625
+    },
+    {
+      "time_utc": "2026-10-21T22:18:14Z",
+      "event": "absorbed_component",
+      "layer": 19,
+      "relative_l2": 0.0035727564245462418,
+      "max_abs": 0.001953125
+    },
+    {
+      "time_utc": "2026-10-21T22:18:14Z",
+      "event": "absorbed_component",
+      "layer": 23,
+      "relative_l2": 0.002318155486136675,
+      "max_abs": 0.00390625
+    },
+    {
+      "time_utc": "2026-10-21T22:18:14Z",
+      "event": "absorbed_component",
+      "layer": 26,
+      "relative_l2": 0.0026830313727259636,
+      "max_abs": 0.0078125
+    }
+  ],
+  "teacher_forced_performance": [
+    {
+      "tokens": 4096,
+      "expanded_ms": 34.52415580613888,
+      "absorbed_ms": 32.757105935161235,
+      "speedup": 1.0539440167417509,
+      "scope": "Synchronized teacher-forced forward timing; not end-to-end generation TPS",
+      "absorbed_memory": {
+        "allocated_bytes": 98396896768,
+        "reserved_bytes": 100401152000,
+        "peak_allocated_bytes": 99208003584,
+        "peak_reserved_bytes": 100401152000,
+        "device_free_bytes": 785973248,
+        "device_total_bytes": 101975851008
+      }
+    },
+    {
+      "tokens": 32768,
+      "expanded_ms": 57.375931693968596,
+      "absorbed_ms": 36.90016825203202,
+      "speedup": 1.5548962081171276,
+      "scope": "Synchronized teacher-forced forward timing; not end-to-end generation TPS",
+      "absorbed_memory": {
+        "allocated_bytes": 98396896768,
+        "reserved_bytes": 99419684864,
+        "peak_allocated_bytes": 99323035136,
+        "peak_reserved_bytes": 100938022912,
+        "device_free_bytes": 1767440384,
+        "device_total_bytes": 101975851008
+      }
+    }
+  ],
+  "paired_logits": [
+    {
+      "time_utc": "2026-10-21T22:18:21Z",
+      "event": "baseline_logits",
+      "total_tokens": 4096,
+      "relative_l2": 0.02976035512983799,
+      "top1_agreement": 0.9375,
+      "max_abs": 2.06640625
+    },
+    {
+      "time_utc": "2026-10-21T22:18:42Z",
+      "event": "baseline_logits",
+      "total_tokens": 32768,
+      "relative_l2": 0.01880149357020855,
+      "top1_agreement": 0.984375,
+      "max_abs": 1.921875
+    }
+  ],
+  "synthetic_decode_quality": [],
+  "limitations": [
+    "Synthetic pilot is not official RULER or 1M task accuracy.",
+    "Selection begins only after identical complete prefill; first generated token is shared.",
+    "Top-k scans full history and does not establish deployable selective throughput.",
+    "Per-head selected fractions do not equal unique latent transfer fractions.",
+    "Teacher-forced timings exclude token selection and logits copies; compare only the paired paths.",
+    "Reported CUDA peak memory is cumulative across prior stages, not isolated per backend.",
+    "Weight absorption changes BF16 rounding; it is not bitwise identical to expanded BF16 KV."
+  ]
+}

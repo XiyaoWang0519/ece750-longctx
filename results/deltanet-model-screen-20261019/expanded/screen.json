@@ -1,0 +1,138 @@
+{
+  "date": "2026-10-19",
+  "scope": "Broader search for models newer than Kimi Linear, preserving DeltaNet family, no native sparse attention, batch one, weights resident on a single 96 GB GPU, and KV pressure within official context.",
+  "decision": "No newly verified match; Ling 3.0 is a newly found architectural match but fails the capacity condition in official INT4/FP8 forms.",
+  "models": [
+    {
+      "model": "allenai/Olmo-Hybrid-7B",
+      "official_introduction": "2026-03-05",
+      "repo_created_at": "2026-01-28T00:33:58.000Z",
+      "linear_operator": "Gated DeltaNet",
+      "full_layers": 8,
+      "context_tokens": 65536,
+      "BF16_weight_file_GiB": 13.841132335364819,
+      "BF16_KV_GiB": 7.5,
+      "reason_excluded": "Weights plus full-context KV only about 21.34 GiB before fixed states/workspace; no 96 GiB capacity case."
+    },
+    {
+      "model": "inclusionAI/Ling-3.0-flash-int4",
+      "repo_created_at": "2026-08-04T04:31:51.000Z",
+      "linear_operator": "KDA (DeltaNet variant)",
+      "attention": "35 KDA + 7 global gated MLA; sparse MoE is expert routing, not sparse attention",
+      "native_context_tokens": 262144,
+      "weight_file_GiB": 71.72329301387072,
+      "BF16_compressed_KV_native_GiB": 1.96875,
+      "weight_file_plus_KV_native_GiB": 73.69204301387072,
+      "weight_file_plus_KV_at_extended_1M_GiB": 79.59829301387072,
+      "reason_excluded": "INT4 leaves substantial room even at extended 1M; FP8 weights alone exceed 96 GiB."
+    },
+    {
+      "model": "inclusionAI/Ling-3.0-flash-fp8",
+      "repo_created_at": "2026-08-04T03:59:52.000Z",
+      "linear_operator": "KDA (DeltaNet variant)",
+      "attention": "35 KDA + 7 global gated MLA; sparse MoE is expert routing, not sparse attention",
+      "native_context_tokens": 262144,
+      "weight_file_GiB": 119.62188570946455,
+      "BF16_compressed_KV_native_GiB": 1.96875,
+      "weight_file_plus_KV_native_GiB": 121.59063570946455,
+      "weight_file_plus_KV_at_extended_1M_GiB": 127.49688570946455,
+      "reason_excluded": "INT4 leaves substantial room even at extended 1M; FP8 weights alone exceed 96 GiB."
+    },
+    {
+      "model": "inclusionAI/Ling-3.0-tiny",
+      "repo_created_at": "2026-08-10T02:44:06.000Z",
+      "linear_operator": "KDA",
+      "attention": "18 KDA + 6 MLA",
+      "config_context_tokens": 131072,
+      "weight_file_GiB": 14.703713744878769,
+      "BF16_compressed_KV_config_limit_GiB": 0.84375,
+      "reason_excluded": "No capacity pressure: even at 256K, BF16 weights plus compressed KV about 16.39 GiB before states/workspace.",
+      "index_metadata_warning": "Index metadata total_size is stale/incorrect (~3.87 TB); physical shard total is ~15.79 GB and agrees with ~7.89B BF16 parameters."
+    },
+    {
+      "model": "inclusionAI/Ling-3.1-flash",
+      "repo_created_at": "2026-10-13T11:16:41.000Z",
+      "linear_operator": "KDA",
+      "attention": "63 KDA + 9 gated MLA",
+      "advertised_context_tokens": 1048576,
+      "config_max_position_embeddings": 262144,
+      "FP8_weight_file_GiB": 534.375271060504,
+      "ideal_4bit_560B_weight_GiB": 260.770320892334,
+      "reason_excluded": "Weights alone far exceed 96 GiB."
+    }
+  ],
+  "other_exclusions": [
+    {
+      "model": "LiquidAI/LFM2.5-24B-A2B",
+      "published": "2026-10-13",
+      "reason": "Gated short convolution + GQA, not DeltaNet.",
+      "source": "https://huggingface.co/blog/LiquidAI/lfm25-24b-a2b"
+    },
+    {
+      "model": "ibm-granite/granite-4.0-h-small",
+      "reason": "Mamba + attention, not DeltaNet.",
+      "source": "https://huggingface.co/ibm-granite/granite-4.0-h-small/blob/main/config.json"
+    },
+    {
+      "model": "tiiuae/Falcon-H1-34B-Instruct",
+      "reason": "Mamba + Transformer, not DeltaNet.",
+      "source": "https://huggingface.co/tiiuae/Falcon-H1-34B-Instruct"
+    },
+    {
+      "model": "Gated DeltaNet-2",
+      "paper_first_submitted": "2026-05-21",
+      "reason": "Research models at 1.3B; hybrid recipe uses 2K sliding-window attention, not an unbounded full-KV capacity workload.",
+      "source": "https://github.com/NVlabs/GatedDeltaNet-2"
+    },
+    {
+      "model": "SpectralShift",
+      "paper_first_submitted": "2026-09-13",
+      "reason": "Experimental 1.5B-A0.6B model, context extension to 128K; insufficient capacity pressure at this size.",
+      "source": "https://arxiv.org/html/2609.14320v1"
+    },
+    {
+      "model": "openbmb/MiniCPM-SALA",
+      "reason": "Lightning Attention + native InfLLM-v2 sparse attention, fails DeltaNet and no-native-sparse criteria.",
+      "source": "https://huggingface.co/openbmb/MiniCPM-SALA"
+    }
+  ],
+  "method_limits": [
+    "Metadata/config/source inspection only; no model weights downloaded or CUDA experiments run.",
+    "File-size totals include safetensors headers; not measured runtime VRAM. KV is computed in compressed MLA format, excluding states/workspaces unless explicitly stated.",
+    "BF16 and FP8 Ling 3.0 indices repeat total_size despite quantization; physical shard sizes are used for FP8.",
+    "Repository creation date is not necessarily public release date.",
+    "Official extension claims are distinguished from default context configuration; no extension is needed to reject these candidates."
+  ],
+  "sources": [
+    "https://allenai.org/blog/olmohybrid",
+    "https://huggingface.co/allenai/Olmo-Hybrid-7B",
+    "https://developer.ant-ling.com/en/blogs/ling-3.0-flash-release",
+    "https://huggingface.co/inclusionAI/Ling-3.0-flash-int4",
+    "https://huggingface.co/inclusionAI/Ling-3.0-flash-fp8",
+    "https://huggingface.co/inclusionAI/Ling-3.0-tiny",
+    "https://huggingface.co/inclusionAI/Ling-3.1-flash"
+  ],
+  "snapshot_sha256": {
+    "inclusionAI--Ling-3.0-flash-int4--index-summary.json": "f1fdc4f7a7b5a17b0dd04ae836ba9b54c069f00f86d0a8b9e3c450028b3dc16e",
+    "allenai--Olmo-Hybrid-7B--config.json": "00bdf5c713c1be5c10498de8e248b6a47e132e0c3636b1c7015b4dc55ebe568e",
+    "inclusionAI--Ling-3.1-flash--config.json": "6f3773e52a12509e772e698aacacaa156d2402ebb8250812a1da52a03d92f084",
+    "inclusionAI--Ling-3.0-flash-int4--api.json": "347ccd403d0c2b58bd3999e5e7ea282020bcf03052cb7dc08c349c7649490efa",
+    "inclusionAI--Ling-3.0-tiny--api.json": "9d16924e919d4cac1500fb4dd09fa4a069bf9dc923871a9553c13e5917dc5b7a",
+    "inclusionAI--Ling-3.0-flash-int4--physical-size.json": "0b10bfa2370bd3ceeca844d7b698f72bc6474def66937f44e3db296d3f5a9788",
+    "inclusionAI--Ling-3.0-flash-fp8--config.json": "621969ccadf2cf1f5575f82baeadccc841221922ba0dd265b6da329781738b74",
+    "inclusionAI--Ling-3.0-tiny--physical-size.json": "1976dc1d63afce9a47313d3d770678e7b7fa2a6b970304c5e95b275d6a934adf",
+    "allenai--Olmo-Hybrid-7B--physical-size.json": "6ac7c0238beb232a25547c15fbd1b07d2924dea63ac3cec789fc8208723366cd",
+    "inclusionAI--Ling-3.0-tiny--config.json": "9750d847957913f665a13c0b5a6537199e33c6f3ec970d9fcb55a0e5076d4012",
+    "inclusionAI--Ling-3.0-flash-fp8--api.json": "605cde81817a7d592c42cff37514febccb4877c8d8d7050fa0b3913a01a767ce",
+    "inclusionAI--Ling-3.0-flash--model.safetensors.index.json": "c8cb50abb3731de0a361aa477a4b04988981bfff0935bff357658d55bfa454c1",
+    "inclusionAI--Ling-3.0-flash-fp8--index-summary.json": "3228d05546e5c8af69727096b6105a41b78ef60c094cd794acdd04dd216995e1",
+    "inclusionAI--Ling-3.0-tiny--model.safetensors.index.json": "84ef9fe8ef967eeb0545deb1d23c0ce54e86e6b18fa943a7903d7354a79f9cf9",
+    "inclusionAI--Ling-3.0-flash-fp8--physical-size.json": "60dd88d1e8cea4897c830e759619e594baba6a36fe6959977e8b2a058b8ce562",
+    "ling3-modeling.py": "8e6253ad3de0e2ddffcc8d347e62c6c05e23d8e8b12b197e0ac7dfea2f5ab74d",
+    "inclusionAI--Ling-3.0-flash--api.json": "23f0408164e6689c4ed26b3087eea471a53f1c10e4e6124894e3e6706831023c",
+    "inclusionAI--Ling-3.0-flash-int4--config.json": "a021cef077355a81389fcbefd4667a3c98a1d18588172454805e34703e156cf1",
+    "inclusionAI--Ling-3.0-flash--config.json": "6c1bd3c25e8b2db7ed954bd08291fa706ab2596a16b2cbab397ca75d44979c3b",
+    "inclusionAI--Ling-3.1-flash--physical-size.json": "dea8d503933b1b26dfed1666a6b768297bd6d1d72f10e8c08f56b209e95fae44",
+    "allenai--Olmo-Hybrid-7B--api.json": "f64c0161ec92615b2e3762483a378c4f57d4637a5d9e11933612afd962701cf3"
+  }
+}
