@@ -8,3 +8,24 @@ accuracy/data/
 results/preds/
 results/logs/
 data/*.json
+
+# Local environments and workstation setup
+.venv/
+.DS_Store
+scripts/setup_course_group_key.py
+
+# Downloaded corpus/tokenizer assets and duplicate archive containers
+results/**/tokenizer/
+results/**/war_and_peace.txt
+results/**/*.tar.gz
+
+# Duplicate console output, large profiler traces and transient process state
+results/**/*.log
+results/**/profile-*.json.gz
+results/**/monitor-state.json
+results/**/live/
+results/*-run-state.json
+results/**/*.pid
+results/**/*.lock
+
+# Frozen event evidence is explicitly staged with git add -f; new runs remain local.
