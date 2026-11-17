@@ -76,6 +76,7 @@ def instrumentation():
                     return orig_unique(tensor, *args, **kwargs)
             return orig_unique(tensor, *args, **kwargs)
         ctx.enter_context(patch.object(torch.Tensor, "unique", unique))
+        ctx.enter_context(patch.object(torch.Tensor, "unique", unique))
         ctx.enter_context(patch.object(split, "_runs", runs))
         yield ns, calls
 
