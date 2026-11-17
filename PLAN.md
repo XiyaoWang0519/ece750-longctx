@@ -1,6 +1,6 @@
 # ECE750 执行计划：Kimi Linear full-attention KV 卸载
 
-2026-11-17 进度见[冻结独立验收及慢步诊断报告](docs/kimi-simulator-experiment-20261117.md)。完整矩阵已跑完，剩余真机作业用于第 23 与第 30 步的分段归因。
+2026-11-17 进度见[冻结独立验收及慢步诊断报告](docs/kimi-simulator-experiment-20261117.md)。完整矩阵已跑完，剩余真机作业用于第 23 与第 30 步的分段归因。 10 月 31 日记录了 CPU 搬运、Qwen B3 与当时尚待实现的 Kimi CPU attention，可对照[当日执行计划](https://github.com/XiyaoWang0519/ece750-longctx/blob/325c26e5ad34d27ac1eb7102431e298a833fc89c/PLAN.md)。
 
 最新 [真实整模型并发与独立分工验收](docs/kimi-concurrent-20261104.md)（11月4日）：持久CPU worker已接入真实48B模型。冻结预测器在24K/96K、72条未参与拟合的路径上全部通过，最大p50误差7.20%、p95误差6.54%、32步总耗时误差6.93%；12组决策最大损失1.54%，串并行联合选择最大损失0.0501%。36组独立串并行logits逐bit一致。修复了profiler对后续计时的持续污染，最终校准/验证完全隔离profiler。入口[`simulator-inputs.json`](results/kimi-concurrent-20261104/simulator-inputs.json)，限当前4K–128K、full/fine10、BF16 batch1、固定全局share及实测split执行路径；不外推1M或任意调度。默认不变。以下保留历史阶段记录。
 
