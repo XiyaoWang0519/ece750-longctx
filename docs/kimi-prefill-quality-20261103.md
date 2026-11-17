@@ -1,24 +1,24 @@
-# Flash prefill 多题质量对照（2026-11-03）
+# Answer quality across Flash prefill workloads (2026-11-03)
 
-32K通过；128K全部完成，但因reference一题输出达到256-token上限，最终STOPPED_GATE。两种后端在两个长度均12/12答案评分正确，没有观察到Flash答案评分回退。不可将这一小样本结果称为普遍无损。默认reference未变，1M未重启。
+The 32K stage passed. All 128K questions ran, but one reference answer hit the 256-token limit, producing STOPPED_GATE. Both backends scored 12/12 answers correct at each length. The sample showed no Flash answer-score regression. It is too small to establish general quality equivalence. The reference remained the default and the 1M job stayed stopped.
 
-每档6道needle、6道two_hop，同一War and Peace语料；两档复用12个种子，不能视为24个完全独立任务。每题独立完整prefill，交替后端顺序；统一absorbed全历史decode。答案评分允许解释，要求只出现唯一正确的7位访问码，不等于仅输出答案或正常终止。新协议以双方答案正确、正常停止和finite为门槛；原5%数值门槛失败记录不变。
+Each length used six needle questions and six two_hop questions from the same War and Peace corpus, reusing 12 seeds across lengths. The 24 cases therefore share inputs. Each question received an independent full prefill, alternating backend order, followed by the same full-history absorbed decode. Scoring allowed explanations and required a unique correct 7-digit code. Correctness, normal termination and finite values were separate criteria for both backends. The earlier failure against the 5% numerical threshold remains in the record.
 
-|预算|reference正确/正常停止|Flash正确/正常停止|生成token完全相同|配对prefill中位加速|prefill秒中位数 ref→Flash|
+| Token budget | Reference correct / normal stops | Flash correct / normal stops | Identical token sequences | Median paired prefill speedup | Median prefill seconds, reference → Flash |
 |---|---|---|---|---|---|
-|32768|12/12；12/12|12/12；12/12|9/12|1.415×|12.622→8.859|
+|32768|12/12; 12/12|12/12; 12/12|9/12|1.415×|12.622→8.859|
+|131072|12/12; 11/12|12/12; 12/12|8/12|2.366×|126.004→53.289|
 
-32768预算实际输入范围 31393–31553 token；最大逐位置logits相对L2 9.263%。
-|131072|12/12；11/12|12/12；12/12|8/12|2.366×|126.004→53.289|
+The 32768-token budget yielded inputs of 31393–31553 tokens. Maximum per-position relative L2 logit error was 9.263%.
 
-131072预算实际输入范围 129697–129863 token；最大逐位置logits相对L2 11.129%。
+The 131072-token budget yielded inputs of 129697–129863 tokens. Maximum per-position relative L2 logit error was 11.129%.
 
-## 唯一门槛失败
+## The one failed criterion
 
-`131072-two_hop-13005`：正确答案7909985。reference解释中已经出现正确访问码，但生成256 token后仍未出现EOS；Flash生成245 token并正常EOS 163586。因此属于基线停止条件失败，不是Flash漏找答案。没有事后延长上限或将该题删除。该差异也说明prefill数值变化确实可能改变回答措辞和长度。
+`131072-two_hop-13005`: Correct answer 7909985. The correct access code has already appeared in the reference explanation, but after generating 256 tokens, EOS still does not appear; Flash generated 245 tokens and correctly produced EOS 163586. Therefore, it is a failure of the baseline stop condition, not a Flash missing the answer. There is no need to extend the upper limit or delete this question afterward. This difference also indicates that the change in prefill values may indeed alter the response wording and length.
 
-## 证据及边界
+## Evidence and scope
 
-任务 fecd5969-54bf-471c-abfd-ae88bbc3b8f1，全部48行、24对已核对；冻结源码哈希、协议哈希、逐题输入哈希及所有答案评分已复核，摘要独立重算一致。结果在 `results/kimi-prefill-quality-20261103/`，保留所有原始答案与失败记录。
+Task fecd5969-54bf-471c-abfd-ae88bbc3b8f1, all 48 lines and 24 pairs have been verified; the frozen source code hash, protocol hash, step‑by‑step input hash and all answer scores have been re‑verified, and the summary has been independently recalculated and consistent. The result is in `results/kimi-prefill-quality-20261103/`, and all original answers and failure records are retained.
 
-计时为同步整模型prefill，包含CPU索引构建，不包括加载、索引上传、teacher forcing或生成；每题每后端一次，跨题中位数不代表重复同题的稳定性能估计。不能外推1M或端到端加速。128K未通过完整预设门槛，下一步应先独立复查该基线截断案例；本次不自动追加实验。
+The timing is synchronized with the full model prefill, including CPU index construction, and does not include loading, index upload, teacher forcing, or generation; each question is processed once per backend, and the median across questions does not represent a stable performance estimate for repeated identical questions. It cannot be extrapolated to 1M or end‑to‑end acceleration. 128K did not pass the full preset threshold, so the next step should first independently re‑examine the baseline cutoff case; this experiment is not automatically added this time.

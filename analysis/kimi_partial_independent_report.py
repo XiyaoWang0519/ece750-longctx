@@ -153,25 +153,25 @@ def report(state_path, predictor_path, freeze_path):
 
 def markdown(r):
     a=r['overall'];c=r['coverage']
-    lines=['# 已完成独立decode部分对照（不调参）','',
-           f"覆盖 {c['available_paths']}/{c['expected_paths']} 条冻结路径；已检查 {len(r['inputs'])} 个本地原始审计通过目录。",
-           f"原逐路径门槛通过 {a['passed']} 条、失败 {a['failed']} 条；完整独立认证仍为 false。",'',
-           '| 长度 | 路径数 | 通过/失败 | p50误差中位/最大 | 总耗时误差中位/最大 | p95误差最大 |',
+    lines=['# Interim independent decode evaluation','',
+           f"This snapshot covers {c['available_paths']}/{c['expected_paths']} frozen paths from {len(r['inputs'])} locally verified run directories.",
+           f"Under the original per-path criteria, {a['passed']} paths passed and {a['failed']} failed. Overall independent certification was still false at this checkpoint.",'',
+           '| Context length | Paths | Passed/failed | p50 error, median/max | Total-time error, median/max | Max p95 error |',
            '|---|---:|---:|---:|---:|---:|']
     for n,x in r['by_length'].items():
         lines.append(f"| {n} | {x['paths']} | {x['passed']}/{x['failed']} | {x['p50_error_median']:.2%} / {x['p50_error_max']:.2%} | {x['total_error_median']:.2%} / {x['total_error_max']:.2%} | {x['p95_error_max']:.2%} |")
-    lines+=['','## 完整候选组的决策对照','']
+    lines+=['','## Configuration selection by candidate group','']
     for d in r['decisions']:
         if d['status']=='evaluated':
             lines.append(f"- {d['workload']} fraction={d['fraction']}: regret={d['regret']:.2%}, passed={d['passed']}; predicted t{d['chosen']['threads']} {d['chosen']['config']['name']}, measured best t{d['best']['threads']} {d['best']['config']['name']}")
-        else:lines.append(f"- {d['workload']} fraction={d['fraction']}: {d['available']}/{d['expected']}，候选不全，不计算全局最优损失。")
-    lines+=['','## 总耗时误差最大的10条（完整路径和失败保存在JSON）','']
+        else:lines.append(f"- {d['workload']} fraction={d['fraction']}: {d['available']}/{d['expected']} candidates available. Regret relative to the best of the full group is undefined.")
+    lines+=['','## Ten paths with the largest total-time errors','']
     for p in sorted(r['paths'],key=lambda p:p['total_error'],reverse=True)[:10]:
         lines.append(f"- {p['workload']} t{p['threads']} {p['config']['name']}: predicted={p['predicted_total_ms']:.1f}ms, actual={p['measured_total_ms']:.1f}ms, error={p['total_error']:.2%}, failed_gates={p['failed_gates']}")
-    lines+=['','没有重新拟合、选择系数、改阈值或使用这些数据开发新成本公式。原完整矩阵验收入口保持不变。',
-            '本报告校验了冻结模型/源码/硬件/运行时/时序、已有审计绑定数据SHA、重复次数、配置覆盖去重。原始logits数值审计沿用之前通过记录，本次未重复加载张量。',
-            'GPU计时期间未同步远端大日志；远端尚未同步的完成组和未完成组都列为缺失，不算通过。',
-            '该报告不证明新FIFO请求排程、prefill组合或端到端TTFT预测准确。','']
+    lines+=['','The JSON preserves all paths and failures. This interim comparison used the original full-matrix evaluation code, predictor and thresholds. No holdout observations entered fitting, coefficient selection or cost-model development.',
+            'Checks covered the frozen model, source, hardware, runtime, freeze timing, previously audited data hashes, repeat counts, coverage and duplicate configurations. The logits check used the existing numerical audit of the original tensors.',
+            'Large remote logs were transferred outside GPU timing windows. The coverage denominator includes outstanding groups and completed groups whose data had yet to arrive.',
+            'FIFO request scheduling, combined prefill paths and end-to-end time to first token require separate validation.','']
     return '\n'.join(lines)
 
 

@@ -1,110 +1,110 @@
-# 真实整模型并发与独立分工验证
+# Whole-model concurrency and independent validation of CPU/GPU partitioning
 
-状态：真实整模型并发与冻结预测器独立验收均已完成。72/72条路径、12/12组分工决策通过预先冻结的门槛。当前可以支撑4K–128K、full/fine10、固定全局share的真实串行和层内并发实验；不意味着完整1M实验范围或任意新调度已获得硬件等价保证。
+All 72/72 paths and 12/12 partition-selection groups passed the frozen thresholds. This validates the measured whole-model serial and within-layer concurrent paths for 4K–128K contexts, full/fine10 selection and fixed global CPU shares. The study did not establish hardware-equivalent behavior for the full 1M range or arbitrary new schedules.
 
-协议：[kimi-concurrent-protocol-20261104.md](kimi-concurrent-protocol-20261104.md)。数据根：`results/kimi-concurrent-20261104/`。
+Protocol: [kimi-concurrent-protocol-20261104.md](kimi-concurrent-protocol-20261104.md). Data root: `results/kimi-concurrent-20261104/`.
 
-## 实际实现与计时对象
+## Implementation and timing scope
 
-`KimiCapacityOffload`新增显式`split_execution='concurrent'`。七个MLA层共用持久CPU worker：先完成absorbed query的D2H，再并行执行CPU partition与GPU partition，等待CPU结果后按逐头LSE合并，最后在GPU投影。分区、分块、计算精度与合并顺序和串行对照相同。异常路径也先等待worker结束，再允许上层恢复或释放KV。
+`KimiCapacityOffload` adds an explicit `split_execution='concurrent'` mode. The seven MLA layers share a persistent CPU worker. After copying the absorbed query to the host, the worker and GPU compute their partitions concurrently. The main thread waits for the CPU result, merges per-head partial results using log-sum-exp (LSE), then runs the projection on the GPU. Both execution modes use identical partitions, tiles, precision and merge order. Even on error, the code joins the worker before restoring or releasing KV storage.
 
-权重、20个KDA层及状态仍留GPU，CPU share只表示选中MLA attention计算的分配。选中位置按绝对位置排序，再以固定全局share切分。默认执行方式仍为serial；没有跨层预取或逐层在线调度。
+Weights and all 20 KDA layers and their state remain on the GPU. CPU share applies only to attention over selected MLA positions. Those positions are sorted by absolute index and split using a fixed global share. Serial execution is the default. This version has neither cross-layer prefetch nor online per-layer scheduling.
 
-混合分工时，单个MLA层的依赖关系如下；相邻层仍按模型原顺序执行。
+The diagram shows the dependencies within one MLA layer under a mixed partition. Adjacent layers still run in the original model order.
 
 ```mermaid
 flowchart LR
-    A[KV append与选块分区] --> B[GPU吸收Q]
-    B --> C[Q复制到CPU并完成同步]
-    C --> D[持久CPU worker读取KV并计算partial]
-    C --> E[GPU分区KV搬运与partial计算]
-    D --> F[等待CPU结果并搬回GPU]
+    A[Append KV, select and partition blocks] --> B[Absorb Q on the GPU]
+    B --> C[Copy Q to CPU and synchronize]
+    C --> D[CPU worker reads KV and computes its partial result]
+    C --> E[Transfer the GPU partition and compute its partial result]
+    D --> F[Wait for the CPU result and copy it to the GPU]
     E --> F
-    F --> G[逐头LSE合并]
-    G --> H[GPU value与output投影]
+    F --> G[Merge per-head results with LSE]
+    G --> H[Project values and output on the GPU]
 ```
 
-真实48B模型的干净4K/16K/32K/128K校准中，40组同share的串行/并发完整logits逐bit一致；定向补测另有20组同share数值对照通过。隔离的诊断采集中，原主校准的56个混合MLA CPU分支区间均与真实CUDA kernel活动重叠，串行对照为0。这里的CPU区间是分支经过时间，不等于所有CPU核心持续忙碌时间。
+In the clean 48B calibration at 4K/16K/32K/128K, full logits matched bit for bit across 40 same-share serial/concurrent pairs. The targeted refinement passed another 20 same-share numerical comparisons. In a separate instrumented process, all 56 mixed MLA CPU-branch intervals in the original calibration overlapped actual CUDA kernel activity, compared with zero in the serial control. Each interval measures branch lifetime, which can include time when individual CPU cores are idle.
 
-正式性能数据使用无profiler的同步model forward墙钟，包含选择器、当前KV append和所有层；不包含模型加载、tokenization、prefix恢复、诊断哈希和argmax。连续步骤之间正常推进状态，仅在整段轨迹之间恢复。不能把forward耗时之和写成完整服务请求延迟。
+The formal timer measures synchronized wall time for a model forward pass, including block selection, current-token KV append and every layer. It excludes model loading, tokenization, prefix restoration, diagnostic hashing and argmax. State advances normally between steps and is restored only between trajectories. The sum of forward times covers only part of end-to-end request latency.
 
-## 发现并修复：profiler影响后续“干净”计时
+## Profiler interference with subsequent timing runs
 
-最初主校准每个workload之后采集CUDA trace，下一workload继续计时。定向补测不采trace，两者同输入的GPU0基线在16K/32K/128K相差约15–16%，尽管Q、选块、MoE路由和logits哈希相同。GPU核心、显存时钟中位数也相同。
+The original calibration collected a CUDA trace after each workload, then timed the next workload in the same process. A targeted run omitted traces. The GPU0 baselines differed by about 15–16% at 16K/32K/128K on identical inputs, despite matching queries, selected blocks, MoE routes and logits hashes. Median GPU core and memory clocks also matched.
 
-随后在真实16K驻留模型上做两个新进程对照：每个进程先正式计时，再做observer-only诊断并复测；最后一个进程运行CPU+CUDA profiler，另一个做同样前向的observer-only sham。每个阶段都有完整热身和六段16步轨迹。
+Two fresh processes ran the resident 16K model. Each recorded clean timings, ran an observer-only diagnostic, and timed the model again. One then ran the CPU+CUDA profiler while the other ran the same forward pass with observers only as a sham control. Each phase included a full warm-up and six repeats of a 16-step trajectory.
 
-| 路径 | profiler前p50 | profiler退出、重新热身后p50 | 增幅 | sham增幅 |
+| Path | profiler p50 before | profiler exit, re-heat after p50 | Amplification | sham amplification |
 |---|---:|---:|---:|---:|
 | full / GPU0 / serial | 57.447 ms | 68.700 ms | 19.59% | -0.16% |
 | full / CPU25% / concurrent | 60.207 ms | 70.709 ms | 17.44% | +0.13% |
 | fine10 / CPU25% / concurrent | 59.600 ms | 70.834 ms | 18.85% | -0.35% |
 
-按整段轨迹重采样的95%区间：profiler三条路径的增幅分别约19.42–19.80%、17.16–17.72%、18.30–19.50%；sham区间全部落在约±1%内。同变体跨phase/process logits哈希完全相同。[原始控制汇总](../results/kimi-concurrent-20261104/profiler-residue-summary.json)
+95% interval of resampling based on the entire trajectory: the amplification of the three paths of the profiler is respectively about 19.42–19.80%, 17.16–17.72%, 18.30–19.50%; the sham interval is all within about ±1%. The hash of the same variant across phase/process logits is completely identical. [Original control summary](../results/kimi-concurrent-20261104/profiler-residue-summary.json)
 
-这证明该软件栈上，profiler会给同进程后续未插桩前向留下可复现的额外开销；没有声称已定位其内部实现机制。仅把诊断移到计时区间外不足以隔离该影响。
+This demonstrates that the profiler will leave reproducible additional overheads on the forward path of subsequent threads in the same process on the software stack; it does not claim to have identified its internal implementation mechanism. Moving diagnostics outside the time interval is insufficient to isolate this impact.
 
-修正后的正式校准和验证进程从始至终不调用profiler，诊断trace只作为单独的并发证据。fitter显式拒绝含profiler的计时进程。初始`calibration-r1`计时和`predictor-v1/v2.json`保留，排除出最终干净校准，不回写旧数据。
+The corrected official calibration and verification process does not call the profiler from start to finish, and the diagnosis trace is only used as a separate concurrent evidence. The fitter explicitly rejects timing processes that contain the profiler. The initial `calibration-r1` timing and `predictor-v1/v2.json` retention are excluded from the final clean calibration, without overwriting the old data.
 
-## 冻结预测器与独立验证
+## Frozen predictor and independent validation
 
-当前冻结版本为`predictor-v3.json`，冻结记录为`predictor-freeze-v3.json`。只使用：
+The current frozen version is `predictor-v3.json`, and the frozen record is `predictor-freeze-v3.json`. Only use:
 
-- `calibration-clean-r1/calibrate_clean.jsonl`：4K/16K/32K/128K，share0/.25/.5/.75/1，full/fine10，serial/concurrent。
-- `refinement-r1/refine.jsonl`：同四个前缀的full/concurrent share.1/.2/.3/.4，以及新进程的full/share0/serial对照。
+- `calibration-clean-r1/calibrate_clean.jsonl`: 4K/16K/32K/128K, share0/.25/.5/.75/1, full/fine10, serial/concurrent.
+- `refinement-r1/refine.jsonl`: full/concurrent share.1/.2/.3/.4 for the four preceding prefixes, as well as the full/share0/serial comparison for the new process.
 
-干净主校准与独立补测的GPU0基线差分别为0.40%、0.53%、0.19%、0.89%。训练内按整档长度或整档比例留出的CV：p50最大误差6.39%，p95最大8.53%。这是训练内模型选择结果，不能代替独立验收。
+The difference between the clean main calibration and independent supplementary test of GPU0 baseline is 0.40%, 0.53%, 0.19%, 0.89%. The CV retained within the training set according to the full length or full proportion: the maximum error of p50 is 6.39%, and the maximum error of p95 is 8.53%. This is the result of model selection within the training set and cannot replace independent acceptance.
 
-独立验证使用此前只捕获状态、未测decode耗时的24K结构化记录和96K新文本；每条路径32个连续teacher-forced步骤、六段正式轨迹。九个share为0/.125/.25/.375/.5/.625/.75/.875/1，其中四个比例未参与拟合。两个输入×两个fraction×两个执行方式×九个share，共72条路径。验证进程启动时记录冻结预测器哈希，结束时再次核验。
+Independent verification uses 24K structured records and 96K new text that were captured only in previous states and not measured decoding time; each path has 32 consecutive teacher-forced steps and six formal trajectories. Nine shares are 0/.125/.25/.375/.5/.625/.75/.875/1, of which four proportions did not participate in the fitting. Two inputs × two fractions × two execution modes × nine shares, totaling 72 paths. When the verification process starts, the predictor hash is frozen and recorded, and it is verified again at the end.
 
-每条路径要求p50误差≤10%、经验p95误差≤20%、至少90%的逐步中位数误差≤15%、整段forward耗时中位数误差≤10%。分别在serial、concurrent及两者合并候选中检查决策：所选分工的实测p50相对实测最优损失≤5%。不放宽门槛，不用全局平均掩盖单条路径失败。
+Each path had to meet four criteria: p50 error ≤10%, empirical p95 error ≤20%, at least 90% of step medians within 15%, and error in median full-trajectory forward time ≤10%. Configuration selection was evaluated separately among serial, concurrent and combined candidates. The chosen configuration's measured p50 could exceed the measured best by at most 5%. Each path was scored individually under the original thresholds.
 
-**独立验收通过，未使用验证数据重新拟合。** 432段轨迹、13,824个正式token计时，36组同share串行/并发完整logits逐bit一致。全部72条路径各自满足门槛，无删除配置或放宽门槛。
+**Independent verification passed, with verification data not used and the model re-fitted.** 432 trajectory segments, 13,824 official token timestamps, and 36 groups of shared sequences with complete logits in bit-by-bit consistency in both serial and concurrent modes. All 72 paths meet the threshold individually, with no deletion configuration or relaxed threshold.
 
-| 验收项 | 最坏实测结果 | 运行前门槛 |
+| Acceptance items | Worst real-test results | Pre-launch threshold |
 |---|---:|---:|
-| 每条路径p50预测误差 | 7.20% | ≤10% |
-| 每条路径经验p95预测误差 | 6.54% | ≤20% |
-| 32步forward总耗时中位数误差 | 6.93% | ≤10% |
-| 逐步中位数误差 | 最大8.21%；每条路径100%步骤通过 | 至少90%步骤≤15% |
-| 12组候选选择的实测损失 | 最大1.54%；10组精确选中实测最快 | ≤5% |
+| Prediction error for each path p50 | 7.20% | ≤10% |
+| Prediction error of p95 experience for each path | 6.54% | ≤20% |
+| Median error in total time consumption for 32 steps forward | 6.93% | ≤10% |
+| Step-by-step median error | Maximum 8.21%; 100% of steps passed for each path | At least 90% steps ≤15% |
+| Real-test losses selected by the 12 groups of candidates | Maximum 1.54%; 10 groups are precisely selected and the fastest real test is achieved | ≤5% |
 
-12组分别包含两个输入、两个fraction下的serial、concurrent与联合候选选择。联合选择允许在两种执行方式及所有share间挑选，四组的最坏损失仅0.0501%。最大1.54%的偏差来自24K/fine10只允许concurrent时选择CPU87.5%，实测最佳为CPU75%。原始门槛结果见[validation-v3.json](../results/kimi-concurrent-20261104/validation-v3.json)，逐路径与逐决策表保留所有结果。
+The 12 groups each contain two inputs, two serial, concurrent and joint candidate selection under fraction. Joint selection allows selection between two execution modes and all shares, and the worst loss of the four groups is only 0.0501%. The maximum deviation of 1.54% comes from 24K/fine10, which allows concurrent selection with CPU87.5%, and the actual best is CPU75%. The original threshold results can be seen in [validation-v3.json](../results/kimi-concurrent-20261104/validation-v3.json), all results are retained in the path and decision tables.
 
-## 并发实际带来多少收益
+## Measured benefit of concurrent execution
 
-以下是独立验证完整forward的p50，单位ms。GPU/CPU比例只针对MLA attention，其他模型计算仍在GPU；GPU0使用本轮同一split算法。
+The table reports p50 whole-forward latency in milliseconds on independent inputs. CPU and GPU shares apply only to MLA attention. All other model computation stays on the GPU. GPU0 uses the same split algorithm as the other entries.
 
-| 输入 | GPU0串行 | CPU100%串行 | 最佳混合并发 | 混合比例 |
+| Input | GPU0 serial | CPU 100% serial | Best mixed concurrent | Mixed proportion |
 |---|---:|---:|---:|---:|
 | 24K / full | 66.916 | 103.843 | 68.450 | CPU12.5% |
 | 24K / fine10 | 67.148 | 57.704 | 62.341 | CPU75% |
 | 96K / full | 147.820 | 294.905 | 148.118 | CPU25% |
 | 96K / fine10 | 166.899 | 113.768 | 126.151 | CPU87.5% |
 
-本批四种输入下，最佳混合并发均未超过最佳端点：full偏向GPU0，fine10偏向CPU100%串行。96K/full的差异只有约0.20%，不能据此声称有稳定优劣。完整候选还包括CPU0的concurrent入口；该入口没有CPU分支，不能把它比serial快约0.38%的24K记录解释成重叠收益。
+In this batch, the best mixed concurrent does not exceed the best endpoint: full-biased GPU0, fine10 biased CPU100% serial. The difference between 96K/full is only about 0.20%, so it cannot be claimed that there is a stable advantage or disadvantage. The full candidate also includes CPU0's concurrent entry; this entry does not have a CPU branch, so it cannot be interpreted as overlapping benefits by comparing it with the serial 24K record that is about 0.38% faster.
 
-结果与当前实现的依赖关系一致：重叠仅发生在七个MLA层各自的partial阶段，query D2H、join、partial H2D、merge、projection以及其余模型层仍在关键路径上。fine10只处理少量选中KV，CPU端点避免GPU分区搬运与双分支合并；混合可能节省部分计算，却增加固定成本。独立数据确认了最终选择，但没有把完整耗时差精确归因给每一个阶段，不能将相关性写成已识别的硬件成本。
+The results are consistent with the dependencies of the current implementation: overlaps occur only in the partial stages of each of the seven MLA layers, while query D2H, join, partial H2D, merge, projection, and other model layers remain on the critical path. fine10 only processes a small number of selected KV, and CPU endpoints avoid GPU partition transfer and double branch merging; the hybrid approach may save some computation but increases fixed costs. Independent data confirmed the final selection, but did not precisely attribute the complete latency difference to each stage, and cannot express the correlation as a recognized hardware cost.
 
-六次重复的各路径p50极差最大7.56%，全部重复和尾部样本保留。上述经验p95不是罕见尾延迟或服务SLA保证。[比较及重复波动明细](../results/kimi-concurrent-20261104/summary.json)
+Six repeated paths with p50 values at the extreme low end were maximum 7.56%, and all repeated samples and tail samples were retained. The above experience p95 is not a rare tail delay or service SLA guarantee.[Comparison and repeated fluctuation details](../results/kimi-concurrent-20261104/summary.json)
 
-## Simulator的含义与边界
+## Simulator scope
 
-这是给当前真实split实现建立的经验性能simulator：输入GPU基线的每层选块轨迹，按候选share重新划分，使用几何特征及训练数据选出的成本曲面预测完整forward。它不读取候选分工的计时、选块或MoE路由。训练内CV选择模型；系数不是独立识别出的物理部件耗时，不能拿来任意拼接新调度DAG。
+This is an experience performance simulator built to implement the current real split: for each layer of selected block trajectories in the GPU baseline input, it repartition the candidates based on share, and uses the cost surface predicted by geometric features and the training data selected to predict the complete forward pass. It does not read the timing, block selection, or MoE routing of the candidate partitioning. The CV selection model is trained within the training process; the coefficients are not independently identified as the time consumption of physical components and cannot be used to arbitrarily concatenate new scheduling DAGs.
 
-硬件固定为Nebula20的Threadripper PRO9945WX与RTX PRO6000 Blackwell Max-Q96GB，Kimi revision `e1df551a447157d4658b573f9a695d57658590e9`、BF16、batch1、reference短卷积fallback、key tile4096、TF32关闭。主线程团队固定物理核0–3，worker团队6–9，各4线程，共8核预算；OpenMP PASSIVE，interop1。硬件/驱动、计算源码、Torch/CUDA与线程上下文不匹配会拒绝预测。
+The fixed platform was Nebula20 with a Threadripper PRO 9945WX, RTX PRO 6000 Blackwell Max-Q 96 GB, Kimi revision `e1df551a447157d4658b573f9a695d57658590e9`, BF16, batch 1, the reference short-convolution fallback, key tile 4096 and TF32 disabled. The main team used physical cores 0–3 and the worker team cores 6–9: 4 threads per team, 8 cores total. OpenMP used PASSIVE waiting and inter-op parallelism was 1. The predictor rejects mismatches in hardware, driver, numerical source, Torch/CUDA or thread context.
 
-范围是4K–128K内的固定全局分工、full/fine10、当前串行及层内并发路径。GPU0是同一split算法的GPU分区对照；这些结果不自动代表默认absorbed/selected后端或更换kernel之后的性能。没有外推到1M、超过已验证步数的长期生成、其他硬件/精度、batching、跨层预取、逐层动态策略或罕见尾延迟。性能simulator不预测答案质量和EOS。
+The scope is fixed global partitioning within 4K–128K, full/fine10, current serial and layer-level concurrent paths. GPU0 is a comparison of GPU partitions using the same split algorithm; these results do not automatically represent the performance of the default absorbed/selected backend or after switching kernels. No extrapolation to long-term generation beyond 1M, exceeding verified steps, other hardware/precision, batching, cross-layer prefetching, layer-by-layer dynamic strategy or rare tail latency. The performance simulator does not predict answer quality and EOS.
 
-证据已完整归档：761份远端文件逐一SHA256通过，六份真实前缀原始张量的语义哈希通过。142组串并行logits、1,524组重复比较、142组诊断Q/选块/output/路由对照和88组跨进程诊断匹配均通过；20份trace包含70个并发MLA区间重叠、70个串行区间零重叠。主验收使用9,600个干净训练计时和13,824个独立计时，受profiler污染的旧计时及控制实验另存。
+SHA-256 checks passed for 761 remote files, and semantic hashes matched for the tensors in six captured prefixes. Checks passed for 142 serial/concurrent logit pairs, 1,524 repeat comparisons, 142 diagnostic query/block-selection/output/routing comparisons and 88 cross-process diagnostic matches. Across 20 traces, 70 concurrent MLA intervals overlapped and 70 serial intervals showed zero overlap. The main evaluation used 9,600 clean training timings and 13,824 independent timings. Profiler-affected timings and controls were archived separately.
 
-删除候选计时记录后的`baseline-only.jsonl`与完整日志生成的72个预测、四组联合建议完全一致。最终实卡运行前的18项组件/状态测试通过，冻结拟合源码和五份计算kernel哈希均核对一致。六项GPU任务均COMPLETE，无活动实验进程；keeper已核实身份并释放。原始文件约5.36GB（十进制），重复训练前缀复用了经哈希验证的本地副本。清单`evidence.sha256`同时覆盖本地分析与最终报告；`remote-evidence.sha256`保留远端原始清单。
+After removing the candidate timing records, the 72 predictions and four sets of joint recommendations generated by `baseline-only.jsonl` are completely consistent with the full log. All 18 component/state tests before the final hardware run passed, and the frozen fitting source code and five computational kernel hashes were verified to be consistent. All six GPU tasks were COMPLETE, with no active experimental processes; keeper has verified the identity and released it. The original file is about 5.36 GB (decimal), a locally hashed duplicate reused before repeated training prefixes. The list `evidence.sha256` covers both local analysis and the final report; `remote-evidence.sha256` retains the remote original list.
 
-入口：[simulator-inputs.json](../results/kimi-concurrent-20261104/simulator-inputs.json)、[audit.json](../results/kimi-concurrent-20261104/audit.json)、[validation-table.csv](../results/kimi-concurrent-20261104/validation-table.csv)、[decision-table.csv](../results/kimi-concurrent-20261104/decision-table.csv)。默认后端未更改，没有重启1M实验。
+Input: [simulator-inputs.json](../results/kimi-concurrent-20261104/simulator-inputs.json) , [audit.json](../results/kimi-concurrent-20261104/audit.json) , [validation-table.csv](../results/kimi-concurrent-20261104/validation-table.csv) , [decision-table.csv](../results/kimi-concurrent-20261104/decision-table.csv). The default backend has not been changed, and the 1M experiment has not been restarted.
 
-## 验收与使用入口
+## Validation and reproduction
 
-在项目根目录、具备NumPy的Python环境中运行冻结验收。输出文件采用独占创建，避免覆盖历史结果：
+Run freeze acceptance in the project root directory and in a Python environment with NumPy. Output files are created exclusively to avoid overwriting historical results:
 
 ```bash
 python analysis/kimi_concurrent_simulator.py evaluate \
@@ -113,7 +113,7 @@ python analysis/kimi_concurrent_simulator.py evaluate \
   --output /tmp/kimi-concurrent-validation-recheck.json
 ```
 
-通过独立验收且完整证据审计完成后，导出的`simulator-inputs.json`给出输入契约；`validation-table.csv`和`decision-table.csv`保留每条路径及每组决策，不能只检查总平均。模拟命令使用只保留GPU基线选块记录的输入：
+After completing independent acceptance and complete evidence audit, the output `simulator-inputs.json` provides the input contract; `validation-table.csv` and `decision-table.csv` retain each path and each decision set, and cannot only check the overall average. Simulate commands using inputs that only retain the GPU baseline selection block records:
 
 ```bash
 python analysis/kimi_concurrent_simulator.py simulate \
@@ -124,4 +124,4 @@ python analysis/kimi_concurrent_simulator.py simulate \
   --output /tmp/kimi-concurrent-predictions.json
 ```
 
-输入须附同次运行的冻结kernel源码及硬件记录供核验。新的输入需要GPU基线的真实选块轨迹；这不是只凭上下文长度或文本就生成完整硬件执行过程的模拟器。未提供通过验收的匹配预测器记录时，代码只输出性能估计，不启用自动分工建议。
+Input must include the frozen kernel source code and hardware records from the same run for verification. New inputs require the actual selection block trajectory on the GPU baseline; this is not a simulator that generates a complete hardware execution process based solely on context length or text. When a matching predictor record is not provided through acceptance testing, the code only outputs a performance estimate and does not enable automatic task allocation suggestions.

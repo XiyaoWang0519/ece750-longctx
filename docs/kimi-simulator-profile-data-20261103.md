@@ -1,37 +1,37 @@
-# Simulator profiling 数据接口
+# Simulator profiling data interface
 
-读取 `run-r1/{base-a,base-b,holdout,resident}.jsonl`，不要混合不同 event 或路径的计时范围。源码、环境、协议随 run 归档。
+Read `run-r1/{base-a,base-b,holdout,resident}.jsonl`, do not mix the timing ranges of different events or paths. Source code, environment, and protocol are archived with the run.
 
-- `started`：输入/顺序 seed、参数、torch并行库配置、机器/CPU affinity、dtype和固定模型维度、源码hash。
-- `components`：独立阶段测量；每操作 `samples` 保存 round、墙钟ms、进程自愿/非自愿context switches和minor faults，`order`记录实际随机顺序。`summaries`只能从原始samples重算。
-- `case`：15条完整组件路径（5 share ×3执行路径），同样的raw samples/order。`geometry`保存选中token总数、连续区间数和长度列表、选择hash；每线程CPU affinity保留。CPU数据pin、热缓存或驱逐尝试必须作为输入条件。
-- `timeline`：独立诊断运行的host stage区间及CUDA event stream窗口；包含instrumentation开销，不纳入正式latency samples。
-- `trace`：独立Kineto Chrome trace文件hash与事件category统计；CPU worker也有manual spans。事件duration可能重叠，不能直接累加推断墙钟。
-- `model_loaded`：真实checkpoint revision和常驻显存。
-- `model_input`：8K prefix加一个teacher token，完整IDs/hash，prefill墙钟；不是生成质量输入。
-- `model_decode`：真实模型同prefix恢复、随机交错的30次token latency；含selector、append、模型各层和CUDA完成；reset/深拷贝在计时外。每层实际selected/cpu/gpu token和payload见dispatch。
-- `activity_profile`：真实model的instrumented trace及GPU活动区间并集；不要以此替代无instrumentation的model_decode墙钟。
-- `complete` / `failed`：只有complete才能认定该进程的矩阵覆盖完成；所有失败原样保留。
+- `started`: Input/sequence seed, parameters, torch parallel library configuration, machine/CPU affinity, dtype and fixed model dimensions, source code hash.
+- `components`: Independent phase measurement; for each operation, `samples` saves round, wall clock ms, voluntary/non-voluntary context switches, and minor faults, while `order` records the actual random order. `summaries` can only recalculate from the original samples.
+- `case`: 15 complete component paths (5 shares × 3 execution paths), same raw samples/order. `geometry` saves the total number of selected tokens, the list of consecutive intervals and lengths, and the selected hash; CPU affinity per thread is retained. CPU data pin, thermal cache, or eviction attempts must be as input conditions.
+- `timeline`: The host stage interval and CUDA event stream window for independent diagnosis execution; includes instrumentation overhead and is not included in the official latency samples.
+- `trace`: Independent Kineto Chrome trace file hash and event category statistics; CPU worker also has manual spans. Event duration may overlap, so it cannot be directly accumulated to estimate the inference wall clock.
+- `model_loaded`: Real checkpoint revision and resident memory.
+- `model_input`: Add an 8K prefix and a teacher token for complete IDs/hashes, prefill wall clock; not for generating quality inputs.
+- `model_decode`: 30 times token latency with real model and prefix recovery, random interleaving; including selector, append, model layers and CUDA completion; reset/deep copy outside the timer. The actual selected/cpu/gpu token and payload in each layer are shown in dispatch.
+- `activity_profile`: A combined instrumented trace and GPU activity intervals for the real model; do not use this to replace the model_decode wall clock without instrumentation.
+- `complete` / `failed`: Only complete can be used to determine that the matrix coverage of the process is complete; all failed instances are retained as they are.
 
-## 路径区别
+## Execution paths
 
-`packed_serial` / `packed_concurrent`：absorbed Q已生成；GPU分区先gather进复用pinned buffers，CPU分区也gather，然后调用现有partial kernel。含Q回传、KV/位置上传、CPU/GPU attention、partial上传和merge；不含selector、Q absorption、value projection或缓存分配。
+`packed_serial` / `packed_concurrent`: Absorbed Q has been generated; the GPU partition is first gathered into reuse pinned buffers, and the CPU partition is also gathered, then the existing partial kernel is called. Includes Q return, KV/position upload, CPU/GPU attention, partial upload and merge; does not include selector, Q absorption, value projection or cache allocation.
 
-`adapter`：直接调用现有split_decode；CPU直接读连续cache views、GPU逐连续run/有界tile搬运。含分区、GPU投影、位置创建/校验、搬运、attention和merge；selector已在计时外给定。不代表packed并发已接入整模型。
+`adapter`: Directly call the existing split_decode; CPU directly reads consecutive cache views, GPU sequentially runs/moves tiles within bounds. Includes partitioning, GPU projection, position creation/verification, transfer, attention, and merge; selector is provided outside the timing period. This does not mean packed concurrency has fully integrated the entire model.
 
-真实模型路径：selector fraction0.1或1，并非严格selected_tokens/history==fraction，mandatory sink/recent与块尾会影响实际数量。必须以dispatch字段为准。
+Actual model path: selector fraction0.1 or 1, not strictly selected_tokens/history==fraction, mandatory sink/recent and block tail will affect the actual quantity. It must be based on the dispatch field.
 
-## 应用payload与依赖
+## Application payload and transfer dependencies
 
-compressed KV每token为 `(512+64)*2=1152` bytes。设选中数N，CPU数`floor(N*share)`，GPU数为补集：
+Compressed KV is `(512+64)*2=1152` bytes per token. Let N be the number of selected items, `floor(N*share)` be the number of CPUs, and GPU be the complement set:
 
-- KV H2D：GPU数 ×1152 bytes。
-- Packed位置H2D：GPU数 ×8 bytes；adapter的GPU位置在设备上创建。
-- CPU分区非空时Q D2H：32×(512+64)×4 =73,728 bytes。
-- CPU分区非空时partial/LSE H2D：32×(512+1)×4 =65,664 bytes。
+- KV H2D: GPU count ×1152 bytes.
+- Packed position H2D: GPU count ×8 bytes; the GPU position of the adapter is created on the device.
+- When the CPU partition is not empty, Q D2H: 32×(512+64)×4 =73,728 bytes.
+- Partial/LSE H2D when CPU partition is not empty: 32×(512+1)×4 =65,664 bytes.
 
-这是应用tensor payload，不包含PCIe协议开销、页/缓存流量或整模型append。基础依赖为Q ready→CPU compute→partial ready；GPU分区gather→KV upload→GPU compute；merge依赖两边partial。实际并发程度需要由时间线验证，不能把独立stage简单相加或取max。
+This application uses tensor payload, which does not include PCIe protocol overhead, page/cache traffic, or full model append. The basic dependencies are Q ready→CPU compute→partial ready; GPU partition gather→KV upload→GPU compute; merge dependencies are partial on both sides. The actual concurrency level needs to be verified by the timeline, and it cannot be simply added or taken the maximum of independent stages.
 
-## 使用门槛
+## Conditions for use
 
-先运行 `analysis/audit_kimi_sim_profile.py` 检查数量、hash、分位数和跨进程重复性。未通过重复性门槛的点应作为含波动的观测，不可当确定性常数。holdout暂时仅存为未来simulator验收数据，本轮没有用它拟合或调整成本模型。样本数不足以证明罕见尾延迟或跨机器可移植性。
+First run `analysis/audit_kimi_sim_profile.py` to check the number of occurrences, hash, percentiles, and cross-process repeatability. Points that do not pass the repeatability threshold should be treated as noisy observations and cannot be considered as deterministic constants. The holdout data is temporarily only available for future simulator acceptance testing and has not been used to fit or adjust the cost model in this round. The sample size is insufficient to prove rare tail latency or cross-machine compatibility.

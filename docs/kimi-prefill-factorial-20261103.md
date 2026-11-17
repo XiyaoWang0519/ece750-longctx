@@ -1,80 +1,80 @@
-# 边界归一化与合并的数值归因（2026-11-03）
+# Numerical effects of boundary normalization and merging (2026-11-03)
 
-结论：已经用固定层输入和整模型干预将两项影响拆开。边界块的归一化计算顺序和跨块合并顺序，都能独立产生很小的 FP32 差异；转成 BF16 后，一部分值落在不同的舍入结果上。各变体独立运行完整模型后，最终 logits 出现百分比级差异。短前缀从原 SDPA 改成候选手写计算也有独立贡献。这些证据支持浮点顺序变化经 BF16 和模型后续计算传播的解释，不能将原始 5.61% 唯一归因于 Flash。
+Fixed layer inputs and whole-model interventions separated two effects. Changing either boundary-block normalization order or cross-block merge order produced small FP32 differences. Some values then rounded differently in BF16. Running each variant through the full model produced percent-level differences in the final logits. Replacing SDPA on the short prefix with the candidate's explicit computation also contributed independently. These results support propagation of floating-point order effects through BF16 and later layers. They do not uniquely attribute the original 5.61% deviation to Flash.
 
-本次无 Flash、无新的生产默认修改、无 1M 重启。原 STOPPED_GATE 记录及 5% 门槛保持不变。六组同一道题全部正确、生成 token 相同、9 个采样位置 top-1 全部相同；不能据此推出广泛质量无损。
+This control used no Flash, introduced no new production default and did not restart 1M. The original STOPPED_GATE record and 5% threshold remain in force. All six variants answered the same question correctly and generated the same tokens. Top-1 predictions matched at all 9 sampled positions. General answer quality requires broader testing.
 
-## 如何把两个因素分开
+## Factorial design
 
-固定 checkpoint、输入、512-token prefill chunk、4096-token KV tile、absorbed full-history decode。输入仍为 15011 token，SHA256 `b6a2c2505faa1842c545c6a93453e63b55ef79a08e89ebd9abc432745cfb30b3`。
+Fixed checkpoint, input, 512-token prefill chunk, 4096-token KV tile, absorbed full-history decode. Input remains 15011 tokens, SHA256 `b6a2c2505faa1842c545c6a93453e63b55ef79a08e89ebd9abc432745cfb30b3`.
 
-四个 factorial 单元全部保留原版前 4096 token 路径，过去块均采用完全相同的 FP32 输出及 LSE，仅改变：
+All four factorial units retain the original 4096 token path before the original version; all previous blocks use the same FP32 output and LSE, only changing:
 
-- **边界 LSE 路径**：`exp(scores - logsumexp(scores)) @ V`。
-- **边界 max 路径**：先令 `p = exp(scores - max(scores))`，再算 `(p @ V) / sum(p)`；仍返回自然对数 LSE。
-- **合并 LSE 路径**：原候选 `logaddexp` 更新归一化常数，并在每一步重新加权归一化输出。
-- **合并 max 路径**：对同一组块输出/LSE，以最大 LSE 为缩放基准累计未归一化分子、分母，最后相除。它仍然使用已归一化的块输出，不等同于旧 reference 直接累计原始 scores 的实现。
+- **Boundary LSE path**: `exp(scores - logsumexp(scores)) @ V`.
+- **Boundary max path**: First rule `p = exp(scores - max(scores))`, then calculate `(p @ V) / sum(p)`; still returns the natural logarithm LSE.
+- **Merge LSE path**: The original candidate `logaddexp` updates the normalization constant and re-weights the normalized output at each step.
+- **Merge max path**: Outputs LSE for the same set of blocks, scaled by the maximum LSE to accumulate unnormalized molecules and denominators, then divided. It still uses normalized block outputs, which is not equivalent to the implementation of the old reference directly accumulating original scores.
 
-另有 reference 和 short_only 两组。short_only 只在前 4096 token 使用候选计算，之后完全回到原路径。
+There are also two groups: reference and short_only. short_only only uses the candidate calculation in the first 4096 tokens, and then completely returns to the original path.
 
-在 reference 运行中，对 7 个 MLA 层、query_start 为 0/3584/4096/8192/14848 的位置做 35 次固定输入探针。每次先得到原输出，再从同一 Q/K/V 一次生成两种边界块结果；每一种合并方法收到完全相同的块输出和 LSE，杜绝上游层差异混入局部比较。探针输出不进入模型后续计算。
+During the reference run, 35 fixed input probes were used for 7 MLA layers, with query_start set to 0/3584/4096/8192/14848. Each time, the original output was obtained first, and then two boundary block results were generated from the same Q/K/V once; each merging method received the same block output and LSE, thereby eliminating upstream layer differences from being mixed into local comparisons. Probe outputs are not used in the model's subsequent calculations.
 
-## 局部来源已经分离
+## Component-level attribution
 
-35 个探针中，两种边界公式得到的 LSE **全部逐值相同**，但输出不同：区别来自 `exp`、除法与矩阵乘法的执行顺序，而不是自然对数/底数或 LSE 布局错误。
+Among the 35 probes, the LSE obtained from the two boundary formulas is **identical at every point**, but the outputs differ: the difference arises from the order of execution of `exp`, division and matrix multiplication, rather than natural logarithm/base or LSE layout errors.
 
-全 35 个位置中，只换边界归一化的最终 FP32 attention 输出相对 L2 最大约 1.60e-6；只换合并约 4.31e-7。短前缀只包含一个块，不能代表跨块合并。与四组整模型干预一致，单看 21 个长前缀探针，结果为：
+Among all 35 positions, only the boundary normalization final FP32 attention output is relatively L2 maximum about 1.60e-6; only the merging is about 4.31e-7. The short prefix only contains one block and cannot represent cross-block merging. Consistent with the intervention of four whole models, looking at 21 long prefix probes, the results are:
 
-| 固定另一个因素的局部替换 | FP32 attention 输出最大相对 L2 | BF16 输出最大相对 L2 | BF16 不同元素比例最大值 |
+| Local replacement of another factor | FP32 attention output maximum relative L2 | BF16 maximum relative L2 output | BF16 Maximum element ratio |
 |---|---:|---:|---:|
-| 边界 LSE→max，合并保持 LSE | 5.15e-7 | 6.37e-5 | 0.02396% |
-| 合并 LSE→max，边界保持 LSE | 4.31e-7 | 6.69e-5 | 0.00868% |
+| Boundary LSE→max, merge and keep LSE | 5.15e-7 | 6.37e-5 | 0.02396% |
+| Combine LSE→max, keep the boundary LSE | 4.31e-7 | 6.69e-5 | 0.00868% |
 
-这些是不同探针上的各指标最大值，不一定来自同一个位置。很小的 FP32 差异并非总在 BF16 cast 后消失；确实有少量元素被舍入到不同值。模型后续累计状态、层计算及最终词表投影会接收这些不同的值。这里没有单独追踪 KDA 状态或 MoE 路由的放大比例，不能指定某一个模块承担全部后续传播。
+These are the maximum values of each metric on different probes, and they do not necessarily come from the same location. Small FP32 differences do not always disappear after BF16 casting; indeed, a small number of elements are dropped into different values. The model's subsequent cumulative state, layer calculation, and final vocabulary projection will receive these different values. Here, there is no separate tracking of the amplification ratio of KDA state or MoE routing, and no module can be specified to take on all subsequent propagation.
 
-## 整模型干预结果
+## Whole-model interventions
 
-以下误差是相对原 reference、九个采样位置中的最大 raw-logit 相对 L2；TV 是输出概率分布总变差，均不是准确率损失。
+Errors below are relative to the original reference. The raw-logit metric is the largest relative L2 over nine sampled positions. TV is the total variation distance between output probability distributions. Neither metric measures answer accuracy.
 
-| 路径 | 最大 raw-logit 相对 L2 | 最大概率 TV |
+| Path | Maximum raw-logit relative L2 | Maximum probability TV |
 |---|---:|---:|
-| 只改短前缀 short_only | 2.8527% | 0.02646 |
-| 边界 LSE + 合并 LSE | 5.1289% | 0.03526 |
-| 边界 max + 合并 LSE | 4.3665% | 0.02748 |
-| 边界 LSE + 合并 max | 5.1209% | 0.02496 |
-| 边界 max + 合并 max | 3.9223% | 0.05961 |
+| Only change the short prefix short_only | 2.8527% | 0.02646 |
+| Boundary LSE + Merge LSE | 5.1289% | 0.03526 |
+| Border max + Merge LSE | 4.3665% | 0.02748 |
+| Boundary LSE + Merge max | 5.1209% | 0.02496 |
+| Boundary max + Merge max | 3.9223% | 0.05961 |
 
-更直接的单因素成对比较：
+More direct single-factor paired comparison:
 
-- 以“LSE/LSE”为基准，仅改变边界，最终 logits 最大相对差异为 **3.2938%**。
-- 同一基准，仅改变合并，最终 logits 最大相对差异为 **4.2502%**。
-- 以其他单元为基准，两项干预的效果也不同：在 max 边界下更换合并为 4.5217%；在 max 合并下更换边界为 5.0319%。这些差异不能相加成“总误差”，也不能推导各步骤占比。
+- Based on "LSE/LSE", only the boundary was changed, and the maximum relative difference of logits was **3.2938%**.
+- With the same baseline, only the merging changes, and the final maximum relative difference of logits is **4.2502%**.
+- The effects of the two interventions are also different with respect to other units: the change of the boundary under the max boundary is 4.5217%; the change of the boundary under the max merge is 5.0319%. These differences cannot be added up to "total error" and cannot be used to derive the proportion of each step.
 
-原版的完整采样 logits 哈希仍为 `90ca8797bb80668ac2c39f5aa9fdc59305f3187644f0ebad6bf8c0b3850bf6ef`，与前两轮完全一致，证明探针未改变基线结果。LSE/LSE 的哈希与上一轮 dense_keep_short 完全一致，证明本轮 factorial 对接的是同一路径，而非新增的意外差异。
+The complete sampling logits hash of the original version remains `90ca8797bb80668ac2c39f5aa9fdc59305f3187644f0ebad6bf8c0b3850bf6ef`, which is completely consistent with the previous two rounds, proving that the probe did not alter the baseline results. The hash of LSE/LSE is identical to the dense_keep_short from the previous round, confirming that the factorial connection in this round is along the same path, rather than an additional unexpected difference.
 
-六组均输出 `3526062`，生成 IDs `[33867,37771,17]`，正常停止于 163586。没有截断。原样本九个位置的 top-1 均一致。
+All six groups output `3526062`, generate IDs `[33867,37771,17]`, and stop normally at 163586. No truncation occurred. The top-1 values for nine positions in the original sample are consistent.
 
-## 对实现和门槛的判断
+## Interpretation against the acceptance thresholds
 
-本样本的漂移已有可复现的独立来源：短前缀路径改变、边界块先归一化的运算次序、以及跨块反复归一化的合并次序。固定输入局部误差小、BF16 舍入结果不同、整模型单因素干预又产生最终差异，形成了具体证据链。它不是单纯运行随机性，也不需要 Flash 参与才会发生。
+The drift of this sample has an independent and reproducible source: changes in the short prefix path, the order of operations for boundary block normalization, and the merging order for repeated normalization across blocks. The fixed input local error is small, the BF16 rounding results are different, and the single-factor intervention in the full model also produces final differences, forming a specific evidence chain. It is not simply due to random operation, and it does not require Flash to participate in order to occur.
 
-尚不能把其中一项称为唯一“主因”，也不能排除所有未覆盖输入的实现错误。35 个探针和一条整模型输入不构成对任意上下文的证明。
+It cannot be called the sole "primary cause" of one of them, nor can it be excluded all implementation errors that do not cover the inputs. 35 probes and one complete model input do not constitute a proof for any given context.
 
-尤其不能因为 max/max 的 raw L2 降到 3.92% 就切换默认实现：它虽然低于原 5% 门槛，最大 TV 却由 0.03526 增至 0.05961。降低这一单一指标不等于更接近原模型的答题行为。当前不采用这些诊断替换作为修复；后续工程验收应另立多题、多位置的概率/答案对照，并保留原门槛失败记录。
+In particular, switching to the default implementation should not be made simply because the max/max raw L2 drops to 3.92%: Although it is below the original 5% threshold, the maximum TV has increased from 0.03526 to 0.05961. Lowering this single metric does not equate to a more close-to-original model's answer behavior. Current remediation should not rely on these diagnostic replacements; future engineering acceptance testing should involve additional, multiple-location probability/answer comparison, and the original threshold failure records should be retained.
 
-## 运行、测试和复现
+## Execution, tests and reproduction
 
-- 队列任务 `0654e1a4-0153-4de5-a47b-8cb59370b6fd`，真实 RTX PRO 6000 Blackwell 96GB、原固定模型 revision，状态 COMPLETE。
-- 18 项相关 CPU 测试通过，新增项覆盖高精度加权合并 oracle、四个单元的完整因果 attention 对照、空块忽略行为。实卡结果独立于 CPU 测试。
-- 运行有可恢复的 allocator OOM 分配重试，但六组均完成。reference 含探针开销，其余变体也计算诊断用额外中间量；本次耗时不用于性能结论。
-- 原始事件、完整协议、冻结源码、环境、结构化摘要及校验值位于 `results/kimi-prefill-factorial-20261103/`。六份完整采样 logits 已下载并校验，按仓库规范留在本地、忽略提交。
-- 实验入口 `bench/kimi_prefill_factorial_validation.py`；拆分算子 `bench/kimi_prefill_factorial.py`，均为诊断专用，生产默认仍为 reference。
+- Queue task `0654e1a4-0153-4de5-a47b-8cb59370b6fd`, real RTX PRO 6000 Blackwell 96GB, original fixed model revision, status COMPLETE.
+- 18 related CPU tests passed, with new items covering high-precision weighted merge oracle, full causal attention comparison of four units, and behavior of ignoring empty blocks. On-device results are independent of CPU tests.
+- The allocator OOM allocation retry with recoverable errors is running, but all six groups are completed. reference includes probe overhead, and the other variants also calculate additional intermediate quantities for diagnosis; this time's time consumption is not used for performance conclusions.
+- The original event, complete protocol, frozen source code, environment, structured summary, and checksum values are located at `results/kimi-prefill-factorial-20261103/`. Six complete sampling logits have been downloaded and verified, and they are retained locally in accordance with warehouse standards and ignored for submission.
+- Experimental entry `bench/kimi_prefill_factorial_validation.py`; decomposition operator `bench/kimi_prefill_factorial.py`, both are diagnostic-specific, and the production default is still reference.
 
-不依赖 torch 重算事件摘要：
+Not dependent on torch recalculation event summary:
 
 ```bash
 python3 analysis/summarize_kimi_prefill_factorial.py \
   --run results/kimi-prefill-factorial-20261103 --output /tmp/factorial-summary.json
 ```
 
-在有 torch 和本地张量的环境加 `--with-tensors`，可复算四组单因素整模型成对比较。
+In the environment with torch and local tensor, adding `--with-tensors` can reverse-calculate the pairwise comparison of four groups of single-factor integral models.

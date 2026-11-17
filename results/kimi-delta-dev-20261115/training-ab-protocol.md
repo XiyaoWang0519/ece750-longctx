@@ -1,12 +1,12 @@
-# 后续小效应训练采集建议（未提交）
+# Proposed paired training measurements for small effects
 
-目的：为新的相对性能预测器提供能分辨2–3%差值的训练数据。当前服务器仍执行冻结的独立验收，本计划不插队、不替换、不添加GPU任务。
+The purpose of this protocol is to collect training data that can resolve 2%–3% runtime differences for a new relative-performance predictor. At the time of the proposal, the server was evaluating frozen v5. This proposal submitted no GPU work.
 
-1. 等现有独立作业和归档结束后，使用单独标为train的新输入/捕获；不以已经查看的独立失败配置筛选新训练样本。训练矩阵按预取、执行方式、CPU份额、线程和上下文长度的预先规则覆盖，保留时间戳、顺序及主机负载。
-2. 在同一GPU allocation内交替A/B与B/A顺序，使用相同prefix/teacher-forced轨迹和固定状态恢复、预热；A/B正式计时互不重叠，计时中不传输/审计。
-3. 每个完整运行块算一个统计单位。不要把16个相关decode步骤或同一批捕获的所有配置对当成独立样本。跨多个运行块检查相对收益和漂移。
-4. 先用训练试采估计成对差值的标准差，预先确定能把区间半宽控制在约0.5–1个百分点的运行块数；不把“多跑几次”直接当作达到精度的保证。预算不足分成新的allocation，不改变每项6900秒外层、7000秒额度。
-5. 训练内部按整次采集/长度/份额分组留出，联合报告绝对耗时、相对差值、2–3%附近方向正确性、无法分辨比例和误差区间覆盖。
-6. 新模型固定后另准备没有参与本轮开发/查看的新独立留出。现在正在跑的独立集继续验证原冻结版本，不能转为新版本的认证集。
+1. After the existing independent evaluation and archival finish, collect new inputs and captures explicitly marked as training data. Prespecify coverage of prefetch, execution mode, CPU share, threads and context length. Select samples independently of any holdout failures already examined. Record timestamps, execution order and host load.
+2. Alternate A/B and B/A within each GPU allocation. Use the same prefix, teacher-forced trajectory, state restoration and warm-up. Run formal measurements serially, outside data transfers and audits.
+3. Treat each complete run block as one statistical unit. The 16 consecutive decode steps and pairs derived from the same capture are correlated. Estimate relative gain and drift across independent run blocks.
+4. Use a training pilot to estimate the standard deviation of paired differences. Prespecify the number of blocks needed for a target interval half-width of roughly 0.5–1 percentage point. Split work across allocations as needed, respecting the 6,900-second outer limit and the 7,000-second allocation.
+5. Within training, hold out complete collections, lengths or CPU shares. Report absolute runtime error, relative-difference error, direction accuracy near 2%–3%, the unresolved fraction and empirical interval coverage.
+6. After freezing the new model, use a fresh independent holdout that was unavailable throughout development. The existing independent set evaluates the original frozen version.
 
-当前没有GPU提交命令、远端修改或自动接续此计划；它只是开发报告的一部分。
+This development proposal defines no submission command, remote modification or automatic follow-up job.

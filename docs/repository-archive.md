@@ -1,34 +1,38 @@
-# 仓库归档与复现
+# Repository archive and reproduction
 
-## 2026-11-17 归档补记
+Write all project reports in English, including generated Markdown reports, interim comparisons and final evaluations.
 
-11 月 3–17 日的实验入口、训练候选、冻结预测器、示例轨迹及审计后的汇总已纳入私有仓库。各次 allocation 的重复源码树、原始大归档、模型与前缀张量保存在本地。恢复完整验收需要核对原归档 SHA。最新定位、已提交的诊断及实测覆盖见[实验报告](kimi-simulator-experiment-20261117.md)。
+## November 17, 2026 archive update
 
-## 2026-11-01 归档记录
+The private repository contains the November 3–17 experiment entry points, candidate models, frozen predictors, example traces and audited summaries. Per-allocation source copies, large raw archives, model weights and prefix tensors are stored locally. Verify the original archive SHA before reproducing an evaluation. For the latest findings and the submitted diagnostic, see the [experiment report](kimi-simulator-experiment-20261117.md).
 
-更新日期：2026-11-01。只整理已有本地工作，未启动新的 GPU 任务。课程代码按 README 要求保存在私有仓库。
+Git commit `1ee6129a1a44340691f076841ccb5482646c6af7` preserves the reports as published before translation. Historical evidence manifests refer to the files in their corresponding run archives.
 
-## 提交范围
+## November 1, 2026 archive record
 
-| 内容 | 处理与原因 |
+Update date: 2026-11-01. Only consolidated existing local work, with no new GPU tasks started. Course code is stored in a private repository as required by the README.
+
+## What the repository contains
+
+| Content | Processing and reasons |
 |---|---|
-| Qwen 聚类检索、centroid 补偿、packed CPU 布局和 GPU LRU cache | 提交实现、runner、测试与历史验收记录；不将历史 Qwen 性能当作 Kimi 对照 |
-| Kimi 容量、profiling、absorbed MLA、selective 和 microbound | 按依赖顺序分批提交实现、实验入口、汇总器和测试 |
-| 模型选型元数据 | 保留配置、模型 tensor 索引、来源及计算结果，便于离线复算；不含权重 |
-| 原始实验事件与汇总 | 显式跟踪冻结的 events.jsonl、Qwen Stage 2 结果与预测、环境、状态、源码哈希；保留失败与中间诊断 |
-| 冻结源码 | 保留已有 snapshot/；仅存于旧压缩包的不同源码版本展开至 frozen-sources/。映射及原压缩包哈希见 results/FROZEN_SOURCES.json |
-| 历史 round*.out | 保留已有早期运行记录；这些不是与最新 Kimi 同轮的性能对照 |
-| 下载语料、tokenizer、tensor dump、模型权重 | 留在本地并忽略。语料使用 data/get_text.sh 获取；固定模型 revision 见 PLAN.md，模型准备入口为 scripts/prepare_kimi_checkpoint.py |
-| 重复 console/GPU job 日志、压缩包、大型 profiler trace | 留在本地并忽略。结构化事件保留；缺少原 trace 时不能重新运行依赖 trace 的完整 profiler 汇总 |
-| monitor-state、live/、PID、锁、工作站 SSH 配置脚本 | 留在本地并忽略。scripts/setup_course_group_key.py 是个人账号配置辅助，不是实验依赖 |
+| Qwen clustering search, centroid compensation, packed CPU layout and GPU LRU cache | Submit implementation, runner, test and historical acceptance records; do not use historical Qwen performance as a benchmark for Kimi. |
+| Kimi capacity, profiling, absorbed MLA, selective and microbound | Submit in batches in order of dependencies to realize, experiment entry, summarizer and test |
+| Model selection metadata | Preserves configuration, model tensor index, source and calculation results, convenient for offline recalculation; does not include weights |
+| Original experimental events and summary | Explicit tracking of frozen events.jsonl, Qwen Stage 2 results and predictions, environment, status, source code hashes; retaining failures and intermediate diagnostics |
+| Frozen source code | Preserve existing snapshot/; only exists in different source versions of the old compressed package expanded to frozen-sources/. Mapping and original compressed package hashes see results/FROZEN_SOURCES.json |
+| History round*.out | Retain existing early running records; these are not performance benchmarks against the latest Kimi wheel. |
+| Download corpus, tokenizer, tensor dump, model weights | Leave it local and ignore. The dataset is used from data/get_text.sh; the fixed model revision is in PLAN.md, and the model preparation entry point is scripts/prepare_kimi_checkpoint.py. |
+| Repeat console/GPU job logs, compressed packages, large profiler trace | Leave local and ignore. Structured events are retained; without the original trace, the complete profiler summary of the dependent trace cannot be rerun. |
+| monitor-state, live/, PID, lock, workstation SSH configuration script | Leave it local and ignore it. scripts/setup_course_group_key.py is an auxiliary configuration for personal accounts, not an experimental dependency. |
 
-results/**/state.json 中部分文件是实验结论与证据索引，仍予保留；其中路径和队列状态只描述历史时刻。不要把它们理解成当前运行状态。
+Some files in results/**/state.json are index of experimental conclusions and evidence, which are still retained; the path and queue state only describe historical moments. Do not interpret them as current running state.
 
-新实验的 JSONL 默认仍被忽略；审阅完成后按具体路径使用 git add -f，避免误收新运行。不要对整个 results/ 执行强制添加。所有未提交资产仍保留在磁盘，没有删除。
+New experiments' JSONL are still ignored by default; after review, use git add -f with the specific path to avoid receiving the new run by mistake. Do not force add the entire results/execution. All unsubmitted assets are retained on disk without being deleted.
 
-## 本地验证
+## Local verification
 
-本次在 macOS CPU、Python 3.11、torch 2.15.0、transformers 5.19.0 下，使用仓库外的临时环境完成：
+This time, it is completed in the temporary environment outside the repository under macOS CPU, Python 3.11, torch 2.15.0, transformers 5.19.0:
 
 ```bash
 python -m venv /tmp/ece750-check
@@ -36,16 +40,16 @@ python -m venv /tmp/ece750-check
 PYTHONPATH=.:tests OMP_NUM_THREADS=2 /tmp/ece750-check/bin/python -m unittest discover -s tests -p 'test_*.py'
 ```
 
-54 项 unittest 通过；导入时执行的原有 B2/B3 和 blockwise prefill 断言也通过。GPU 测试模块在 discovery 时只被导入，其 main() 未运行。真实 pinned-memory H2D/cache 测试需在空闲 CUDA GPU 上单独执行 `python tests/test_retrieval_cuda.py`。本次没有重新加载真实 48B 权重或运行 CUDA；历史 GPU 结果以归档证据为准。
+54 unittest tests passed; the original B2/B3 and blockwise prefill assertions executed during import also passed. The GPU test module is only imported during discovery and its main() function is not executed. Real pinned-memory H2D/cache tests must be executed separately on a free CUDA GPU `python tests/test_retrieval_cuda.py`. This time, no real 48B weights were reloaded or CUDA was run; historical GPU results are based on archival evidence.
 
-归档检查解析了 82 份 JSON 和 25,574 条 JSONL 记录，核对了完整展开快照中的 137 项源码哈希，并检查 Python 语法及常见凭证格式。原始证据中的尾随空白保持不变，以保留原始哈希。校验清单覆盖归档时的 361 个证据文件，不包括清单自身与本文：
+Archive check parsed 82 JSON and 25,574 JSONL records, verified 137 source code hashes in the full expanded snapshot, and checked Python syntax and common evidence formats. The trailing blank in the original evidence remained unchanged to preserve the original hashes. The verification list covers 361 evidence files at the time of archiving, excluding the list itself from this article:
 
 ```bash
-# 从仓库根目录执行；Linux 也可用 sha256sum -c
+# Run at the repository root. On Linux, sha256sum -c also works.
 shasum -a 256 -c results/ARCHIVE_SHA256SUMS
 ```
 
-最新 1M 的计算汇总可由原始事件离线重建，不需要 GPU：
+The latest 1M calculation summary can be reconstructed offline from the original events, without the need for a GPU:
 
 ```bash
 python analysis/summarize_kimi_microbound_1m.py \
@@ -53,12 +57,12 @@ python analysis/summarize_kimi_microbound_1m.py \
   --output /tmp/kimi-1m-summary.json
 ```
 
-本次重算的所有字段与已归档 summary.json 一致。summary.json 还含原有补充审计字段（如 source_hash_verified、derived、conclusion），汇总器不会自动生成这些字段。
+All fields recalculated this time are consistent with the archived summary.json. summary.json also contains existing supplementary audit fields (such as source_hash_verified, derived, conclusion), and the summarizer will not automatically generate these fields.
 
-## 重跑实验的边界
+## Reproducing historical runs
 
-以 PLAN.md 和各 runner 的 --help 为入口。Kimi job 脚本用于课程 Linux CUDA 环境，依赖 gpu-submit、已准备的固定 checkpoint、KIMI_PYTHON、KIMI_MODEL_DIR、KIMI_TEXT，以及从冻结源码生成或携带的 snapshot.sha256。在所选 snapshot 目录运行 `sha256sum -c snapshot.sha256`；根目录历史清单对应的旧版本通过 FROZEN_SOURCES.json 查找，不能拿当前开发源码冒充原实验源码。
+The entry point is PLAN.md and the --help flag for each runner. The Kimi job script is used for the Linux CUDA environment of the course, relying on gpu-submit, prepared fixed checkpoint, KIMI_PYTHON, KIMI_MODEL_DIR, KIMI_TEXT, and snapshot.sha256 generated or carried from frozen source code. Run `sha256sum -c snapshot.sha256` in the selected snapshot directory; the old version corresponding to the root directory history list can be found via FROZEN_SOURCES.json, and cannot be mistaken for the original experimental source code from the current development source code.
 
-部分失败诊断入口只存在冻结快照中。当前开发代码和历史快照版本可能不同；复现历史结果应使用匹配的冻结版本、环境与数据生成配置。归档不是全部历史任务已重新跑通的证明，也未包含供离线加载的模型与 tokenizer。
+Some failure diagnosis entry points only exist in frozen snapshots. The current development code and historical snapshot versions may differ; to reproduce the historical results, you should use the matching frozen version, environment, and data generation configuration. Archiving is not proof that all historical tasks have been re‑run, nor does it include the models and tokenizers for offline loading.
 
-当前可支持的结论仍为：真实 1M 同轮 greedy decode 从约 4.32 提高到 7.89 token/s，约 1.83 倍；应用层 KV payload 减少约 90%。四道共享 passage 合成题，两种方法均 3/4，预设质量门槛失败。decode 数据不包含约 110 分钟共同 prefill、重置和索引上传；不能据此声称端到端加速或普遍无损。
+The currently supported conclusion remains: real 1M round-robin greedy decoding has increased from approximately 4.32 to 7.89 tokens/s, about 1.83 times; the application layer KV payload has reduced by approximately 90%. Four shared passage composite questions, both methods are 3/4, and the predefined quality threshold failed. The decode data does not include approximately 110 minutes of common prefill, reset, and indexing upload; it cannot be claimed that end-to-end acceleration or universal losslessness.

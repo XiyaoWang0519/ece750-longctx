@@ -1,28 +1,24 @@
-# 小幅提升的独立成对对照：单路径准确不等于差值准确
+# Independent paired comparisons of small predicted speedups
 
-本报告只分析已有548条独立decode路径，不拟合、不改门槛、不调整服务器任务。
+This interim analysis used 548 available independent decode paths. The frozen model, thresholds and server jobs stayed fixed. The earlier 4.22% figure was the 95th percentile of errors in predicting total runtime for individual configurations. The two errors in a paired comparison can cancel or accumulate. That percentile is neither a bound on the difference nor a significance threshold.
 
-先前总耗时误差95分位4.22%描述不同配置的预测偏差分布，不是置信区间、提升显著性门槛或误差上界。两个配置的预测误差可能抵消，也可能叠加；因此小于4.22%的差异不一定不存在，大于4.22%也不能自动证明真实提升。
+Pairs matched workload, thread count, backend, selection fraction and tile size. Only prefetch, execution mode or CPU share varied. Each prediction covered the original 32 steps. Each measured total was the median of six runs. Speedup here means fractional runtime reduction, calculated as `1 − candidate time / baseline time`.
 
-成对控制同workload、线程、后端、fraction、tile，仅改变预取、执行方式或CPU share。每条路径按原32步总耗时预测与6次实测总耗时中位数对照；收益定义为1-候选耗时/基线耗时。
-
-| 改动 | 可比较对数 | 预测耗时减少0–4.22%的对数 | 其中实测中位数反而增加 |
+| Change | Comparable pairs | Pairs with predicted reductions of 0–4.22% | Of these, pairs with increased measured median time |
 |---|---:|---:|---:|
-| 预取关闭→开启 | 166 | 57 | 36 |
-| 串行→并发 | 214 | 52 | 12 |
-| CPU份额从低→高 | 1240 | 69 | 9 |
+| Prefetch off to on | 166 | 57 | 36 |
+| Serial to concurrent | 214 | 52 | 12 |
+| Lower to higher CPU share | 1240 | 69 | 9 |
 
-上述对数有重叠，不是独立统计样本，不能把比例当作未来胜率；正负号只描述实测中位数，未据此宣称统计显著。4.22%仅用于回答用户提出的区间，不是新增验收门槛。
+The pairs overlap. Counts describe the signs of the measured medians and cannot be interpreted as independent trials, statistical significance or future win rates. The 4.22% cutoff defines the interval examined here only.
 
-## 已回查原始六次重复及SHA的反例
+## Two counterexamples verified against the six repeats and source hashes
 
-- 49,152 tokens、1线程、fine10、并发、无预取，CPU share 37.5%→100%：预测2786.71→2716.40ms（减少2.52%），实测2677.71→2765.05ms（增加3.26%）。
-- 49,152 tokens、8线程、full、CPU share 100%、串行，开启预取：预测6240.89→6156.57ms（减少1.35%），实测6185.97→6341.37ms（增加2.51%）。
+- At 49,152 tokens with one thread, fine10 selection, concurrent execution and prefetch off, raising CPU share from 37.5% to 100% changed predicted runtime from 2786.71 to 2716.40 ms (2.52% faster). Measured time rose from 2677.71 to 2765.05 ms (3.26% slower).
+- At 49,152 tokens with eight threads, full selection, 100% CPU share and serial execution, enabling prefetch changed the prediction from 6240.89 to 6156.57 ms (1.35% faster). Measured time rose from 6185.97 to 6341.37 ms (2.51% slower).
 
-## 使用边界
+## Implications
 
-548条原单路径门槛通过的事实不变；这不能证明任意接近的方案排序或小幅收益准确。先前4个完整候选组选择损失较小，也不代表所有方案之间的差值准确。
+All 548 available paths passed the original individual-path criteria at this checkpoint. The four complete candidate groups also had low selection regret. Those observations still leave the ranking of close pairs uncertain.
 
-当前simulator可用于探索和筛选候选；几个百分点的预测收益应标为未确认，不能直接作为论文或性能改进结论。若要证明特定小幅优化，应保持相同输入与实验设置、交替运行基线/候选、按独立运行估计收益及置信区间；跨越零时应报告尚无法分辨收益。这是后续实验建议，本次没有提交或改变GPU作业。
-
-冻结模型、阈值和原完整验收入口未修改；所有反例保留，不用这些独立结果调参。完整比较、输入报告SHA、公式检查及两组原始重复值见pair-comparison.json。
+The simulator can screen candidates. A predicted gain of a few percent needs a matched hardware comparison before it supports a performance claim. Alternate baseline and candidate on identical inputs and settings, estimate the gain and confidence interval across independent runs, and report the effect as unresolved if the interval crosses zero. This analysis preserved all counterexamples and used no independent data for tuning. The complete pair table, input-report SHA, formula checks and raw repeats for the two examples are in [the comparison data](pair-comparison.json).

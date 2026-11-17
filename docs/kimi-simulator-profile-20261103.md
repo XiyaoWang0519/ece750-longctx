@@ -1,59 +1,59 @@
-# Simulator profiling 完成报告（2026-11-03）
+# Simulator profiling results (2026-11-03)
 
-本轮完成了限定范围的 profiling 覆盖和证据校验：同一课程服务器、固定 Kimi BF16/FP32 实现、最大128K合成KV历史，以及8K真实模型teacher-forced decode。共 **61,950个正式计时样本、90组独立阶段时间线、10个CPU/CUDA trace**。全部任务结束，证据归档后释放keeper；未改默认、未运行1M、未commit/push。
+On the same course server, profiling covered the fixed Kimi BF16/FP32 implementation, synthetic KV histories up to 128K, and teacher-forced decode on the real model at 8K. The archive contains **61,950 formal timings, 90 independent stage timelines and 10 CPU/CUDA traces**. All jobs completed and the keeper was released after archival. This stage left defaults unchanged and ended without a 1M run, commit or push.
 
-**覆盖完成不等于已经能建立与硬件几乎一样的simulator。** 独立进程复测发现部分组件、尤其并发路径仍不稳定；这些数据必须带运行状态和不确定性使用，不能全部拟合成确定性常数。本轮没有拟合新的simulator，也没有用holdout调整模型。
+Independent-process repeats found instability in several components, particularly concurrent paths. The measurements need their runtime context and uncertainty to support a simulator. This round completed the bounded profiling protocol without fitting a new simulator or tuning on the holdout.
 
-## 本轮补齐的数据
+## Measurements added in this round
 
-| 数据 | 实际完成 |
+| Data | Actually completed |
 |---|---|
-| 基础矩阵 | 26配置×2独立进程；同输入、不同随机测量顺序 |
-| 未见配置 | 5种长度/线程/比例组合，另一个输入seed；留作未来simulator验收 |
-| 权重常驻 | 8配置×3独立进程，真实48B权重常驻GPU，与standalone配对 |
-| 真实模型 | 每轮8K reference prefill；full/fine10 selector×5 CPU share，每路径30次；3独立进程，共900个token计时 |
-| 基础分项 | gather、BF16→FP32、CPU/GPU attention、KV H2D/D2H、Q D2H、partial H2D、launch、sync |
-| 固定分项 | Q absorption、value projection、GPU merge，每项100样本 |
-| 时间线 | 84组packed串行/并发stage窗口，6组实际adapter嵌套窗口；与正式计时分开 |
-| Trace | 7个组件trace、3个真实模型trace；确认有实际CUDA kernel/copy活动 |
+| Basic matrix | 26 configuration × 2 independent processes; same input, different random measurement order |
+| No configuration found | 5 kinds of length/thread/ratio combination, another input seed; reserved for future simulator acceptance |
+| Weight permanent residence | 8 configuration × 3 independent processes, real 48B weight permanently resident on the GPU, paired with standalone |
+| Real model | 8K reference prefill per round; full/fine 10 selector × 5 CPU share, 30 times per path; 3 independent processes, a total of 900 token timing. |
+| Basic sub-items | gather, BF16→FP32, CPU/GPU attention, KV H2D/D2H, Q D2H, partial H2D, launch, sync |
+| Fixed installments | Q absorption, value projection, GPU merge, each with 100 samples |
+| Timeline | 84 groups packed serial/concurrent stage windows, 6 groups actual adapter nested windows; separated from the official timer |
+| Trace | 7 components trace, 3 real model trace; confirm there is actual CUDA kernel/copy activity |
 
-基础历史4K/16K/64K/128K，块128/4096，比例10%/100%，主要4 threads并含1/12线程对照。CPU share为0/0.1/0.25/0.5/1。包括热缓存、CPU/GPU各256MiB驱逐尝试，以及入口线程affinity对照。各轮随机交错路径，每项5 warmup +30原始样本，保存实际顺序、context switches和minor faults；GPU温度/频率/功耗/利用率/显存另有CSV。
+Base history 4K/16K/64K/128K, block 128/4096, ratio 10%/100%, mainly 4 threads and includes 1/12 thread comparison. CPU share is 0/0.1/0.25/0.5/1. Includes hot cache, CPU/GPU each 256MiB eviction attempts, and entry thread affinity comparison. Random interleaving paths for each round, each item 5 warmup +30 original samples, saving actual order, context switches and minor faults; GPU temperature/frequency/power consumption/utilization rate/VRAM are also in CSV.
 
-所有正式计时使用同步完成墙钟；profiling窗口、trace开销不混入它们。缓存驱逐不是硬件验证的冷缓存，入口线程pin也不是所有OpenMP内部线程完全隔离；线程mask已记录。
+All official timing uses synchronized wall clocks; profiling windows and trace overheads are not mixed in with them. Cache eviction is not a cold cache verification of hardware, and the entry thread pin is not fully isolated from all OpenMP internal threads; thread mask is recorded.
 
-## 独立复测结果：此前的8.49%不能当泛化保证
+## Independent retest of the earlier 8.49% error
 
-同配置base-a与base-b的p50相对差（分母base-a）：
+The p50 relative difference between base-a and base-b with the same configuration is relatively large (denominator base-a):
 
-| 路径 | 比较点 | 差异≤10% | 相对差中位数 | 最大相对差 |
+| Path | Comparison points | Difference ≤10% | Relative median difference | Maximum relative difference |
 |---|---:|---:|---:|---:|
-| 实际串行adapter | 130 | 58 | 11.42% | 34.44% |
+| Actual serial adapter | 130 | 58 | 11.42% | 34.44% |
 | Packed serial | 130 | 92 | 5.89% | 33.22% |
 | Packed concurrent | 130 | 72 | 9.20% | 494.46% |
 
-这是跨进程重复性，不是simulator预测误差。此前8.49%是同一次sweep内的插值holdout，验证条件弱得多。不能据它保证换运行时状态后仍准确。异常点和完整原始样本没有删除；没有放宽运行前10%复现性观察门槛。
+This is cross-process repeatability, not simulator prediction error. The 8.49% previously was interpolation holdout within the same sweep, which was much weaker in verification conditions. It cannot be used to guarantee that the accuracy remains after switching to the new runtime state. The outlier points and complete original samples were not deleted; there was no relaxation of the reproducibility observation threshold before the run by 10%.
 
-真实权重常驻时，第一轮实际adapter相对两次standalone p50均值的比值为0.906–1.268，中位1.054；packed serial中位0.996，packed concurrent中位0.997但范围0.490–1.622。不能用统一“权重常驻惩罚系数”替代逐条件数据；这些比值也混有运行波动，并非显存占用的纯因果效应。
+When the real weight is constant, the ratio of the actual adapter in the first round to the average of two standalone p50s is 0.906–1.268, the median is 1.054; the median in packed serial is 0.996, the median in packed concurrent is 0.997 but the range is 0.490–1.622. The unified "weight constant penalty coefficient" cannot be used to replace conditional data; these ratios also have running fluctuations, and are not pure causal effects of the actual consumption.
 
-## 实际布局和固定成本
+## Measured data layout and fixed costs
 
-128K历史、10%取回、128-token块的一例包含13,108个选中token、93个连续区间。第一轮hot测量实际adapter：CPU share0约30.005ms，share1约15.084ms；这说明simulator必须输入连续区间数/长度分布，而不仅是selected token数。该结果是现有逐run实现的成本，不能外推到打包或fused实现。
+128K history, 10% withdrawal, 128-token block example includes 13,108 selected tokens, 93 consecutive intervals. The actual adapter for the first round of hot measurement: CPU share0 is about 30.005ms, share1 is about 15.084ms; this indicates that the simulator must input the distribution of the number/length of consecutive intervals, not only the number of selected tokens. The result is the cost of the existing one-run implementation, and cannot be extrapolated to the packaged or fused implementation.
 
-独立固定形状分项，4 threads，host wall至CUDA完成：
+Independent fixed-shape segments, 4 threads, host wall to CUDA completion:
 
-| 分项 | p50 | p95 |
+| Subdivision | p50 | p95 |
 |---|---:|---:|
 | Q absorption | 0.02252ms | 0.02520ms |
 | value projection | 0.02274ms | 0.02505ms |
 | GPU merge | 0.09974ms | 0.10376ms |
 
-这些数包含现有PyTorch调用/必要cast，不能当裸GPU硬件延迟。实际adapter的6组instrumented重放输出与未instrumented参考逐bit一致；其嵌套区间不可相加。
+These numbers include existing PyTorch calls/necessary casts, which cannot be considered as raw GPU hardware latency. The 6 groups of instrumented replay outputs of the actual adapter are consistent with the uninstrumented reference bit by bit; their nested intervals cannot be added together.
 
-## 8K真实模型：三轮性能较稳定，数值并非全部逐bit相同
+## Three 8K whole-model runs: timing stability and numerical agreement
 
-共同8192-token输入，恢复相同prefix后计时一个固定teacher token。restore不计时，selector、当前KV append、全部模型层和CUDA完成计时。各路径每轮30次，顺序随机交错。
+Common 8192-token input, after restoring the same prefix, a fixed teacher token is timed. The restore does not time, the selector, the current KV append, and all model layers and CUDA complete the timing. Each path is timed 30 times per round, with random interleaving in order.
 
-| Selector / CPU share | 主轮p50 | 独立control p50 | 独立v2 p50 |
+| Selector / CPU share | Main wheel p50 | Independent control p50 | Independent v2 p50 |
 |---|---:|---:|---:|
 | fine10 / 0 | 52.059ms | 52.797ms | 53.318ms |
 | fine10 / 0.1 | 55.747ms | 55.917ms | 56.230ms |
@@ -66,25 +66,25 @@
 | full / 0.5 | 69.498ms | 71.478ms | 71.319ms |
 | full / 1 | 72.534ms | 75.220ms | 74.382ms |
 
-同输入三轮中，所有路径相对主轮p50变化不超过3.71%；fine10两端接近，不能根据小于波动的差值选优。这是固定token/cache重放，不是自由生成吞吐或答案质量。full也保留selector，只是fraction=1，不能与省去selector的最简full baseline直接等同。
+In the same input of three rounds, all paths are relative to the main round p50 and the change does not exceed 3.71%; the two ends of fine10 are close, so it cannot be selected based on the difference less than the fluctuation. This is fixed token/cache replication, not free generation of throughput or answer quality. full also retains selector, only fraction=1, cannot be directly equivalent to the simplest full baseline with the selector removed.
 
-每层fine10实际选中769/8193 token，不能直接按10%计算成本。v2在正式计时结束后保存了10条路径×7层的实际block IDs；原始input IDs/hash、每层分区/逻辑payload和完整logits tensor均保存，独立审计通过。
+In each fine10 layer, 769/8193 tokens were actually selected, and the cost cannot be directly calculated by 10%. v2 saved 10 paths × 7 layers of actual block IDs after the official timing ended; the original input IDs/hash, layer partition/logical payload and complete logits tensor were all saved, and the audit was independent and passed.
 
-**数值限制：** 主轮与v2的10组logits逐bit一致；额外control相对主轮最大logits L2差4.523%、最大绝对差1.1875，top1仍相同。输入hash相同，原因未在本次profiling中隔离；不将该control宣称为逐bit相同的内部状态重放，不把top1相同当质量通过。原始差异全部保留于`model-numeric-audit.json`和logits文件。
+**Numerical checks.** All 10 sets of logits matched bit for bit between the main run and v2. Against the main run, the additional control had a maximum relative L2 difference of 4.523% and a maximum absolute logit difference of 1.1875. Top-1 predictions and input hashes matched. The cause remains unresolved. These observations establish neither bitwise replay of the internal state nor answer quality. `model-numeric-audit.json` and the logits files retain the differences.
 
-环境日志显示KDA使用安装的FLA路径，但`causal_conv1d`短卷积使用PyTorch reference fallback。本轮未中途更换kernel。simulator必须绑定这一实际软件实现；若安装优化短卷积或修改attention实现，需要新校准。
+The environment log shows that KDA uses the installed FLA path, but `causal_conv1d` short convolution uses PyTorch reference fallback. This round did not change the kernel in the middle. The simulator must bind to this actual software implementation; if installing optimizes short convolution or modifies the attention implementation, new calibration is required.
 
-## 数据入口与复算
+## Data access and reproduction
 
-根目录：`results/kimi-simulator-profile-20261103/`。
+Root directory: `results/kimi-simulator-profile-20261103/`.
 
-- `audit.json`：完整性、源hash、统计复算、跨进程重复性、常驻对照、模型/选块信息。
-- `calibration-table.csv`：2,025行组件/路径摘要，标记`repeat_p50_within10pct`、`repeat_p50_unstable`及保留的holdout；是测量表，不是拟合参数。
-- `run-r1/`：两轮基础、holdout、首轮常驻/真实模型、raw samples/trace/环境/telemetry。
-- `resident-repeat/`与`resident-repeat-v2/`：两次额外独立常驻对照；v2另有实际选块重放。
-- `fixed-stages/`：固定投影/merge成本及实际adapter阶段诊断。
-- `model-numeric-audit.json`：从保存的tensor独立重算的跨运行数值差异。
-- `resource-release.json`：全部任务COMPLETE、无活动实验进程、keeper释放记录。
+- `audit.json`: Completeness, source hash, statistical replication, cross-process replication, permanent control, model/selection block information.
+- `calibration-table.csv`: 2,025 row components/path summaries, marking `repeat_p50_within10pct`, `repeat_p50_unstable`, and retained holdouts; are measurement tables, not parameter estimates.
+- `run-r1/`: Two-round baseline, holdout, first-round resident/real model, raw samples/trace/environment/telemetry.
+- `resident-repeat/` and `resident-repeat-v2/`: Two additional independent constant-stay control trials; v2 also includes actual block re-playback selection.
+- `fixed-stages/`: Fixed projection/merge cost and actual adapter phase diagnosis.
+- `model-numeric-audit.json`: The cross-run numerical differences from independently re-calculating the tensor saved.
+- `resource-release.json`: All tasks COMPLETE, no active experiment process, keeper release record.
 
 ```bash
 python3 analysis/audit_kimi_sim_profile.py results/kimi-simulator-profile-20261103/run-r1 --output /tmp/sim-profile-audit.json
@@ -92,10 +92,10 @@ python3 analysis/export_kimi_sim_profile.py results/kimi-simulator-profile-20261
 python3 analysis/check_kimi_sim_logits.py results/kimi-simulator-profile-20261103 --output /tmp/sim-profile-numeric.json
 ```
 
-最后一条需要torch。命令拒绝覆盖已有输出。字段和计时边界见 `docs/kimi-simulator-profile-data-20261103.md`，预设矩阵/资源上限见 `docs/kimi-simulator-profile-protocol-20261103.md`。
+The last line requires torch. The command is rejected because it overwrites existing outputs. Fields and timing boundaries are see `docs/kimi-simulator-profile-data-20261103.md`, and the default matrix/resource limit is see `docs/kimi-simulator-profile-protocol-20261103.md`.
 
-原resident-repeat的revoke请求没有阻止其实际执行；保留为额外control，未删除其数值差异或性能样本。所有任务通过课程队列顺序执行，没有同时跑性能任务。88项服务器Kimi测试全过；每个case的CPU/GPU和adapter正确性检查均在性能测量前通过。
+The revoke request of original resident-repeat did not actually stop execution; it was retained as an additional control, without deleting its numerical differences or performance samples. All tasks are executed in order by the course queue, without running performance tasks simultaneously. 88 server Kimi tests passed completely; the CPU/GPU and adapter correctness checks for each case were passed before performance measurement.
 
-## 对后续simulator的约束
+## Implications for the simulator
 
-现在可以按明确的host/shape/layout/software条件开始构建分层、带不确定性的simulator；holdout保留验收。先约束于当前测量范围，分别模拟串行adapter、packed实验和完整模型，输入实际run结构、线程/缓存状态、分区及依赖。不能从本轮宣称1M准确性、其他硬件可迁移、罕见尾延迟已刻画、并发性能可精确预测，或硬件PCIe/DRAM counters已测齐。覆盖完成与性能模型可信度是两个独立结论。
+Now you can start building a layered simulator with uncertainty based on explicit host/shape/layout/software conditions; holdout retains the acceptance test. First constrain to the current measurement range, simulate the serial adapter, packed experiments and complete models separately, input the actual run structure, thread/cache status, partition and dependencies. Cannot claim from this round that 1M accuracy, other hardware can be migrated, rare tail latency has been depicted, concurrent performance can be accurately predicted, or hardware PCIe/DRAM counters have been measured. Coverage completion and the reliability of the performance model are two independent conclusions.

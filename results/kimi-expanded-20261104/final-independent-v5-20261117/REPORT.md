@@ -1,23 +1,23 @@
-# 冻结独立验收最终结果（2026-11-17）
+# Final independent evaluation of frozen v5
 
-**验收工作已完成，整体未通过：decode 有 8 个配置未达到冻结误差门槛。** 原始数值、源码、归档完整性与冻结时序审计通过；所有失败保留，没有放宽阈值、重跑成功项或使用独立数据调参。
+**November 17, 2026. The evaluation is complete. Eight decode configurations missed a frozen accuracy threshold, so v5 failed the overall acceptance test.** The audits verified the numerical results, source, archive integrity and timing of the freeze. All failures were retained. Successful configurations were counted once, thresholds stayed fixed and holdout data were used only for evaluation.
 
-| 项目 | 完整覆盖 | 结果 |
+| Test | Coverage | Result |
 |---|---:|---|
-| Decode 配置 | 792，无遗漏重复 | 784 通过，8 失败 |
-| Decode 方案选择 | 8 组 | 全通过，最大选择损失 1.08% |
-| Prefill 配置 | 134 | 全通过 |
-| Prefill 后端选择 | 67 组 | 全通过，最大选择损失 2.46% |
-| 索引上传 | 5 | 全通过 |
-| 原始结果与冻结审计 | 60 个历史成功目录 + 58 个 v12 成功目录 | 通过，本地复算与服务器一致 |
+| Decode configurations | All 792, each counted once | 784 passed, 8 failed |
+| Decode configuration selection | 8 groups | All passed, maximum selection regret 1.08% |
+| Prefill configurations | 134 | All passed |
+| Prefill backend selection | 67 groups | All passed, maximum selection regret 2.46% |
+| Index upload | 5 | All passed |
+| Raw results and freeze audit | 60 earlier successful directories plus 58 v12 directories | Passed. The local computation reproduced the server results. |
 
-## 误差和失败边界
+## Decode error and failed configurations
 
-Decode 总耗时绝对相对误差：中位数 1.269%，95 分位 4.557%，最大 10.494%。这不是置信区间，也不代表能分辨同等大小的方案收益。
+Absolute relative error in total decode time had a median of 1.269%, a 95th percentile of 4.557% and a maximum of 10.494%. These descriptive statistics establish neither a confidence interval nor the minimum detectable speedup.
 
-8 个失败均为 hold-1048544/full：7 个为 1 线程，1 个为 2 线程，CPU attention 份额为 0 或 0.125。8 个均未满足“至少 90% 的步骤，其预测误差不超过 15%”；其中 2 线程的一个配置还触发 p95（20.017%）与总耗时（10.494%）门槛。原始数值审计通过，不能把这些预测误差排除为无效测量。此处只定位失败配置及指标，不据此调整模型或断言硬件根因。
+All eight failures occurred on hold-1048544/full with CPU attention shares of 0 or 0.125. Seven used one thread and one used two threads. Each missed the requirement that at least 90% of steps have at most 15% prediction error. The two-thread configuration also exceeded the p95 error threshold (20.017% observed) and total-time threshold (10.494% observed). The raw measurements passed the numerical audit and remain in the evaluation. These results identify the affected configurations and metrics. Hardware attribution requires diagnostic measurements.
 
-| 线程 | 配置 | 步骤通过率 | 失败门槛 |
+| Threads | Configuration | Fraction of steps within tolerance | Failed thresholds |
 |---:|---|---:|---|
 | 1 | split-f1.0-s0.0-serial-p0 | 81.250% | at_least_90pct_steps_within_15pct |
 | 1 | split-f1.0-s0.0-concurrent-p0 | 81.250% | at_least_90pct_steps_within_15pct |
@@ -28,20 +28,18 @@ Decode 总耗时绝对相对误差：中位数 1.269%，95 分位 4.557%，最�
 | 1 | split-f1.0-s0.125-concurrent-p1 | 87.500% | at_least_90pct_steps_within_15pct |
 | 2 | split-f1.0-s0.0-serial-p0 | 71.875% | p95_error_le_20pct, total_error_le_10pct, at_least_90pct_steps_within_15pct |
 
-## 适用范围
+## Scope
 
-仅限本次冻结的 RTX PRO 6000 Blackwell Max-Q、Threadripper PRO 9945WX、相同内核与运行时；decode 的 49K/393K/786K/约1M 上下文、1/2/4/6/8/12 线程、冻结的后端/CPU-GPU份额/预取组合，32 步、每配置 6 次重复。Prefill 与索引上传按单独冻结矩阵验收。
+The freeze covers the RTX PRO 6000 Blackwell Max-Q and Threadripper PRO 9945WX with the measured kernels and runtime. Decode covered 49K, 393K, 786K and approximately 1M tokens, with 1, 2, 4, 6, 8 and 12 threads, the frozen combinations of backend, CPU/GPU share and prefetch, and six repeats of 32 steps per configuration. Prefill and index upload used separate frozen matrices.
 
-可把 simulator 用作受这些边界约束的性能估计和候选筛选，但整体 decode 认证仍为失败；8 组选择损失通过不能外推为任意两方案排序正确。2%–3% 小幅提升、任意跨请求并发、FIFO 请求排程、端到端 TTFT 和新硬件均未获本次认证。两轮训练专用相对预测候选仍未升级；后续新模型若开发，必须继续仅用训练数据并另用未暴露的独立数据验收。
+Within this scope, the simulator can estimate performance and screen candidates. Decode failed overall. Passing the selection-regret criterion in eight groups does not establish correct ordering for every pair. The evaluation leaves 2%–3% speedups, arbitrary cross-request concurrency, FIFO request scheduling, end-to-end TTFT and other hardware unverified. Both training-only relative-cost candidates remain experimental. Any new model requires training-only development and a fresh, unexposed independent evaluation set.
 
-## 归档与资源
+## Archive and resource release
 
-完整导出 13884 个文件，原始大小约 3.80 GB；本地另核验 13774 个历史归档条目。evidence.tar.gz 大小 2166292853 字节，SHA-256：`1a4583333a9751b557f2fe6119064ff7a36d84488ea4973ee06103af6e51bb4f`。未在 Mac 重跑 Torch 数值审计；保留服务器既有 Torch 审计，并逐字节校验全部对应归档，原冻结预测器在本地重新计算两类验收结果。
+The export contains 13,884 files, approximately 3.80 GB uncompressed. Another 13,774 historical archive entries were checked locally. The 2,166,292,853-byte `evidence.tar.gz` has SHA-256 `1a4583333a9751b557f2fe6119064ff7a36d84488ea4973ee06103af6e51bb4f`. The Mac verified the corresponding archives byte for byte and reran both acceptance calculations with the original frozen predictor. The Torch numerical audit was performed on the server.
 
-五份原始 prefix 本地备份共 37,632,039,343 字节，全部 SHA 再验证通过。5 份旧/新采样日志均已停止、同步并逐行审计；v12 的 30 个 allocation 最长 6303 秒，原模型加载失败 allocation 78 秒的证据保留。
+All five prefix backups, totaling 37,632,039,343 bytes, passed a fresh SHA check. All five sampling logs were stopped, synchronized and audited line by line. The longest of the 30 v12 allocations lasted 6,303 seconds. The archive retains evidence from the 78-second allocation that failed during model loading.
 
-确认备份后释放约 18.46 GB 远端 prefix/压缩块 RAM，并停止 keeper。最后一次只读检查确认本任务进程全部退出。keeper 退出后的新 SSH 会话已看不到原 RAM 根目录；最终结果和 prefix 均以已验证的本地归档为恢复依据。没有为此重建远端目录或提交新任务。
+After backup verification, the run released about 18.46 GB of remote RAM used by prefixes and compressed blocks and stopped the keeper. A final read-only check confirmed that all task processes had exited. A fresh SSH session could no longer see the former RAM directory. Recovery uses the verified local archives. Cleanup required neither a replacement directory nor another job. The half-hour `kimi-profiling` automation was deleted, as recorded in `automation-deletion.json`.
 
-半小时自动检查 kimi-profiling 已从应用删除（确认见 automation-deletion.json）。
-
-关键文件：`local-decode-acceptance.json`、`local-prefill-acceptance.json`、`decode-failures.json`、`local-integrity-audit.json`、`prefix-backup-audit.json`、`resource-cleanup-confirmation.json`；原服务器报告在 `evidence/server-v12/`。
+The main evidence files are `local-decode-acceptance.json`, `local-prefill-acceptance.json`, `decode-failures.json`, `local-integrity-audit.json`, `prefix-backup-audit.json` and `resource-cleanup-confirmation.json`. The original server reports are under `evidence/server-v12/`.

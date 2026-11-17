@@ -1,79 +1,79 @@
-# 1M two-hop 失败题离线复盘
+# Offline audit of the failed 1M two-hop question
 
-复盘日期：2026-11-02。对象为 2026-10-23 冻结实验的 `two_hop/sample=1`。
+The 2026-11-02 audit examined `two_hop/sample=1` from the frozen 2026-10-23 experiment.
 
-后续更新：2026-11-03 已完成原始输入精确重建与短文本实卡对照，见[诊断结果](kimi-twohop-diagnostic-20261103.md)。下文保留 11 月 2 日离线复盘当时的证据边界；“尚未重建输入/运行短文本”的状态已由新报告更新，原 1M 失败判定不变。
+Update, 2026-11-03. The original input has since been reconstructed exactly and tested in a short-input hardware control. This report preserves the evidence available on November 2. The original 1M failure stands. [Follow-up diagnostic](kimi-twohop-diagnostic-20261103.md)
 
-## 结论
+## Findings
 
-直接失败机制是：full 和 fine10 都正确输出第一跳的人名，随后选择 EOS，未完成访问码这一第二跳。不是七位数字格式评分造成的误判，也不是达到输出长度上限后被截断。生成器与事件记录中的题目、事实和答案一致，未发现合成事实冲突。
+Both full and fine10 produced the correct person's name on the first hop, then emitted EOS before returning the access code. The output ended naturally before the length limit and contained no seven-digit answer for the scorer to reject. The question, facts and answer reconstructed from the generator agree with the event log. The audit found no conflicting synthetic facts.
 
-这支持“当前模型加推理路径在该样本上未完成任务”，不能据此认定模型本身普遍不具备 two-hop 能力。长上下文检索、指令遵循、BF16 absorbed 运算及共同 prefill/KDA 状态路径尚未通过干预实验分离。原有 1M 质量门槛仍未通过。
+This supports the claim that “the current model and inference path have not completed the task on this sample,” and cannot be used to conclude that the model itself generally lacks two-hop capability. Long-context retrieval, instruction adherence, BF16 absorbed operations, and common prefill/KDA state paths have not yet been separated by intervention experiments. The original 1M quality threshold has not yet been passed.
 
-## 原题与输出
+## Original question and outputs
 
-冻结生成器要求：
+Freeze generator requirements:
 
 > Find the person assigned to KEY_FDLAURA, then their access code. Output only its seven digits.
 
-答案链：
+Answer chain:
 
-| 事实 | token 范围（左闭右开） | 占共同 passage 的位置 |
+| Fact | token range (left closed right open) | Occupying the common passage position |
 |---|---|---|
-| The person assigned to KEY_FDLAURA is PERSON_SBASFXY. | 830711–830728 | 约 79.3% |
-| The access code assigned to PERSON_SBASFXY is 9203083. | 109305–109322 | 约 10.4% |
+| The person assigned to KEY_FDLAURA is PERSON_SBASFXY. | 830711–830728 | Approximately 79.3% |
+| The access code assigned to PERSON_SBASFXY is 9203083. | 109305–109322 | About 10.4% |
 
-标准答案为 `9203083`。full 和 fine10 的实际输出均为：
+The standard answer is `9203083`. The actual outputs for full and fine10 are both:
 
 > The person assigned to KEY_FDLAURA is PERSON_SBASFXY.
 
-两者 16 个生成 token 完全相同，然后生成停止 ID `163586`。该 ID 同时属于运行时记录的停止集合 `[163585, 163586]`，并等于归档模型配置的 `eos_token_id`。runner 在 token 属于停止集合时退出，没有按句号、人名或换行截断的逻辑。
+Both 16 generated tokens are completely identical, and then the generation stops at ID `163586`. This ID simultaneously belongs to the stop set recorded at runtime `[163585, 163586]` and equals the configuration of the archived model `eos_token_id`. The runner exits when a token belongs to the stop set, without any logic based on line endings, names, or line breaks.
 
-## 四项归因核查
+## Four possible explanations
 
-| 候选原因 | 核查结果 | 证据边界 |
+| Candidate reasons | Verification results | Evidence boundaries |
 |---|---|---|
-| 题目或标签错误 | 冻结生成器重建 24 条合成事实；16 个 KEY、8 个人名、16 个 code 各自唯一。两跳关系与记录一致，答案正确，两条 span 均位于共同 prefix 内 | 本机没有原 tokenizer 与完整语料；未重建实际百万 token 输入、重新计算 prompt hash 或扫描整个背景语料。不能把生成器核对称为完整输入重建 |
-| 评分错误 | 调用冻结 `score_code` 重算全部 8 条记录，全部一致。评分允许解释，只要求唯一七位数字候选等于答案；失败输出根本不含七位数字 | `strict_answer_only` 是额外字段，不决定 `correct`；答对的 two-hop/sample=0 也有解释且正常计分 |
-| 停止配置或长度截断 | 16/256 token；`hit_output_limit=false`；prompt 1048091 加 256 仍小于 1048576。模型实际选择配置 EOS | “模型过早选择 EOS”是观察到的现象；不等于停止规则错误。延长 max tokens 不会跨过 EOS；忽略 EOS 属于新诊断协议，不能替换原分数 |
-| 模型/推理路径失败 | 正确完成第一跳，未交付第二跳，full 与 fine10 一致 | 无逐步 logits、EOS margin、独立新 prefill 或其他后端配对数据，不能唯一归因于模型能力或排除共同实现问题 |
+| The topic or tag is incorrect | Frozen generator reconstruction: 24 synthetic facts; 16 KEYs, 8 person names, and 16 codes are all unique. The two-step relationship matches the record, the answer is correct, and both spans are within the common prefix. | This machine does not have the original tokenizer or the complete corpus; it has not reconstructed the actual million-token input, recalculated the prompt hash, or scanned the entire background corpus. The generator verification cannot be considered a complete input reconstruction. |
+| Score error | Call freeze `score_code` to recalculate all 8 records, all consistent. Scoring allows explanations, but only requires the unique seven‑digit candidate to equal the answer; if it fails, the output will completely lack seven digits. | `strict_answer_only` is an additional field and does not determine `correct`; the two-hop/sample=0 answer is also explained and scored normally. |
+| Stop configuration or length truncation | 16/256 token; `hit_output_limit=false`; prompt 1048091, adding 256 still less than 1048576. The model's actual selection configuration is EOS. | "The model prematurely selects EOS" is an observed phenomenon; it does not mean the rule is incorrect. Extending max tokens will not exceed EOS; ignoring EOS constitutes a new diagnostic protocol and cannot replace the original score. |
+| Model/inference path failed | Both full and fine10 returned the correct first-hop answer and omitted the second-hop answer. | No step-by-step logits, EOS margin, independent new prefill, or other backend pairing data, cannot be uniquely attributed to model capability or exclude common implementation issues. |
 
-失败题需要先定位后部人名映射，再回查前部访问码，两条事实起点相距 721406 token。成功的 two-hop/sample=0 则是先出现人名映射、后出现访问码，起点为 180959 与 447400。方向、位置、间距、实体及答案都同时变化，只有各一个样本，不能推断反向顺序是原因。
+Failed questions require first locating the back-end name mapping, then checking the front-end access code. The two facts start at a distance of 721406 tokens. The successful two-hop/sample=0 case is when the name mapping appears first, followed by the access code, with starting points 180959 and 447400. Direction, position, distance, entities, and answers all change simultaneously; only one sample exists, so it is not possible to infer the reverse order as the cause.
 
-## 检索与状态恢复复核
+## Retrieval coverage and state restoration
 
-失败题 fine10 对第一跳目标块的完整覆盖是 112/112 层调用，第二跳是 77/112（68.75%）。这是 16 次 forward × 7 层的聚合块覆盖，不是 attention mass 或模型实际利用事实的证明。缺少逐步逐层轨迹，不能定位哪次遗漏影响了答案；full 已失败，因此也不能把这次共同失败单独归因于 fine10。反过来，两者输出相同不能证明 fine10 无损。
+On the failed question, fine10 fully covered the first-hop target blocks on 112/112 layer calls and the second-hop targets on 77/112 (68.75%). Coverage aggregates 16 forward passes across 7 layers. It cannot establish how much attention the model assigned to a fact, or which omission affected the answer. Full history also failed. Matching outputs on this item do not establish that fine10 is lossless.
 
-冻结 runner 的 `branch` 会重置共同 prefix 长度、恢复共同 KDA cache、重新处理问题 suffix；`restore` 会恢复问题后的 cache、KV 有效长度与索引。CPU KV 按有效长度读取，后续分支追加会覆盖旧 suffix。源码审阅没有发现明显的前一分支尾部泄漏；归档 CPU preflight 也报告 cache branch integration 通过。这不等同于本次重新运行真实 1M 状态隔离验证。
+The `branch` freeze of the runner will reset the common prefix length, restore the common KDA cache, and reprocess the problematic suffix; `restore` will restore the cache after the issue, the effective length and index of KV. CPU KV reads based on the effective length, and subsequent branch additions will cover the old suffix. Code review did not find a clear leak at the end of the previous branch; the archived CPU preflight also reported cache branch integration passed. This is not equivalent to the actual 1M state isolation verification run this time.
 
-两策略共用完整问题 prefill 后的首 token logits，因此首 token 一致是实验设计的一部分；后续输出及 EOS 一致才是额外观察。full 的 coverage 0/0 表示未挂检索覆盖回调，不表示 full 没有看到目标块。
+The first token logits shared by both strategies for the complete question after prefill are part of the experimental design; consistency of the first token is an additional observation, while consistency of subsequent outputs and EOS is not. The full coverage 0/0 indicates that the retrieval coverage callback has not been triggered, and does not mean that the full has not seen the target block.
 
-## 已执行的验证
+## Verification performed
 
-从仓库运行 `python3 analysis/audit_kimi_1m_two_hop.py`，仅依赖 Python 标准库：
+Run from the warehouse `python3 analysis/audit_kimi_1m_two_hop.py`, only relying on the Python standard library:
 
-- 校验运行时 `source.sha256` 的 20 个冻结源码文件。
-- 用冻结评分函数重算全部 8 条质量记录，full/fine10 均保持 3/4。
-- 在冻结生成器第一次调用 tokenizer 前截获已生成的合成事实，核对唯一性、目标链及答案；没有模拟 tokenizer。
-- 核对两策略输出 token、prompt hash 字段、目标 span 与停止 ID 相同，验证上下文预算与输出预算。
+- Verify the 20 frozen source code files of `source.sha256` at runtime.
+- Recalculate all 8 quality records using the freeze rating function, and both full/fine10 remain at 3/4.
+- Before the first call of the frozen generator to the tokenizer, the generated synthetic facts are intercepted, and the uniqueness, target chain and answer are verified; no simulation of the tokenizer is performed.
+- Verify that the two strategies output token, prompt hash fields, target span and stop ID are the same, and verify the context budget and output budget.
 
-原始事件、快照、评分及汇总均未修改。本次没有启动 GPU 实验。
+The original events, snapshots, ratings and summaries have not been modified. No GPU experiments were started this time.
 
-## 下一轮最小诊断矩阵（尚未运行）
+## Proposed diagnostic matrix
 
-1. **先重建输入。** 使用固定 revision tokenizer 和原服务器语料核对 common/prompt hashes、实际 suffix、special tokens 及目标实体全局出现次数，补齐完整输入审计。
-2. **短上下文事实对照。** 原实体、原问法、原停止规则不变，只给两条事实；分别测试原先的“code 在前/link 在后”及交换顺序。用原生与 absorbed 路径配对。若仅 absorbed 失败，优先查实现；若都通过，说明至少短上下文可以完成该题。
-3. **原 1M 三问对照。** 保留原 two-hop 题作锚点，另问 `PERSON_SBASFXY` 的 code（绕过第一跳），以及仅问 KEY 的 person。每问从同一干净共同 prefix 恢复，保存实际完整 prompt 和 hash。若直接 code 问题也失败，应优先调查远距事实提取；若两个单跳都成功而组合失败，更支持组合/指令执行困难，但仍不是独立因果证明。
-4. **只在必要时追加定位。** 原题用独立 prefill 重跑以排查分支状态；记录首个 EOS 的 logit/排名以及继续生成的诊断分支。强制续写、改问法、交换事实位置均另记协议和结果，不修改原题的失败判定。位置实验应有多个配对样本，避免把实体差异误当顺序效应。
+1. **Rebuild the input first.** Use a fixed revision tokenizer and the original server corpus to verify common/prompt hashes, actual suffixes, special tokens, and the global occurrence of target entities, thereby completing the full input audit.
+2. **Short context fact comparison.** The original entity, original question form, and original termination rules remain unchanged, only providing two facts; separately testing the original “code is before/link is after” and swapping order. Use native and absorbed path pairing. If only absorbed fails, prioritize checking implementation; if both pass, it indicates that at least the short context can complete the question.
+3. **Original 1M three-question comparison.** Preserve the original two-hop question anchor, and additionally ask the code for `PERSON_SBASFXY` (bypass the first hop), as well as the person who only asked KEY. Each question should be recovered from the same clean, common prefix, and the actual complete prompt and hash should be preserved. If the code question fails directly, the investigation of remote fact extraction should be prioritized; if both single jumps succeed but the combination fails, it supports difficulty in combination/instruction execution, but it is still not an independent causal proof.
+4. **Only add location data when necessary.** The original question should be re-run independently using prefill to check branch status; record the logit/ranking of the first EOS and the diagnostic branch that continues to be generated. Mandatory continuation, change of question method, or swapping factual positions should be recorded separately in the protocol and results, without modifying the failure determination of the original question. Position experiments should have multiple paired samples to avoid misinterpreting entity differences as order effects.
 
-先完成输入重建与低成本短上下文对照，再安排 1M；后者的原共同 prefill 约需 110 分钟。上述矩阵是诊断建议，不是已经取得的新质量证据。
+First complete input reconstruction and low-cost short-context comparison, then schedule 1M; the latter's original common prefill takes about 110 minutes. The above matrix is a diagnostic recommendation, not new quality evidence that has already been obtained.
 
-## 证据索引
+## Evidence
 
-- 原始质量记录：`results/kimi-microbound-1m-20261023/evidence/20261023T075803Z-108173/events.jsonl` 第 235–238 行（两道 two-hop 的 full/fine10）。
-- 运行时模型与停止集合：同文件第 1、3 行。
-- 冻结题目：`results/kimi-microbound-1m-20261023/snapshot/bench/kimi_1m_suite.py`。
-- 冻结分支、生成与退出逻辑：同快照 `bench/kimi_microbound_1m.py`。
-- 冻结评分与停止集合：同快照 `accuracy/kimi_protocol.py`。
-- 原 preflight：`results/kimi-microbound-1m-20261023/evidence/cpu-preflight.json`。
-- 归档模型 EOS 配置：`results/deltanet-model-screen-20261019/kimi-config.json`。
+- Original quality record: `results/kimi-microbound-1m-20261023/evidence/20261023T075803Z-108173/events.jsonl`  Rows 235–238 (two-hop full/fine10 for two lanes).
+- Runtime model and stopping set: Lines 1 and 3 of the same file.
+- Frozen question: `results/kimi-microbound-1m-20261023/snapshot/bench/kimi_1m_suite.py`.
+- Frozen branch, generation and exit logic: same snapshot `bench/kimi_microbound_1m.py`.
+- Frozen scores and stop collection: same snapshot `accuracy/kimi_protocol.py`.
+- Original preflight: `results/kimi-microbound-1m-20261023/evidence/cpu-preflight.json`.
+- Archived model EOS configuration: `results/deltanet-model-screen-20261019/kimi-config.json`.

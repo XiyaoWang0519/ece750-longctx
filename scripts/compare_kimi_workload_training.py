@@ -77,11 +77,11 @@ def compare(bundle, trace, workload, steps):
 def markdown(report):
     rows = report['results']
     columns = [('serial', False), ('serial', True), ('concurrent', False), ('concurrent', True)]
-    out = [f"# {report['workload']} 训练轨迹分工/预取对比", '',
-           f"固定：split backend、全量选块、{report['threads']}线程、{report['steps']}步、batch=1、已准备prefix。",
-           '每种方案从相同起点独立模拟，不把不同方案排在同一队列里比较响应时间。', '',
-           '**每格：预测 / 训练实测中位总耗时（毫秒），越低越好。**', '',
-           '| CPU attention份额 | 串行/无预取 | 串行/预取 | 并发/无预取 | 并发/预取 |',
+    out = [f"# {report['workload']} training-trace comparison of CPU/GPU partitioning and prefetch", '',
+           f"The split backend used full block selection, {report['threads']} threads, {report['steps']} steps, batch size 1 and a prepared prefix.",
+           'Each configuration started separately from the same state, eliminating queue order from the comparison.', '',
+           '**Each cell gives predicted total time / median measured training time in milliseconds. Lower is faster.**', '',
+           '| CPU attention share | Serial, prefetch off | Serial, prefetch on | Concurrent, prefetch off | Concurrent, prefetch on |',
            '|---|---:|---:|---:|---:|']
     for share in (0., .25, .5, .75, 1.):
         cells = []
@@ -89,13 +89,13 @@ def markdown(report):
             r = next(r for r in rows if (r['config']['share'],r['config']['execution'],r['config']['prefetch']) == (share, execution, prefetch))
             cells.append(f"{r['predicted_total_ms']:.1f} / {r['measured_training_total_median_ms']:.1f}")
         out.append(f"| {share:.0%} | " + ' | '.join(cells) + ' |')
-    out += ['', f"预测最快：`{report['predicted_fastest']}`。训练实测最快：`{report['measured_training_fastest']}`。",
-            f"预测选择在该训练集上相对实测最快的耗时差：{report['predicted_choice_training_slowdown_vs_best']:.2%}。",
-            f"20组最大训练内总耗时预测误差：{report['maximum_absolute_training_error']:.2%}。", '',
-            '这些数据参与过拟合，因此误差和排序一致性不是独立泛化证据，也不据此修改参数或开启自动推荐。',
-            'CPU份额仅指所选KV的attention分工；权重/KDA仍在GPU，0% CPU也不是全部KV常驻GPU的baseline。',
-            'prefetch指跨层KV预取。100% CPU时GPU attention分区为空，预取通常没有可重叠的KV工作。',
-            '不含prefill、索引上传、模型加载或prefix恢复；没有在服务器新增任何测量。', '']
+    out += ['', f"Predicted fastest configuration: `{report['predicted_fastest']}`. Fastest measured training configuration: `{report['measured_training_fastest']}`.",
+            f"Runtime penalty of the predicted choice against the fastest measured training configuration: {report['predicted_choice_training_slowdown_vs_best']:.2%}.",
+            f"Largest total-time error among the 20 training configurations: {report['maximum_absolute_training_error']:.2%}.", '',
+            'These traces participated in fitting. The errors and rankings describe training performance only. This comparison does not change parameters or enable automatic recommendations.',
+            'CPU share refers to attention over selected KV positions. Weights and KDA remain on the GPU. At 0% CPU share the split backend still streams KV from host memory.',
+            'Prefetch moves KV across layers. At 100% CPU share the GPU attention partition is empty, so there is normally no KV work to overlap.',
+            'Timings exclude prefill, index upload, model loading and prefix restoration. The comparison reuses existing server measurements.', '']
     return '\n'.join(out)
 
 

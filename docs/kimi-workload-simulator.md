@@ -1,12 +1,12 @@
-# 本地 Kimi workload simulator（开发版）
+# Local Kimi workload simulator (development version)
 
-这是一层可运行的请求/阶段时间线模拟器，复用训练数据拟合后冻结的成本模型。它不等待服务器的独立验收结束，也不读取独立测量来拟合、选择参数或校正成本。**开发逻辑测试通过，不等于性能预测已通过独立验收。**
+This request-level simulator composes stage timelines using frozen cost models fitted on training data. Development proceeded independently of the server evaluation. Independent measurements were excluded from fitting, parameter selection and cost correction. Passing the development tests verifies the implementation; predictive accuracy requires independent measurements.
 
-入口：`analysis/kimi_workload_simulator.py`。冻结模型的原模块及系数不变。
+Input: `analysis/kimi_workload_simulator.py`. The original module and coefficients of the frozen model remain unchanged.
 
-## 运行
+## Running the example
 
-从仓库根目录运行；仅需 Python 3.10+ 和 NumPy，不需要 PyTorch、GPU、模型权重、VPN 或服务器连接。11 月 17 日的仓库快照包含下例所需的两份训练轨迹与冻结预测器。完整训练及重新拟合还需本地归档。
+Run the example from the repository root with Python 3.10+ and NumPy. The November 17 snapshot includes the two training traces and frozen predictors needed for the example. Fitting the predictors again requires the full local training archive.
 
 ```sh
 mkdir -p /private/tmp/kimi-sim-demo
@@ -20,45 +20,45 @@ PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 python3 -m unittest discover \
   -s tests -p test_kimi_workload_simulator.py -v
 ```
 
-输出采用独占创建，已有文件不会覆盖。`trace.json` 是 Chrome/Perfetto trace 格式，所有时段均为预测，不是实测 profiler trace。示例使用三个到达时间不同的请求和 4K 训练轨迹，各执行16个 decode step；后端分别为 absorbed/full、split/full/concurrent/prefetch、selected/fine10。它用于演示配置接入，不构成质量相同的公平后端排名。
+Output is generated exclusively, and existing files will not be overwritten. `trace.json` is in Chrome/Perfetto trace format, with all segments being predicted, not real-time profiler traces. The example uses three requests with different arrival times and a 4K training trajectory, with each executing 16 decode steps; the backends are absorbed/full, split/full/concurrent/prefetch, and selected/fine10. It is used to demonstrate configuration access and does not constitute a fair backend ranking of equal quality.
 
-## 当前实现
+## Implementation
 
-- 单个常驻模型、batch=1，非抢占 FIFO。到达时只排队；前一个请求完成后才开始下一个请求，按输入顺序打破同到达时间的平局。
-- `prefill` 初始化：把整个 prompt 分成32–512 token的块，用冻结 prefill 模型逐块预测，再计入一次索引上传，最后执行捕获范围内的 decode。
-- `prepared_prefix` 初始化：显式假设 prefix 已准备好，仅模拟 decode；不计加载、恢复、prefill、索引上传时间。
-- decode 使用七个 MLA 层的训练基线选块轨迹和已测配置元数据。CPU/GPU share、serial/concurrent、backend、线程、跨层预取均通过冻结的**整模型每步成本**进入预测。不会再把组件耗时相加而重复计入重叠部分。
-- 每个操作独占 `resident_node` 资源。没有构造未经测量的跨请求 CPU/GPU/DMA 重叠。
-- 输出每个请求的等待、服务、响应时间，各阶段耗时和每步开始/结束时间，以及窗口内吞吐、忙/闲时间。空闲时间不包括第一个请求到达之前。
-- 排程使用每个操作的预测 p50；p95仅是操作注释，不当作总响应时间的p95或置信上界。累计p50也不是整个请求延迟分布的精确中位数。
+- Single resident model, batch=1, non-preemptive FIFO. Only queued upon arrival; the next request starts only after the previous request is completed, breaking ties at the same arrival time in order of input.
+- `prefill` Initialization: Divide the entire prompt into blocks of 32–512 tokens, predict each block using the frozen prefill model, count the index upload once, and finally execute the decode within the capture range.
+- `prepared_prefix` Initialization: Explicit assumption prefix is ready, only simulates decode; does not account for loading, recovery, prefill, or indexing upload times.
+- decode uses seven MLA layers as the training baseline to select block trajectories and measured configuration metadata. CPU/GPU share, serial/concurrent, backend, thread, cross-layer prefetch are all entered into prediction through the frozen **whole model per step cost**. No component time is added and repeated for overlapping parts.
+- Each operation is exclusive to `resident_node` resources. No construction of unmeasured cross-request CPU/GPU/DMA overlaps.
+- Output the waiting, service, response times for each request, the time spent at each stage and the start/end times of each step, as well as the throughput and idle/busy time within the window. Idle time does not include the time before the first request arrives.
+- The scheduling uses the predicted p50 for each operation; p95 is only an operation annotation and is not considered as the p95 of the total response time or the upper bound of confidence. The cumulative p50 is not the exact median of the entire request delay distribution.
 
-## 输入与数据隔离
+## Input requirements and data separation
 
-`models-v1.json` 显式固定 decode / prefill 预测器的路径和 SHA256。程序校验模型内容、冻结源码 SHA、两个模型的硬件/数值kernel身份。
+`models-v1.json`  Explicit fixed decode / prefill predictor path and SHA256. Program verification model content, frozen code SHA, hardware/numerical kernel identity of two models.
 
-每个请求必须写明 `id`、非负有限的 `arrival_ms`、`decode` 和 `initialization`。
+Each request must specify `id`, non-negative finite `arrival_ms`, `decode`, and `initialization`.
 
-- `decode.trace` 只能是该预测器 `training` 清单中唯一登记的路径，**在读取路径内容之前**检查名单；再核对整个文件 SHA 和 `dataset=train`，拒绝混合/holdout数据。
-- `decode.workload`、`config_name` 必须在该训练文件中。线程数来自捕获环境，不任意覆盖；`steps` 不能超出实际捕获步数（并且最多32），长度不能超出模型范围与1M上限。
-- 每一步必须有七个不同的 MLA 层和合法、不重复的块。不会重复最后一个轨迹步去外推任意长输出。
-- prefill backend 必须有冻结模型。初始化与decode组合目前要求4线程，避免编造线程切换成本。容量必须覆盖 prompt+decode，并且在512–1M之间。
-- 上传的 payload/capacity 必须匹配 prefill 训练日志里的记录；上传实测耗时不会参与模拟。
-- 预测不读取候选的 `samples`、`total_ms`、上传 `timing`；这些字段即使被合成测试替换成无效数据，也不改变时间线。改变真实训练文件则会先被SHA拒绝。
-- 没有 fit/tune/evaluate/validation 参数，不调用独立验收入口，`recommendations_enabled` 固定为 false。报告附带所用训练输入、预测器、模拟器与场景的SHA。
+- `decode.trace` can only be the predictor `training`, the only path registered in the list; **before reading the path content**, check the list; then verify the SHA of the entire file and `dataset=train`, reject mixed/holdout data.
+- `decode.workload` and `config_name` must be included in the training file. The number of threads comes from the capture environment and is not arbitrarily covered; `steps` cannot exceed the actual capture steps (and at most 32), and the length cannot exceed the model range and the 1M limit.
+- Each step must have seven different MLA layers and legal, non-repeating blocks. It will not repeat the last trajectory step to extrapolate any length of output.
+- The prefill backend must have frozen models. The current initialization and decode combination requires 4 threads to avoid the overhead of thread switching. The capacity must cover prompt+decode and be between 512–1M.
+- The uploaded payload/capacity must match the records in the prefill training log; the uploaded actual test time will not participate in the simulation.
+- Predicting without reading the candidate `samples`, `total_ms`, and uploaded `timing`; these fields, even if synthesized test data is replaced with invalid data, do not change the timeline. Changing the actual training file will first be rejected by SHA.
+- No fit/tune/evaluate/validation parameters were specified, and no independent validation output was invoked; `recommendations_enabled` is fixed to false. The report includes the SHA of the training input, predictor, simulator, and scenario used.
 
-## 适用边界与后续
+## Scope and further validation
 
-此版本是**训练轨迹驱动的工作负载模拟**，不是生成文本、答案质量评价、cycle-accurate硬件模型或多请求并发serving实现。
+This version is a **training trajectory driven workload simulation**, not a generation of text, quality evaluation of answers, cycle-accurate hardware models, or multi-request concurrent serving implementation.
 
-prefill多块组合是尚未独立验证的成本组合；捕获的decode是teacher-forced，不能说明真实生成的选择轨迹。输出名称 `time_to_first_decode_completion_ms` 特意不叫TTFT：prefill首token logits、sampling等并未单独建模。权重加载、prefix恢复、请求间状态清理/切换和内存容量可行性也不包含在预测中。预留容量匹配上传训练形状，但组合成整段请求的缓存行为仍需后续端到端验证。
+The prefill multi-block combination is a cost combination that has not yet been independently verified; the captured decode is teacher-forced and cannot indicate the actual generation selection trajectory. Output name `time_to_first_decode_completion_ms` is deliberately not called TTFT: the prefill first token logits, sampling, etc., are not modeled separately. Weight loading, prefix restoration, request state cleanup/switching between requests, and memory capacity feasibility are not included in the prediction. Reserved capacity matches the upload training shape, but the caching behavior of combining into a complete request still requires end-to-end verification later.
 
-多请求并发、batching、抢占、KV admission/eviction和组件级资源调度应作为后续扩展，需要对应训练测量才能给出可信成本。不能靠读取当前独立验收结果来填这些缺口。
+Concurrent requests, batching, preempting, KV admission/eviction, and component-level resource scheduling should be considered as subsequent extensions, and a corresponding training measurement is required to provide a reliable cost. These gaps cannot be filled by reading the current independent acceptance results.
 
-服务器继续原冻结矩阵和独立门槛。最终验收若失败，保留失败证据；模型修正只能使用训练数据，新版本必须配新的独立数据。该开发层不修改服务器控制器、gpu-submit作业、source-v19、冻结矩阵或阈值。
+During development the server ran its frozen evaluation independently. Any future cost-model revision must use training data and undergo evaluation on fresh independent data. The server controller, gpu-submit jobs, source-v19, evaluation matrix and thresholds were outside the scope of this development work.
 
-## 训练内分工/预取对比示例
+## Training-trace comparison of partitioning and prefetch
 
-2026-11-15 已跑32K、4线程、full选块、16步、prepared-prefix的20组配对对比：CPU份额0/25/50/75/100% × serial/concurrent × prefetch关闭/开启。每个方案独立从相同起点模拟，不混入队列等待差异。脚本先产生全部预测，再单独读取已登记训练轨迹的六次重复总耗时作描述性对照；没有拟合、独立数据或远端操作。
+On November 15, 2026, the comparison covered 20 configurations at 32K context with 4 threads, full block selection, a prepared prefix and 16 decode steps. It crossed five CPU shares (0%, 25%, 50%, 75%, 100%) with serial or concurrent execution and prefetch off or on. Each simulation started independently from the same state. After generating all predictions, the script read total execution times from six repeats of each registered training trace.
 
 ```sh
 PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 python3 scripts/compare_kimi_workload_training.py \
@@ -68,4 +68,4 @@ PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 python3 scripts/compare_kimi_wo
   --output-dir /private/tmp/kimi-training-comparison-32k
 ```
 
-输出目录必须是新目录。完整JSON/CSV/Markdown结果见 `results/kimi-workload-dev-20261115/compare-32k-t4/`。预测最快0%CPU/serial/无预取1261.8ms；训练实测最快0%CPU/concurrent/预取1272.2ms。预测选择的训练实测耗时比实测最快高0.66%，20组训练内最大总耗时误差1.84%；这些不是独立泛化指标。没有据此修改系数或开启自动推荐。
+Use a new output directory. The JSON, CSV and Markdown results are in `results/kimi-workload-dev-20261115/compare-32k-t4/`. The simulator predicted that serial execution with 0% CPU attention share and prefetch off would be fastest (1261.8 ms). On the training traces, concurrent execution with 0% CPU share and prefetch on was fastest (1272.2 ms). The predicted choice took 0.66% longer in the measurements. The maximum total-time error across the 20 configurations was 1.84%. This comparison used training data only and did not change coefficients or enable automatic selection.

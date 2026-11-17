@@ -1,45 +1,45 @@
-# Simulator 输入 profiling 协议（2026-11-03）
+# Profiling protocol for simulator inputs (2026-11-03)
 
-本轮只补齐指定范围的测量，不开发 simulator、不优化 attention kernel、不改变默认、不运行 1M。冻结源和协议在 `results/kimi-simulator-profile-20261103/run-r1/`。原结果不覆盖。
+This round only completes measurements within the specified range, does not develop a simulator, does not optimize the attention kernel, does not change the default settings, and does not run 1M. The frozen source and protocol are in `results/kimi-simulator-profile-20261103/run-r1/`. The original results are not covered.
 
-## 覆盖范围
+## Scope
 
-| 阶段 | 目的 | 配置数 |
+| Stage | Purpose | Configuration number |
 |---|---|---:|
-| base-a / base-b | 同一输入、两个独立进程、不同随机顺序，验证复现性 | 各 26 |
-| holdout | 未参与基础矩阵的长度、比例、线程组合和新输入 seed，留给后续 simulator 验证 | 5 |
-| resident | 同一组件协议，真实 BF16 48B 权重常驻 GPU，和 standalone 配对 | 8 |
-| resident-repeat | 独立进程、不同测量顺序，重复权重常驻矩阵和真实模型 | 8+10 路径 |
-| real model | 8K 真实 prefill，恢复相同 cache 后计时一个 teacher token；真实 full/fine10 selector | 10 路径 |
+| base-a / base-b | Same input, two independent processes, different random order, verify reproducibility | Each 26 |
+| holdout | Length, proportion, thread combination, and new input seed of the basic matrix that did not participate are left for subsequent simulator verification. | 5 |
+| resident | Same component protocol, real BF16 48B weight-resident GPU, and standalone pairing | 8 |
+| resident-repeat | Independent processes, different measurement orders, repeated weights are embedded in the matrix and the real model | 8+10 paths |
+| real model | 8K real prefill, after restoring the same cache, count one teacher token; real full/fine10 selector | 10 paths |
 
-基础历史长度 4K/16K/64K/128K；块大小 128/4096；10%/100% 选择；主要 4 threads，并有 1/12 threads 对照。另有 256MiB CPU 和 256MiB GPU 缓存驱逐尝试、主线程/CPU worker 入口线程 affinity 探针。记录所有可见线程的 affinity，不假定内部 OpenMP pools 已完全隔离。
+Base history length 4K/16K/64K/128K; block size 128/4096; 10%/100% choice; main 4 threads, and 1/12 threads counter. Also have 256MiB CPU and 256MiB GPU cache eviction attempts, main thread/CPU worker ingress thread affinity probe. Record the affinity of all visible threads, without assuming that internal OpenMP pools are completely isolated.
 
-每个配置比较 CPU share 0/0.1/0.25/0.5/1，每个 share 分别测 packed serial、packed concurrent、实际 contiguous adapter。每项 5 warmup +30 正式样本；每轮随机打乱所有路径，记录实际顺序。独立组件另测 gather、BF16→FP32、CPU/GPU attention、H2D/D2H、Q D2H、partial H2D、launch、sync。计时为 host wall 至 CUDA 完成；显式记录组件的 allocation 和同步范围。固定 BF16 存储、FP32计算、H32/R512/shared64/NoPE128/V128，禁用 TF32。
+Each configuration compares CPU share 0/0.1/0.25/0.5/1, with each share tested separately for packed serial, packed concurrent, and actual contiguous adapter. Each item includes 5 warmup +30 official samples; each round randomly scrambles all paths and records the actual order. Independent components are also tested for gather, BF16→FP32, CPU/GPU attention, H2D/D2H, Q D2H, partial H2D, launch, and sync. Timing is from host wall to CUDA completion; explicit recording of component allocation and synchronization ranges. Fixed BF16 storage, FP32 computation, H32/R512/shared64/NoPE128/V128, disabled TF32.
 
-目标共 65 配置 ×25 操作 ×30 次 =48,750 原始组件/路径样本，加 300 个真实模型 token 样本；独立 resident-repeat 再增加 6,000 组件/路径样本和 300 个模型样本，总计 55,350。各轮源码完全相同；base order seeds 11/29、输入 seed750；holdout seed1750/order41；resident seed750/order53，resident-repeat order71。
+The target was 65 configurations × 25 operations × 30 repeats = 48,750 component/path samples, plus 300 real-model token samples. The separate resident-repeat run added 6,000 component/path and 300 model samples, bringing the total to 55,350. Every run used identical source. Base runs used order seeds 11/29 and input seed 750. The holdout used seed 1750 and order 41. The resident run used seed 750 and order 53; resident-repeat used order 71.
 
-## 时间线与扰动
+## Timelines and instrumentation overhead
 
-不对正式延迟样本加 profiler。预先指定的代表场景另采 CPU stage 起止、CUDA stream event 窗口和 Chrome/Kineto trace。CPU worker 的人工时间线用于补充 profiler 跨线程覆盖限制。CUDA stream event 窗口可能包含等待，不能等同于 GPU busy time；host inclusive 时间、CUDA窗口和kernel duration不可相加。
+Do not add profiler for the official delayed sample. The pre-specified representative scenarios will also capture CPU stage start and end, CUDA stream event windows, and Chrome/Kineto trace. The manual timeline of CPU workers is used to supplement the profiler's cross-thread coverage limits. CUDA stream event windows may include waiting and cannot be equivalent to GPU busy time; host inclusive time, CUDA windows, and kernel duration cannot be added together.
 
-真实模型 trace 使用原 `KimiActivityProfiler` 标注 KDA、MLP/MoE、norm、embedding、MLA projection 和 attention；保存真实 CUDA活动及其区间并集。旁路记录 GPU温度/频率/功耗/利用率和内存、每次运行的进程上下文切换/小页错误。它们帮助解释异常，不等同于硬件带宽计数器或 OS scheduler trace。
+Real model trace uses the original `KimiActivityProfiler` annotation to label KDA, MLP/MoE, norm, embedding, MLA projection, and attention; it saves the actual CUDA activity and its range intersection. Side‑channel recording captures GPU temperature/frequency/power consumption/utilization and memory, as well as process context switching/small‑page errors per run. They help explain anomalies and are not equivalent to hardware bandwidth counters or OS scheduler trace.
 
-## 真实模型协议
+## Whole-model protocol
 
-固定原 revision，BF16 checkpoint，权重和 KDA 留 GPU。8192 token reference prefill后，针对 selector fraction0.1/1 ×5 CPU share恢复相同KDA和MLA prefix，测同一 teacher token；restore不计入decode墙钟，selector、当前KV append、全部模型层和完成同步计入。保存输入IDs/hash、raw logits、top1、dispatch/选择/逻辑payload字段。这个实验是执行性能和数值对照，不是生成答案质量测试。
+Fixed original revision, BF16 checkpoint, weights and KDA retained on GPU. After 8192 token reference prefill, for selector fraction0.1/1 ×5 CPU share, restore the same KDA and MLA prefix, test the same teacher token; restore does not count towards the decode wall clock, selector, current KV append, all model layers and completion synchronization are counted. Save input IDs/hash, raw logits, top1, dispatch/select/logical payload fields. This experiment is for performance execution and numerical comparison, not for generating answer quality test.
 
-## 数据验收与资源
+## Data acceptance and resources
 
-先通过全部88项Kimi测试（含实际CUDA）。完整性验收检查源码hash、配置/样本数、随机顺序、原始样本重算p50/p95、分区和真实模型dispatch、trace中实际CUDA活动。跨进程同配置p50相对差10%是运行前设置的复现性观察门槛；不因失败删除样本或放宽门槛。30次样本的p95只是经验分位数，不代表罕见长尾已被刻画。
+First, pass all 88 Kimi tests (including actual CUDA). The completeness verification checks include the hash of the source code, configuration/sample count, random order, original sample p50/p95 recalculation, partitioning and real model dispatch, and actual CUDA activity in trace. A 10% relative difference in p50 across the same configuration across processes is a reproducibility observation threshold set before running; it does not mean that samples are deleted due to failure or the threshold is relaxed. The p95 of 30 samples is only an empirical percentile and does not represent that rare long tails have been modeled.
 
-只有一个gpu-submit任务，物理CPU0–11；阶段顺序执行，独立Python进程。基准每轮1800s、holdout900s、resident+真实模型1500s硬上限，首个任务总预算低于队列上限；resident-repeat 另一个队列任务硬上限1800s，顺序执行。home超配额，使用独立`/dev/shm/group1-kimi-simprofile-20261103`，keeper保持至证据下载和核验完成。结束后释放自己的进程，不删除历史资产。
+There is only one gpu-submit task, physical CPU0–11; execution in order of stages, independent Python process. The baseline has a hard upper limit of 1800s per round, holdout 900s, resident + real model 1500s, the first task's total budget is less than the queue limit; resident-repeat has another queue task with a hard upper limit of 1800s, executed in order. home has an over-allocated quota, using independent `/dev/shm/group1-kimi-simprofile-20261103`, keeper remains until the evidence download and verification is completed. After that, release the own process, do not delete the historical assets.
 
-“覆盖完成”只表示以上矩阵完成，不能表述成已建立近似真实硬件的simulator。1M、其他GPU/CPU、其他模型、极端尾延迟、硬件PCIe/DRAM counters、prefill流水并发仍在范围外。
+"Coverage complete" only means that the above matrix is complete and cannot be expressed as a simulator with an approximated real hardware built. 1M, other GPU/CPU, other models, extreme tail latency, hardware PCIe/DRAM counters, prefill pipeline concurrency are not included.
 
-## 执行期补充（保留全部数据）
+## Execution amendments and retained data
 
-原 resident-repeat 任务收到 revoke 请求后仍实际执行；其结果作为额外独立对照保留，不删除或改写。resident-repeat-v2 只在正式计时全部结束后增加10种真实selector布局重放，记录每层block IDs；timed代码和kernel不变。最终有3轮独立权重常驻/真实模型数据。
+The original resident-repeat task still executes in reality after receiving the revoke request; its result is retained as an additional independent reference, not deleted or rewritten. resident-repeat-v2 only adds 10 types of real selector layout playback after the official timing is complete, recording each layer's block IDs; the timed code and kernel remain unchanged. Finally, there are 3 rounds of independent weight resident/real model data.
 
-另排队180秒有界的fixed-stages任务：以100样本分别测Q absorption、value projection和GPU merge；在计时外给实际adapter的内部函数增加嵌套stage窗口，验证instrumentation前后输出逐bit一致。它补足packed时间线没有覆盖的投影/实际连续区间路径。基础/常驻原始样本共60,750，真实模型900，固定阶段300，总计61,950；另外还有独立instrumented时间线/trace。
+Another fixed-stage task with a 180-second queue: measure Q absorption, value projection, and GPU merge separately on 100 samples; add nested stage windows to the internal function of the actual adapter outside the timer to verify bit-consistent output before and after instrumentation. It complements the projection/actual continuous interval path that the packed timeline does not cover. The baseline/stationary original samples are 60,750, the real model 900, the fixed stage 300, totaling 61,950; there are also independent instrumented timelines/traces.
 
-真实模型日志显示causal_conv1d短卷积使用PyTorch reference fallback；本轮保留当前环境，不在测量过程中安装或切换kernel。后续simulator必须绑定这一软件路径，不能把这些数字直接用于优化后的短卷积实现。
+The real model log shows that causal_conv1d short convolution uses PyTorch reference fallback; this round retains the current environment and does not install or switch the kernel during measurement. In the subsequent simulator, this software path must be bound, and these numbers cannot be directly used for the short convolution implementation after optimization.

@@ -1,52 +1,52 @@
-# Flash prefill 数值漂移检查（2026-11-03）
+# Numerical drift in Flash prefill (2026-11-03)
 
-结论：在同一输入上可复现真实的数值差异，但不能将其直接归为 Flash 内核导致的能力下降。不使用 Flash、仅采用候选的 FP32 分块 softmax/合并路径，也会超过原始 5% logits 门槛。旧版重复完全一致，六组最终答案一致且正确。原 STOPPED_GATE 记录和默认 reference 均保留，本次没有重启 1M 或运行 32K/128K。
+Numerical drift reproduced on identical input. The candidate's FP32 tiled softmax and merge path exceeded the original 5% logits threshold even with Flash disabled, so the observation cannot isolate the Flash kernel or establish loss of model capability. Repeats of the original implementation matched exactly. All six variants returned the same answer. The original STOPPED_GATE record and reference default remain in place. This diagnostic did not run 32K, 128K or restart 1M.
 
-## 固定条件与证据
+## Controls and evidence
 
-- RTX PRO 6000 Blackwell 96GB；完整 Kimi Linear 48B-A3B checkpoint，revision `e1df551a447157d4658b573f9a695d57658590e9`。
-- 原门槛输入 `16384-needle-9101`，实际 15011 token，SHA256 `b6a2c2505faa1842c545c6a93453e63b55ef79a08e89ebd9abc432745cfb30b3`。
-- 每组独立完整 prefill；同样的 512 query chunk、4096 KV tile、absorbed full-history decode。比较 prompt 最后位置及固定 8 token teacher forcing 后的全词表 logits，共 9 个位置。
-- 原始事件、冻结协议/源码、环境、结果、哈希位于 `results/kimi-prefill-drift-20261103/`。完整采样 logits 张量已下载本地，遵循仓库策略忽略 `*.pt`；结构化统计保留。
-- 原版和真实 Flash 的 logits SHA256 都与上一轮逐字节一致；原版第二次也逐字节一致。因此不是本次重复运行随机波动，也不是输入改变。
+- RTX PRO 6000 Blackwell 96GB; complete Kimi Linear 48B-A3B checkpoint, revision `e1df551a447157d4658b573f9a695d57658590e9`.
+- Initial threshold input `16384-needle-9101`, actual 15011 tokens, SHA256 `b6a2c2505faa1842c545c6a93453e63b55ef79a08e89ebd9abc432745cfb30b3`.
+- Each group has independent and complete prefill; the same 512 query chunk, 4096 KV tile, and absorbed full-history decode. Compared to the final position of the prompt and the full vocabulary logits after fixed 8 token teacher forcing, there are a total of 9 positions.
+- The original event, frozen protocol/source code, environment, results, and hashes are located at `results/kimi-prefill-drift-20261103/`. The complete sampling logits tensor has been downloaded locally, and `*.pt` is ignored in accordance with the repository strategy; structured statistics are retained.
+- The original and real Flash logits SHA256 are consistent byte-by-byte with the previous round; the original is also consistent byte-by-byte the second time. Therefore, it is not random fluctuation from this repeated run, nor is it a change in input.
 
-## 六组实卡对照
+## Six hardware comparisons
 
-下列百分数为九个位置中最大的原始 logits 相对 L2，不是准确率下降。
+The following percentages are the largest original logits relative to L2 among nine positions, not a decrease in accuracy.
 
-| 路径 | 相对 reference 最大 L2 | 最大概率总变差 TV | 9 个位置 top-1 相同 | 最终答案 |
+| Path | Relative reference maximum L2 | Maximum total variation distance (TV) | 9 positions are the same as top-1 | Final answer |
 |---|---:|---:|---|---|
-| reference | — | — | — | 3526062，正确 |
-| reference 重复 | 0% | 0 | 是 | 相同 |
-| dense：候选分块/合并，过去块用 FP32 计算，无 Flash | 5.4553% | 0.03094 | 是 | 相同 |
-| dense_keep_short：同上，前 4096 token 保留原 SDPA | 5.1289% | 0.03526 | 是 | 相同 |
-| rounded：dense 的过去块输出先舍入 BF16，再合并 | 5.1367% | 0.02745 | 是 | 相同 |
-| flash_tiled：原始 Flash 候选 | 5.6122% | 0.03743 | 是 | 相同 |
+| reference | — | — | — | 3526062, correct |
+| reference repeat | 0% | 0 | Yes | Same |
+| dense: candidate chunk/merge, past chunks are computed with FP32, no Flash | 5.4553% | 0.03094 | Yes | Same |
+| dense_keep_short: As above, the first 4096 tokens will retain their original SDPA. | 5.1289% | 0.03526 | Yes | Same |
+| rounded: the dense past block output is rounded to BF16 first, then merged | 5.1367% | 0.02745 | Yes | Same |
+| flash_tiled: Original Flash candidate | 5.6122% | 0.03743 | Yes | Same |
 
-六组均输出 `[33867, 37771, 17]`，正常停止于 EOS 163586，无生成长度截断。它们是同一道题的实现对照，不是六道独立质量样本。
+All six groups output `[33867, 37771, 17]`, stopping normally at EOS 163586, with no generation length truncation. They are the implementation control for the same problem, not six independent quality samples.
 
-## 漂移意味着什么
+## Interpretation of the drift
 
-1. **重复运行噪声：本样本排除。** reference 两次采样 logits 完全相同，且与上一轮哈希相同。
-2. **不只是公共偏移。** Flash 对 reference 的各位置误差能量仅约 0.27%–22.02% 来自共同偏移；最坏原始 L2 位置约 15.56%。去均值后的差异仍存在。中心化 L2 的分母也变了，不能把它直接与原始 L2 百分数比较。
-3. **Flash 不是触发门槛的必要条件。** FP32 dense 也达到 5.4553%；保留短前缀原路径后仍有 5.1289%。候选长历史的边界计算/归一化/合并顺序本身足以引入超过门槛的整模型差异，不能仅通过禁用 Flash 消除。
-4. **BF16 舍入和 Flash 运算也有额外影响。** dense→rounded 的最大相对 L2 为 4.9305%；rounded→Flash 为 4.5610%。这些是不同成对基准的非线性传播结果，不能相加，也不能按占比拆分总误差。
-5. **尚无该题答案退化，但并非完全无影响。** 所有 9 个采样位置 top-1 相同；Flash 最大 TV 为 0.03743，最大 KL(reference‖Flash) 为 0.00619。原始 L2 最坏的位置 3，TV 仅约 0.00200；概率变化最大的反而是位置 2。因此单一 raw-logit L2 不能直接衡量答案风险。没有由这些数值推导的通用安全阈值。
+1. **Repeated run noise: This sample is excluded.** reference Two sampling logits are completely identical and hash the same as the previous round.
+2. **Not just public offset.** Flash's error energy at each position of the reference is only about 0.27%–22.02% from common offset; the worst original L2 position is about 15.56%. The difference after normalization still exists. The denominator of the centralized L2 also changes, so it cannot be directly compared with the original L2 percentage.
+3. **Flash is not a necessary condition for triggering the threshold.** FP32 dense also reaches 5.4553%; after retaining the short prefix original path, there is still 5.1289%. The boundary calculation/normalization/merge order of the candidate long history itself is sufficient to introduce a whole model difference exceeding the threshold, and cannot be eliminated solely by disabling Flash.
+4. **BF16 rounding and Flash operations also have additional effects.** The maximum relative L2 for dense→rounded is 4.9305%; for rounded→Flash is 4.5610%. These are nonlinear propagation results from different paired benchmarks and cannot be added together or decomposed into total error based on proportion.
+5. **No answers to this question have evolved, but it is not completely unaffected.** All 9 sampling positions have the same top-1; the maximum TV for Flash is 0.03743, and the maximum KL(reference‖Flash) is 0.00619. The worst original L2 position is 3, with a TV of only about 0.00200; the position with the greatest probability change is instead 2. Therefore, a single raw-logit L2 cannot directly measure answer risk. There is no universal safety threshold derived from these numerical values.
 
-现有对照将问题缩小到候选的数值计算路径，尚未把长历史边界块与合并算子的影响完全独立拆开，也不能证明所有差异都无害或排除所有实现错误。下一步若继续优化，应在固定同一层 Q/K/V 上进一步拆分边界/合并误差，并另立含多道题的质量验证协议；不能覆盖原 5% 门槛或将本单题当作广泛质量验收。
+The existing comparison narrows the problem to the numerical calculation path of the candidates, but it has not yet completely disentangled the long-history boundary blocks from the influence of merged operations, and cannot prove that all differences are harmless or exclude all implementation errors. If further optimization is continued in the next step, the boundary/merge errors should be further disentangled on the fixed same Q/K/V layer, and a quality verification protocol with multiple questions should be established separately; it cannot cover the original 5% threshold or treat this single question as a broad quality acceptance.
 
-## 运行与验证
+## Execution and verification
 
-- 成功任务 `10b5312f-6acd-4cc7-8c83-bd1abbc7b286`，17:08:03Z 开始，全部六组完成；状态 COMPLETE。首次 launcher `cbeb46b0-483e-49c6-af23-72cd1d5923e7` 在实验启动前失败：提交目录在配额受限的 home，日志无法写入。改在隔离 RAM 目录提交后完成，未删除用户文件。
-- 原版两次 prefill 为 5.117/4.454 秒，Flash 为 3.993 秒。这不是交错重复性能实验，且 allocator 出现可恢复的 OOM 分配重试，故不据此发布新的稳定提速结论。所有运行完成，无未恢复 OOM 异常，但显存余量依然很小。
-- 15 项相关 CPU 测试通过，覆盖原 prefill 测试、原门槛逻辑及新增概率度量的整体平移不变性、排序变化和重复相等性；GPU 结果单独来自本次实卡。
-- 六个下载张量逐文件 SHA256 已与服务器校验值核对；冻结源码清单已验证。环境与上一轮一致。
+- Successful tasks `10b5312f-6acd-4cc7-8c83-bd1abbc7b286`, started at 17:08:03Z, all six groups completed; status COMPLETE. The first launcher `cbeb46b0-483e-49c6-af23-72cd1d5923e7` failed before experiment startup: the submission directory was in a quota-limited home, and logs could not be written. It was completed after submitting to an isolated RAM directory, without deleting user files.
+- The original two prefill times were 5.117/4.454 seconds, and Flash was 3.993 seconds. This is not a cross-interference repeated performance experiment, and the allocator encountered recoverable OOM allocation retries, so no new stable speed-up conclusions were published based on this. All runs completed without unrecoverable OOM exceptions, but the remaining memory still remained very small.
+- 15 related CPU tests passed, covering the overall invariance of the prefill test, the original threshold logic and the new probability measurements, changes in ordering and equality of duplicates; GPU results come separately from this hardware.
+- Six downloaded tensors have been SHA256 verified against the server checksum; the frozen source code list has been verified. The environment is consistent with the previous round.
 
-复算基础摘要不需要 torch：
+The base summary for the replay calculation does not require torch:
 
 ```bash
 python3 analysis/summarize_kimi_prefill_drift.py \
   --run results/kimi-prefill-drift-20261103 --output /tmp/drift-summary.json
 ```
 
-加 `--with-tensors` 可在有 torch 和本地忽略张量的环境复算额外成对比较。原始 runner 的相等向量 offset_error_fraction 因零误差保护会填 1；该位置无误差可归因，解读时应视为不适用，不能说公共偏移解释了差异。
+Add `--with-tensors` to enable additional paired comparisons in the reconstruction environment that supports torch and local tensor-ignoring environments. The original runner's equal vector offset_error_fraction is set to 1 due to zero-error protection; this position can be attributed to no error, and it should be interpreted as inapplicable. It cannot be said that the public offset explains the difference.

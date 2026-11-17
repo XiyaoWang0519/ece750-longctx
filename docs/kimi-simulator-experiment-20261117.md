@@ -1,49 +1,49 @@
-# Kimi simulator 独立验收与真机耗时诊断
+# Kimi simulator independent evaluation and slow-step diagnosis
 
-2026 年 11 月 17 日。冻结模型 v5 已完成独立验收。它适合在已测硬件和配置内估计耗时、筛选候选方案。在约 100 万 token 的少数低线程配置上，它漏掉了可重复的慢步骤。用它单独判定 2%–3% 的收益仍缺少依据。
+**November 17, 2026.** The frozen v5 simulator passed 784 of 792 whole-model decode configurations. It can estimate runtime and screen candidates on the tested hardware, but it missed reproducible slow steps in several low-thread-count configurations near one million tokens. Its ability to resolve a 2%–3% improvement remains unverified.
 
-## 验收结果
+## Independent evaluation
 
-| 测量项 | 覆盖 | 结果 |
+| Measurement | Coverage | Result |
 |---|---:|---|
-| 整模型 decode | 792 个配置，每个配置 32 步、6 次重复 | 784 通过，8 个未达到逐步误差门槛 |
-| Decode 方案选择 | 8 组 | 全部通过，最大选择损失 1.08% |
-| Prefill | 134 个配置、67 组后端选择 | 全部通过，最大选择损失 2.46% |
-| 索引上传 | 5 个配置 | 全部通过 |
+| Whole-model decode | 792 configurations, 32 steps and 6 repeats each | 784 passed. Eight missed the step-error threshold. |
+| Decode configuration selection | 8 candidate groups | All passed. The largest runtime penalty for the predicted choice was 1.08%. |
+| Prefill | 134 configurations and 67 backend selections | All passed. The largest selection penalty was 2.46%. |
+| Index upload | 5 configurations | All passed. |
 
-Decode 总耗时绝对相对误差的中位数为 1.269%，95 分位为 4.557%，最大为 10.494%。逐步门槛要求每个配置的 32 步中至少有 29 步的误差在 15% 以内。8 个失败均出现在完整历史、1 或 2 个线程、CPU 注意力份额为 0 或 12.5% 的组合。其中一个配置还超过了 p95 和总耗时门槛，整体独立验收未通过。适用硬件为 RTX PRO 6000 Blackwell Max-Q 与 Threadripper PRO 9945WX。跨请求 FIFO、端到端首 token 延迟、新硬件和小幅收益还需要对应的实测。[完整结果及覆盖范围](../results/kimi-expanded-20261104/final-independent-v5-20261117/REPORT.md)
+For total decode time, the median absolute relative error was 1.269%, the 95th percentile was 4.557%, and the maximum was 10.494%. The step-level criterion required at least 29 of 32 steps in each configuration to fall within 15% of measured time. All eight failures used full history, one or two threads, and a CPU attention share of 0% or 12.5%. One also exceeded the p95 and total-time thresholds. The overall evaluation therefore failed. The measurements cover the RTX PRO 6000 Blackwell Max-Q and Threadripper PRO 9945WX. Cross-request FIFO scheduling, end-to-end time to first token, new hardware and small speedups require separate measurements. [Full results and scope](../results/kimi-expanded-20261104/final-independent-v5-20261117/REPORT.md)
 
-训练数据上还试过两种专门预测相对收益的方法。在真实差异为 2%–3% 的 144 条配对比较中，两者均判对 123 条，与折内重拟合基线相同；这些比较共享配置。两个候选均未晋升。独立验收仍使用原冻结 v5。[训练分组验证结果](../results/kimi-delta-dev-20261115/REPORT.md)
+Two training-only methods targeted relative speedups. Each predicted the correct direction in 123 of 144 paired comparisons with a measured difference of 2%–3%, matching the baseline refitted within each fold. The comparisons share configurations. Neither candidate qualified for promotion. The independent evaluation used frozen v5. [Grouped training validation](../results/kimi-delta-dev-20261115/REPORT.md)
 
-## 同一个输入上的第 23 步与第 30 步
+## Steps 23 and 30 on identical input
 
-8 个失败配置共 256 步，其中 49 步被低估超过 15%，46 步集中在第 24–31 步。以下是偏差最大配置的历史实测，使用 1,048,544 token 的同一前缀，1 个线程，split 后端、CPU 注意力份额为零、串行、关闭预取。步号从 1 开始，真机取 6 次重复的中位数。
+Of 256 steps across the eight failed configurations, v5 underestimated 49 by more than 15%. Of those, 46 occurred at steps 24–31. The table shows the configuration with the largest step error. It used a 1,048,544-token prefix, one thread, the split backend, serial execution, zero CPU attention share and prefetch disabled. Steps are numbered from one. Measured times are medians over six repeats.
 
-| 解码步 | v5 预测 | 真机 | 观察 |
+| Decode step | v5 prediction | Measured time | Observation |
 |---|---:|---:|---|
-| 23 | 1,742 ms | 1,727 ms | 差约 15 ms |
-| 24 | 1,742 ms | 2,342 ms | 突然多耗时约 0.6 秒 |
-| 30 | 1,742 ms | 2,538 ms | 六次实测均在 2,429–2,546 ms |
-| 32 | 1,742 ms | 1,834 ms | 耗时回落 |
+| 23 | 1,742 ms | 1,727 ms | Within about 15 ms |
+| 24 | 1,742 ms | 2,342 ms | About 0.6 seconds above prediction |
+| 30 | 1,742 ms | 2,538 ms | All six repeats took 2,429–2,546 ms |
+| 32 | 1,742 ms | 1,834 ms | Latency fell again |
 
-第 30 步相对第 23 步实际多花约 **810 ms**。同输入下 expanded 后端仅增加约 3 ms，absorbed 后端约 1 ms。两个步骤的 7 个 MLA 层各选中完整的 8,192 个连续块。数据把可观测差异缩小到 split 路径。原计时覆盖整步，未提供算子独占耗时。[256 步预测与逐次实测](../results/kimi-expanded-20261104/posthoc-decode-step-diagnosis-20261117/failed-config-steps.csv)
+Step 30 took about **810 ms longer** than step 23. On the same input, the expanded backend added about 3 ms and the absorbed backend about 1 ms. At both steps, each of the seven MLA layers selected all 8,192 contiguous blocks. This localizes the observed gap to the split path. The original timer measured the entire step, so individual operator costs require a separate replay. [All 256 predictions and individual measurements](../results/kimi-expanded-20261104/posthoc-decode-step-diagnosis-20261117/failed-config-steps.csv)
 
-## 新的真机分段诊断
+## Timing the CPU operations on the original server
 
-11 月 17 日已在原服务器上完成单核 CPU 隔离重放。给原实现传入两个步骤各自的实际历史长度、相同的完整块集合和零 CPU 注意力份额，逐次打乱两个长度的先后顺序。下表为 10 对重复的结果，单位是每层毫秒。最后一列对同一次重复做差再取中位数。
+On November 17, a single-core replay ran the original CPU implementation with the actual history length for each step, the same full block set and zero CPU attention share. The order of the two lengths was randomized within each of ten paired repeats. Times are milliseconds per layer. The final column is the median of the within-repeat differences.
 
-| CPU 操作 | 第 23 步中位数 | 第 30 步中位数 | 配对差中位数 |
+| CPU operation | Step 23 median | Step 30 median | Median paired difference |
 |---|---:|---:|---:|
-| 从块生成、合并并去重位置 | 41.6 | 63.9 | +22.6 |
-| 两次分区检查中的排序合计 | 50.3 | 94.1 | +44.1 |
-| 扫描连续位置 | 29.2 | 29.1 | +0.1 |
+| Generate, combine and deduplicate positions from blocks | 41.6 | 63.9 | +22.6 |
+| Sort positions during the two partition checks, combined | 50.3 | 94.1 | +44.1 |
+| Scan contiguous positions | 29.2 | 29.1 | +0.1 |
 
-这说明仅改变数组长度就能在原机器上复现部分差距，排序是已定位的慢点。隔离计时没有运行其余模型层，把每层差值直接乘七无法确立原整步中各部分的占比。[逐次 CPU 计时](../results/kimi-expanded-20261104/posthoc-decode-step-diagnosis-20261117/hardware-replay/cpu-sort-replay.jsonl)
+Changing the array length alone reproduced part of the gap. Partition sorting accounted for 44.1 ms of additional time per layer in isolation. The other model layers were absent from this test. Estimating the share of the original 810 ms requires whole-model timing. [Individual CPU measurements](../results/kimi-expanded-20261104/posthoc-decode-step-diagnosis-20261117/hardware-replay/cpu-sort-replay.jsonl)
 
-完整模型对照已由课程 GPU 队列接收。11 月 17 日 13:18（多伦多）作业为 PENDING，ID 为 `1c6d61af-c399-4d16-a9dd-7d0ec8917b95`，外层限时 1,800 秒。输入文件已核对 SHA-256。每次从相同前缀运行完整 32 步，一个预热后安排 3 次原计时和 3 次分段计时。只在第 23、30 步加分段探针，核对全部正式重复的 logits 与原验收 SHA，并报告同一次重复的耗时差。整步剩余时间含其他层及最终 GPU 同步。回收程序等待结束事件；计时与汇总单独存档。这次对照不参与模型拟合、阈值设置或验收计分。[分段实现](../results/kimi-expanded-20261104/posthoc-decode-step-diagnosis-20261117/hardware-replay/diagnose.py) · [配对汇总方法](../results/kimi-expanded-20261104/posthoc-decode-step-diagnosis-20261117/hardware-replay/summarize.py)
+At 13:18 Toronto time on November 17, the course GPU queue reported job `1c6d61af-c399-4d16-a9dd-7d0ec8917b95` as PENDING, with an outer limit of 1,800 seconds. The prefix passed its SHA-256 check. The replay runs all 32 steps from the same prefix. After one warm-up, it runs three repeats with the original timer and three with additional probes only at steps 23 and 30. It checks the logits of every formal repeat against the original acceptance hash and compares times within each repeat. Residual wall time includes the other layers and final GPU synchronization. A completion event triggers collection into a separate diagnostic archive. The replay has no role in model fitting, threshold selection or acceptance scoring. [Timing implementation](../results/kimi-expanded-20261104/posthoc-decode-step-diagnosis-20261117/hardware-replay/diagnose.py) · [Paired analysis](../results/kimi-expanded-20261104/posthoc-decode-step-diagnosis-20261117/hardware-replay/summarize.py)
 
-## 数据归档与复现
+## Archive and reproduction
 
-私有仓库保存实验入口、冻结预测器、示例所需训练轨迹、验收汇总、失败明细和本次诊断数据。原始服务器导出包约 2.17 GB，五份前缀备份共 37.63 GB；这些文件和各次运行的源码副本保存在本地。完整导出包的 SHA-256 为 `1a4583333a9751b557f2fe6119064ff7a36d84488ea4973ee06103af6e51bb4f`。重放需要该归档对应的源码、前缀及固定版本的模型。已核验 118 个成功目录并保留失败尝试。仓库中的 CPU 示例和已有验收表可单独查看。[工作负载示例](kimi-workload-simulator.md) · [训练内小幅收益实验](kimi-delta-simulator.md) · [归档规则](repository-archive.md)
+The private repository contains the experiment entry points, frozen predictors, training traces for the example, acceptance summaries, failure details and diagnostic measurements. The original server export (about 2.17 GB), five prefix backups (37.63 GB total) and per-run source copies are stored locally. The export SHA-256 is `1a4583333a9751b557f2fe6119064ff7a36d84488ea4973ee06103af6e51bb4f`. Hardware replay requires the matching archived source, prefix and pinned model revision. The audit verified 118 successful run directories and retained failed attempts. The CPU example and acceptance tables are available in the repository. [Workload example](kimi-workload-simulator.md) · [Training-only small-effect study](kimi-delta-simulator.md) · [Archive policy](repository-archive.md)
 
-在只包含待提交文件的干净目录中，用 macOS CPU、Python 3.11、Torch 2.15.0 运行了 unittest：共 163 项，158 项通过，5 项跳过。CPU 版三请求示例从冻结模型和随仓库提供的训练轨迹生成 48 个 decode 步骤，模拟总时长 4,867.03 ms。此项检查验证示例可复现。
+A clean checkout of the staged files ran 163 tests on a macOS CPU with Python 3.11 and Torch 2.15.0. Of these, 158 passed and five were skipped. The three-request CPU example reproduced a 48-step decode schedule with a simulated duration of 4,867.03 ms using the bundled training traces and frozen models.
