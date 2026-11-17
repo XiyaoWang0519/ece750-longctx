@@ -1,0 +1,668 @@
+{
+  "schema_version": 1,
+  "status": "validated_resident_concurrent_fixed_share_simulator",
+  "predictor": "predictor-v3.json",
+  "validation": "validation-v3.json",
+  "predictor_sha256": "35e25ccddd7ed8b3c652e5d228a3d9cbe5ee15d31d94f96b742a865e89101dd9",
+  "accepted_training_sha256": "a2472b4965600b52d0d5d6c7061c1b94ae92d8a5b2ebf54a1844acf859e94eb4",
+  "additional_training_inputs": [
+    {
+      "path": "results/kimi-concurrent-20261104/refinement-r1/refine.jsonl",
+      "sha256": "bd1ff42121b5b392b351922e855afbf9dd52634d3f6c43d70277dde66ea0c592"
+    }
+  ],
+  "domain": {
+    "hardware": "ece-nebula20 PRO9945WX / RTX PRO6000 Blackwell Max-Q",
+    "model_revision": "e1df551a447157d4658b573f9a695d57658590e9",
+    "batch": 1,
+    "dtype": "BF16",
+    "history": [
+      4096,
+      131072
+    ],
+    "fractions": [
+      0.1,
+      1.0
+    ],
+    "cpu_share": [
+      0,
+      1
+    ],
+    "maximum_validated_decode_steps": 32,
+    "execution": [
+      "serial",
+      "concurrent"
+    ],
+    "main_cores": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "worker_cores": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "threads_per_team": 4,
+    "wait_policy": "PASSIVE",
+    "key_tile": 4096
+  },
+  "hardware": {
+    "Driver Version": "595.45.04",
+    "CUDA Version": "13.2",
+    "Product Name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+    "GPU UUID": "GPU-7594cd02-558e-7301-e9fb-f2e0caee42ef",
+    "On-line CPU(s) list": "0-23",
+    "Model name": "AMD Ryzen Threadripper PRO 9945WX 12-Cores",
+    "Thread(s) per core": "2",
+    "Core(s) per socket": "12",
+    "Socket(s)": "1"
+  },
+  "runtime": {
+    "torch_version": "2.14.0+cu132",
+    "cuda": "13.2",
+    "wait_policy": "PASSIVE",
+    "parallel_info": "ATen/Parallel:\n\tat::get_num_threads() : 4\n\tat::get_num_interop_threads() : 1\nOpenMP 201511 (a.k.a. OpenMP 4.5)\n\tomp_get_max_threads() : 4\nIntel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications\n\tmkl_get_max_threads() : 4\nIntel(R) MKL-DNN v3.12.0 (Git Hash 80afa71049cd69a3df32adcccb623b12cd7baa22)\nstd::thread::hardware_concurrency() : 24\nEnvironment variables:\n\tOMP_NUM_THREADS : 4\n\tMKL_NUM_THREADS : 4\nATen parallel backend: OpenMP\n",
+    "profiler_in_clean_process": false,
+    "initial_affinity_groups": [
+      [
+        0,
+        1,
+        2,
+        3
+      ]
+    ]
+  },
+  "kernel_sha256": {
+    "kvoffload/kimi_capacity.py": "a22fb98e9012781b5ad06bbffa4f2a46fb1181254c03869d1cfa2e6dd57c1455",
+    "kvoffload/kimi_split.py": "2d73ca8cf3b14b8ae3bcf2cb14767f4b8acd8c94099f7d48e2ae7bffea6fe7f6",
+    "kvoffload/kimi_cpu_attention.py": "3531d67b306ed0af82cb759f841fe207997590a91901fc51ee4ba29d1ec12deb",
+    "kvoffload/kimi_microbound.py": "f0cdb3ae47ca1dc6f4f2a5d6a44cd7770a94eb0632071b54391a78acfbb4060d",
+    "kvoffload/kimi_microbound_capacity.py": "c799fc9bf3eb7376da3c6a5a034eea37bd636829df25406ae1cfcf0d9a556afe"
+  },
+  "simulator_source_sha256": "0bf62a88c2463ee7737c09d9f1d7cbbc902d7db9799abc8f666c804880efe4aa",
+  "calibration": {
+    "prefixes": [
+      4096,
+      16384,
+      32768,
+      131072
+    ],
+    "shares": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1
+    ],
+    "steps": 16
+  },
+  "training_refinement": {
+    "fraction": 1.0,
+    "execution": "concurrent",
+    "additional_shares": [
+      0.1,
+      0.2,
+      0.3,
+      0.4
+    ],
+    "baseline_repeat": "full/share0/serial; fresh process"
+  },
+  "independent_validation": {
+    "prefixes": [
+      24576,
+      98304
+    ],
+    "new_shares": [
+      0.125,
+      0.375,
+      0.625,
+      0.875
+    ],
+    "steps": 32,
+    "paths": 72,
+    "max_p50_error": 0.07199703317449169,
+    "max_p95_error": 0.06536983245345229,
+    "max_total_error": 0.06932641614774049,
+    "max_regret": 0.015418596875281798
+  },
+  "eligibility": [
+    {
+      "workload": "hold24k",
+      "fraction": 0.1,
+      "share": 0.875,
+      "execution": "concurrent",
+      "passed": true
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 0.1,
+      "share": 0.625,
+      "execution": "concurrent",
+      "passed": true
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 1.0,
+      "share": 0.375,
+      "execution": "concurrent",
+      "passed": true
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 1.0,
+      "share": 0.125,
+      "execution": "concurrent",
+      "passed": true
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 1.0,
+      "share": 0.5,
+      "execution": "concurrent",
+      "passed": true
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 0.1,
+      "share": 0.0,
+      "execution": "concurrent",
+      "passed": true
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 1.0,
+      "share": 0.25,
+      "execution": "serial",
+      "passed": true
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 0.1,
+      "share": 0.0,
+      "execution": "serial",
+      "passed": true
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 1.0,
+      "share": 0.5,
+      "execution": "serial",
+      "passed": true
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 0.1,
+      "share": 0.125,
+      "execution": "concurrent",
+      "passed": true
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 1.0,
+      "share": 0.875,
+      "execution": "concurrent",
+      "passed": true
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 1.0,
+      "share": 0.625,
+      "execution": "serial",
+      "passed": true
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 1.0,
+      "share": 0.0,
+      "execution": "concurrent",
+      "passed": true
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 1.0,
+      "share": 0.375,
+      "execution": "serial",
+      "passed": true
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 1.0,
+      "share": 1.0,
+      "execution": "concurrent",
+      "passed": true
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 1.0,
+      "share": 1.0,
+      "execution": "serial",
+      "passed": true
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 1.0,
+      "share": 0.0,
+      "execution": "serial",
+      "passed": true
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 1.0,
+      "share": 0.125,
+      "execution": "serial",
+      "passed": true
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 1.0,
+      "share": 0.75,
+      "execution": "concurrent",
+      "passed": true
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 0.1,
+      "share": 1.0,
+      "execution": "serial",
+      "passed": true
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 1.0,
+      "share": 0.875,
+      "execution": "serial",
+      "passed": true
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 0.1,
+      "share": 1.0,
+      "execution": "concurrent",
+      "passed": true
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 0.1,
+      "share": 0.75,
+      "execution": "serial",
+      "passed": true
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 1.0,
+      "share": 0.25,
+      "execution": "concurrent",
+      "passed": true
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 0.1,
+      "share": 0.625,
+      "execution": "serial",
+      "passed": true
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 0.1,
+      "share": 0.125,
+      "execution": "serial",
+      "passed": true
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 0.1,
+      "share": 0.25,
+      "execution": "concurrent",
+      "passed": true
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 0.1,
+      "share": 0.875,
+      "execution": "serial",
+      "passed": true
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 0.1,
+      "share": 0.75,
+      "execution": "concurrent",
+      "passed": true
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 1.0,
+      "share": 0.75,
+      "execution": "serial",
+      "passed": true
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 0.1,
+      "share": 0.375,
+      "execution": "serial",
+      "passed": true
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 0.1,
+      "share": 0.5,
+      "execution": "serial",
+      "passed": true
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 0.1,
+      "share": 0.375,
+      "execution": "concurrent",
+      "passed": true
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 0.1,
+      "share": 0.5,
+      "execution": "concurrent",
+      "passed": true
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 1.0,
+      "share": 0.625,
+      "execution": "concurrent",
+      "passed": true
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 0.1,
+      "share": 0.25,
+      "execution": "serial",
+      "passed": true
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 1.0,
+      "share": 0.25,
+      "execution": "concurrent",
+      "passed": true
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 0.1,
+      "share": 0.875,
+      "execution": "concurrent",
+      "passed": true
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 0.1,
+      "share": 0.5,
+      "execution": "serial",
+      "passed": true
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 0.1,
+      "share": 0.75,
+      "execution": "serial",
+      "passed": true
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 1.0,
+      "share": 0.25,
+      "execution": "serial",
+      "passed": true
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 1.0,
+      "share": 0.375,
+      "execution": "concurrent",
+      "passed": true
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 1.0,
+      "share": 0.875,
+      "execution": "serial",
+      "passed": true
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 1.0,
+      "share": 0.875,
+      "execution": "concurrent",
+      "passed": true
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 0.1,
+      "share": 1.0,
+      "execution": "serial",
+      "passed": true
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 0.1,
+      "share": 0.0,
+      "execution": "serial",
+      "passed": true
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 1.0,
+      "share": 0.375,
+      "execution": "serial",
+      "passed": true
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 0.1,
+      "share": 0.125,
+      "execution": "serial",
+      "passed": true
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 0.1,
+      "share": 0.0,
+      "execution": "concurrent",
+      "passed": true
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 1.0,
+      "share": 0.5,
+      "execution": "concurrent",
+      "passed": true
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 1.0,
+      "share": 0.125,
+      "execution": "serial",
+      "passed": true
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 0.1,
+      "share": 0.25,
+      "execution": "serial",
+      "passed": true
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 0.1,
+      "share": 0.625,
+      "execution": "concurrent",
+      "passed": true
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 0.1,
+      "share": 0.75,
+      "execution": "concurrent",
+      "passed": true
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 0.1,
+      "share": 0.375,
+      "execution": "concurrent",
+      "passed": true
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 1.0,
+      "share": 0.75,
+      "execution": "concurrent",
+      "passed": true
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 1.0,
+      "share": 0.75,
+      "execution": "serial",
+      "passed": true
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 0.1,
+      "share": 0.625,
+      "execution": "serial",
+      "passed": true
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 1.0,
+      "share": 1.0,
+      "execution": "concurrent",
+      "passed": true
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 0.1,
+      "share": 0.5,
+      "execution": "concurrent",
+      "passed": true
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 1.0,
+      "share": 0.0,
+      "execution": "serial",
+      "passed": true
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 1.0,
+      "share": 1.0,
+      "execution": "serial",
+      "passed": true
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 1.0,
+      "share": 0.125,
+      "execution": "concurrent",
+      "passed": true
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 0.1,
+      "share": 0.25,
+      "execution": "concurrent",
+      "passed": true
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 1.0,
+      "share": 0.0,
+      "execution": "concurrent",
+      "passed": true
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 1.0,
+      "share": 0.625,
+      "execution": "concurrent",
+      "passed": true
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 0.1,
+      "share": 0.375,
+      "execution": "serial",
+      "passed": true
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 0.1,
+      "share": 0.875,
+      "execution": "serial",
+      "passed": true
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 1.0,
+      "share": 0.5,
+      "execution": "serial",
+      "passed": true
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 0.1,
+      "share": 0.125,
+      "execution": "concurrent",
+      "passed": true
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 1.0,
+      "share": 0.625,
+      "execution": "serial",
+      "passed": true
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 0.1,
+      "share": 1.0,
+      "execution": "concurrent",
+      "passed": true
+    }
+  ],
+  "input": "GPU baseline per-layer selected blocks; candidate timing/selection/routes not consumed",
+  "baseline_only_example": "validation-r1/baseline-only.jsonl",
+  "timing": "synchronized complete model forward; includes selection/current KV append/all layers; excludes restore/load/tokenization/argmax",
+  "semantics": "CPU share assigns selected MLA attention; weights and KDA stay on GPU",
+  "execution": "persistent CPU worker overlaps GPU partition inside each MLA layer, joined before merge/projection",
+  "model_class": "empirical measured-path surfaces/geometry; coefficients are not independently identified hardware stage costs",
+  "excluded_timing_runs": {
+    "calibration-r1": "profiler invoked between workloads; later clean windows retain overhead"
+  },
+  "retained_unaccepted_candidates": [
+    "predictor-v1.json",
+    "predictor-v2.json"
+  ],
+  "profiler_carryover_evidence": "profiler-residue-summary.json",
+  "exclusions": [
+    "1M or other lengths outside4K\u2013128K",
+    "more than32 decode steps without further validation",
+    "other hardware/software/kernel/runtime/selector fractions",
+    "cross-layer prefetch or arbitrary DAGs",
+    "default absorbed/selected kernels instead of the measured split path",
+    "per-layer adaptive share",
+    "batching or serving queues",
+    "prefill or answer quality prediction"
+  ],
+  "evidence": {
+    "audit": "audit.json",
+    "protocol": "docs/kimi-concurrent-protocol-20261104.md",
+    "manifest": "evidence.sha256",
+    "raw_tensors": "artifacts plus per-run *-logits.pt",
+    "actual_device_overlap_verified": true
+  }
+}

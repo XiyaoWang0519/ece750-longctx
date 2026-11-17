@@ -1,0 +1,29 @@
+{
+  "status": "STOPPED_GATE",
+  "task_id": "20e66cdc-fffa-4225-acc9-cd8e29001b79",
+  "remote_run": "/dev/shm/group1-prefill-model-20261103-v1",
+  "protocol": "kimi-prefill-model-validation-v1",
+  "stages": [
+    16384,
+    32768,
+    131072
+  ],
+  "expected_rows": 24,
+  "expected_pairs": 12,
+  "unique_context_cases": 8,
+  "cpu_tests_passed": 12,
+  "process_timeout_seconds": 2400,
+  "automatic_1M": false,
+  "source_hashes_verified_locally": true,
+  "automation_id": "1m",
+  "terminal": true,
+  "local_evidence_copied": true,
+  "original_environment_matches": true,
+  "quality_rows": 2,
+  "completed_pairs": 1,
+  "stop_reason": "logit_drift_exceeds_gate",
+  "max_per_step_relative_logit_l2": 0.0561215877532959,
+  "stages_passed": [],
+  "larger_stages_run": false,
+  "summary_validation_passed": true
+}

@@ -1,0 +1,19 @@
+{
+  "status": "resources_released",
+  "keeper_pid": 357093,
+  "verified_keeper_command": [
+    "sleep",
+    "21600"
+  ],
+  "all_gpu_runs": {
+    "smoke-r1": "COMPLETE",
+    "calibration-r1": "COMPLETE",
+    "refinement-r1": "COMPLETE",
+    "profiler-residue-r1": "COMPLETE",
+    "calibration-clean-r1": "COMPLETE",
+    "validation-r1": "COMPLETE"
+  },
+  "active_experiments": [],
+  "keeper_exited": true,
+  "time": 1793843873.0028806
+}

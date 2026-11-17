@@ -1,0 +1,490 @@
+{
+  "status": "passed",
+  "method": "independent math.fsum normal equations",
+  "coefficients": [
+    {
+      "name": "4/split/0.1/concurrent/False/4096",
+      "target": "p50",
+      "scaled_error": 8.539375075418862e-10
+    },
+    {
+      "name": "4/split/0.1/concurrent/False/4096",
+      "target": "p95",
+      "scaled_error": 9.429502211973682e-10
+    },
+    {
+      "name": "4/split/0.1/serial/False/4096",
+      "target": "p50",
+      "scaled_error": 7.503772955538534e-10
+    },
+    {
+      "name": "4/split/0.1/serial/False/4096",
+      "target": "p95",
+      "scaled_error": 5.636799576209181e-10
+    },
+    {
+      "name": "4/split/1.0/serial/False/4096",
+      "target": "p50",
+      "scaled_error": 1.7018535276859927e-09
+    },
+    {
+      "name": "4/split/1.0/serial/False/4096",
+      "target": "p95",
+      "scaled_error": 2.5018166592219066e-10
+    },
+    {
+      "name": "4/split/1.0/concurrent/False/4096",
+      "target": "p50",
+      "scaled_error": 1.230412142862905e-10
+    },
+    {
+      "name": "4/split/1.0/concurrent/False/4096",
+      "target": "p95",
+      "scaled_error": 7.122240723601838e-10
+    },
+    {
+      "name": "4/split/1.0/concurrent/True/4096",
+      "target": "p50",
+      "scaled_error": 1.7873479647723557e-09
+    },
+    {
+      "name": "4/split/1.0/concurrent/True/4096",
+      "target": "p95",
+      "scaled_error": 1.5001915459619285e-09
+    },
+    {
+      "name": "4/absorbed/1.0/serial/False/32768",
+      "target": "p50",
+      "scaled_error": 2.4598131984972124e-11
+    },
+    {
+      "name": "4/absorbed/1.0/serial/False/32768",
+      "target": "p95",
+      "scaled_error": 1.575444256324596e-10
+    },
+    {
+      "name": "4/split/1.0/serial/True/4096",
+      "target": "p50",
+      "scaled_error": 4.610990743800993e-12
+    },
+    {
+      "name": "4/split/1.0/serial/True/4096",
+      "target": "p95",
+      "scaled_error": 9.198408549982479e-12
+    },
+    {
+      "name": "4/selected/0.1/serial/False/32768",
+      "target": "p50",
+      "scaled_error": 7.595967240010507e-11
+    },
+    {
+      "name": "4/selected/0.1/serial/False/32768",
+      "target": "p95",
+      "scaled_error": 1.2050439485211761e-10
+    },
+    {
+      "name": "4/expanded/1.0/serial/False/4096",
+      "target": "p50",
+      "scaled_error": 3.3693045930703774e-10
+    },
+    {
+      "name": "4/expanded/1.0/serial/False/4096",
+      "target": "p95",
+      "scaled_error": 3.408189095735255e-10
+    },
+    {
+      "name": "1/split/0.1/concurrent/False/4096",
+      "target": "p50",
+      "scaled_error": 3.552082685564053e-10
+    },
+    {
+      "name": "1/split/0.1/concurrent/False/4096",
+      "target": "p95",
+      "scaled_error": 1.0644429920014859e-09
+    },
+    {
+      "name": "1/split/0.1/serial/False/4096",
+      "target": "p50",
+      "scaled_error": 1.063851333456043e-09
+    },
+    {
+      "name": "1/split/0.1/serial/False/4096",
+      "target": "p95",
+      "scaled_error": 3.2032442132249676e-10
+    },
+    {
+      "name": "1/split/1.0/serial/False/4096",
+      "target": "p50",
+      "scaled_error": 5.384302033251933e-10
+    },
+    {
+      "name": "1/split/1.0/serial/False/4096",
+      "target": "p95",
+      "scaled_error": 4.3675607229783337e-10
+    },
+    {
+      "name": "1/selected/0.1/serial/False/32768",
+      "target": "p50",
+      "scaled_error": 2.2415791094269393e-10
+    },
+    {
+      "name": "1/selected/0.1/serial/False/32768",
+      "target": "p95",
+      "scaled_error": 9.810196931134653e-11
+    },
+    {
+      "name": "1/absorbed/1.0/serial/False/32768",
+      "target": "p50",
+      "scaled_error": 1.2562343095762475e-10
+    },
+    {
+      "name": "1/absorbed/1.0/serial/False/32768",
+      "target": "p95",
+      "scaled_error": 9.798297719265596e-12
+    },
+    {
+      "name": "1/expanded/1.0/serial/False/4096",
+      "target": "p50",
+      "scaled_error": 8.405193096067354e-11
+    },
+    {
+      "name": "1/expanded/1.0/serial/False/4096",
+      "target": "p95",
+      "scaled_error": 1.4867610268429094e-10
+    },
+    {
+      "name": "2/split/1.0/serial/True/4096",
+      "target": "p50",
+      "scaled_error": 5.0468612268327417e-14
+    },
+    {
+      "name": "2/split/1.0/serial/True/4096",
+      "target": "p95",
+      "scaled_error": 8.408677817768214e-14
+    },
+    {
+      "name": "2/split/1.0/concurrent/True/4096",
+      "target": "p50",
+      "scaled_error": 4.254574431085284e-13
+    },
+    {
+      "name": "2/split/1.0/concurrent/True/4096",
+      "target": "p95",
+      "scaled_error": 3.043680630594994e-13
+    },
+    {
+      "name": "2/split/0.1/concurrent/False/4096",
+      "target": "p50",
+      "scaled_error": 9.133637472938453e-11
+    },
+    {
+      "name": "2/split/0.1/concurrent/False/4096",
+      "target": "p95",
+      "scaled_error": 9.882852831901347e-10
+    },
+    {
+      "name": "2/split/0.1/serial/False/4096",
+      "target": "p50",
+      "scaled_error": 2.5188800872473996e-10
+    },
+    {
+      "name": "2/split/0.1/serial/False/4096",
+      "target": "p95",
+      "scaled_error": 6.59745344424952e-10
+    },
+    {
+      "name": "2/split/1.0/concurrent/False/4096",
+      "target": "p50",
+      "scaled_error": 3.7099591136545883e-13
+    },
+    {
+      "name": "2/split/1.0/concurrent/False/4096",
+      "target": "p95",
+      "scaled_error": 5.09674841424889e-13
+    },
+    {
+      "name": "2/split/1.0/serial/False/4096",
+      "target": "p50",
+      "scaled_error": 1.0535846839819767e-09
+    },
+    {
+      "name": "2/split/1.0/serial/False/4096",
+      "target": "p95",
+      "scaled_error": 2.1376961136252832e-09
+    },
+    {
+      "name": "2/selected/0.1/serial/False/32768",
+      "target": "p50",
+      "scaled_error": 1.714824908353347e-10
+    },
+    {
+      "name": "2/selected/0.1/serial/False/32768",
+      "target": "p95",
+      "scaled_error": 1.5300497755650606e-10
+    },
+    {
+      "name": "2/absorbed/1.0/serial/False/32768",
+      "target": "p50",
+      "scaled_error": 1.4888126908226935e-10
+    },
+    {
+      "name": "2/absorbed/1.0/serial/False/32768",
+      "target": "p95",
+      "scaled_error": 8.408665490656139e-11
+    },
+    {
+      "name": "2/expanded/1.0/serial/False/4096",
+      "target": "p50",
+      "scaled_error": 1.0324374602035115e-10
+    },
+    {
+      "name": "2/expanded/1.0/serial/False/4096",
+      "target": "p95",
+      "scaled_error": 5.157465283212136e-11
+    },
+    {
+      "name": "12/split/0.1/serial/False/4096",
+      "target": "p50",
+      "scaled_error": 1.2826428499795431e-09
+    },
+    {
+      "name": "12/split/0.1/serial/False/4096",
+      "target": "p95",
+      "scaled_error": 5.354472651031982e-10
+    },
+    {
+      "name": "12/split/1.0/serial/True/4096",
+      "target": "p50",
+      "scaled_error": 4.288641509678496e-14
+    },
+    {
+      "name": "12/split/1.0/serial/True/4096",
+      "target": "p95",
+      "scaled_error": 3.0077163329249573e-14
+    },
+    {
+      "name": "12/split/1.0/serial/False/4096",
+      "target": "p50",
+      "scaled_error": 2.6940027203682486e-10
+    },
+    {
+      "name": "12/split/1.0/serial/False/4096",
+      "target": "p95",
+      "scaled_error": 1.9750476066209108e-10
+    },
+    {
+      "name": "12/selected/0.1/serial/False/32768",
+      "target": "p50",
+      "scaled_error": 6.50234066987965e-11
+    },
+    {
+      "name": "12/selected/0.1/serial/False/32768",
+      "target": "p95",
+      "scaled_error": 7.652733533549538e-11
+    },
+    {
+      "name": "12/absorbed/1.0/serial/False/32768",
+      "target": "p50",
+      "scaled_error": 1.216867606797359e-10
+    },
+    {
+      "name": "12/absorbed/1.0/serial/False/32768",
+      "target": "p95",
+      "scaled_error": 5.717910470713607e-11
+    },
+    {
+      "name": "12/expanded/1.0/serial/False/4096",
+      "target": "p50",
+      "scaled_error": 3.6348922241311926e-10
+    },
+    {
+      "name": "12/expanded/1.0/serial/False/4096",
+      "target": "p95",
+      "scaled_error": 6.414126550618185e-11
+    },
+    {
+      "name": "6/split/1.0/concurrent/False/4096",
+      "target": "p50",
+      "scaled_error": 6.840230738614094e-10
+    },
+    {
+      "name": "6/split/1.0/concurrent/False/4096",
+      "target": "p95",
+      "scaled_error": 8.751900672505717e-10
+    },
+    {
+      "name": "6/split/0.1/serial/False/4096",
+      "target": "p50",
+      "scaled_error": 2.2712638710955458e-10
+    },
+    {
+      "name": "6/split/0.1/serial/False/4096",
+      "target": "p95",
+      "scaled_error": 3.1536618801535683e-10
+    },
+    {
+      "name": "6/split/1.0/concurrent/True/4096",
+      "target": "p50",
+      "scaled_error": 1.0808990036936485e-11
+    },
+    {
+      "name": "6/split/1.0/concurrent/True/4096",
+      "target": "p95",
+      "scaled_error": 1.0689838134383664e-10
+    },
+    {
+      "name": "6/absorbed/1.0/serial/False/32768",
+      "target": "p50",
+      "scaled_error": 1.0979900599220585e-10
+    },
+    {
+      "name": "6/absorbed/1.0/serial/False/32768",
+      "target": "p95",
+      "scaled_error": 4.5115099210862264e-12
+    },
+    {
+      "name": "6/expanded/1.0/serial/False/4096",
+      "target": "p50",
+      "scaled_error": 2.1250733839724878e-10
+    },
+    {
+      "name": "6/expanded/1.0/serial/False/4096",
+      "target": "p95",
+      "scaled_error": 1.8075941416554375e-10
+    },
+    {
+      "name": "6/split/1.0/serial/True/4096",
+      "target": "p50",
+      "scaled_error": 3.4351751602906373e-12
+    },
+    {
+      "name": "6/split/1.0/serial/True/4096",
+      "target": "p95",
+      "scaled_error": 4.585679197135529e-12
+    },
+    {
+      "name": "6/split/1.0/serial/False/4096",
+      "target": "p50",
+      "scaled_error": 3.338246526706715e-13
+    },
+    {
+      "name": "6/split/1.0/serial/False/4096",
+      "target": "p95",
+      "scaled_error": 2.1019105263578766e-13
+    },
+    {
+      "name": "6/split/0.1/concurrent/False/4096",
+      "target": "p50",
+      "scaled_error": 3.765779030841418e-10
+    },
+    {
+      "name": "6/split/0.1/concurrent/False/4096",
+      "target": "p95",
+      "scaled_error": 1.2557758591791257e-10
+    },
+    {
+      "name": "6/selected/0.1/serial/False/32768",
+      "target": "p50",
+      "scaled_error": 1.184211373805195e-10
+    },
+    {
+      "name": "6/selected/0.1/serial/False/32768",
+      "target": "p95",
+      "scaled_error": 3.865028942325938e-11
+    },
+    {
+      "name": "8/split/0.1/serial/False/4096",
+      "target": "p50",
+      "scaled_error": 2.078919358558125e-09
+    },
+    {
+      "name": "8/split/0.1/serial/False/4096",
+      "target": "p95",
+      "scaled_error": 5.680821657866511e-10
+    },
+    {
+      "name": "8/split/1.0/serial/True/4096",
+      "target": "p50",
+      "scaled_error": 6.64523301510432e-13
+    },
+    {
+      "name": "8/split/1.0/serial/True/4096",
+      "target": "p95",
+      "scaled_error": 6.035328722960128e-13
+    },
+    {
+      "name": "8/split/1.0/serial/False/4096",
+      "target": "p50",
+      "scaled_error": 2.5314051150475256e-11
+    },
+    {
+      "name": "8/split/1.0/serial/False/4096",
+      "target": "p95",
+      "scaled_error": 9.465371636704937e-11
+    },
+    {
+      "name": "8/selected/0.1/serial/False/32768",
+      "target": "p50",
+      "scaled_error": 6.502940450460576e-11
+    },
+    {
+      "name": "8/selected/0.1/serial/False/32768",
+      "target": "p95",
+      "scaled_error": 3.614366685104493e-11
+    },
+    {
+      "name": "8/absorbed/1.0/serial/False/32768",
+      "target": "p50",
+      "scaled_error": 5.3647298855163584e-11
+    },
+    {
+      "name": "8/absorbed/1.0/serial/False/32768",
+      "target": "p95",
+      "scaled_error": 6.717826269749429e-11
+    },
+    {
+      "name": "8/expanded/1.0/serial/False/4096",
+      "target": "p50",
+      "scaled_error": 3.4805117916991163e-10
+    },
+    {
+      "name": "8/expanded/1.0/serial/False/4096",
+      "target": "p95",
+      "scaled_error": 2.4592151230806833e-11
+    },
+    {
+      "name": "flash_tiled",
+      "target": "p50",
+      "scaled_error": 1.4534762565016046e-10
+    },
+    {
+      "name": "flash_tiled",
+      "target": "p95",
+      "scaled_error": 2.8136981449286584e-10
+    },
+    {
+      "name": "reference",
+      "target": "p50",
+      "scaled_error": 1.731132869683495e-12
+    },
+    {
+      "name": "reference",
+      "target": "p95",
+      "scaled_error": 1.1715344090085111e-12
+    },
+    {
+      "name": "index_upload",
+      "target": "p50",
+      "scaled_error": 1.056256174168671e-15
+    },
+    {
+      "name": "index_upload",
+      "target": "p95",
+      "scaled_error": 3.911303548703302e-15
+    }
+  ],
+  "baseline_only_predictions_equal": true,
+  "baseline_input": "results/kimi-expanded-20261104/calibration-short-t4-r2/measure.jsonl",
+  "prediction_count": 396,
+  "scope": "numerical integrity and no target timing leak; not independent accuracy acceptance"
+}

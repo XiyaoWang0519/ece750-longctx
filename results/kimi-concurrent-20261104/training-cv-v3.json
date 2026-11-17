@@ -1,0 +1,1014 @@
+{
+  "max_p50_error": 0.06393859237950805,
+  "max_p95_error": 0.0853385591827377,
+  "rows": [
+    {
+      "family": "0.1/concurrent",
+      "axis": "n",
+      "value": 16384,
+      "workload": "train16k",
+      "variant": "0.1/0.5/concurrent",
+      "p50_error": 0.0018393605393802748,
+      "p95_error": 0.03390942574044464
+    },
+    {
+      "family": "0.1/concurrent",
+      "axis": "n",
+      "value": 16384,
+      "workload": "train16k",
+      "variant": "0.1/0.0/concurrent",
+      "p50_error": 0.005423355547782949,
+      "p95_error": 0.004432257841219256
+    },
+    {
+      "family": "0.1/concurrent",
+      "axis": "n",
+      "value": 16384,
+      "workload": "train16k",
+      "variant": "0.1/0.25/concurrent",
+      "p50_error": 0.00011107985458491676,
+      "p95_error": 0.013512154529438103
+    },
+    {
+      "family": "0.1/concurrent",
+      "axis": "n",
+      "value": 16384,
+      "workload": "train16k",
+      "variant": "0.1/0.75/concurrent",
+      "p50_error": 0.005200763900617522,
+      "p95_error": 0.02706832753616495
+    },
+    {
+      "family": "0.1/concurrent",
+      "axis": "n",
+      "value": 16384,
+      "workload": "train16k",
+      "variant": "0.1/1.0/concurrent",
+      "p50_error": 0.01759722297200339,
+      "p95_error": 0.015698632172032823
+    },
+    {
+      "family": "0.1/concurrent",
+      "axis": "n",
+      "value": 32768,
+      "workload": "train32k",
+      "variant": "0.1/0.0/concurrent",
+      "p50_error": 0.002708371845438373,
+      "p95_error": 0.0029888053901241385
+    },
+    {
+      "family": "0.1/concurrent",
+      "axis": "n",
+      "value": 32768,
+      "workload": "train32k",
+      "variant": "0.1/0.75/concurrent",
+      "p50_error": 0.009654566020173228,
+      "p95_error": 0.022287350501646763
+    },
+    {
+      "family": "0.1/concurrent",
+      "axis": "n",
+      "value": 32768,
+      "workload": "train32k",
+      "variant": "0.1/0.5/concurrent",
+      "p50_error": 0.004550296496129369,
+      "p95_error": 0.012038154809600576
+    },
+    {
+      "family": "0.1/concurrent",
+      "axis": "n",
+      "value": 32768,
+      "workload": "train32k",
+      "variant": "0.1/0.25/concurrent",
+      "p50_error": 0.012455831513233151,
+      "p95_error": 0.014152145248028547
+    },
+    {
+      "family": "0.1/concurrent",
+      "axis": "n",
+      "value": 32768,
+      "workload": "train32k",
+      "variant": "0.1/1.0/concurrent",
+      "p50_error": 0.0036967787728873214,
+      "p95_error": 0.00591090114282411
+    },
+    {
+      "family": "0.1/concurrent",
+      "axis": "share",
+      "value": 0.25,
+      "workload": "train4k",
+      "variant": "0.1/0.25/concurrent",
+      "p50_error": 0.012378520171924645,
+      "p95_error": 0.023662631992919403
+    },
+    {
+      "family": "0.1/concurrent",
+      "axis": "share",
+      "value": 0.25,
+      "workload": "train16k",
+      "variant": "0.1/0.25/concurrent",
+      "p50_error": 0.0026589154045297825,
+      "p95_error": 0.0015334187184308234
+    },
+    {
+      "family": "0.1/concurrent",
+      "axis": "share",
+      "value": 0.25,
+      "workload": "train32k",
+      "variant": "0.1/0.25/concurrent",
+      "p50_error": 0.006321052623197376,
+      "p95_error": 0.01237386494189674
+    },
+    {
+      "family": "0.1/concurrent",
+      "axis": "share",
+      "value": 0.25,
+      "workload": "train128k",
+      "variant": "0.1/0.25/concurrent",
+      "p50_error": 0.0021191710087908877,
+      "p95_error": 0.0002458875944534311
+    },
+    {
+      "family": "0.1/concurrent",
+      "axis": "share",
+      "value": 0.5,
+      "workload": "train4k",
+      "variant": "0.1/0.5/concurrent",
+      "p50_error": 0.0005236286094322251,
+      "p95_error": 0.012891335292784745
+    },
+    {
+      "family": "0.1/concurrent",
+      "axis": "share",
+      "value": 0.5,
+      "workload": "train16k",
+      "variant": "0.1/0.5/concurrent",
+      "p50_error": 0.007032049900162596,
+      "p95_error": 0.015935427957637582
+    },
+    {
+      "family": "0.1/concurrent",
+      "axis": "share",
+      "value": 0.5,
+      "workload": "train32k",
+      "variant": "0.1/0.5/concurrent",
+      "p50_error": 0.014990883041566594,
+      "p95_error": 0.01604604128861764
+    },
+    {
+      "family": "0.1/concurrent",
+      "axis": "share",
+      "value": 0.5,
+      "workload": "train128k",
+      "variant": "0.1/0.5/concurrent",
+      "p50_error": 0.012805700453307312,
+      "p95_error": 0.001745474598973451
+    },
+    {
+      "family": "0.1/concurrent",
+      "axis": "share",
+      "value": 0.75,
+      "workload": "train4k",
+      "variant": "0.1/0.75/concurrent",
+      "p50_error": 0.01700193050151122,
+      "p95_error": 0.012859930650931273
+    },
+    {
+      "family": "0.1/concurrent",
+      "axis": "share",
+      "value": 0.75,
+      "workload": "train16k",
+      "variant": "0.1/0.75/concurrent",
+      "p50_error": 0.0011543476519805251,
+      "p95_error": 0.006065620925046922
+    },
+    {
+      "family": "0.1/concurrent",
+      "axis": "share",
+      "value": 0.75,
+      "workload": "train32k",
+      "variant": "0.1/0.75/concurrent",
+      "p50_error": 0.014022927704684274,
+      "p95_error": 0.014397455489292499
+    },
+    {
+      "family": "0.1/concurrent",
+      "axis": "share",
+      "value": 0.75,
+      "workload": "train128k",
+      "variant": "0.1/0.75/concurrent",
+      "p50_error": 0.02774208084314911,
+      "p95_error": 0.018191850320011804
+    },
+    {
+      "family": "0.1/serial",
+      "axis": "n",
+      "value": 16384,
+      "workload": "train16k",
+      "variant": "0.1/0.75/serial",
+      "p50_error": 0.002622678818673063,
+      "p95_error": 0.031263087115064536
+    },
+    {
+      "family": "0.1/serial",
+      "axis": "n",
+      "value": 16384,
+      "workload": "train16k",
+      "variant": "0.1/0.25/serial",
+      "p50_error": 0.010066968867515236,
+      "p95_error": 0.04354746507967011
+    },
+    {
+      "family": "0.1/serial",
+      "axis": "n",
+      "value": 16384,
+      "workload": "train16k",
+      "variant": "0.1/1.0/serial",
+      "p50_error": 0.003749341251812921,
+      "p95_error": 0.05578206511610717
+    },
+    {
+      "family": "0.1/serial",
+      "axis": "n",
+      "value": 16384,
+      "workload": "train16k",
+      "variant": "0.1/0.0/serial",
+      "p50_error": 0.00808602453806051,
+      "p95_error": 0.0016806117775990392
+    },
+    {
+      "family": "0.1/serial",
+      "axis": "n",
+      "value": 16384,
+      "workload": "train16k",
+      "variant": "0.1/0.5/serial",
+      "p50_error": 0.013477834889399243,
+      "p95_error": 0.04031340511059511
+    },
+    {
+      "family": "0.1/serial",
+      "axis": "n",
+      "value": 32768,
+      "workload": "train32k",
+      "variant": "0.1/0.75/serial",
+      "p50_error": 0.007070653788471715,
+      "p95_error": 0.003370663198892787
+    },
+    {
+      "family": "0.1/serial",
+      "axis": "n",
+      "value": 32768,
+      "workload": "train32k",
+      "variant": "0.1/0.25/serial",
+      "p50_error": 0.006593612835615881,
+      "p95_error": 0.0008849833738058255
+    },
+    {
+      "family": "0.1/serial",
+      "axis": "n",
+      "value": 32768,
+      "workload": "train32k",
+      "variant": "0.1/1.0/serial",
+      "p50_error": 7.248732375209066e-05,
+      "p95_error": 0.003869933465795672
+    },
+    {
+      "family": "0.1/serial",
+      "axis": "n",
+      "value": 32768,
+      "workload": "train32k",
+      "variant": "0.1/0.5/serial",
+      "p50_error": 0.0010501388905596043,
+      "p95_error": 0.010242141299049656
+    },
+    {
+      "family": "0.1/serial",
+      "axis": "n",
+      "value": 32768,
+      "workload": "train32k",
+      "variant": "0.1/0.0/serial",
+      "p50_error": 0.000810690969790695,
+      "p95_error": 0.004758032612044438
+    },
+    {
+      "family": "0.1/serial",
+      "axis": "share",
+      "value": 0.25,
+      "workload": "train4k",
+      "variant": "0.1/0.25/serial",
+      "p50_error": 0.01694911720760639,
+      "p95_error": 0.029635481205201986
+    },
+    {
+      "family": "0.1/serial",
+      "axis": "share",
+      "value": 0.25,
+      "workload": "train16k",
+      "variant": "0.1/0.25/serial",
+      "p50_error": 0.003122452047971347,
+      "p95_error": 0.003312506726827369
+    },
+    {
+      "family": "0.1/serial",
+      "axis": "share",
+      "value": 0.25,
+      "workload": "train32k",
+      "variant": "0.1/0.25/serial",
+      "p50_error": 0.006412088537827598,
+      "p95_error": 0.0158377792976494
+    },
+    {
+      "family": "0.1/serial",
+      "axis": "share",
+      "value": 0.25,
+      "workload": "train128k",
+      "variant": "0.1/0.25/serial",
+      "p50_error": 0.005998232290124528,
+      "p95_error": 0.013585409369832657
+    },
+    {
+      "family": "0.1/serial",
+      "axis": "share",
+      "value": 0.5,
+      "workload": "train4k",
+      "variant": "0.1/0.5/serial",
+      "p50_error": 0.0010497340422708223,
+      "p95_error": 0.026334964134858363
+    },
+    {
+      "family": "0.1/serial",
+      "axis": "share",
+      "value": 0.5,
+      "workload": "train16k",
+      "variant": "0.1/0.5/serial",
+      "p50_error": 0.004125096987090404,
+      "p95_error": 0.007994548257490797
+    },
+    {
+      "family": "0.1/serial",
+      "axis": "share",
+      "value": 0.5,
+      "workload": "train32k",
+      "variant": "0.1/0.5/serial",
+      "p50_error": 0.004209117527607331,
+      "p95_error": 0.0024450142995731117
+    },
+    {
+      "family": "0.1/serial",
+      "axis": "share",
+      "value": 0.5,
+      "workload": "train128k",
+      "variant": "0.1/0.5/serial",
+      "p50_error": 0.00318929363021625,
+      "p95_error": 0.00260213696871725
+    },
+    {
+      "family": "0.1/serial",
+      "axis": "share",
+      "value": 0.75,
+      "workload": "train4k",
+      "variant": "0.1/0.75/serial",
+      "p50_error": 0.0070472083704749,
+      "p95_error": 0.05417075617517719
+    },
+    {
+      "family": "0.1/serial",
+      "axis": "share",
+      "value": 0.75,
+      "workload": "train16k",
+      "variant": "0.1/0.75/serial",
+      "p50_error": 0.0014070429288489672,
+      "p95_error": 0.010579835390885473
+    },
+    {
+      "family": "0.1/serial",
+      "axis": "share",
+      "value": 0.75,
+      "workload": "train32k",
+      "variant": "0.1/0.75/serial",
+      "p50_error": 0.007035502091996992,
+      "p95_error": 0.010249609426858042
+    },
+    {
+      "family": "0.1/serial",
+      "axis": "share",
+      "value": 0.75,
+      "workload": "train128k",
+      "variant": "0.1/0.75/serial",
+      "p50_error": 0.00190993215409474,
+      "p95_error": 0.005620465921363671
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "n",
+      "value": 16384,
+      "workload": "train16k",
+      "variant": "1.0/0.5/concurrent",
+      "p50_error": 0.045373965256640725,
+      "p95_error": 0.029005312709290187
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "n",
+      "value": 16384,
+      "workload": "train16k",
+      "variant": "1.0/1.0/concurrent",
+      "p50_error": 0.0029423283721137228,
+      "p95_error": 0.00040251316074468857
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "n",
+      "value": 16384,
+      "workload": "train16k",
+      "variant": "1.0/0.0/concurrent",
+      "p50_error": 0.01256239655075464,
+      "p95_error": 0.02373807774038117
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "n",
+      "value": 16384,
+      "workload": "train16k",
+      "variant": "1.0/0.25/concurrent",
+      "p50_error": 0.041557339179372654,
+      "p95_error": 0.021305316734019364
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "n",
+      "value": 16384,
+      "workload": "train16k",
+      "variant": "1.0/0.75/concurrent",
+      "p50_error": 0.0038056413900189323,
+      "p95_error": 0.003259058070996357
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "n",
+      "value": 16384,
+      "workload": "train16k",
+      "variant": "1.0/0.4/concurrent",
+      "p50_error": 0.041987723285328515,
+      "p95_error": 0.011544853747998296
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "n",
+      "value": 16384,
+      "workload": "train16k",
+      "variant": "1.0/0.2/concurrent",
+      "p50_error": 0.045635849488258495,
+      "p95_error": 0.008307412929388525
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "n",
+      "value": 16384,
+      "workload": "train16k",
+      "variant": "1.0/0.1/concurrent",
+      "p50_error": 0.03376013106308662,
+      "p95_error": 0.009443736676270742
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "n",
+      "value": 16384,
+      "workload": "train16k",
+      "variant": "1.0/0.3/concurrent",
+      "p50_error": 0.017861919119300573,
+      "p95_error": 0.013374102484245531
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "n",
+      "value": 32768,
+      "workload": "train32k",
+      "variant": "1.0/0.0/concurrent",
+      "p50_error": 0.04517834423295852,
+      "p95_error": 0.08315642725238659
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "n",
+      "value": 32768,
+      "workload": "train32k",
+      "variant": "1.0/0.75/concurrent",
+      "p50_error": 0.029581393330298522,
+      "p95_error": 0.03025529147841821
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "n",
+      "value": 32768,
+      "workload": "train32k",
+      "variant": "1.0/1.0/concurrent",
+      "p50_error": 0.02392821448705018,
+      "p95_error": 0.03874947642537019
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "n",
+      "value": 32768,
+      "workload": "train32k",
+      "variant": "1.0/0.25/concurrent",
+      "p50_error": 0.030273207432317095,
+      "p95_error": 0.04900806588535955
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "n",
+      "value": 32768,
+      "workload": "train32k",
+      "variant": "1.0/0.5/concurrent",
+      "p50_error": 0.044417450371688094,
+      "p95_error": 0.05203552174557635
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "n",
+      "value": 32768,
+      "workload": "train32k",
+      "variant": "1.0/0.3/concurrent",
+      "p50_error": 0.012119700159529456,
+      "p95_error": 0.03341792266859045
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "n",
+      "value": 32768,
+      "workload": "train32k",
+      "variant": "1.0/0.4/concurrent",
+      "p50_error": 0.03947158180109289,
+      "p95_error": 0.0853385591827377
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "n",
+      "value": 32768,
+      "workload": "train32k",
+      "variant": "1.0/0.1/concurrent",
+      "p50_error": 0.023764017671537796,
+      "p95_error": 0.055130570041267424
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "n",
+      "value": 32768,
+      "workload": "train32k",
+      "variant": "1.0/0.2/concurrent",
+      "p50_error": 0.020085124687139078,
+      "p95_error": 0.04497675282289737
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "share",
+      "value": 0.1,
+      "workload": "train4k",
+      "variant": "1.0/0.1/concurrent",
+      "p50_error": 0.03612830664792255,
+      "p95_error": 0.01670007999366363
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "share",
+      "value": 0.1,
+      "workload": "train16k",
+      "variant": "1.0/0.1/concurrent",
+      "p50_error": 0.03111139273351693,
+      "p95_error": 0.00450111825520616
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "share",
+      "value": 0.1,
+      "workload": "train32k",
+      "variant": "1.0/0.1/concurrent",
+      "p50_error": 0.013541235140203,
+      "p95_error": 0.04367195593835549
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "share",
+      "value": 0.1,
+      "workload": "train128k",
+      "variant": "1.0/0.1/concurrent",
+      "p50_error": 0.02970902623219751,
+      "p95_error": 0.029888958342451977
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "share",
+      "value": 0.2,
+      "workload": "train4k",
+      "variant": "1.0/0.2/concurrent",
+      "p50_error": 0.0007378158933774026,
+      "p95_error": 0.0466699316759519
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "share",
+      "value": 0.2,
+      "workload": "train16k",
+      "variant": "1.0/0.2/concurrent",
+      "p50_error": 0.03686338336283934,
+      "p95_error": 0.018930076360806014
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "share",
+      "value": 0.2,
+      "workload": "train32k",
+      "variant": "1.0/0.2/concurrent",
+      "p50_error": 0.009815900456914495,
+      "p95_error": 0.035166625579090005
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "share",
+      "value": 0.2,
+      "workload": "train128k",
+      "variant": "1.0/0.2/concurrent",
+      "p50_error": 0.01849983869004035,
+      "p95_error": 0.01689302035071738
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "share",
+      "value": 0.25,
+      "workload": "train4k",
+      "variant": "1.0/0.25/concurrent",
+      "p50_error": 0.007957347590707209,
+      "p95_error": 0.03129292269634021
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "share",
+      "value": 0.25,
+      "workload": "train16k",
+      "variant": "1.0/0.25/concurrent",
+      "p50_error": 0.022432960982432748,
+      "p95_error": 0.0029503039808769227
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "share",
+      "value": 0.25,
+      "workload": "train32k",
+      "variant": "1.0/0.25/concurrent",
+      "p50_error": 0.022297741468470966,
+      "p95_error": 0.0396824696589988
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "share",
+      "value": 0.25,
+      "workload": "train128k",
+      "variant": "1.0/0.25/concurrent",
+      "p50_error": 0.001923125242233814,
+      "p95_error": 0.005701708187172416
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "share",
+      "value": 0.3,
+      "workload": "train4k",
+      "variant": "1.0/0.3/concurrent",
+      "p50_error": 0.01168330288549646,
+      "p95_error": 0.05874966994970532
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "share",
+      "value": 0.3,
+      "workload": "train16k",
+      "variant": "1.0/0.3/concurrent",
+      "p50_error": 0.01229014851267296,
+      "p95_error": 0.020814974680167353
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "share",
+      "value": 0.3,
+      "workload": "train32k",
+      "variant": "1.0/0.3/concurrent",
+      "p50_error": 0.0069297037418495355,
+      "p95_error": 0.029904647055236877
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "share",
+      "value": 0.3,
+      "workload": "train128k",
+      "variant": "1.0/0.3/concurrent",
+      "p50_error": 0.003112929586606805,
+      "p95_error": 0.01434157923246715
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "share",
+      "value": 0.4,
+      "workload": "train4k",
+      "variant": "1.0/0.4/concurrent",
+      "p50_error": 0.006418898793485783,
+      "p95_error": 0.06603900713852362
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "share",
+      "value": 0.4,
+      "workload": "train16k",
+      "variant": "1.0/0.4/concurrent",
+      "p50_error": 0.031747308023921894,
+      "p95_error": 0.0018102372199166883
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "share",
+      "value": 0.4,
+      "workload": "train32k",
+      "variant": "1.0/0.4/concurrent",
+      "p50_error": 0.034525176824277026,
+      "p95_error": 0.082525796019712
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "share",
+      "value": 0.4,
+      "workload": "train128k",
+      "variant": "1.0/0.4/concurrent",
+      "p50_error": 0.000320562041085104,
+      "p95_error": 0.009139144989030568
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "share",
+      "value": 0.5,
+      "workload": "train4k",
+      "variant": "1.0/0.5/concurrent",
+      "p50_error": 0.003915517742362651,
+      "p95_error": 0.036463561167933034
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "share",
+      "value": 0.5,
+      "workload": "train16k",
+      "variant": "1.0/0.5/concurrent",
+      "p50_error": 0.03174076785607349,
+      "p95_error": 0.01965903965277449
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "share",
+      "value": 0.5,
+      "workload": "train32k",
+      "variant": "1.0/0.5/concurrent",
+      "p50_error": 0.027122118007840146,
+      "p95_error": 0.0271438591105021
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "share",
+      "value": 0.5,
+      "workload": "train128k",
+      "variant": "1.0/0.5/concurrent",
+      "p50_error": 0.018596651665373054,
+      "p95_error": 0.030752306252141093
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "share",
+      "value": 0.75,
+      "workload": "train4k",
+      "variant": "1.0/0.75/concurrent",
+      "p50_error": 0.0047397043292229935,
+      "p95_error": 0.049449135886387996
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "share",
+      "value": 0.75,
+      "workload": "train16k",
+      "variant": "1.0/0.75/concurrent",
+      "p50_error": 0.0062571112580568355,
+      "p95_error": 0.022200712882868845
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "share",
+      "value": 0.75,
+      "workload": "train32k",
+      "variant": "1.0/0.75/concurrent",
+      "p50_error": 0.01914698018716221,
+      "p95_error": 0.033206648568627206
+    },
+    {
+      "family": "1.0/concurrent",
+      "axis": "share",
+      "value": 0.75,
+      "workload": "train128k",
+      "variant": "1.0/0.75/concurrent",
+      "p50_error": 0.024593526502669327,
+      "p95_error": 0.025706330387906595
+    },
+    {
+      "family": "1.0/serial",
+      "axis": "n",
+      "value": 16384,
+      "workload": "train16k",
+      "variant": "1.0/0.5/serial",
+      "p50_error": 0.003772565602901512,
+      "p95_error": 0.021462752733957924
+    },
+    {
+      "family": "1.0/serial",
+      "axis": "n",
+      "value": 16384,
+      "workload": "train16k",
+      "variant": "1.0/1.0/serial",
+      "p50_error": 0.002929553904276183,
+      "p95_error": 0.03083087795512207
+    },
+    {
+      "family": "1.0/serial",
+      "axis": "n",
+      "value": 16384,
+      "workload": "train16k",
+      "variant": "1.0/0.0/serial",
+      "p50_error": 0.024674264432233306,
+      "p95_error": 0.041138053356958304
+    },
+    {
+      "family": "1.0/serial",
+      "axis": "n",
+      "value": 16384,
+      "workload": "train16k",
+      "variant": "1.0/0.25/serial",
+      "p50_error": 0.012671159340284843,
+      "p95_error": 0.03258980977888415
+    },
+    {
+      "family": "1.0/serial",
+      "axis": "n",
+      "value": 16384,
+      "workload": "train16k",
+      "variant": "1.0/0.75/serial",
+      "p50_error": 0.016398763113079973,
+      "p95_error": 0.025186855543734454
+    },
+    {
+      "family": "1.0/serial",
+      "axis": "n",
+      "value": 32768,
+      "workload": "train32k",
+      "variant": "1.0/0.25/serial",
+      "p50_error": 0.03494058219310747,
+      "p95_error": 0.042684350307792274
+    },
+    {
+      "family": "1.0/serial",
+      "axis": "n",
+      "value": 32768,
+      "workload": "train32k",
+      "variant": "1.0/0.5/serial",
+      "p50_error": 0.042076775274733746,
+      "p95_error": 0.04377535931084009
+    },
+    {
+      "family": "1.0/serial",
+      "axis": "n",
+      "value": 32768,
+      "workload": "train32k",
+      "variant": "1.0/1.0/serial",
+      "p50_error": 0.03103263439633208,
+      "p95_error": 0.03874674680064549
+    },
+    {
+      "family": "1.0/serial",
+      "axis": "n",
+      "value": 32768,
+      "workload": "train32k",
+      "variant": "1.0/0.75/serial",
+      "p50_error": 0.05158169994823736,
+      "p95_error": 0.0432582821752977
+    },
+    {
+      "family": "1.0/serial",
+      "axis": "n",
+      "value": 32768,
+      "workload": "train32k",
+      "variant": "1.0/0.0/serial",
+      "p50_error": 0.040166507317360156,
+      "p95_error": 0.04881277316938637
+    },
+    {
+      "family": "1.0/serial",
+      "axis": "share",
+      "value": 0.25,
+      "workload": "train4k",
+      "variant": "1.0/0.25/serial",
+      "p50_error": 0.015956531414958897,
+      "p95_error": 0.06702799564095874
+    },
+    {
+      "family": "1.0/serial",
+      "axis": "share",
+      "value": 0.25,
+      "workload": "train16k",
+      "variant": "1.0/0.25/serial",
+      "p50_error": 0.06393859237950805,
+      "p95_error": 0.056301501681717436
+    },
+    {
+      "family": "1.0/serial",
+      "axis": "share",
+      "value": 0.25,
+      "workload": "train32k",
+      "variant": "1.0/0.25/serial",
+      "p50_error": 0.055112082123363604,
+      "p95_error": 0.05272842392502319
+    },
+    {
+      "family": "1.0/serial",
+      "axis": "share",
+      "value": 0.25,
+      "workload": "train128k",
+      "variant": "1.0/0.25/serial",
+      "p50_error": 0.05684928904013975,
+      "p95_error": 0.05520195427941654
+    },
+    {
+      "family": "1.0/serial",
+      "axis": "share",
+      "value": 0.5,
+      "workload": "train4k",
+      "variant": "1.0/0.5/serial",
+      "p50_error": 0.0009484945553996926,
+      "p95_error": 0.028079422406598553
+    },
+    {
+      "family": "1.0/serial",
+      "axis": "share",
+      "value": 0.5,
+      "workload": "train16k",
+      "variant": "1.0/0.5/serial",
+      "p50_error": 0.007162556114227225,
+      "p95_error": 0.008954654260860506
+    },
+    {
+      "family": "1.0/serial",
+      "axis": "share",
+      "value": 0.5,
+      "workload": "train32k",
+      "variant": "1.0/0.5/serial",
+      "p50_error": 0.009564213236723296,
+      "p95_error": 0.008288621074483471
+    },
+    {
+      "family": "1.0/serial",
+      "axis": "share",
+      "value": 0.5,
+      "workload": "train128k",
+      "variant": "1.0/0.5/serial",
+      "p50_error": 0.007738017183655188,
+      "p95_error": 0.009352622248182563
+    },
+    {
+      "family": "1.0/serial",
+      "axis": "share",
+      "value": 0.75,
+      "workload": "train4k",
+      "variant": "1.0/0.75/serial",
+      "p50_error": 0.02554656793489707,
+      "p95_error": 0.0008746724111330373
+    },
+    {
+      "family": "1.0/serial",
+      "axis": "share",
+      "value": 0.75,
+      "workload": "train16k",
+      "variant": "1.0/0.75/serial",
+      "p50_error": 0.009709938960478115,
+      "p95_error": 0.009661209728651365
+    },
+    {
+      "family": "1.0/serial",
+      "axis": "share",
+      "value": 0.75,
+      "workload": "train32k",
+      "variant": "1.0/0.75/serial",
+      "p50_error": 0.025456833058428052,
+      "p95_error": 0.014112660716019909
+    },
+    {
+      "family": "1.0/serial",
+      "axis": "share",
+      "value": 0.75,
+      "workload": "train128k",
+      "variant": "1.0/0.75/serial",
+      "p50_error": 0.009322614782965144,
+      "p95_error": 0.015143552909479663
+    }
+  ]
+}

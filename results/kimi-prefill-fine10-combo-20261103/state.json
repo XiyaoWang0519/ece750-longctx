@@ -1,0 +1,22 @@
+{
+  "status": "COMPLETE",
+  "stages": [
+    131072
+  ],
+  "pairs": 12,
+  "max_new_tokens": 512,
+  "arms": [
+    "reference/full",
+    "Flash/fine10"
+  ],
+  "no_1M": true,
+  "timing": "first prefill through generation, both arms retain index, excludes model load and adapter allocation",
+  "task_id": "e7653650-786e-4103-a02d-9e89800137a1",
+  "prompt_hashes_match_prior": true,
+  "quality_rows": 24,
+  "both_correct": 12,
+  "both_normal_stops": 12,
+  "paired_total_speedup_median": 2.260206680475108,
+  "source_protocol_scoring_verified": true,
+  "environment_matches_prior": true
+}

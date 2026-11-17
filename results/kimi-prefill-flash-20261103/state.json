@@ -1,0 +1,18 @@
+{
+  "status": "COMPLETE",
+  "task_id": "69b6312a-6dab-4af5-bfe7-194ba6750339",
+  "remote_run": "/dev/shm/group1-prefill-flash-20261103-v1",
+  "scope": "CUDA tiled Flash prefill component probe; real projection weights and synthetic Q/KV; not full-model or 1M quality",
+  "cpu_tests_passed": 10,
+  "process_timeout_seconds": 300,
+  "automatic_gpu_resubmission": false,
+  "local_evidence_copied": true,
+  "source_hashes_verified": true,
+  "summary_validation_passed": true,
+  "median_component_speedup": {
+    "8192": 1.3030138772328688,
+    "32768": 2.744324572905706
+  },
+  "full_model_quality_validated": false,
+  "real_1M_prefill_speedup_measured": false
+}

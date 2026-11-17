@@ -1,0 +1,212 @@
+[
+  {
+    "workload": "hold-1048544",
+    "n": 1048544,
+    "threads": 1,
+    "config": {
+      "name": "split-f1.0-s0.0-serial-p0",
+      "backend": "split",
+      "fraction": 1.0,
+      "share": 0.0,
+      "execution": "serial",
+      "prefetch": false,
+      "key_tile": 4096
+    },
+    "measured_p50": 1737.026534,
+    "predicted_p50": 1741.9614328031955,
+    "measured_p95": 2407.1287361,
+    "predicted_p95": 1933.6684392874263,
+    "p50_error": 0.002841003696029576,
+    "p95_error": 0.196690891397719,
+    "total_error": 0.0795732003205194,
+    "step_pass_fraction": 0.8125,
+    "passed": false,
+    "failed_gates": [
+      "at_least_90pct_steps_within_15pct"
+    ]
+  },
+  {
+    "workload": "hold-1048544",
+    "n": 1048544,
+    "threads": 1,
+    "config": {
+      "name": "split-f1.0-s0.0-concurrent-p0",
+      "backend": "split",
+      "fraction": 1.0,
+      "share": 0.0,
+      "execution": "concurrent",
+      "prefetch": false,
+      "key_tile": 4096
+    },
+    "measured_p50": 1737.072678,
+    "predicted_p50": 1742.4199405,
+    "measured_p95": 2382.5295650499997,
+    "predicted_p95": 1933.364324,
+    "p50_error": 0.0030783182348803617,
+    "p95_error": 0.18852451933395997,
+    "total_error": 0.07556076154685476,
+    "step_pass_fraction": 0.8125,
+    "passed": false,
+    "failed_gates": [
+      "at_least_90pct_steps_within_15pct"
+    ]
+  },
+  {
+    "workload": "hold-1048544",
+    "n": 1048544,
+    "threads": 1,
+    "config": {
+      "name": "split-f1.0-s0.0-serial-p1",
+      "backend": "split",
+      "fraction": 1.0,
+      "share": 0.0,
+      "execution": "serial",
+      "prefetch": true,
+      "key_tile": 4096
+    },
+    "measured_p50": 1703.1444434999999,
+    "predicted_p50": 1749.3377695,
+    "measured_p95": 2281.0540137,
+    "predicted_p95": 1935.4379462499999,
+    "p50_error": 0.027122377186677094,
+    "p95_error": 0.15151595068517953,
+    "total_error": 0.04128431407266786,
+    "step_pass_fraction": 0.8125,
+    "passed": false,
+    "failed_gates": [
+      "at_least_90pct_steps_within_15pct"
+    ]
+  },
+  {
+    "workload": "hold-1048544",
+    "n": 1048544,
+    "threads": 1,
+    "config": {
+      "name": "split-f1.0-s0.0-concurrent-p1",
+      "backend": "split",
+      "fraction": 1.0,
+      "share": 0.0,
+      "execution": "concurrent",
+      "prefetch": true,
+      "key_tile": 4096
+    },
+    "measured_p50": 1734.859072,
+    "predicted_p50": 1749.2348900000002,
+    "measured_p95": 2331.7547527499996,
+    "predicted_p95": 1933.53939825,
+    "p50_error": 0.008286447142606956,
+    "p95_error": 0.17077926142548083,
+    "total_error": 0.06942689078702291,
+    "step_pass_fraction": 0.8125,
+    "passed": false,
+    "failed_gates": [
+      "at_least_90pct_steps_within_15pct"
+    ]
+  },
+  {
+    "workload": "hold-1048544",
+    "n": 1048544,
+    "threads": 1,
+    "config": {
+      "name": "split-f1.0-s0.125-concurrent-p0",
+      "backend": "split",
+      "fraction": 1.0,
+      "share": 0.125,
+      "execution": "concurrent",
+      "prefetch": false,
+      "key_tile": 4096
+    },
+    "measured_p50": 1738.9231224999999,
+    "predicted_p50": 1756.56832925,
+    "measured_p95": 2240.6851963,
+    "predicted_p95": 1946.3214962499999,
+    "p50_error": 0.01014720347420095,
+    "p95_error": 0.1313721804991067,
+    "total_error": 0.05907187951717452,
+    "step_pass_fraction": 0.75,
+    "passed": false,
+    "failed_gates": [
+      "at_least_90pct_steps_within_15pct"
+    ]
+  },
+  {
+    "workload": "hold-1048544",
+    "n": 1048544,
+    "threads": 1,
+    "config": {
+      "name": "split-f1.0-s0.125-serial-p0",
+      "backend": "split",
+      "fraction": 1.0,
+      "share": 0.125,
+      "execution": "serial",
+      "prefetch": false,
+      "key_tile": 4096
+    },
+    "measured_p50": 2232.0289675,
+    "predicted_p50": 2243.924019720724,
+    "measured_p95": 2731.2168279,
+    "predicted_p95": 2429.214140308469,
+    "p50_error": 0.0053292553071331294,
+    "p95_error": 0.11057440936453866,
+    "total_error": 0.049519317890707404,
+    "step_pass_fraction": 0.875,
+    "passed": false,
+    "failed_gates": [
+      "at_least_90pct_steps_within_15pct"
+    ]
+  },
+  {
+    "workload": "hold-1048544",
+    "n": 1048544,
+    "threads": 1,
+    "config": {
+      "name": "split-f1.0-s0.125-concurrent-p1",
+      "backend": "split",
+      "fraction": 1.0,
+      "share": 0.125,
+      "execution": "concurrent",
+      "prefetch": true,
+      "key_tile": 4096
+    },
+    "measured_p50": 1746.6758974999998,
+    "predicted_p50": 1761.3486619999999,
+    "measured_p95": 2133.7484542,
+    "predicted_p95": 1947.86638,
+    "p50_error": 0.008400393296204012,
+    "p95_error": 0.08711527070312164,
+    "total_error": 0.03725292331377961,
+    "step_pass_fraction": 0.875,
+    "passed": false,
+    "failed_gates": [
+      "at_least_90pct_steps_within_15pct"
+    ]
+  },
+  {
+    "workload": "hold-1048544",
+    "n": 1048544,
+    "threads": 2,
+    "config": {
+      "name": "split-f1.0-s0.0-serial-p0",
+      "backend": "split",
+      "fraction": 1.0,
+      "share": 0.0,
+      "execution": "serial",
+      "prefetch": false,
+      "key_tile": 4096
+    },
+    "measured_p50": 1467.431253,
+    "predicted_p50": 1382.7112470947886,
+    "measured_p95": 1803.1461048999997,
+    "predicted_p95": 1442.2070522389015,
+    "p50_error": 0.057733543382022634,
+    "p95_error": 0.2001718283838766,
+    "total_error": 0.10494461051718962,
+    "step_pass_fraction": 0.71875,
+    "passed": false,
+    "failed_gates": [
+      "p95_error_le_20pct",
+      "total_error_le_10pct",
+      "at_least_90pct_steps_within_15pct"
+    ]
+  }
+]

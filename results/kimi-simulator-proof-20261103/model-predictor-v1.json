@@ -1,0 +1,65 @@
+{
+  "kind": "model",
+  "models": {
+    "model": {
+      "features": [
+        "fixed",
+        "cpu_active",
+        "mixed",
+        "cpu_runs",
+        "gpu_runs",
+        "cpu_tiles",
+        "gpu_tiles",
+        "cpu_ktokens",
+        "gpu_ktokens"
+      ],
+      "coefficients": [
+        37.21151205914162,
+        0.5563347407747209,
+        0.0,
+        0.043992193223721394,
+        0.0,
+        0.034847398181716595,
+        0.3321666112561338,
+        1.517367333079775,
+        0.3678425565091392
+      ],
+      "p95_multiplier": 1.1374439522123039,
+      "train_points": 192,
+      "training_median_error": 0.012855682878809435,
+      "training_max_error": 0.0785649000356693,
+      "minimum_history": 4096,
+      "maximum_history": 16384,
+      "fit": "nonnegative ridge geometry regression; no holdout timings consumed"
+    }
+  },
+  "source_sha256": "32ed2041d940037afcf1129ba744fafd4288026094d05392ea2be39b28e8240b",
+  "thresholds": {
+    "p50": 0.1,
+    "p95": 0.2,
+    "step_median": 0.15,
+    "step_pass_fraction": 0.9,
+    "regret": 0.05,
+    "total_p50": 0.1
+  },
+  "domain": {
+    "host": "ece-nebula20",
+    "model_revision": "e1df551",
+    "batch": 1,
+    "intraop_threads": 4,
+    "dtype": "BF16 storage / FP32 MLA compute",
+    "backend": "split",
+    "prefill": "reference",
+    "software": "frozen archive; reference short convolution",
+    "cpu_shares": [
+      0,
+      0.25,
+      1
+    ],
+    "fractions": [
+      0.1,
+      1.0
+    ]
+  },
+  "status": "frozen_unvalidated_no_recommendations"
+}

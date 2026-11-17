@@ -1,0 +1,1841 @@
+{
+  "component_cases": 12,
+  "component_max_relative_l2": {
+    "torch.bfloat16": 4.389778041513637e-05,
+    "torch.float32": 2.8203936608406366e-07
+  },
+  "cost_validation": {
+    "max_absolute_relative_error": 4.188277987838368,
+    "mean_absolute_relative_error": 0.09844738688955676,
+    "status": "heldout_validation_failed",
+    "validation_count": 144,
+    "validation_gate": {
+      "maximum_allowed_absolute_relative_error": 0.25,
+      "pass_": false,
+      "scope": "all bracketed held-out split observations; no missing brackets allowed"
+    }
+  },
+  "environment": {
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "cpu": "x86_64",
+    "cpu_count": 24,
+    "cuda_runtime": "13.2",
+    "device": "cuda",
+    "gpu_capability": [
+      12,
+      0
+    ],
+    "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+    "gpu_total_bytes": 101975851008,
+    "host": "ece-nebula20",
+    "machine": "x86_64",
+    "platform": "Linux-6.8.0-146-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "thread_environment": {
+      "MKL_NUM_THREADS": "12",
+      "OMP_NUM_THREADS": "12",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "torch": "2.14.0+cu132"
+  },
+  "limits": [
+    "best shares are observed component minima, not deployment recommendations",
+    "teacher-forced 512-token-prefix check is not generated-answer quality or throughput",
+    "packed overlap experiment differs from the serial contiguous-run model adapter",
+    "synthetic selected blocks are not a measurement of fine10 selector cost",
+    "no 1M run, default change, or whole-model acceleration claim"
+  ],
+  "measurement_counts": {
+    "cpu_attention": 48,
+    "cpu_bf16_to_fp32": 48,
+    "cpu_block_pack": 48,
+    "cpu_contiguous_copy": 48,
+    "cpu_contiguous_read_reduce_fp32": 48,
+    "cpu_gather_pack": 48,
+    "cuda_launch_add": 48,
+    "cuda_sync": 48,
+    "d2h_pinned": 48,
+    "dispatch_serial": 192,
+    "gpu_attention": 48,
+    "h2d_pinned": 48,
+    "split_concurrent": 192,
+    "split_serial": 192
+  },
+  "model": [
+    {
+      "backend": "absorbed",
+      "cpu_share": 0.0,
+      "dispatch_count": 0,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "top1_agreement": 1.0,
+      "top1_ids": [
+        [
+          52774,
+          19,
+          13,
+          16644
+        ]
+      ]
+    },
+    {
+      "backend": "expanded",
+      "cpu_share": 0.0,
+      "dispatch_count": 0,
+      "max_abs": 0.42578125,
+      "relative_l2": 0.008759934455156326,
+      "top1_agreement": 1.0,
+      "top1_ids": [
+        [
+          52774,
+          19,
+          13,
+          16644
+        ]
+      ]
+    },
+    {
+      "backend": "split",
+      "cpu_share": 0.0,
+      "dispatch_count": 28,
+      "max_abs": 0.13671875,
+      "relative_l2": 0.006075600162148476,
+      "top1_agreement": 1.0,
+      "top1_ids": [
+        [
+          52774,
+          19,
+          13,
+          16644
+        ]
+      ]
+    },
+    {
+      "backend": "split",
+      "cpu_share": 0.25,
+      "dispatch_count": 28,
+      "max_abs": 0.203125,
+      "relative_l2": 0.007501759100705385,
+      "top1_agreement": 1.0,
+      "top1_ids": [
+        [
+          52774,
+          19,
+          13,
+          16644
+        ]
+      ]
+    },
+    {
+      "backend": "split",
+      "cpu_share": 1.0,
+      "dispatch_count": 28,
+      "max_abs": 0.375,
+      "relative_l2": 0.010187012143433094,
+      "top1_agreement": 1.0,
+      "top1_ids": [
+        [
+          52774,
+          19,
+          13,
+          16644
+        ]
+      ]
+    }
+  ],
+  "observed_best": [
+    {
+      "block_size": 128,
+      "component_speedup": 1.4534993238021638,
+      "context_tokens": 1024,
+      "cpu_share": 1.0,
+      "median_ms": 0.165632,
+      "operation": "split_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 1,
+      "zero_share_ms": 0.240746
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.114820380873506,
+      "context_tokens": 1024,
+      "cpu_share": 1.0,
+      "median_ms": 0.214927,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 0.1,
+      "threads": 1,
+      "zero_share_ms": 0.239605
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 1024,
+      "cpu_share": 0.0,
+      "median_ms": 0.504658,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 1,
+      "zero_share_ms": 0.504658
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 1024,
+      "cpu_share": 0.0,
+      "median_ms": 0.285855,
+      "operation": "split_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 1,
+      "zero_share_ms": 0.285855
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 1024,
+      "cpu_share": 0.0,
+      "median_ms": 0.287678,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 1.0,
+      "threads": 1,
+      "zero_share_ms": 0.287678
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 1024,
+      "cpu_share": 0.0,
+      "median_ms": 0.550237,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 1,
+      "zero_share_ms": 0.550237
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.360143533327825,
+      "context_tokens": 1024,
+      "cpu_share": 1.0,
+      "median_ms": 0.169438,
+      "operation": "split_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 1,
+      "zero_share_ms": 0.23046
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.078276307295029,
+      "context_tokens": 1024,
+      "cpu_share": 1.0,
+      "median_ms": 0.21686,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 0.1,
+      "threads": 1,
+      "zero_share_ms": 0.233835
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 1024,
+      "cpu_share": 0.0,
+      "median_ms": 0.497306,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 1,
+      "zero_share_ms": 0.497306
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 1024,
+      "cpu_share": 0.0,
+      "median_ms": 0.292104,
+      "operation": "split_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 1,
+      "zero_share_ms": 0.292104
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 1024,
+      "cpu_share": 0.0,
+      "median_ms": 0.286997,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 1.0,
+      "threads": 1,
+      "zero_share_ms": 0.286997
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 1024,
+      "cpu_share": 0.0,
+      "median_ms": 0.546792,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 1,
+      "zero_share_ms": 0.546792
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 4096,
+      "cpu_share": 0.0,
+      "median_ms": 0.2498,
+      "operation": "split_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 1,
+      "zero_share_ms": 0.2498
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 4096,
+      "cpu_share": 0.0,
+      "median_ms": 0.246404,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 0.1,
+      "threads": 1,
+      "zero_share_ms": 0.246404
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.4143460968272776,
+      "context_tokens": 4096,
+      "cpu_share": 1.0,
+      "median_ms": 1.042165,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 1,
+      "zero_share_ms": 1.473982
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 4096,
+      "cpu_share": 0.0,
+      "median_ms": 0.441962,
+      "operation": "split_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 1,
+      "zero_share_ms": 0.441962
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 4096,
+      "cpu_share": 0.0,
+      "median_ms": 0.415672,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 1.0,
+      "threads": 1,
+      "zero_share_ms": 0.415672
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 4096,
+      "cpu_share": 0.0,
+      "median_ms": 0.719243,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 1,
+      "zero_share_ms": 0.719243
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 4096,
+      "cpu_share": 0.0,
+      "median_ms": 0.249279,
+      "operation": "split_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 1,
+      "zero_share_ms": 0.249279
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 4096,
+      "cpu_share": 0.0,
+      "median_ms": 0.246696,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 0.1,
+      "threads": 1,
+      "zero_share_ms": 0.246696
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 4096,
+      "cpu_share": 0.0,
+      "median_ms": 0.528995,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 1,
+      "zero_share_ms": 0.528995
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 4096,
+      "cpu_share": 0.0,
+      "median_ms": 0.410224,
+      "operation": "split_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 1,
+      "zero_share_ms": 0.410224
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 4096,
+      "cpu_share": 0.0,
+      "median_ms": 0.418566,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 1.0,
+      "threads": 1,
+      "zero_share_ms": 0.418566
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 4096,
+      "cpu_share": 0.0,
+      "median_ms": 0.722589,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 1,
+      "zero_share_ms": 0.722589
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 16384,
+      "cpu_share": 0.0,
+      "median_ms": 0.316211,
+      "operation": "split_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 1,
+      "zero_share_ms": 0.316211
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 16384,
+      "cpu_share": 0.0,
+      "median_ms": 0.310072,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 0.1,
+      "threads": 1,
+      "zero_share_ms": 0.310072
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.5595373368126335,
+      "context_tokens": 16384,
+      "cpu_share": 1.0,
+      "median_ms": 2.626965,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 1,
+      "zero_share_ms": 4.09685
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 16384,
+      "cpu_share": 0.0,
+      "median_ms": 1.792907,
+      "operation": "split_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 1,
+      "zero_share_ms": 1.792907
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 16384,
+      "cpu_share": 0.0,
+      "median_ms": 1.760668,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 1.0,
+      "threads": 1,
+      "zero_share_ms": 1.760668
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 16384,
+      "cpu_share": 0.0,
+      "median_ms": 2.424848,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 1,
+      "zero_share_ms": 2.424848
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 16384,
+      "cpu_share": 0.0,
+      "median_ms": 0.309711,
+      "operation": "split_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 1,
+      "zero_share_ms": 0.309711
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 16384,
+      "cpu_share": 0.0,
+      "median_ms": 0.307988,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 0.1,
+      "threads": 1,
+      "zero_share_ms": 0.307988
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 16384,
+      "cpu_share": 0.0,
+      "median_ms": 0.593052,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 1,
+      "zero_share_ms": 0.593052
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 16384,
+      "cpu_share": 0.0,
+      "median_ms": 1.813549,
+      "operation": "split_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 1,
+      "zero_share_ms": 1.813549
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 16384,
+      "cpu_share": 0.0,
+      "median_ms": 1.767057,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 1.0,
+      "threads": 1,
+      "zero_share_ms": 1.767057
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 16384,
+      "cpu_share": 0.0,
+      "median_ms": 2.415543,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 1,
+      "zero_share_ms": 2.415543
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 8192,
+      "cpu_share": 0.0,
+      "median_ms": 0.281358,
+      "operation": "split_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 1,
+      "zero_share_ms": 0.281358
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 8192,
+      "cpu_share": 0.0,
+      "median_ms": 0.278974,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 0.1,
+      "threads": 1,
+      "zero_share_ms": 0.278974
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.5538752208181528,
+      "context_tokens": 8192,
+      "cpu_share": 1.0,
+      "median_ms": 1.587845,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 1,
+      "zero_share_ms": 2.467313
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 8192,
+      "cpu_share": 0.0,
+      "median_ms": 0.754087,
+      "operation": "split_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 1,
+      "zero_share_ms": 0.754087
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 8192,
+      "cpu_share": 0.0,
+      "median_ms": 0.724472,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 1.0,
+      "threads": 1,
+      "zero_share_ms": 0.724472
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 8192,
+      "cpu_share": 0.0,
+      "median_ms": 1.298555,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 1,
+      "zero_share_ms": 1.298555
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 8192,
+      "cpu_share": 0.0,
+      "median_ms": 0.277903,
+      "operation": "split_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 1,
+      "zero_share_ms": 0.277903
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 8192,
+      "cpu_share": 0.0,
+      "median_ms": 0.277542,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 0.1,
+      "threads": 1,
+      "zero_share_ms": 0.277542
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 8192,
+      "cpu_share": 0.0,
+      "median_ms": 0.542085,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 1,
+      "zero_share_ms": 0.542085
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 8192,
+      "cpu_share": 0.0,
+      "median_ms": 0.767607,
+      "operation": "split_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 1,
+      "zero_share_ms": 0.767607
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 8192,
+      "cpu_share": 0.0,
+      "median_ms": 0.719033,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 1.0,
+      "threads": 1,
+      "zero_share_ms": 0.719033
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 8192,
+      "cpu_share": 0.0,
+      "median_ms": 1.276131,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 1,
+      "zero_share_ms": 1.276131
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.2365732723074385,
+      "context_tokens": 1024,
+      "cpu_share": 1.0,
+      "median_ms": 0.194016,
+      "operation": "split_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 4,
+      "zero_share_ms": 0.239915
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.7626337814316928,
+      "context_tokens": 1024,
+      "cpu_share": 1.0,
+      "median_ms": 0.135015,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 0.1,
+      "threads": 4,
+      "zero_share_ms": 0.237982
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 1024,
+      "cpu_share": 0.0,
+      "median_ms": 0.508013,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 4,
+      "zero_share_ms": 0.508013
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 1024,
+      "cpu_share": 0.0,
+      "median_ms": 0.27646,
+      "operation": "split_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 4,
+      "zero_share_ms": 0.27646
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 1024,
+      "cpu_share": 0.0,
+      "median_ms": 0.27605,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 1.0,
+      "threads": 4,
+      "zero_share_ms": 0.27605
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 1024,
+      "cpu_share": 0.0,
+      "median_ms": 0.556857,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 4,
+      "zero_share_ms": 0.556857
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.6967531391604411,
+      "context_tokens": 1024,
+      "cpu_share": 1.0,
+      "median_ms": 0.138811,
+      "operation": "split_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 4,
+      "zero_share_ms": 0.235528
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.2264257956097049,
+      "context_tokens": 1024,
+      "cpu_share": 1.0,
+      "median_ms": 0.19042,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 0.1,
+      "threads": 4,
+      "zero_share_ms": 0.233536
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.011922437223642,
+      "context_tokens": 1024,
+      "cpu_share": 1.0,
+      "median_ms": 0.49302,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 4,
+      "zero_share_ms": 0.498898
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 1024,
+      "cpu_share": 0.0,
+      "median_ms": 0.277292,
+      "operation": "split_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 4,
+      "zero_share_ms": 0.277292
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 1024,
+      "cpu_share": 0.0,
+      "median_ms": 0.280337,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 1.0,
+      "threads": 4,
+      "zero_share_ms": 0.280337
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 1024,
+      "cpu_share": 0.0,
+      "median_ms": 0.560152,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 4,
+      "zero_share_ms": 0.560152
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.2074619089125112,
+      "context_tokens": 4096,
+      "cpu_share": 1.0,
+      "median_ms": 0.205363,
+      "operation": "split_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 4,
+      "zero_share_ms": 0.247968
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 4096,
+      "cpu_share": 0.0,
+      "median_ms": 0.243019,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 0.1,
+      "threads": 4,
+      "zero_share_ms": 0.243019
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.6418602050203561,
+      "context_tokens": 4096,
+      "cpu_share": 1.0,
+      "median_ms": 0.912007,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 4,
+      "zero_share_ms": 1.497388
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 4096,
+      "cpu_share": 0.0,
+      "median_ms": 0.351064,
+      "operation": "split_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 4,
+      "zero_share_ms": 0.351064
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 4096,
+      "cpu_share": 0.0,
+      "median_ms": 0.341109,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 1.0,
+      "threads": 4,
+      "zero_share_ms": 0.341109
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 4096,
+      "cpu_share": 0.0,
+      "median_ms": 0.727697,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 4,
+      "zero_share_ms": 0.727697
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.1717529483841322,
+      "context_tokens": 4096,
+      "cpu_share": 1.0,
+      "median_ms": 0.208928,
+      "operation": "split_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 4,
+      "zero_share_ms": 0.244812
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 4096,
+      "cpu_share": 0.0,
+      "median_ms": 0.244492,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 0.1,
+      "threads": 4,
+      "zero_share_ms": 0.244492
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 4096,
+      "cpu_share": 0.0,
+      "median_ms": 0.53915,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 4,
+      "zero_share_ms": 0.53915
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 4096,
+      "cpu_share": 0.0,
+      "median_ms": 0.346397,
+      "operation": "split_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 4,
+      "zero_share_ms": 0.346397
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 4096,
+      "cpu_share": 0.0,
+      "median_ms": 0.339436,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 1.0,
+      "threads": 4,
+      "zero_share_ms": 0.339436
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 4096,
+      "cpu_share": 0.0,
+      "median_ms": 0.72339,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 4,
+      "zero_share_ms": 0.72339
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 16384,
+      "cpu_share": 0.0,
+      "median_ms": 0.283632,
+      "operation": "split_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 4,
+      "zero_share_ms": 0.283632
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 16384,
+      "cpu_share": 0.0,
+      "median_ms": 0.279576,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 0.1,
+      "threads": 4,
+      "zero_share_ms": 0.279576
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.9385402706633903,
+      "context_tokens": 16384,
+      "cpu_share": 1.0,
+      "median_ms": 2.098252,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 4,
+      "zero_share_ms": 4.067546
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 16384,
+      "cpu_share": 0.0,
+      "median_ms": 1.295981,
+      "operation": "split_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 4,
+      "zero_share_ms": 1.295981
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 16384,
+      "cpu_share": 0.0,
+      "median_ms": 1.23643,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 1.0,
+      "threads": 4,
+      "zero_share_ms": 1.23643
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 16384,
+      "cpu_share": 0.0,
+      "median_ms": 2.405769,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 4,
+      "zero_share_ms": 2.405769
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 16384,
+      "cpu_share": 0.0,
+      "median_ms": 0.284333,
+      "operation": "split_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 4,
+      "zero_share_ms": 0.284333
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 16384,
+      "cpu_share": 0.0,
+      "median_ms": 0.279134,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 0.1,
+      "threads": 4,
+      "zero_share_ms": 0.279134
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 16384,
+      "cpu_share": 0.0,
+      "median_ms": 0.59178,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 4,
+      "zero_share_ms": 0.59178
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 16384,
+      "cpu_share": 0.0,
+      "median_ms": 1.292025,
+      "operation": "split_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 4,
+      "zero_share_ms": 1.292025
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 16384,
+      "cpu_share": 0.0,
+      "median_ms": 1.254028,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 1.0,
+      "threads": 4,
+      "zero_share_ms": 1.254028
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 16384,
+      "cpu_share": 0.0,
+      "median_ms": 2.431228,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 4,
+      "zero_share_ms": 2.431228
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 8192,
+      "cpu_share": 0.0,
+      "median_ms": 0.265794,
+      "operation": "split_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 4,
+      "zero_share_ms": 0.265794
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 8192,
+      "cpu_share": 0.0,
+      "median_ms": 0.261378,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 0.1,
+      "threads": 4,
+      "zero_share_ms": 0.261378
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.8578317425502553,
+      "context_tokens": 8192,
+      "cpu_share": 1.0,
+      "median_ms": 1.334039,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 4,
+      "zero_share_ms": 2.47842
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 8192,
+      "cpu_share": 0.0,
+      "median_ms": 0.568684,
+      "operation": "split_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 4,
+      "zero_share_ms": 0.568684
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 8192,
+      "cpu_share": 0.0,
+      "median_ms": 0.573332,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 1.0,
+      "threads": 4,
+      "zero_share_ms": 0.573332
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 8192,
+      "cpu_share": 0.0,
+      "median_ms": 1.280768,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 4,
+      "zero_share_ms": 1.280768
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 8192,
+      "cpu_share": 0.0,
+      "median_ms": 0.265644,
+      "operation": "split_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 4,
+      "zero_share_ms": 0.265644
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 8192,
+      "cpu_share": 0.0,
+      "median_ms": 0.262829,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 0.1,
+      "threads": 4,
+      "zero_share_ms": 0.262829
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 8192,
+      "cpu_share": 0.0,
+      "median_ms": 0.538269,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 4,
+      "zero_share_ms": 0.538269
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 8192,
+      "cpu_share": 0.0,
+      "median_ms": 0.613233,
+      "operation": "split_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 4,
+      "zero_share_ms": 0.613233
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 8192,
+      "cpu_share": 0.0,
+      "median_ms": 0.589637,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 1.0,
+      "threads": 4,
+      "zero_share_ms": 0.589637
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 8192,
+      "cpu_share": 0.0,
+      "median_ms": 1.278434,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 4,
+      "zero_share_ms": 1.278434
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 1024,
+      "cpu_share": 0.0,
+      "median_ms": 0.241857,
+      "operation": "split_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 12,
+      "zero_share_ms": 0.241857
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 1024,
+      "cpu_share": 0.0,
+      "median_ms": 0.236109,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 0.1,
+      "threads": 12,
+      "zero_share_ms": 0.236109
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 1024,
+      "cpu_share": 0.0,
+      "median_ms": 0.502925,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 12,
+      "zero_share_ms": 0.502925
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 1024,
+      "cpu_share": 0.0,
+      "median_ms": 0.270191,
+      "operation": "split_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 12,
+      "zero_share_ms": 0.270191
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 1024,
+      "cpu_share": 0.0,
+      "median_ms": 0.266746,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 1.0,
+      "threads": 12,
+      "zero_share_ms": 0.266746
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 1024,
+      "cpu_share": 0.0,
+      "median_ms": 0.554183,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 12,
+      "zero_share_ms": 0.554183
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 1024,
+      "cpu_share": 0.0,
+      "median_ms": 0.238422,
+      "operation": "split_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 12,
+      "zero_share_ms": 0.238422
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0666325720361225,
+      "context_tokens": 1024,
+      "cpu_share": 1.0,
+      "median_ms": 0.222909,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 0.1,
+      "threads": 12,
+      "zero_share_ms": 0.237762
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 1024,
+      "cpu_share": 0.0,
+      "median_ms": 0.497627,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 12,
+      "zero_share_ms": 0.497627
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 1024,
+      "cpu_share": 0.0,
+      "median_ms": 0.267246,
+      "operation": "split_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 12,
+      "zero_share_ms": 0.267246
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 1024,
+      "cpu_share": 0.0,
+      "median_ms": 0.262469,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 1.0,
+      "threads": 12,
+      "zero_share_ms": 0.262469
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 1024,
+      "cpu_share": 0.0,
+      "median_ms": 0.554834,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 12,
+      "zero_share_ms": 0.554834
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 4096,
+      "cpu_share": 0.0,
+      "median_ms": 0.246505,
+      "operation": "split_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 12,
+      "zero_share_ms": 0.246505
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 4096,
+      "cpu_share": 0.0,
+      "median_ms": 0.246345,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 0.1,
+      "threads": 12,
+      "zero_share_ms": 0.246345
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.285499395442863,
+      "context_tokens": 4096,
+      "cpu_share": 1.0,
+      "median_ms": 1.152083,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 12,
+      "zero_share_ms": 1.481002
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 4096,
+      "cpu_share": 0.0,
+      "median_ms": 0.337803,
+      "operation": "split_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 12,
+      "zero_share_ms": 0.337803
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 4096,
+      "cpu_share": 0.0,
+      "median_ms": 0.345305,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 1.0,
+      "threads": 12,
+      "zero_share_ms": 0.345305
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 4096,
+      "cpu_share": 0.0,
+      "median_ms": 0.717591,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 12,
+      "zero_share_ms": 0.717591
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 4096,
+      "cpu_share": 0.0,
+      "median_ms": 0.245713,
+      "operation": "split_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 12,
+      "zero_share_ms": 0.245713
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 4096,
+      "cpu_share": 0.0,
+      "median_ms": 0.240626,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 0.1,
+      "threads": 12,
+      "zero_share_ms": 0.240626
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 4096,
+      "cpu_share": 0.0,
+      "median_ms": 0.529655,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 12,
+      "zero_share_ms": 0.529655
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 4096,
+      "cpu_share": 0.0,
+      "median_ms": 0.369963,
+      "operation": "split_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 12,
+      "zero_share_ms": 0.369963
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 4096,
+      "cpu_share": 0.0,
+      "median_ms": 0.363613,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 1.0,
+      "threads": 12,
+      "zero_share_ms": 0.363613
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 4096,
+      "cpu_share": 0.0,
+      "median_ms": 0.715078,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 12,
+      "zero_share_ms": 0.715078
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 16384,
+      "cpu_share": 0.0,
+      "median_ms": 0.285244,
+      "operation": "split_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 12,
+      "zero_share_ms": 0.285244
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 16384,
+      "cpu_share": 0.0,
+      "median_ms": 0.278564,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 0.1,
+      "threads": 12,
+      "zero_share_ms": 0.278564
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.3845509318011204,
+      "context_tokens": 16384,
+      "cpu_share": 1.0,
+      "median_ms": 2.947893,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 12,
+      "zero_share_ms": 4.081508
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 16384,
+      "cpu_share": 0.0,
+      "median_ms": 1.114204,
+      "operation": "split_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 12,
+      "zero_share_ms": 1.114204
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 16384,
+      "cpu_share": 0.0,
+      "median_ms": 1.079041,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 1.0,
+      "threads": 12,
+      "zero_share_ms": 1.079041
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 16384,
+      "cpu_share": 0.0,
+      "median_ms": 2.406881,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 12,
+      "zero_share_ms": 2.406881
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 16384,
+      "cpu_share": 0.0,
+      "median_ms": 0.286406,
+      "operation": "split_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 12,
+      "zero_share_ms": 0.286406
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 16384,
+      "cpu_share": 0.0,
+      "median_ms": 0.283672,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 0.1,
+      "threads": 12,
+      "zero_share_ms": 0.283672
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 16384,
+      "cpu_share": 0.0,
+      "median_ms": 0.598591,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 12,
+      "zero_share_ms": 0.598591
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 16384,
+      "cpu_share": 0.0,
+      "median_ms": 1.087924,
+      "operation": "split_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 12,
+      "zero_share_ms": 1.087924
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 16384,
+      "cpu_share": 0.0,
+      "median_ms": 1.059391,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 1.0,
+      "threads": 12,
+      "zero_share_ms": 1.059391
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 16384,
+      "cpu_share": 0.0,
+      "median_ms": 2.395363,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 12,
+      "zero_share_ms": 2.395363
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 8192,
+      "cpu_share": 0.0,
+      "median_ms": 0.267667,
+      "operation": "split_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 12,
+      "zero_share_ms": 0.267667
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 8192,
+      "cpu_share": 0.0,
+      "median_ms": 0.265344,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 0.1,
+      "threads": 12,
+      "zero_share_ms": 0.265344
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.3592719825008759,
+      "context_tokens": 8192,
+      "cpu_share": 1.0,
+      "median_ms": 1.809462,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 12,
+      "zero_share_ms": 2.459551
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 8192,
+      "cpu_share": 0.0,
+      "median_ms": 0.627475,
+      "operation": "split_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 12,
+      "zero_share_ms": 0.627475
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 8192,
+      "cpu_share": 0.0,
+      "median_ms": 0.619101,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 1.0,
+      "threads": 12,
+      "zero_share_ms": 0.619101
+    },
+    {
+      "block_size": 128,
+      "component_speedup": 1.0,
+      "context_tokens": 8192,
+      "cpu_share": 0.0,
+      "median_ms": 1.280217,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 12,
+      "zero_share_ms": 1.280217
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 8192,
+      "cpu_share": 0.0,
+      "median_ms": 0.267447,
+      "operation": "split_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 12,
+      "zero_share_ms": 0.267447
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 8192,
+      "cpu_share": 0.0,
+      "median_ms": 0.262389,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 0.1,
+      "threads": 12,
+      "zero_share_ms": 0.262389
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 8192,
+      "cpu_share": 0.0,
+      "median_ms": 0.557808,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 0.1,
+      "threads": 12,
+      "zero_share_ms": 0.557808
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 8192,
+      "cpu_share": 0.0,
+      "median_ms": 0.593633,
+      "operation": "split_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 12,
+      "zero_share_ms": 0.593633
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 8192,
+      "cpu_share": 0.0,
+      "median_ms": 0.57263,
+      "operation": "split_concurrent",
+      "retrieval_fraction": 1.0,
+      "threads": 12,
+      "zero_share_ms": 0.57263
+    },
+    {
+      "block_size": 4096,
+      "component_speedup": 1.0,
+      "context_tokens": 8192,
+      "cpu_share": 0.0,
+      "median_ms": 1.294328,
+      "operation": "dispatch_serial",
+      "retrieval_fraction": 1.0,
+      "threads": 12,
+      "zero_share_ms": 1.294328
+    }
+  ],
+  "observed_best_share_counts": {
+    "dispatch_serial": {
+      "0.0": 38,
+      "1.0": 10
+    },
+    "split_concurrent": {
+      "0.0": 43,
+      "1.0": 5
+    },
+    "split_serial": {
+      "0.0": 42,
+      "1.0": 6
+    }
+  },
+  "packed_serial_over_concurrent": {
+    "count": 96,
+    "maximum": 1.7364962234036323,
+    "median": 1.0996859062247906,
+    "minimum": 0.09426161409949006
+  },
+  "profile_elapsed_seconds": 11.497584131080657,
+  "protocol": {
+    "block_sizes": [
+      128,
+      4096
+    ],
+    "cost_max_heldout_relative_error": 0.25,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "cpu_shares": [
+      0,
+      0.25,
+      0.5,
+      1
+    ],
+    "date": "2026-11-03",
+    "default_backend_unchanged": true,
+    "fit_contexts": [
+      1024,
+      4096,
+      16384
+    ],
+    "fractions": [
+      0.1,
+      1.0
+    ],
+    "holdout_contexts": [
+      8192
+    ],
+    "host_cache_pinned": true,
+    "model_max_seconds": 600,
+    "model_prompt_tokens": 512,
+    "model_revision": "e1df551a447157d4658b573f9a695d57658590e9",
+    "model_teacher_tokens": 4,
+    "no_1m": true,
+    "paths": [
+      "packed_serial",
+      "packed_concurrent",
+      "actual_adapter_serial"
+    ],
+    "profile_max_seconds": 840,
+    "remote_dir": "/dev/shm/group1-kimi-split-20261103-r1/server-r2",
+    "repeats": 5,
+    "retry_reason": "r1 source-only snapshot omitted two historical audit-test fixtures; no profiling/model run occurred",
+    "scope": "diagnostic reference implementation; no whole-model speed or answer-quality claim",
+    "seed": 750,
+    "sequence": [
+      "all_kimi_tests_actual_cuda",
+      "real_dimension_components",
+      "exclusive_component_profiling",
+      "short_teacher_forced_model"
+    ],
+    "source_freeze": "source.sha256",
+    "threads": [
+      1,
+      4,
+      12
+    ],
+    "timezone": "America/Toronto",
+    "warmup": 2
+  },
+  "source_verified": true,
+  "split_top1_matches_absorbed": true,
+  "status": "complete"
+}

@@ -1,0 +1,13 @@
+workload,fraction,execution,chosen,best,regret,pass_
+hold24k,0.1,concurrent,0.1/0.875/concurrent,0.1/0.75/concurrent,0.015418596875281798,True
+hold24k,0.1,joint,0.1/1.0/serial,0.1/1.0/serial,0.0,True
+hold24k,1.0,concurrent,1.0/0.0/concurrent,1.0/0.0/concurrent,0.0,True
+hold24k,1.0,joint,1.0/0.0/concurrent,1.0/0.0/concurrent,0.0,True
+hold24k,1.0,serial,1.0/0.0/serial,1.0/0.0/serial,0.0,True
+hold24k,0.1,serial,0.1/1.0/serial,0.1/1.0/serial,0.0,True
+hold96k,1.0,concurrent,1.0/0.0/concurrent,1.0/0.0/concurrent,0.0,True
+hold96k,1.0,joint,1.0/0.0/concurrent,1.0/0.0/serial,0.0005001153007719861,True
+hold96k,0.1,concurrent,0.1/1.0/concurrent,0.1/1.0/concurrent,0.0,True
+hold96k,0.1,joint,0.1/1.0/serial,0.1/1.0/serial,0.0,True
+hold96k,0.1,serial,0.1/1.0/serial,0.1/1.0/serial,0.0,True
+hold96k,1.0,serial,1.0/0.0/serial,1.0/0.0/serial,0.0,True

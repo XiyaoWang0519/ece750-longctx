@@ -1,0 +1,27 @@
+{
+  "checked_at": "2026-11-15T17:34:24.540278+00:00",
+  "protected_artifacts_unchanged": {
+    "analysis/kimi_expanded_prefill_simulator.py": "b5a8352cb7c4ed360bbd00cc0ec781173f5115d8272f0471bd5ae0979a2d961d",
+    "analysis/kimi_concurrent_simulator.py": "0bf62a88c2463ee7737c09d9f1d7cbbc902d7db9799abc8f666c804880efe4aa",
+    "results/kimi-expanded-20261104/source-v19.tar.gz": "5ebc0d94753b964f82a3f4e49aa2a73cdf5c3a85c52977f1a308173e5a025aa0",
+    "analysis/kimi_expanded_simulator.py": "1c2871854e839865e285ffa2fde929cecd9ec728beb47bc20d8027e44b402968",
+    "results/kimi-expanded-20261104/independent-server-v12-plan.json": "200c7b53396787327b0c0116514121dacc5f017dd5ef171ea3203a20fcc94225",
+    "results/kimi-expanded-20261104/prefill-training-refined-v5.json": "2f7e1e7c6fb8e8ed8ab418cd9277858a20876aa19ad5c276c5098347b6edc636",
+    "results/kimi-expanded-20261104/training-refined-v5.json": "17c18a5ed94b0c913e17215e4b791720b38f75fed26c8801bae5c4e6fc33a0c4",
+    "analysis/kimi_sim_predict.py": "a8671cc5d4ce1bb68e3dcba795476a50de14ef67d93d6e39f522fe5cef8462bf",
+    "results/kimi-expanded-20261104/independent-freeze-v5.json": "56a8b3d50df675d25258fd32594e4ef73c6e484ebac977251c0456c4181f86ac",
+    "analysis/kimi_workload_simulator.py": "64e0ccb01bd7a4d6414a7009cc1713abb843543503ee4794f94744046a666e01",
+    "examples/kimi-workload/models-v1.json": "eb78ad1e18905b097631dcc0538e3f7d9948892237f3babbb4f297e649b6b115"
+  },
+  "unit_tests_passed": 25,
+  "new_candidate_tests_passed": 11,
+  "cli_train_and_compare_passed": true,
+  "final_training_metrics_equal_preserved_geometry_trial": true,
+  "training_files": 52,
+  "independent_measurement_inputs_used_for_fitting": [],
+  "server_commands_or_changes": 0,
+  "promoted": false,
+  "two_to_three_percent_resolution": "not_demonstrated",
+  "candidate_sha256": "78b03f65140251cc1af82de0b586454f076d06a9869ccdc06c4aff43d8afd06b",
+  "validation_sha256": "0a4c73dd28bbf9ff698aba3ab3a4549ed0c7f20fd591592bc342f193468fd39a"
+}

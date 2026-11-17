@@ -1,0 +1,899 @@
+{
+  "kind": "replay",
+  "models": {
+    "adapter/0.0": {
+      "features": [
+        "fixed",
+        "cpu_active",
+        "mixed",
+        "cpu_runs",
+        "gpu_runs",
+        "cpu_tiles",
+        "gpu_tiles",
+        "cpu_ktokens",
+        "gpu_ktokens"
+      ],
+      "coefficients": [
+        0.16722678220481937,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.31903465384051066,
+        0.0,
+        0.23501102343005476
+      ],
+      "p95_multiplier": 1.0223744737346536,
+      "train_points": 26,
+      "training_median_error": 0.009056927826950237,
+      "training_max_error": 0.02350128193291098,
+      "minimum_history": 1024,
+      "maximum_history": 16400,
+      "fit": "nonnegative ridge geometry regression; no holdout timings consumed",
+      "relative_objective": true,
+      "p95_coefficients": [
+        0.17308461257391813,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.32001048020381034,
+        0.0,
+        0.23707539427098268
+      ]
+    },
+    "adapter/0.25": {
+      "features": [
+        "fixed",
+        "cpu_active",
+        "mixed",
+        "cpu_runs",
+        "gpu_runs",
+        "cpu_tiles",
+        "gpu_tiles",
+        "cpu_ktokens",
+        "gpu_ktokens"
+      ],
+      "coefficients": [
+        0.10723150680788442,
+        0.1191282142635545,
+        0.10060540219085108,
+        0.15171414857018783,
+        0.0,
+        0.0,
+        0.3459430352644155,
+        0.9715333543473251,
+        0.41405079840998127
+      ],
+      "p95_multiplier": 1.112285320831303,
+      "train_points": 26,
+      "training_median_error": 0.022472336654640962,
+      "training_max_error": 0.06970062672640585,
+      "minimum_history": 1024,
+      "maximum_history": 16400,
+      "fit": "nonnegative ridge geometry regression; no holdout timings consumed",
+      "relative_objective": true,
+      "p95_coefficients": [
+        0.10123319082636344,
+        0.11246355609145002,
+        0.09498573830305274,
+        0.1484640947229049,
+        0.0,
+        0.0,
+        0.3626897282899567,
+        1.0250994076116111,
+        0.47490863710304715
+      ]
+    },
+    "adapter/1.0": {
+      "features": [
+        "fixed",
+        "cpu_active",
+        "mixed",
+        "cpu_runs",
+        "gpu_runs",
+        "cpu_tiles",
+        "gpu_tiles",
+        "cpu_ktokens",
+        "gpu_ktokens"
+      ],
+      "coefficients": [
+        0.17979650891321747,
+        0.17332825189636444,
+        0.0,
+        0.0,
+        0.0,
+        0.13137742913849867,
+        0.0,
+        1.1653946252029408,
+        0.0
+      ],
+      "p95_multiplier": 1.0810007295597326,
+      "train_points": 26,
+      "training_median_error": 0.014025037136644023,
+      "training_max_error": 0.06873993091850551,
+      "minimum_history": 1024,
+      "maximum_history": 16400,
+      "fit": "nonnegative ridge geometry regression; no holdout timings consumed",
+      "relative_objective": true,
+      "p95_coefficients": [
+        0.16953152788974885,
+        0.16343617625779322,
+        0.0,
+        0.0,
+        0.0,
+        0.13486770047613164,
+        0.0,
+        1.2399208133405617,
+        0.0
+      ]
+    },
+    "packed_serial/0.0/f0.1": {
+      "fit": "selected_token_interpolation",
+      "points": [
+        {
+          "tokens": 513,
+          "p50": 0.26669275000000003,
+          "p95": 0.27223627499999997,
+          "cases": 2
+        },
+        {
+          "tokens": 528,
+          "p50": 0.26951975,
+          "p95": 0.2752953,
+          "cases": 2
+        },
+        {
+          "tokens": 1537,
+          "p50": 0.290707,
+          "p95": 0.3076216,
+          "cases": 2
+        },
+        {
+          "tokens": 1552,
+          "p50": 0.29126799999999997,
+          "p95": 0.30156147499999997,
+          "cases": 2
+        }
+      ],
+      "scope": "complete packed path, fixed share/fraction/runtime; real training tensors and derived training prefixes"
+    },
+    "packed_serial/0.0/f1.0": {
+      "fit": "selected_token_interpolation",
+      "points": [
+        {
+          "tokens": 1024,
+          "p50": 0.2897105,
+          "p95": 0.29565005,
+          "cases": 1
+        },
+        {
+          "tokens": 2048,
+          "p50": 0.301919,
+          "p95": 0.306815,
+          "cases": 1
+        },
+        {
+          "tokens": 3072,
+          "p50": 0.3245835,
+          "p95": 0.33014055000000003,
+          "cases": 1
+        },
+        {
+          "tokens": 4097,
+          "p50": 0.46457424999999997,
+          "p95": 0.472043525,
+          "cases": 2
+        },
+        {
+          "tokens": 4112,
+          "p50": 0.46499199999999996,
+          "p95": 0.47437877500000003,
+          "cases": 2
+        },
+        {
+          "tokens": 6144,
+          "p50": 0.5438970000000001,
+          "p95": 0.5639137,
+          "cases": 1
+        },
+        {
+          "tokens": 8192,
+          "p50": 0.6103985000000001,
+          "p95": 0.6190065,
+          "cases": 1
+        },
+        {
+          "tokens": 8193,
+          "p50": 0.7062995000000001,
+          "p95": 0.71313155,
+          "cases": 1
+        },
+        {
+          "tokens": 10240,
+          "p50": 0.74606,
+          "p95": 0.7546755,
+          "cases": 1
+        },
+        {
+          "tokens": 12288,
+          "p50": 0.855426,
+          "p95": 0.87816105,
+          "cases": 1
+        },
+        {
+          "tokens": 12289,
+          "p50": 0.9643665,
+          "p95": 0.97700455,
+          "cases": 1
+        },
+        {
+          "tokens": 14336,
+          "p50": 1.0993469999999999,
+          "p95": 1.1257286499999999,
+          "cases": 1
+        },
+        {
+          "tokens": 16385,
+          "p50": 1.34596975,
+          "p95": 1.3603493000000002,
+          "cases": 2
+        },
+        {
+          "tokens": 16400,
+          "p50": 1.3386885,
+          "p95": 1.395018025,
+          "cases": 2
+        }
+      ],
+      "scope": "complete packed path, fixed share/fraction/runtime; real training tensors and derived training prefixes"
+    },
+    "packed_serial/0.25/f0.1": {
+      "fit": "selected_token_interpolation",
+      "points": [
+        {
+          "tokens": 513,
+          "p50": 0.5583165,
+          "p95": 0.563254775,
+          "cases": 2
+        },
+        {
+          "tokens": 528,
+          "p50": 0.5599815,
+          "p95": 0.5653455000000001,
+          "cases": 2
+        },
+        {
+          "tokens": 1537,
+          "p50": 0.656636,
+          "p95": 0.668759125,
+          "cases": 2
+        },
+        {
+          "tokens": 1552,
+          "p50": 0.662996,
+          "p95": 0.670462675,
+          "cases": 2
+        }
+      ],
+      "scope": "complete packed path, fixed share/fraction/runtime; real training tensors and derived training prefixes"
+    },
+    "packed_serial/0.25/f1.0": {
+      "fit": "selected_token_interpolation",
+      "points": [
+        {
+          "tokens": 1024,
+          "p50": 0.610143,
+          "p95": 0.6190875,
+          "cases": 1
+        },
+        {
+          "tokens": 2048,
+          "p50": 0.6870445000000001,
+          "p95": 0.69645515,
+          "cases": 1
+        },
+        {
+          "tokens": 3072,
+          "p50": 0.77915,
+          "p95": 0.78852345,
+          "cases": 1
+        },
+        {
+          "tokens": 4097,
+          "p50": 0.8813,
+          "p95": 0.9161807249999999,
+          "cases": 2
+        },
+        {
+          "tokens": 4112,
+          "p50": 0.88106975,
+          "p95": 0.8958221,
+          "cases": 2
+        },
+        {
+          "tokens": 6144,
+          "p50": 1.147535,
+          "p95": 1.16084005,
+          "cases": 1
+        },
+        {
+          "tokens": 8192,
+          "p50": 1.39078,
+          "p95": 1.4230939999999999,
+          "cases": 1
+        },
+        {
+          "tokens": 8193,
+          "p50": 1.401732,
+          "p95": 1.4287204999999998,
+          "cases": 1
+        },
+        {
+          "tokens": 10240,
+          "p50": 1.6859245,
+          "p95": 1.7132469,
+          "cases": 1
+        },
+        {
+          "tokens": 12288,
+          "p50": 2.182339,
+          "p95": 2.2501535500000003,
+          "cases": 1
+        },
+        {
+          "tokens": 12289,
+          "p50": 2.152759,
+          "p95": 2.2370997000000004,
+          "cases": 1
+        },
+        {
+          "tokens": 14336,
+          "p50": 2.4671465,
+          "p95": 2.5636798,
+          "cases": 1
+        },
+        {
+          "tokens": 16385,
+          "p50": 2.95959575,
+          "p95": 3.1261861749999995,
+          "cases": 2
+        },
+        {
+          "tokens": 16400,
+          "p50": 2.9779915,
+          "p95": 3.104614549999999,
+          "cases": 2
+        }
+      ],
+      "scope": "complete packed path, fixed share/fraction/runtime; real training tensors and derived training prefixes"
+    },
+    "packed_serial/1.0/f0.1": {
+      "fit": "selected_token_interpolation",
+      "points": [
+        {
+          "tokens": 513,
+          "p50": 0.26947975,
+          "p95": 0.283164175,
+          "cases": 2
+        },
+        {
+          "tokens": 528,
+          "p50": 0.27559425000000004,
+          "p95": 0.29319427499999995,
+          "cases": 2
+        },
+        {
+          "tokens": 1537,
+          "p50": 0.52491075,
+          "p95": 0.5322906000000001,
+          "cases": 2
+        },
+        {
+          "tokens": 1552,
+          "p50": 0.52811575,
+          "p95": 0.56302885,
+          "cases": 2
+        }
+      ],
+      "scope": "complete packed path, fixed share/fraction/runtime; real training tensors and derived training prefixes"
+    },
+    "packed_serial/1.0/f1.0": {
+      "fit": "selected_token_interpolation",
+      "points": [
+        {
+          "tokens": 1024,
+          "p50": 0.406393,
+          "p95": 0.42049804999999996,
+          "cases": 1
+        },
+        {
+          "tokens": 2048,
+          "p50": 0.6398630000000001,
+          "p95": 0.6495275,
+          "cases": 1
+        },
+        {
+          "tokens": 3072,
+          "p50": 0.885988,
+          "p95": 0.9294489,
+          "cases": 1
+        },
+        {
+          "tokens": 4097,
+          "p50": 1.21192825,
+          "p95": 1.2221582,
+          "cases": 2
+        },
+        {
+          "tokens": 4112,
+          "p50": 1.2539772500000002,
+          "p95": 1.270286525,
+          "cases": 2
+        },
+        {
+          "tokens": 6144,
+          "p50": 2.0893625,
+          "p95": 2.13769255,
+          "cases": 1
+        },
+        {
+          "tokens": 8192,
+          "p50": 2.9993315000000003,
+          "p95": 3.063896,
+          "cases": 1
+        },
+        {
+          "tokens": 8193,
+          "p50": 3.060014,
+          "p95": 3.2814127,
+          "cases": 1
+        },
+        {
+          "tokens": 10240,
+          "p50": 3.7390265,
+          "p95": 3.8282526,
+          "cases": 1
+        },
+        {
+          "tokens": 12288,
+          "p50": 5.082940499999999,
+          "p95": 5.15810895,
+          "cases": 1
+        },
+        {
+          "tokens": 12289,
+          "p50": 5.114368000000001,
+          "p95": 5.2198352,
+          "cases": 1
+        },
+        {
+          "tokens": 14336,
+          "p50": 5.410874,
+          "p95": 5.67246795,
+          "cases": 1
+        },
+        {
+          "tokens": 16385,
+          "p50": 6.20108325,
+          "p95": 6.311351074999999,
+          "cases": 2
+        },
+        {
+          "tokens": 16400,
+          "p50": 6.2176807499999995,
+          "p95": 6.377902450000001,
+          "cases": 2
+        }
+      ],
+      "scope": "complete packed path, fixed share/fraction/runtime; real training tensors and derived training prefixes"
+    },
+    "packed_concurrent/0.0/f0.1": {
+      "fit": "selected_token_interpolation",
+      "points": [
+        {
+          "tokens": 513,
+          "p50": 0.26735875,
+          "p95": 0.273862575,
+          "cases": 2
+        },
+        {
+          "tokens": 528,
+          "p50": 0.27103999999999995,
+          "p95": 0.2810955,
+          "cases": 2
+        },
+        {
+          "tokens": 1537,
+          "p50": 0.28948525,
+          "p95": 0.30044000000000004,
+          "cases": 2
+        },
+        {
+          "tokens": 1552,
+          "p50": 0.289803,
+          "p95": 0.30335457499999996,
+          "cases": 2
+        }
+      ],
+      "scope": "complete packed path, fixed share/fraction/runtime; real training tensors and derived training prefixes"
+    },
+    "packed_concurrent/0.0/f1.0": {
+      "fit": "selected_token_interpolation",
+      "points": [
+        {
+          "tokens": 1024,
+          "p50": 0.2882885,
+          "p95": 0.294669,
+          "cases": 1
+        },
+        {
+          "tokens": 2048,
+          "p50": 0.297242,
+          "p95": 0.304071,
+          "cases": 1
+        },
+        {
+          "tokens": 3072,
+          "p50": 0.3244935,
+          "p95": 0.3350995,
+          "cases": 1
+        },
+        {
+          "tokens": 4097,
+          "p50": 0.4558935,
+          "p95": 0.46535709999999997,
+          "cases": 2
+        },
+        {
+          "tokens": 4112,
+          "p50": 0.4662165,
+          "p95": 0.471023375,
+          "cases": 2
+        },
+        {
+          "tokens": 6144,
+          "p50": 0.520822,
+          "p95": 0.53393505,
+          "cases": 1
+        },
+        {
+          "tokens": 8192,
+          "p50": 0.590518,
+          "p95": 0.60195075,
+          "cases": 1
+        },
+        {
+          "tokens": 8193,
+          "p50": 0.7074055,
+          "p95": 0.71648705,
+          "cases": 1
+        },
+        {
+          "tokens": 10240,
+          "p50": 0.745674,
+          "p95": 0.75537555,
+          "cases": 1
+        },
+        {
+          "tokens": 12288,
+          "p50": 0.8607735,
+          "p95": 0.90282615,
+          "cases": 1
+        },
+        {
+          "tokens": 12289,
+          "p50": 0.955954,
+          "p95": 0.9703611000000001,
+          "cases": 1
+        },
+        {
+          "tokens": 14336,
+          "p50": 1.093818,
+          "p95": 1.1073201,
+          "cases": 1
+        },
+        {
+          "tokens": 16385,
+          "p50": 1.35327825,
+          "p95": 1.3854005749999998,
+          "cases": 2
+        },
+        {
+          "tokens": 16400,
+          "p50": 1.35653825,
+          "p95": 1.39918115,
+          "cases": 2
+        }
+      ],
+      "scope": "complete packed path, fixed share/fraction/runtime; real training tensors and derived training prefixes"
+    },
+    "packed_concurrent/0.25/f0.1": {
+      "fit": "selected_token_interpolation",
+      "points": [
+        {
+          "tokens": 513,
+          "p50": 0.56048975,
+          "p95": 0.5744278249999999,
+          "cases": 2
+        },
+        {
+          "tokens": 528,
+          "p50": 0.562956,
+          "p95": 0.5848168499999999,
+          "cases": 2
+        },
+        {
+          "tokens": 1537,
+          "p50": 0.60488,
+          "p95": 0.6262036249999999,
+          "cases": 2
+        },
+        {
+          "tokens": 1552,
+          "p50": 0.6036079999999999,
+          "p95": 0.6206623,
+          "cases": 2
+        }
+      ],
+      "scope": "complete packed path, fixed share/fraction/runtime; real training tensors and derived training prefixes"
+    },
+    "packed_concurrent/0.25/f1.0": {
+      "fit": "selected_token_interpolation",
+      "points": [
+        {
+          "tokens": 1024,
+          "p50": 0.588254,
+          "p95": 0.6069421,
+          "cases": 1
+        },
+        {
+          "tokens": 2048,
+          "p50": 0.6155765,
+          "p95": 0.6311787,
+          "cases": 1
+        },
+        {
+          "tokens": 3072,
+          "p50": 0.6592180000000001,
+          "p95": 0.69816945,
+          "cases": 1
+        },
+        {
+          "tokens": 4097,
+          "p50": 0.7258115,
+          "p95": 0.74950385,
+          "cases": 2
+        },
+        {
+          "tokens": 4112,
+          "p50": 0.724885,
+          "p95": 0.748353825,
+          "cases": 2
+        },
+        {
+          "tokens": 6144,
+          "p50": 0.8658815,
+          "p95": 0.88182555,
+          "cases": 1
+        },
+        {
+          "tokens": 8192,
+          "p50": 0.9814080000000001,
+          "p95": 1.0155031,
+          "cases": 1
+        },
+        {
+          "tokens": 8193,
+          "p50": 0.9747525,
+          "p95": 1.00310155,
+          "cases": 1
+        },
+        {
+          "tokens": 10240,
+          "p50": 1.0653255000000001,
+          "p95": 1.11873465,
+          "cases": 1
+        },
+        {
+          "tokens": 12288,
+          "p50": 1.1727185,
+          "p95": 1.2134676,
+          "cases": 1
+        },
+        {
+          "tokens": 12289,
+          "p50": 1.1468145,
+          "p95": 1.16377365,
+          "cases": 1
+        },
+        {
+          "tokens": 14336,
+          "p50": 1.275129,
+          "p95": 1.3813327499999999,
+          "cases": 1
+        },
+        {
+          "tokens": 16385,
+          "p50": 1.469262,
+          "p95": 1.508679,
+          "cases": 2
+        },
+        {
+          "tokens": 16400,
+          "p50": 1.51739775,
+          "p95": 1.57295345,
+          "cases": 2
+        }
+      ],
+      "scope": "complete packed path, fixed share/fraction/runtime; real training tensors and derived training prefixes"
+    },
+    "packed_concurrent/1.0/f0.1": {
+      "fit": "selected_token_interpolation",
+      "points": [
+        {
+          "tokens": 513,
+          "p50": 0.31115574999999995,
+          "p95": 0.3172183,
+          "cases": 2
+        },
+        {
+          "tokens": 528,
+          "p50": 0.32096575,
+          "p95": 0.33233585,
+          "cases": 2
+        },
+        {
+          "tokens": 1537,
+          "p50": 0.57912125,
+          "p95": 0.6028091,
+          "cases": 2
+        },
+        {
+          "tokens": 1552,
+          "p50": 0.572831,
+          "p95": 0.5993207249999999,
+          "cases": 2
+        }
+      ],
+      "scope": "complete packed path, fixed share/fraction/runtime; real training tensors and derived training prefixes"
+    },
+    "packed_concurrent/1.0/f1.0": {
+      "fit": "selected_token_interpolation",
+      "points": [
+        {
+          "tokens": 1024,
+          "p50": 0.4501995,
+          "p95": 0.48011064999999997,
+          "cases": 1
+        },
+        {
+          "tokens": 2048,
+          "p50": 0.6878310000000001,
+          "p95": 0.72632625,
+          "cases": 1
+        },
+        {
+          "tokens": 3072,
+          "p50": 0.9236545,
+          "p95": 0.94323865,
+          "cases": 1
+        },
+        {
+          "tokens": 4097,
+          "p50": 1.324547,
+          "p95": 1.35448535,
+          "cases": 2
+        },
+        {
+          "tokens": 4112,
+          "p50": 1.2615340000000002,
+          "p95": 1.286122225,
+          "cases": 2
+        },
+        {
+          "tokens": 6144,
+          "p50": 2.063058,
+          "p95": 2.1410789500000003,
+          "cases": 1
+        },
+        {
+          "tokens": 8192,
+          "p50": 3.0790275,
+          "p95": 3.10596865,
+          "cases": 1
+        },
+        {
+          "tokens": 8193,
+          "p50": 3.1027139999999997,
+          "p95": 3.1739461,
+          "cases": 1
+        },
+        {
+          "tokens": 10240,
+          "p50": 3.900207,
+          "p95": 3.96471405,
+          "cases": 1
+        },
+        {
+          "tokens": 12288,
+          "p50": 5.2020965,
+          "p95": 5.3196522,
+          "cases": 1
+        },
+        {
+          "tokens": 12289,
+          "p50": 5.246424,
+          "p95": 5.33017495,
+          "cases": 1
+        },
+        {
+          "tokens": 14336,
+          "p50": 5.256168499999999,
+          "p95": 5.31633045,
+          "cases": 1
+        },
+        {
+          "tokens": 16385,
+          "p50": 6.681091,
+          "p95": 6.858553325,
+          "cases": 2
+        },
+        {
+          "tokens": 16400,
+          "p50": 6.763556250000001,
+          "p95": 6.915582325,
+          "cases": 2
+        }
+      ],
+      "scope": "complete packed path, fixed share/fraction/runtime; real training tensors and derived training prefixes"
+    }
+  },
+  "baseline_geometry": false,
+  "execution_context": {
+    "wait_policy": "PASSIVE",
+    "gil_interval": 0.005,
+    "measurement_order": "blocked",
+    "threads": 4,
+    "isolated_pools": true
+  },
+  "source_sha256": "d8e7c02d99b8f5959035f44f944140e8c9beeb12726e6fcaf07f1cce05da0f1c",
+  "additional_inputs": [],
+  "kernel_sha256": {
+    "kvoffload/kimi_capacity.py": "7e03834c5d3806072b0ad3d1003225c4a25322fb727c463209a8f119edfc7c41",
+    "kvoffload/kimi_cpu_attention.py": "3531d67b306ed0af82cb759f841fe207997590a91901fc51ee4ba29d1ec12deb",
+    "kvoffload/kimi_split.py": "3a791459e383b8cc31d0f472e48aec0c240c7fa141408152c3e9431441b9c1fd",
+    "kvoffload/kimi_microbound.py": "f0cdb3ae47ca1dc6f4f2a5d6a44cd7770a94eb0632071b54391a78acfbb4060d",
+    "kvoffload/kimi_microbound_capacity.py": "c799fc9bf3eb7376da3c6a5a034eea37bd636829df25406ae1cfcf0d9a556afe"
+  },
+  "thresholds": {
+    "p50": 0.1,
+    "p95": 0.2,
+    "step_median": 0.15,
+    "step_pass_fraction": 0.9,
+    "regret": 0.05,
+    "total_p50": 0.1
+  },
+  "domain": {
+    "host": "ece-nebula20",
+    "model_revision": "e1df551",
+    "batch": 1,
+    "intraop_threads": 4,
+    "dtype": "BF16 storage / FP32 MLA compute",
+    "backend": "split",
+    "prefill": "reference",
+    "software": "frozen archive; reference short convolution",
+    "cpu_shares": [
+      0,
+      0.25,
+      1
+    ],
+    "fractions": [
+      0.1,
+      1.0
+    ]
+  },
+  "status": "frozen_unvalidated_no_recommendations"
+}

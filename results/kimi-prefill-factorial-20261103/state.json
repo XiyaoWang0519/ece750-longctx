@@ -1,0 +1,12 @@
+{
+  "status": "COMPLETE",
+  "task_id": "0654e1a4-0153-4de5-a47b-8cb59370b6fd",
+  "remote_dir": "/dev/shm/group1-prefill-factorial-20261103-v1",
+  "real_1M_restarted": false,
+  "original_gate_unchanged": true,
+  "cpu_tests_passed": 18,
+  "source_hashes_verified": true,
+  "tensor_hashes_verified": true,
+  "environment_matches_prior": true,
+  "reference_and_lse_lse_match_prior": true
+}

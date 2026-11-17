@@ -1,0 +1,84 @@
+{
+  "terminal": {
+    "time_utc": "2026-11-03T19:36:15Z",
+    "event": "experiment_complete",
+    "quality_rows": 24,
+    "pairs": 12,
+    "stages_passed": [
+      131072
+    ],
+    "real_1M_validated": false
+  },
+  "source_protocol_scoring_verified": true,
+  "arms": {
+    "reference": {
+      "correct": 12,
+      "normal_stop": 12,
+      "peak_allocated_gib": 92.50178480148315,
+      "peak_reserved_gib": 94.005859375,
+      "prefill_seconds": {
+        "median": 126.34977248962969,
+        "min": 123.75709241488948,
+        "max": 126.97117139492184
+      },
+      "setup_seconds": {
+        "median": 0.010364347603172064,
+        "min": 0.01013717008754611,
+        "max": 0.01055546198040247
+      },
+      "decode_seconds": {
+        "median": 5.20768615254201,
+        "min": 0.17068552924320102,
+        "max": 20.606353730894625
+      },
+      "total_seconds": {
+        "median": 131.62236714176834,
+        "min": 123.97583797806874,
+        "max": 147.0652040746063
+      },
+      "generated_tokens": {
+        "median": 93.0,
+        "min": 3,
+        "max": 367
+      }
+    },
+    "flash_tiled": {
+      "correct": 12,
+      "normal_stop": 12,
+      "peak_allocated_gib": 92.4902491569519,
+      "peak_reserved_gib": 94.111328125,
+      "prefill_seconds": {
+        "median": 53.38800464803353,
+        "min": 53.11262161331251,
+        "max": 53.679009152110666
+      },
+      "setup_seconds": {
+        "median": 0.010535737732425332,
+        "min": 0.010367352981120348,
+        "max": 0.010586420074105263
+      },
+      "decode_seconds": {
+        "median": 4.278251911979169,
+        "min": 0.13621909031644464,
+        "max": 12.978236596100032
+      },
+      "total_seconds": {
+        "median": 57.73550024791621,
+        "min": 53.346786700189114,
+        "max": 66.30285733612254
+      },
+      "generated_tokens": {
+        "median": 97.0,
+        "min": 3,
+        "max": 287
+      },
+      "kv_payload_fraction_of_same_history_full": 0.10000782661361694
+    }
+  },
+  "paired_total_speedup": {
+    "median": 2.260206680475108,
+    "min": 2.1393711606694827,
+    "max": 2.370900390888012
+  },
+  "identical_generations": 6
+}

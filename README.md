@@ -1,16 +1,49 @@
 # ECE 750 Group 1：Kimi Linear full-attention KV 卸载
 
+[2026-11-17 实验报告与第 23、30 步诊断进度](docs/kimi-simulator-experiment-20261117.md)。冻结独立验收已完成。Decode 有 784/792 个配置通过，prefill 与上传全部通过。
+
+本地开发入口（2026-11-15）：[workload simulator使用说明](docs/kimi-workload-simulator.md)。已接入冻结训练成本模型，支持FIFO请求排队及prefill/upload/decode时间线；仅使用训练轨迹，开发测试通过。冻结成本模型的验收结果及适用范围见上方报告。
+
+训练改进实验（2026-11-15）：[相对耗时候选与2%–3%分辨边界](docs/kimi-delta-simulator.md)。只用训练数据完成分组嵌套验证；尚未证明小幅收益分辨能力，未替换冻结模型或服务器验收。
+
+最新 [真实整模型并发与独立分工验收](docs/kimi-concurrent-20261104.md)（11月4日）：持久CPU worker已接入真实48B模型。冻结预测器在24K/96K、72条未参与拟合的路径上全部通过，最大p50误差7.20%、p95误差6.54%、32步总耗时误差6.93%；12组决策最大损失1.54%，串并行联合选择最大损失0.0501%。36组独立串并行logits逐bit一致。修复了profiler对后续计时的持续污染，最终校准/验证完全隔离profiler。入口[`simulator-inputs.json`](results/kimi-concurrent-20261104/simulator-inputs.json)，限当前4K–128K、full/fine10、BF16 batch1、固定全局share及实测split执行路径；不外推1M或任意调度。默认不变。以下保留历史阶段记录。
+
+最新 [profiling充分性与独立验收](docs/kimi-simulator-proof-20261103.md)（11月4日）：冻结真实Q/KV/完整decode状态，完成真实4K–128K校准和64K独立盲测；联合模型p50最大误差5.51%、p95最大4.87%，分工排序正确。42组跨进程诊断一致；并发波动经等待策略、执行顺序及内部线程绑核对照归因。115,416个正式样本与约6GB张量已归档，入口为[`simulator-inputs.json`](results/kimi-simulator-proof-20261103/simulator-inputs.json)。两个单层变体仍未过门槛，不宣称任意并发与硬件等价。默认不变、未跑1M。以下保留历次记录。
+
+最新 [simulator profiling完整数据](docs/kimi-simulator-profile-20261103.md)：已完成≤128K组件/8K真实模型范围的61,950个计时样本、90组阶段时间线、10个trace，含独立进程复测、权重常驻、实际selector布局和原始logits。覆盖/数据校验完成，但部分组件和并发的跨运行稳定性不足，不能宣称硬件等价simulator已具备；默认和kernel保持不变，未跑1M。
+
+最新 [CPU MLA / split 与隔离 profiling](docs/kimi-cpu-split-20261103.md)：已实现显式 CPU/GPU 分区和 LSE 合并；86 项服务器测试、12 个 CUDA oracle 组件检查、真实 48B 的 512+4 teacher-forced 检查完成。实际串行 adapter 的 held-out 最大预测误差 8.49%，packed 并发不稳定使全局成本门槛失败，未自动选择分工或更换默认。无整模型提速/答案质量结论，未重启 1M。
+
+最新[128K组合验证](docs/kimi-prefill-fine10-combo-20261103.md)通过：reference/full与Flash/fine10均12/12正确且正常停止，512输出上限；配对总耗时中位加速2.260×（含prefill、索引上传与生成），全程峰值allocated约92.50/92.49GiB。限本批合成题，未重启1M、未更换默认。
+
+
+最新[512-token单题复查](docs/kimi-prefill-stop512-20261103.md)：原128K截断题reference在367 token正常答完，Flash仍245 token，均正确且EOS正常；与上轮logits/生成前缀一致，确认原题是256-token上限导致截断。原矩阵STOPPED_GATE记录保留，1M未重启。
+
+
+最新[32K/128K多题质量结果](docs/kimi-prefill-quality-20261103.md)：双方每档答案评分均12/12；32K通过，128K因reference一题达到256-token上限而STOPPED_GATE，Flash全部正常停止。未观察到Flash答案评分回退；prefill配对中位加速约1.415×/2.366×。默认reference不变，1M未重启。下文保留历史阶段记录。
+
+
 课程要求代码不要放公开仓库，这个仓库请建成 **private**（GitHub 私有或 git.uwaterloo.ca）。
 
-## 当前执行计划（2026-11-01）
+## 当前执行计划（2026-11-03）
 
 主实验已切换到 **Kimi Linear 48B-A3B，BF16，单张 RTX PRO 6000 96 GB，batch 1**。完整范围、已完成证据和下一步见 [执行计划](PLAN.md)。Qwen 保留为历史 baseline。
 
 最新真实 1M 同轮对比：完整 absorbed 基线 4.32 token/s，fine10 7.89 token/s，decode 约提速 1.83 倍，应用层 KV 搬运量减少约 90%。四道近 1M 合成题两种方法均为 3/4，**质量门槛未通过**；不能宣称普遍无损。约 110 分钟的共同 prefill、重置和索引上传未包含在 decode 提速中。
 
-CPU 搬运在 Kimi 中已实现并测量；CPU attention 仅在历史 Qwen B3 跑过。Kimi CPU attention 和 CPU/GPU 动态分工尚未实现／验证；fine10 是 query-dependent 选块、固定约 10% 预算。
+CPU 搬运和 Kimi compressed-latent CPU attention 均已实现；可显式启用 `decode_backend="split"` 和固定 `split_cpu_share`，支持 full/fine10 的选中集合，权重/KDA 保持 GPU。短上下文分区/合并正确性已验证，整模型执行仍为串行；自动模型加载校准、并发整模型收益未完成。原设计要求加载时校准，不要求每 token 在线调度；fine10 仍是 query-dependent 选块、固定约 10% 预算。
 
-接下来先核实质量协议和失败样本，再冻结补充配对评测、归档可复现版本与结果；团队分工和实验规模待确定。源码、测试与可审计实验记录现已分批归档；提交范围与复现方法见 [归档说明](docs/repository-archive.md)。已提交 proposal 保留原样。下述旧实现说明按其历史环境阅读，不作为当前 Kimi 待办或当前实验状态。
+2026-11-03 已完成[失败题输入重建与短文本诊断](docs/kimi-twohop-diagnostic-20261103.md)：四个原 1M prompt 哈希全部匹配；两道 two-hop 题、两种事实顺序的四个短 prompt，在真实 checkpoint 的 native/absorbed 后端各为 4/4。短文本可以答对，尚不能判定原 1M 失败属于远距检索、组合还是共同推理路径；下一项是原 passage 的 two-hop 复现与单跳对照。原 1M 质量门槛仍未通过。
+
+同日后续：[原 1M passage 单跳对照](docs/kimi-singlehop-1m-20261103.md)在用户允许下先取消，最后记录 prefill 307200 token、0 条质量结果，归因仍待完成。[Flash prefill 候选](docs/kimi-prefill-flash-20261103.md)已实现并通过同卡组件探针：8K/32K 历史的 MLA 组件配对中位提速 1.30×/2.74×，不是整模型或真实 1M prefill 提速。默认参考路径保持不变，整模型质量和显存验证尚未完成。
+
+最新[整模型验证](docs/kimi-prefill-model-20261103.md)：16K 预算首题（实际 15011 token）两种 prefill 均答对且无 OOM，单次耗时 5.212→3.877 秒；逐位置 logits 差异最高 5.612%，触发预设 5% 门槛。已停止扩大实验，32K/128K 尚未运行，默认仍为 reference。
+
+后续[同输入数值归因](docs/kimi-prefill-drift-20261103.md)已完成六组实卡对照：旧版重复 logits 完全一致；不使用 Flash 的候选 FP32 分块/合并路径也达到 5.455% 差异，保留短前缀原路径仍有 5.129%。六组答案和九个采样位置 top-1 均一致；概率分布差异真实存在，不能据此宣称无损。原 5% 门槛和默认 reference 保留，未重启 1M。
+
+进一步的[边界/合并拆分](docs/kimi-prefill-factorial-20261103.md)已完成：35 个固定 Q/K/V 探针及六组整模型运行表明，边界归一化与合并都能独立改变 BF16 舍入和最终 logits；短前缀替换也有独立贡献。六组答案/top-1 一致，但 raw L2 更低的替代方案反而可能有更大的概率差异，未据此更换默认实现。
+
+之后冻结补充配对评测、归档可复现版本与结果；团队分工和实验规模待确定。源码、测试与可审计实验记录现已分批归档；提交范围与复现方法见 [归档说明](docs/repository-archive.md)。已提交 proposal 保留原样。下述旧实现说明按其历史环境阅读，不作为当前 Kimi 待办或当前实验状态。
 
 ## 历史选型与实现记录
 

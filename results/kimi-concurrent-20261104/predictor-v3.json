@@ -1,0 +1,1925 @@
+{
+  "schema_version": 1,
+  "status": "frozen_unvalidated",
+  "models": {
+    "0.1/concurrent": {
+      "kind": "hybrid_surface",
+      "minimum_history": 4096,
+      "maximum_history": 131072,
+      "knots": [
+        {
+          "n": 4096,
+          "share": 0.0,
+          "p50": -0.15174958452529808,
+          "p95": 1.6819816862156642
+        },
+        {
+          "n": 4096,
+          "share": 0.25,
+          "p50": -0.6431714769302204,
+          "p95": 0.7095934196753504
+        },
+        {
+          "n": 4096,
+          "share": 0.5,
+          "p50": -0.23354181286585884,
+          "p95": 2.131865649952694
+        },
+        {
+          "n": 4096,
+          "share": 0.75,
+          "p50": -0.017994643144085387,
+          "p95": 2.090294699207263
+        },
+        {
+          "n": 4096,
+          "share": 1.0,
+          "p50": -0.9003429744926876,
+          "p95": 1.3713267962490931
+        },
+        {
+          "n": 16384,
+          "share": 0.0,
+          "p50": 0.2548645764026958,
+          "p95": 2.1532130570465995
+        },
+        {
+          "n": 16384,
+          "share": 0.25,
+          "p50": -0.12214493560783524,
+          "p95": 1.3008306276405577
+        },
+        {
+          "n": 16384,
+          "share": 0.5,
+          "p50": -0.3339643123559526,
+          "p95": 0.5076009464551916
+        },
+        {
+          "n": 16384,
+          "share": 0.75,
+          "p50": -0.1778042384131453,
+          "p95": 1.0269048193033683
+        },
+        {
+          "n": 16384,
+          "share": 1.0,
+          "p50": 0.7025301742805965,
+          "p95": 3.340555324377263
+        },
+        {
+          "n": 32768,
+          "share": 0.0,
+          "p50": 0.19583246717465386,
+          "p95": 3.3817896489520223
+        },
+        {
+          "n": 32768,
+          "share": 0.25,
+          "p50": 0.7096746474322089,
+          "p95": 4.00984159285467
+        },
+        {
+          "n": 32768,
+          "share": 0.5,
+          "p50": -0.06674481059582149,
+          "p95": 2.9965194120437104
+        },
+        {
+          "n": 32768,
+          "share": 0.75,
+          "p50": 0.4553254182841471,
+          "p95": 3.300736876448539
+        },
+        {
+          "n": 32768,
+          "share": 1.0,
+          "p50": 0.6880057271937119,
+          "p95": 3.7872002164936873
+        },
+        {
+          "n": 131072,
+          "share": 0.0,
+          "p50": -1.3326871941000036,
+          "p95": 12.71987097611833
+        },
+        {
+          "n": 131072,
+          "share": 0.25,
+          "p50": -0.8769125305541365,
+          "p95": 12.287567073673586
+        },
+        {
+          "n": 131072,
+          "share": 0.5,
+          "p50": -0.604637049558761,
+          "p95": 11.628570259849454
+        },
+        {
+          "n": 131072,
+          "share": 0.75,
+          "p50": 0.059625116943493595,
+          "p95": 5.656444654056401
+        },
+        {
+          "n": 131072,
+          "share": 1.0,
+          "p50": -0.6484910436490452,
+          "p95": 3.7247961848296143
+        }
+      ],
+      "geometry": {
+        "kind": "geometry",
+        "minimum_history": 4096,
+        "maximum_history": 131072,
+        "ridge": 0.001,
+        "p50": [
+          37.520113396475885,
+          0.8199289138751218,
+          5.459982452082817,
+          -1.4359871382278886,
+          -0.2861805500706603,
+          -0.6083433706293818,
+          0.5138780156415406,
+          1.076401057503677,
+          0.5138780156415393,
+          1.076401057503417,
+          0.02590211064015806,
+          0.518226292247626,
+          -0.07237422291341174
+        ],
+        "p95": [
+          38.69652271133202,
+          0.392683675464067,
+          5.5761293534014404,
+          -1.6157327600373599,
+          0.1548426654529119,
+          0.5653325998438767,
+          0.520621600507277,
+          0.9733325069686575,
+          0.5206216005072778,
+          0.9733325069682632,
+          0.03337505492625274,
+          0.6913122928187462,
+          -0.1398418033003038
+        ]
+      }
+    },
+    "0.1/serial": {
+      "kind": "hybrid_surface",
+      "minimum_history": 4096,
+      "maximum_history": 131072,
+      "knots": [
+        {
+          "n": 4096,
+          "share": 0.0,
+          "p50": -0.07116082035339844,
+          "p95": 1.567207383821824
+        },
+        {
+          "n": 4096,
+          "share": 0.25,
+          "p50": -1.0003445038815357,
+          "p95": 4.535796280699692
+        },
+        {
+          "n": 4096,
+          "share": 0.5,
+          "p50": -0.6029408061423709,
+          "p95": 4.869392929859615
+        },
+        {
+          "n": 4096,
+          "share": 0.75,
+          "p50": -0.12856571733454558,
+          "p95": 2.459423022706531
+        },
+        {
+          "n": 4096,
+          "share": 1.0,
+          "p50": -0.26053087699894206,
+          "p95": 5.28626407483987
+        },
+        {
+          "n": 16384,
+          "share": 0.0,
+          "p50": 0.349787379310456,
+          "p95": 2.4579207717171556
+        },
+        {
+          "n": 16384,
+          "share": 0.25,
+          "p50": 0.1756018995214248,
+          "p95": 1.1019608609260843
+        },
+        {
+          "n": 16384,
+          "share": 0.5,
+          "p50": 0.48185271349387193,
+          "p95": 1.1793869639507122
+        },
+        {
+          "n": 16384,
+          "share": 0.75,
+          "p50": 0.2526477367089228,
+          "p95": 0.4041122889651092
+        },
+        {
+          "n": 16384,
+          "share": 1.0,
+          "p50": -0.06002324889268351,
+          "p95": 0.7164753518730294
+        },
+        {
+          "n": 32768,
+          "share": 0.0,
+          "p50": -0.016391713821178655,
+          "p95": 3.415806439693341
+        },
+        {
+          "n": 32768,
+          "share": 0.25,
+          "p50": 0.5140546083069637,
+          "p95": 2.8728561418085405
+        },
+        {
+          "n": 32768,
+          "share": 0.5,
+          "p50": 0.30546352150687994,
+          "p95": 1.7164271491785712
+        },
+        {
+          "n": 32768,
+          "share": 0.75,
+          "p50": 0.6276458886094076,
+          "p95": 1.1711818249798682
+        },
+        {
+          "n": 32768,
+          "share": 1.0,
+          "p50": -0.07360405475493792,
+          "p95": 1.5928153244480967
+        },
+        {
+          "n": 131072,
+          "share": 0.0,
+          "p50": -1.4451618592296427,
+          "p95": 11.880538090450926
+        },
+        {
+          "n": 131072,
+          "share": 0.25,
+          "p50": -0.7757876697368147,
+          "p95": 12.971578887845396
+        },
+        {
+          "n": 131072,
+          "share": 0.5,
+          "p50": -0.9192821767123576,
+          "p95": 10.382145862710445
+        },
+        {
+          "n": 131072,
+          "share": 0.75,
+          "p50": -0.44058102252375875,
+          "p95": 7.2126054197062786
+        },
+        {
+          "n": 131072,
+          "share": 1.0,
+          "p50": 0.20682560159025343,
+          "p95": 5.002848351590245
+        }
+      ],
+      "geometry": {
+        "kind": "geometry",
+        "minimum_history": 4096,
+        "maximum_history": 131072,
+        "ridge": 0.001,
+        "p50": [
+          37.6169828121727,
+          0.948292198554492,
+          2.8858025123320186,
+          0.38480354246008047,
+          0.40401083076761174,
+          -0.7956063387270291,
+          0.41851503975424764,
+          1.0781098085751424,
+          0.4185150397542486,
+          1.0781098085749004,
+          -0.08100865442383247,
+          -0.046304968508691965,
+          -0.019243565261787082
+        ],
+        "p95": [
+          38.63219943800157,
+          0.2242361782598777,
+          4.541326191371443,
+          0.07268950913962684,
+          2.1164565188017583,
+          0.8385535003500584,
+          0.26926819208453057,
+          0.9758001167980345,
+          0.26926819208453173,
+          0.9758001167979461,
+          0.0743463128694473,
+          -0.09512713608971958,
+          -0.03590255910188901
+        ]
+      }
+    },
+    "1.0/concurrent": {
+      "kind": "geometry",
+      "minimum_history": 4096,
+      "maximum_history": 131072,
+      "ridge": 0.001,
+      "p50": [
+        28.088409231990404,
+        1.0572813352877504,
+        8.586175860434638,
+        -14.141358844394457,
+        0.27174120714094174,
+        0.2000899290506529,
+        8.586175860424989,
+        10.116334853046727,
+        1.0046034031907238,
+        2.0897063739159027,
+        1.0732315609722751,
+        -0.05424672032868811,
+        -0.04041752345812556
+      ],
+      "p95": [
+        28.99317323593615,
+        1.3152245841277392,
+        9.208659609100238,
+        -14.483599622446288,
+        0.2992605523059171,
+        0.25788378981766924,
+        9.208659609093676,
+        10.315610026819423,
+        0.46744310141875844,
+        1.4756337809258475,
+        1.1167633372235095,
+        -0.027799367475098532,
+        -0.10232075230045992
+      ]
+    },
+    "1.0/serial": {
+      "kind": "surface",
+      "minimum_history": 4096,
+      "maximum_history": 131072,
+      "knots": [
+        {
+          "n": 4096,
+          "share": 0.0,
+          "p50": 44.1099125,
+          "p95": 48.3607934
+        },
+        {
+          "n": 4096,
+          "share": 0.25,
+          "p50": 48.4241205,
+          "p95": 55.552353749999995
+        },
+        {
+          "n": 4096,
+          "share": 0.5,
+          "p50": 51.1929665,
+          "p95": 55.296788250000006
+        },
+        {
+          "n": 4096,
+          "share": 0.75,
+          "p50": 54.058925,
+          "p95": 58.146626499999996
+        },
+        {
+          "n": 4096,
+          "share": 1.0,
+          "p50": 54.1628435,
+          "p95": 61.09818325
+        },
+        {
+          "n": 16384,
+          "share": 0.0,
+          "p50": 57.688314000000005,
+          "p95": 60.737606400000004
+        },
+        {
+          "n": 16384,
+          "share": 0.25,
+          "p50": 71.968006,
+          "p95": 74.09694325
+        },
+        {
+          "n": 16384,
+          "share": 0.5,
+          "p50": 77.04463200000001,
+          "p95": 79.11274175
+        },
+        {
+          "n": 16384,
+          "share": 0.75,
+          "p50": 83.224931,
+          "p95": 85.54539475000001
+        },
+        {
+          "n": 16384,
+          "share": 1.0,
+          "p50": 87.789012,
+          "p95": 90.32510375
+        },
+        {
+          "n": 32768,
+          "share": 0.0,
+          "p50": 79.114155,
+          "p95": 83.07015315
+        },
+        {
+          "n": 32768,
+          "share": 0.25,
+          "p50": 101.2320445,
+          "p95": 104.45760824999999
+        },
+        {
+          "n": 32768,
+          "share": 0.5,
+          "p50": 112.1917165,
+          "p95": 114.82929325
+        },
+        {
+          "n": 32768,
+          "share": 0.75,
+          "p50": 125.2974395,
+          "p95": 127.10453125000001
+        },
+        {
+          "n": 32768,
+          "share": 1.0,
+          "p50": 132.0238105,
+          "p95": 135.792203
+        },
+        {
+          "n": 131072,
+          "share": 0.0,
+          "p50": 185.425026,
+          "p95": 188.68124185
+        },
+        {
+          "n": 131072,
+          "share": 0.25,
+          "p50": 252.0565295,
+          "p95": 255.41066225
+        },
+        {
+          "n": 131072,
+          "share": 0.5,
+          "p50": 290.029564,
+          "p95": 293.94174725
+        },
+        {
+          "n": 131072,
+          "share": 0.75,
+          "p50": 332.491106,
+          "p95": 337.97108449999996
+        },
+        {
+          "n": 131072,
+          "share": 1.0,
+          "p50": 368.75327500000003,
+          "p95": 371.76425574999996
+        }
+      ]
+    }
+  },
+  "training_only_selection": {
+    "0.1/concurrent": [
+      {
+        "kind": "surface",
+        "ridge": 0,
+        "score": 0.051714159876356774,
+        "folds": [
+          {
+            "axis": "n",
+            "value": 16384,
+            "max_normalized_error": 0.030027062033227248
+          },
+          {
+            "axis": "n",
+            "value": 32768,
+            "max_normalized_error": 0.030101010870843048
+          },
+          {
+            "axis": "share",
+            "value": 0.25,
+            "max_normalized_error": 0.04082697435491767
+          },
+          {
+            "axis": "share",
+            "value": 0.5,
+            "max_normalized_error": 0.0328935833057602
+          },
+          {
+            "axis": "share",
+            "value": 0.75,
+            "max_normalized_error": 0.023078646323619223
+          }
+        ]
+      },
+      {
+        "kind": "log_surface",
+        "ridge": 0,
+        "score": 0.3230135165267418,
+        "folds": [
+          {
+            "axis": "n",
+            "value": 16384,
+            "max_normalized_error": 0.15091251721187393
+          },
+          {
+            "axis": "n",
+            "value": 32768,
+            "max_normalized_error": 0.3037959659106866
+          },
+          {
+            "axis": "share",
+            "value": 0.25,
+            "max_normalized_error": 0.04082697435491767
+          },
+          {
+            "axis": "share",
+            "value": 0.5,
+            "max_normalized_error": 0.0328935833057602
+          },
+          {
+            "axis": "share",
+            "value": 0.75,
+            "max_normalized_error": 0.023078646323619223
+          }
+        ]
+      },
+      {
+        "kind": "geometry",
+        "ridge": 0.001,
+        "score": 0.04403905475306383,
+        "folds": [
+          {
+            "axis": "n",
+            "value": 16384,
+            "max_normalized_error": 0.03144890317893112
+          },
+          {
+            "axis": "n",
+            "value": 32768,
+            "max_normalized_error": 0.02747094574607295
+          },
+          {
+            "axis": "share",
+            "value": 0.25,
+            "max_normalized_error": 0.0320511323564569
+          },
+          {
+            "axis": "share",
+            "value": 0.5,
+            "max_normalized_error": 0.027548330159345824
+          },
+          {
+            "axis": "share",
+            "value": 0.75,
+            "max_normalized_error": 0.03377828109973047
+          }
+        ]
+      },
+      {
+        "kind": "geometry",
+        "ridge": 0.01,
+        "score": 0.04993263980886582,
+        "folds": [
+          {
+            "axis": "n",
+            "value": 16384,
+            "max_normalized_error": 0.036952917376387395
+          },
+          {
+            "axis": "n",
+            "value": 32768,
+            "max_normalized_error": 0.030948173288433023
+          },
+          {
+            "axis": "share",
+            "value": 0.25,
+            "max_normalized_error": 0.029793430998710346
+          },
+          {
+            "axis": "share",
+            "value": 0.5,
+            "max_normalized_error": 0.030305243312681918
+          },
+          {
+            "axis": "share",
+            "value": 0.75,
+            "max_normalized_error": 0.032886584057489954
+          }
+        ]
+      },
+      {
+        "kind": "geometry",
+        "ridge": 0.1,
+        "score": 0.177696603332286,
+        "folds": [
+          {
+            "axis": "n",
+            "value": 16384,
+            "max_normalized_error": 0.16505672593182485
+          },
+          {
+            "axis": "n",
+            "value": 32768,
+            "max_normalized_error": 0.09542812534493794
+          },
+          {
+            "axis": "share",
+            "value": 0.25,
+            "max_normalized_error": 0.06168249457776098
+          },
+          {
+            "axis": "share",
+            "value": 0.5,
+            "max_normalized_error": 0.029514372950413592
+          },
+          {
+            "axis": "share",
+            "value": 0.75,
+            "max_normalized_error": 0.03767808208251672
+          }
+        ]
+      },
+      {
+        "kind": "geometry",
+        "ridge": 1.0,
+        "score": 0.5058467355322116,
+        "folds": [
+          {
+            "axis": "n",
+            "value": 16384,
+            "max_normalized_error": 0.43155221069171135
+          },
+          {
+            "axis": "n",
+            "value": 32768,
+            "max_normalized_error": 0.3109646611733484
+          },
+          {
+            "axis": "share",
+            "value": 0.25,
+            "max_normalized_error": 0.17903187653180108
+          },
+          {
+            "axis": "share",
+            "value": 0.5,
+            "max_normalized_error": 0.18805127884040518
+          },
+          {
+            "axis": "share",
+            "value": 0.75,
+            "max_normalized_error": 0.1908517180378908
+          }
+        ]
+      },
+      {
+        "kind": "hybrid_surface",
+        "ridge": 0.001,
+        "score": 0.03251992815055965,
+        "folds": [
+          {
+            "axis": "n",
+            "value": 16384,
+            "max_normalized_error": 0.01759722297200339
+          },
+          {
+            "axis": "n",
+            "value": 32768,
+            "max_normalized_error": 0.012455831513233151
+          },
+          {
+            "axis": "share",
+            "value": 0.25,
+            "max_normalized_error": 0.012378520171924645
+          },
+          {
+            "axis": "share",
+            "value": 0.5,
+            "max_normalized_error": 0.014990883041566594
+          },
+          {
+            "axis": "share",
+            "value": 0.75,
+            "max_normalized_error": 0.02774208084314911
+          }
+        ]
+      },
+      {
+        "kind": "hybrid_surface",
+        "ridge": 0.01,
+        "score": 0.03578880533432621,
+        "folds": [
+          {
+            "axis": "n",
+            "value": 16384,
+            "max_normalized_error": 0.021112086957446707
+          },
+          {
+            "axis": "n",
+            "value": 32768,
+            "max_normalized_error": 0.014775426345869702
+          },
+          {
+            "axis": "share",
+            "value": 0.25,
+            "max_normalized_error": 0.03043654932775497
+          },
+          {
+            "axis": "share",
+            "value": 0.5,
+            "max_normalized_error": 0.01054549023819673
+          },
+          {
+            "axis": "share",
+            "value": 0.75,
+            "max_normalized_error": 0.029594141801314033
+          }
+        ]
+      },
+      {
+        "kind": "hybrid_surface",
+        "ridge": 0.1,
+        "score": 0.12019993405820818,
+        "folds": [
+          {
+            "axis": "n",
+            "value": 16384,
+            "max_normalized_error": 0.024060035488510212
+          },
+          {
+            "axis": "n",
+            "value": 32768,
+            "max_normalized_error": 0.015426828809729565
+          },
+          {
+            "axis": "share",
+            "value": 0.25,
+            "max_normalized_error": 0.11431952929894584
+          },
+          {
+            "axis": "share",
+            "value": 0.5,
+            "max_normalized_error": 0.010300478627151444
+          },
+          {
+            "axis": "share",
+            "value": 0.75,
+            "max_normalized_error": 0.047228158502650386
+          }
+        ]
+      }
+    ],
+    "0.1/serial": [
+      {
+        "kind": "surface",
+        "ridge": 0,
+        "score": 0.044104197766288544,
+        "folds": [
+          {
+            "axis": "n",
+            "value": 16384,
+            "max_normalized_error": 0.03233968246678853
+          },
+          {
+            "axis": "n",
+            "value": 32768,
+            "max_normalized_error": 0.02860783630358832
+          },
+          {
+            "axis": "share",
+            "value": 0.25,
+            "max_normalized_error": 0.031642800550652384
+          },
+          {
+            "axis": "share",
+            "value": 0.5,
+            "max_normalized_error": 0.015455599992401092
+          },
+          {
+            "axis": "share",
+            "value": 0.75,
+            "max_normalized_error": 0.03471758181119933
+          }
+        ]
+      },
+      {
+        "kind": "log_surface",
+        "ridge": 0,
+        "score": 0.3239418526060977,
+        "folds": [
+          {
+            "axis": "n",
+            "value": 16384,
+            "max_normalized_error": 0.14631151940295517
+          },
+          {
+            "axis": "n",
+            "value": 32768,
+            "max_normalized_error": 0.3073517570156348
+          },
+          {
+            "axis": "share",
+            "value": 0.25,
+            "max_normalized_error": 0.031642800550652384
+          },
+          {
+            "axis": "share",
+            "value": 0.5,
+            "max_normalized_error": 0.015455599992401092
+          },
+          {
+            "axis": "share",
+            "value": 0.75,
+            "max_normalized_error": 0.03471758181119933
+          }
+        ]
+      },
+      {
+        "kind": "geometry",
+        "ridge": 0.001,
+        "score": 0.05299568248810957,
+        "folds": [
+          {
+            "axis": "n",
+            "value": 16384,
+            "max_normalized_error": 0.021410233245829524
+          },
+          {
+            "axis": "n",
+            "value": 32768,
+            "max_normalized_error": 0.02081450286390024
+          },
+          {
+            "axis": "share",
+            "value": 0.25,
+            "max_normalized_error": 0.045599599153776926
+          },
+          {
+            "axis": "share",
+            "value": 0.5,
+            "max_normalized_error": 0.04652586382224466
+          },
+          {
+            "axis": "share",
+            "value": 0.75,
+            "max_normalized_error": 0.022605289510853166
+          }
+        ]
+      },
+      {
+        "kind": "geometry",
+        "ridge": 0.01,
+        "score": 0.05590707295793304,
+        "folds": [
+          {
+            "axis": "n",
+            "value": 16384,
+            "max_normalized_error": 0.041410831375466306
+          },
+          {
+            "axis": "n",
+            "value": 32768,
+            "max_normalized_error": 0.027614690952076137
+          },
+          {
+            "axis": "share",
+            "value": 0.25,
+            "max_normalized_error": 0.0405773437142683
+          },
+          {
+            "axis": "share",
+            "value": 0.5,
+            "max_normalized_error": 0.047182426766111174
+          },
+          {
+            "axis": "share",
+            "value": 0.75,
+            "max_normalized_error": 0.025677191179562964
+          }
+        ]
+      },
+      {
+        "kind": "geometry",
+        "ridge": 0.1,
+        "score": 0.18937225179649664,
+        "folds": [
+          {
+            "axis": "n",
+            "value": 16384,
+            "max_normalized_error": 0.17400882959614727
+          },
+          {
+            "axis": "n",
+            "value": 32768,
+            "max_normalized_error": 0.09431899598085058
+          },
+          {
+            "axis": "share",
+            "value": 0.25,
+            "max_normalized_error": 0.06397082418978273
+          },
+          {
+            "axis": "share",
+            "value": 0.5,
+            "max_normalized_error": 0.052721466172350295
+          },
+          {
+            "axis": "share",
+            "value": 0.75,
+            "max_normalized_error": 0.03325376997063867
+          }
+        ]
+      },
+      {
+        "kind": "geometry",
+        "ridge": 1.0,
+        "score": 0.5150072552767143,
+        "folds": [
+          {
+            "axis": "n",
+            "value": 16384,
+            "max_normalized_error": 0.43627844437827246
+          },
+          {
+            "axis": "n",
+            "value": 32768,
+            "max_normalized_error": 0.3085651866329683
+          },
+          {
+            "axis": "share",
+            "value": 0.25,
+            "max_normalized_error": 0.17154464981029893
+          },
+          {
+            "axis": "share",
+            "value": 0.5,
+            "max_normalized_error": 0.18724792251225164
+          },
+          {
+            "axis": "share",
+            "value": 0.75,
+            "max_normalized_error": 0.1916339749121153
+          }
+        ]
+      },
+      {
+        "kind": "hybrid_surface",
+        "ridge": 0.001,
+        "score": 0.031348084252281916,
+        "folds": [
+          {
+            "axis": "n",
+            "value": 16384,
+            "max_normalized_error": 0.027891032558053586
+          },
+          {
+            "axis": "n",
+            "value": 32768,
+            "max_normalized_error": 0.007070653788471715
+          },
+          {
+            "axis": "share",
+            "value": 0.25,
+            "max_normalized_error": 0.01694911720760639
+          },
+          {
+            "axis": "share",
+            "value": 0.5,
+            "max_normalized_error": 0.013167482067429181
+          },
+          {
+            "axis": "share",
+            "value": 0.75,
+            "max_normalized_error": 0.027085378087588596
+          }
+        ]
+      },
+      {
+        "kind": "hybrid_surface",
+        "ridge": 0.01,
+        "score": 0.04519670667251663,
+        "folds": [
+          {
+            "axis": "n",
+            "value": 16384,
+            "max_normalized_error": 0.02821233894999109
+          },
+          {
+            "axis": "n",
+            "value": 32768,
+            "max_normalized_error": 0.011313231935049628
+          },
+          {
+            "axis": "share",
+            "value": 0.25,
+            "max_normalized_error": 0.040549995762324764
+          },
+          {
+            "axis": "share",
+            "value": 0.5,
+            "max_normalized_error": 0.014131881423085524
+          },
+          {
+            "axis": "share",
+            "value": 0.75,
+            "max_normalized_error": 0.025418631220556875
+          }
+        ]
+      },
+      {
+        "kind": "hybrid_surface",
+        "ridge": 0.1,
+        "score": 0.1399226702017372,
+        "folds": [
+          {
+            "axis": "n",
+            "value": 16384,
+            "max_normalized_error": 0.02708951705101681
+          },
+          {
+            "axis": "n",
+            "value": 32768,
+            "max_normalized_error": 0.009413857559459005
+          },
+          {
+            "axis": "share",
+            "value": 0.25,
+            "max_normalized_error": 0.1321521389407887
+          },
+          {
+            "axis": "share",
+            "value": 0.5,
+            "max_normalized_error": 0.02214498850348745
+          },
+          {
+            "axis": "share",
+            "value": 0.75,
+            "max_normalized_error": 0.03718496252252845
+          }
+        ]
+      }
+    ],
+    "1.0/concurrent": [
+      {
+        "kind": "surface",
+        "ridge": 0,
+        "score": 0.061440073887856717,
+        "folds": [
+          {
+            "axis": "n",
+            "value": 16384,
+            "max_normalized_error": 0.04860785445373206
+          },
+          {
+            "axis": "n",
+            "value": 32768,
+            "max_normalized_error": 0.05244532986816475
+          },
+          {
+            "axis": "share",
+            "value": 0.1,
+            "max_normalized_error": 0.01116428940883929
+          },
+          {
+            "axis": "share",
+            "value": 0.2,
+            "max_normalized_error": 0.01881329035115331
+          },
+          {
+            "axis": "share",
+            "value": 0.25,
+            "max_normalized_error": 0.030217412770137564
+          },
+          {
+            "axis": "share",
+            "value": 0.3,
+            "max_normalized_error": 0.032483922399723975
+          },
+          {
+            "axis": "share",
+            "value": 0.4,
+            "max_normalized_error": 0.019007002547725416
+          },
+          {
+            "axis": "share",
+            "value": 0.5,
+            "max_normalized_error": 0.021527501460406495
+          },
+          {
+            "axis": "share",
+            "value": 0.75,
+            "max_normalized_error": 0.024876924804496436
+          }
+        ]
+      },
+      {
+        "kind": "log_surface",
+        "ridge": 0,
+        "score": 0.40551369063128356,
+        "folds": [
+          {
+            "axis": "n",
+            "value": 16384,
+            "max_normalized_error": 0.22086251726500628
+          },
+          {
+            "axis": "n",
+            "value": 32768,
+            "max_normalized_error": 0.3960586174065639
+          },
+          {
+            "axis": "share",
+            "value": 0.1,
+            "max_normalized_error": 0.01116428940883929
+          },
+          {
+            "axis": "share",
+            "value": 0.2,
+            "max_normalized_error": 0.01881329035115331
+          },
+          {
+            "axis": "share",
+            "value": 0.25,
+            "max_normalized_error": 0.030217412770137564
+          },
+          {
+            "axis": "share",
+            "value": 0.3,
+            "max_normalized_error": 0.032483922399723975
+          },
+          {
+            "axis": "share",
+            "value": 0.4,
+            "max_normalized_error": 0.019007002547725416
+          },
+          {
+            "axis": "share",
+            "value": 0.5,
+            "max_normalized_error": 0.021527501460406495
+          },
+          {
+            "axis": "share",
+            "value": 0.75,
+            "max_normalized_error": 0.024876924804496436
+          }
+        ]
+      },
+      {
+        "kind": "geometry",
+        "ridge": 0.001,
+        "score": 0.05776628473568837,
+        "folds": [
+          {
+            "axis": "n",
+            "value": 16384,
+            "max_normalized_error": 0.045635849488258495
+          },
+          {
+            "axis": "n",
+            "value": 32768,
+            "max_normalized_error": 0.04517834423295852
+          },
+          {
+            "axis": "share",
+            "value": 0.1,
+            "max_normalized_error": 0.03612830664792255
+          },
+          {
+            "axis": "share",
+            "value": 0.2,
+            "max_normalized_error": 0.03686338336283934
+          },
+          {
+            "axis": "share",
+            "value": 0.25,
+            "max_normalized_error": 0.022432960982432748
+          },
+          {
+            "axis": "share",
+            "value": 0.3,
+            "max_normalized_error": 0.02937483497485266
+          },
+          {
+            "axis": "share",
+            "value": 0.4,
+            "max_normalized_error": 0.041262898009856
+          },
+          {
+            "axis": "share",
+            "value": 0.5,
+            "max_normalized_error": 0.03174076785607349
+          },
+          {
+            "axis": "share",
+            "value": 0.75,
+            "max_normalized_error": 0.024724567943193998
+          }
+        ]
+      },
+      {
+        "kind": "geometry",
+        "ridge": 0.01,
+        "score": 0.07570620301233882,
+        "folds": [
+          {
+            "axis": "n",
+            "value": 16384,
+            "max_normalized_error": 0.041049657019068375
+          },
+          {
+            "axis": "n",
+            "value": 32768,
+            "max_normalized_error": 0.06309958698586249
+          },
+          {
+            "axis": "share",
+            "value": 0.1,
+            "max_normalized_error": 0.038921006877456366
+          },
+          {
+            "axis": "share",
+            "value": 0.2,
+            "max_normalized_error": 0.033848552430790546
+          },
+          {
+            "axis": "share",
+            "value": 0.25,
+            "max_normalized_error": 0.03646493705676379
+          },
+          {
+            "axis": "share",
+            "value": 0.3,
+            "max_normalized_error": 0.02776839301578876
+          },
+          {
+            "axis": "share",
+            "value": 0.4,
+            "max_normalized_error": 0.04347380416441954
+          },
+          {
+            "axis": "share",
+            "value": 0.5,
+            "max_normalized_error": 0.05131386323751641
+          },
+          {
+            "axis": "share",
+            "value": 0.75,
+            "max_normalized_error": 0.027103374595374208
+          }
+        ]
+      },
+      {
+        "kind": "geometry",
+        "ridge": 0.1,
+        "score": 0.18040328294578162,
+        "folds": [
+          {
+            "axis": "n",
+            "value": 16384,
+            "max_normalized_error": 0.14477416566791668
+          },
+          {
+            "axis": "n",
+            "value": 32768,
+            "max_normalized_error": 0.1630176873050816
+          },
+          {
+            "axis": "share",
+            "value": 0.1,
+            "max_normalized_error": 0.04795577290477593
+          },
+          {
+            "axis": "share",
+            "value": 0.2,
+            "max_normalized_error": 0.06083734658809692
+          },
+          {
+            "axis": "share",
+            "value": 0.25,
+            "max_normalized_error": 0.06136401894307708
+          },
+          {
+            "axis": "share",
+            "value": 0.3,
+            "max_normalized_error": 0.029604252270270415
+          },
+          {
+            "axis": "share",
+            "value": 0.4,
+            "max_normalized_error": 0.05293747609029764
+          },
+          {
+            "axis": "share",
+            "value": 0.5,
+            "max_normalized_error": 0.0911952503287018
+          },
+          {
+            "axis": "share",
+            "value": 0.75,
+            "max_normalized_error": 0.0442672172828773
+          }
+        ]
+      },
+      {
+        "kind": "geometry",
+        "ridge": 1.0,
+        "score": 0.4545572585504429,
+        "folds": [
+          {
+            "axis": "n",
+            "value": 16384,
+            "max_normalized_error": 0.40781272342132435
+          },
+          {
+            "axis": "n",
+            "value": 32768,
+            "max_normalized_error": 0.38287888396804837
+          },
+          {
+            "axis": "share",
+            "value": 0.1,
+            "max_normalized_error": 0.10044593012953262
+          },
+          {
+            "axis": "share",
+            "value": 0.2,
+            "max_normalized_error": 0.07609434002836468
+          },
+          {
+            "axis": "share",
+            "value": 0.25,
+            "max_normalized_error": 0.07733098857117515
+          },
+          {
+            "axis": "share",
+            "value": 0.3,
+            "max_normalized_error": 0.08741557441094427
+          },
+          {
+            "axis": "share",
+            "value": 0.4,
+            "max_normalized_error": 0.13845750148724745
+          },
+          {
+            "axis": "share",
+            "value": 0.5,
+            "max_normalized_error": 0.17106955870457463
+          },
+          {
+            "axis": "share",
+            "value": 0.75,
+            "max_normalized_error": 0.1319607935747762
+          }
+        ]
+      },
+      {
+        "kind": "hybrid_surface",
+        "ridge": 0.001,
+        "score": 0.0651647508261953,
+        "folds": [
+          {
+            "axis": "n",
+            "value": 16384,
+            "max_normalized_error": 0.05786368796377883
+          },
+          {
+            "axis": "n",
+            "value": 32768,
+            "max_normalized_error": 0.05244532986816497
+          },
+          {
+            "axis": "share",
+            "value": 0.1,
+            "max_normalized_error": 0.027163731183876827
+          },
+          {
+            "axis": "share",
+            "value": 0.2,
+            "max_normalized_error": 0.011832408853845067
+          },
+          {
+            "axis": "share",
+            "value": 0.25,
+            "max_normalized_error": 0.012211981026102325
+          },
+          {
+            "axis": "share",
+            "value": 0.3,
+            "max_normalized_error": 0.019685418784397557
+          },
+          {
+            "axis": "share",
+            "value": 0.4,
+            "max_normalized_error": 0.023552582618852458
+          },
+          {
+            "axis": "share",
+            "value": 0.5,
+            "max_normalized_error": 0.015002208768136183
+          },
+          {
+            "axis": "share",
+            "value": 0.75,
+            "max_normalized_error": 0.01838294032597676
+          }
+        ]
+      },
+      {
+        "kind": "hybrid_surface",
+        "ridge": 0.01,
+        "score": 0.06121211002307975,
+        "folds": [
+          {
+            "axis": "n",
+            "value": 16384,
+            "max_normalized_error": 0.05162541331103965
+          },
+          {
+            "axis": "n",
+            "value": 32768,
+            "max_normalized_error": 0.052445329868164636
+          },
+          {
+            "axis": "share",
+            "value": 0.1,
+            "max_normalized_error": 0.039127266188689225
+          },
+          {
+            "axis": "share",
+            "value": 0.2,
+            "max_normalized_error": 0.016822683786758552
+          },
+          {
+            "axis": "share",
+            "value": 0.25,
+            "max_normalized_error": 0.02019165170331305
+          },
+          {
+            "axis": "share",
+            "value": 0.3,
+            "max_normalized_error": 0.017623364908025962
+          },
+          {
+            "axis": "share",
+            "value": 0.4,
+            "max_normalized_error": 0.023835840005843267
+          },
+          {
+            "axis": "share",
+            "value": 0.5,
+            "max_normalized_error": 0.017856462155288577
+          },
+          {
+            "axis": "share",
+            "value": 0.75,
+            "max_normalized_error": 0.01744375571163448
+          }
+        ]
+      },
+      {
+        "kind": "hybrid_surface",
+        "ridge": 0.1,
+        "score": 0.1300640696502904,
+        "folds": [
+          {
+            "axis": "n",
+            "value": 16384,
+            "max_normalized_error": 0.052110983721366244
+          },
+          {
+            "axis": "n",
+            "value": 32768,
+            "max_normalized_error": 0.05244532986816475
+          },
+          {
+            "axis": "share",
+            "value": 0.1,
+            "max_normalized_error": 0.11826063426052458
+          },
+          {
+            "axis": "share",
+            "value": 0.2,
+            "max_normalized_error": 0.020029683399385545
+          },
+          {
+            "axis": "share",
+            "value": 0.25,
+            "max_normalized_error": 0.023696611397086897
+          },
+          {
+            "axis": "share",
+            "value": 0.3,
+            "max_normalized_error": 0.016700394751092862
+          },
+          {
+            "axis": "share",
+            "value": 0.4,
+            "max_normalized_error": 0.02351713016197643
+          },
+          {
+            "axis": "share",
+            "value": 0.5,
+            "max_normalized_error": 0.04469663119972067
+          },
+          {
+            "axis": "share",
+            "value": 0.75,
+            "max_normalized_error": 0.10420821411296366
+          }
+        ]
+      }
+    ],
+    "1.0/serial": [
+      {
+        "kind": "surface",
+        "ridge": 0,
+        "score": 0.07647136675217339,
+        "folds": [
+          {
+            "axis": "n",
+            "value": 16384,
+            "max_normalized_error": 0.024674264432233306
+          },
+          {
+            "axis": "n",
+            "value": 32768,
+            "max_normalized_error": 0.05158169994823736
+          },
+          {
+            "axis": "share",
+            "value": 0.25,
+            "max_normalized_error": 0.06393859237950805
+          },
+          {
+            "axis": "share",
+            "value": 0.5,
+            "max_normalized_error": 0.014039711203299277
+          },
+          {
+            "axis": "share",
+            "value": 0.75,
+            "max_normalized_error": 0.02554656793489707
+          }
+        ]
+      },
+      {
+        "kind": "log_surface",
+        "ridge": 0,
+        "score": 0.40452305324988613,
+        "folds": [
+          {
+            "axis": "n",
+            "value": 16384,
+            "max_normalized_error": 0.2202024895640946
+          },
+          {
+            "axis": "n",
+            "value": 32768,
+            "max_normalized_error": 0.37432608289497415
+          },
+          {
+            "axis": "share",
+            "value": 0.25,
+            "max_normalized_error": 0.06393859237950805
+          },
+          {
+            "axis": "share",
+            "value": 0.5,
+            "max_normalized_error": 0.014039711203299277
+          },
+          {
+            "axis": "share",
+            "value": 0.75,
+            "max_normalized_error": 0.02554656793489707
+          }
+        ]
+      },
+      {
+        "kind": "geometry",
+        "ridge": 0.001,
+        "score": 0.11180739761276344,
+        "folds": [
+          {
+            "axis": "n",
+            "value": 16384,
+            "max_normalized_error": 0.024454570930617647
+          },
+          {
+            "axis": "n",
+            "value": 32768,
+            "max_normalized_error": 0.05305494048260895
+          },
+          {
+            "axis": "share",
+            "value": 0.25,
+            "max_normalized_error": 0.09806646718582301
+          },
+          {
+            "axis": "share",
+            "value": 0.5,
+            "max_normalized_error": 0.04666593850629597
+          },
+          {
+            "axis": "share",
+            "value": 0.75,
+            "max_normalized_error": 0.04937938141910869
+          }
+        ]
+      },
+      {
+        "kind": "geometry",
+        "ridge": 0.01,
+        "score": 0.10612015178072204,
+        "folds": [
+          {
+            "axis": "n",
+            "value": 16384,
+            "max_normalized_error": 0.02646629995369376
+          },
+          {
+            "axis": "n",
+            "value": 32768,
+            "max_normalized_error": 0.051795574721004045
+          },
+          {
+            "axis": "share",
+            "value": 0.25,
+            "max_normalized_error": 0.09317660545628081
+          },
+          {
+            "axis": "share",
+            "value": 0.5,
+            "max_normalized_error": 0.025307885344071135
+          },
+          {
+            "axis": "share",
+            "value": 0.75,
+            "max_normalized_error": 0.040240188874345106
+          }
+        ]
+      },
+      {
+        "kind": "geometry",
+        "ridge": 0.1,
+        "score": 0.13565523226765727,
+        "folds": [
+          {
+            "axis": "n",
+            "value": 16384,
+            "max_normalized_error": 0.06959957349453716
+          },
+          {
+            "axis": "n",
+            "value": 32768,
+            "max_normalized_error": 0.07577753008240418
+          },
+          {
+            "axis": "share",
+            "value": 0.25,
+            "max_normalized_error": 0.1103073158462079
+          },
+          {
+            "axis": "share",
+            "value": 0.5,
+            "max_normalized_error": 0.07814914594367961
+          },
+          {
+            "axis": "share",
+            "value": 0.75,
+            "max_normalized_error": 0.04105337626191785
+          }
+        ]
+      },
+      {
+        "kind": "geometry",
+        "ridge": 1.0,
+        "score": 0.34143278680951883,
+        "folds": [
+          {
+            "axis": "n",
+            "value": 16384,
+            "max_normalized_error": 0.2734150847893848
+          },
+          {
+            "axis": "n",
+            "value": 32768,
+            "max_normalized_error": 0.24506676748806744
+          },
+          {
+            "axis": "share",
+            "value": 0.25,
+            "max_normalized_error": 0.20177222157305486
+          },
+          {
+            "axis": "share",
+            "value": 0.5,
+            "max_normalized_error": 0.211355230044321
+          },
+          {
+            "axis": "share",
+            "value": 0.75,
+            "max_normalized_error": 0.13850141969590835
+          }
+        ]
+      },
+      {
+        "kind": "hybrid_surface",
+        "ridge": 0.001,
+        "score": 0.12443172695333879,
+        "folds": [
+          {
+            "axis": "n",
+            "value": 16384,
+            "max_normalized_error": 0.04185503471484808
+          },
+          {
+            "axis": "n",
+            "value": 32768,
+            "max_normalized_error": 0.05158169994823747
+          },
+          {
+            "axis": "share",
+            "value": 0.25,
+            "max_normalized_error": 0.10897213847636011
+          },
+          {
+            "axis": "share",
+            "value": 0.5,
+            "max_normalized_error": 0.02742552466774839
+          },
+          {
+            "axis": "share",
+            "value": 0.75,
+            "max_normalized_error": 0.03421002770871129
+          }
+        ]
+      },
+      {
+        "kind": "hybrid_surface",
+        "ridge": 0.01,
+        "score": 0.11175924441318219,
+        "folds": [
+          {
+            "axis": "n",
+            "value": 16384,
+            "max_normalized_error": 0.04188030834996681
+          },
+          {
+            "axis": "n",
+            "value": 32768,
+            "max_normalized_error": 0.05158169994823747
+          },
+          {
+            "axis": "share",
+            "value": 0.25,
+            "max_normalized_error": 0.0973773468739384
+          },
+          {
+            "axis": "share",
+            "value": 0.5,
+            "max_normalized_error": 0.01444975952400318
+          },
+          {
+            "axis": "share",
+            "value": 0.75,
+            "max_normalized_error": 0.03646062358545987
+          }
+        ]
+      },
+      {
+        "kind": "hybrid_surface",
+        "ridge": 0.1,
+        "score": 0.11166771788399457,
+        "folds": [
+          {
+            "axis": "n",
+            "value": 16384,
+            "max_normalized_error": 0.0366068406316149
+          },
+          {
+            "axis": "n",
+            "value": 32768,
+            "max_normalized_error": 0.05158169994823736
+          },
+          {
+            "axis": "share",
+            "value": 0.25,
+            "max_normalized_error": 0.09773127653494296
+          },
+          {
+            "axis": "share",
+            "value": 0.5,
+            "max_normalized_error": 0.031659218528923616
+          },
+          {
+            "axis": "share",
+            "value": 0.75,
+            "max_normalized_error": 0.04072715040776442
+          }
+        ]
+      }
+    ]
+  },
+  "additional_training_inputs": [
+    {
+      "path": "results/kimi-concurrent-20261104/refinement-r1/refine.jsonl",
+      "sha256": "bd1ff42121b5b392b351922e855afbf9dd52634d3f6c43d70277dde66ea0c592"
+    }
+  ],
+  "training_sha256": "a2472b4965600b52d0d5d6c7061c1b94ae92d8a5b2ebf54a1844acf859e94eb4",
+  "kernel_sha256": {
+    "kvoffload/kimi_capacity.py": "a22fb98e9012781b5ad06bbffa4f2a46fb1181254c03869d1cfa2e6dd57c1455",
+    "kvoffload/kimi_split.py": "2d73ca8cf3b14b8ae3bcf2cb14767f4b8acd8c94099f7d48e2ae7bffea6fe7f6",
+    "kvoffload/kimi_cpu_attention.py": "3531d67b306ed0af82cb759f841fe207997590a91901fc51ee4ba29d1ec12deb",
+    "kvoffload/kimi_microbound.py": "f0cdb3ae47ca1dc6f4f2a5d6a44cd7770a94eb0632071b54391a78acfbb4060d",
+    "kvoffload/kimi_microbound_capacity.py": "c799fc9bf3eb7376da3c6a5a034eea37bd636829df25406ae1cfcf0d9a556afe"
+  },
+  "runtime": {
+    "torch_version": "2.14.0+cu132",
+    "cuda": "13.2",
+    "wait_policy": "PASSIVE",
+    "parallel_info": "ATen/Parallel:\n\tat::get_num_threads() : 4\n\tat::get_num_interop_threads() : 1\nOpenMP 201511 (a.k.a. OpenMP 4.5)\n\tomp_get_max_threads() : 4\nIntel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications\n\tmkl_get_max_threads() : 4\nIntel(R) MKL-DNN v3.12.0 (Git Hash 80afa71049cd69a3df32adcccb623b12cd7baa22)\nstd::thread::hardware_concurrency() : 24\nEnvironment variables:\n\tOMP_NUM_THREADS : 4\n\tMKL_NUM_THREADS : 4\nATen parallel backend: OpenMP\n",
+    "profiler_in_clean_process": false,
+    "initial_affinity_groups": [
+      [
+        0,
+        1,
+        2,
+        3
+      ]
+    ]
+  },
+  "thresholds": {
+    "p50": 0.1,
+    "p95": 0.2,
+    "step_median": 0.15,
+    "step_pass_fraction": 0.9,
+    "total": 0.1,
+    "regret": 0.05
+  },
+  "simulator_source_sha256": "0bf62a88c2463ee7737c09d9f1d7cbbc902d7db9799abc8f666c804880efe4aa",
+  "hardware": {
+    "Driver Version": "595.45.04",
+    "CUDA Version": "13.2",
+    "Product Name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+    "GPU UUID": "GPU-7594cd02-558e-7301-e9fb-f2e0caee42ef",
+    "On-line CPU(s) list": "0-23",
+    "Model name": "AMD Ryzen Threadripper PRO 9945WX 12-Cores",
+    "Thread(s) per core": "2",
+    "Core(s) per socket": "12",
+    "Socket(s)": "1"
+  },
+  "domain": {
+    "hardware": "ece-nebula20 PRO9945WX / RTX PRO6000 Blackwell Max-Q",
+    "model_revision": "e1df551a447157d4658b573f9a695d57658590e9",
+    "batch": 1,
+    "dtype": "BF16",
+    "history": [
+      4096,
+      131072
+    ],
+    "fractions": [
+      0.1,
+      1.0
+    ],
+    "cpu_share": [
+      0,
+      1
+    ],
+    "maximum_validated_decode_steps": 32,
+    "execution": [
+      "serial",
+      "concurrent"
+    ],
+    "main_cores": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "worker_cores": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "threads_per_team": 4,
+    "wait_policy": "PASSIVE",
+    "key_tile": 4096
+  },
+  "scope": "empirical resident-path fixed-share simulation; no arbitrary DAG, prefetch, other kernels or 1M"
+}

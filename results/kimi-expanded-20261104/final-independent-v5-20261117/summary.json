@@ -1,0 +1,61 @@
+{
+  "completed_at": "2026-11-17T10:18:47.137502+00:00",
+  "status": "completed_with_failed_decode_gate",
+  "independent_validation_passed": false,
+  "measurements_complete": true,
+  "all_raw_results_archived_locally": true,
+  "integrity_audit": "passed",
+  "freeze_audit": "passed",
+  "local_metrics_match_server": true,
+  "decode": {
+    "paths": 792,
+    "passed": 784,
+    "failed": 8,
+    "decision_groups": 8,
+    "decision_groups_passed": 8,
+    "max_selection_regret": 0.01076714928168121,
+    "error_metrics": {
+      "p50_error": {
+        "median": 0.012510176282463592,
+        "p95": 0.04494844522921586,
+        "max": 0.08263105760703049
+      },
+      "p95_error": {
+        "median": 0.03359799978795325,
+        "p95": 0.09752405541860731,
+        "max": 0.2001718283838766
+      },
+      "total_error": {
+        "median": 0.012691789656166186,
+        "p95": 0.045573642771011516,
+        "max": 0.10494461051718962
+      }
+    }
+  },
+  "prefill": {
+    "paths": 134,
+    "passed": 134,
+    "decision_groups": 67,
+    "decision_groups_passed": 67,
+    "max_selection_regret": 0.024572181752602118
+  },
+  "index_upload": {
+    "paths": 5,
+    "passed": 5
+  },
+  "successful_runs": 118,
+  "v12_parent_allocations": 30,
+  "v12_max_allocation_seconds": 6303.0,
+  "failed_attempts_retained": true,
+  "sampling_logs_archived": 5,
+  "sampling_and_keeper_stopped": true,
+  "released_prefix_ram_bytes": 18459277642,
+  "remote_task_root_visible_after_keeper_exit": false,
+  "new_training_or_gpu_jobs_submitted": 0,
+  "holdout_tuning_performed": false,
+  "automation_delete_pending": false,
+  "small_effect_resolution_validated": false,
+  "scope": "Original frozen hardware/kernel/backend/thread/share/prefetch decode matrix and separate prefill/upload only; no 2-3% gain guarantee, arbitrary request overlap, FIFO scheduler or end-to-end TTFT certification",
+  "automation_deleted": true,
+  "automation_deleted_at": "2026-11-17T10:19:23.284648+00:00"
+}

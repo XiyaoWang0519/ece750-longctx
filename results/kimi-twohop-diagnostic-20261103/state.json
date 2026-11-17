@@ -1,0 +1,36 @@
+{
+  "status": "COMPLETE",
+  "task_id": "b78b9203-48c8-4a1d-8180-f4b262a3458c",
+  "host": "ece-nebula20.eng.uwaterloo.ca",
+  "user": "group1",
+  "remote_run": "/dev/shm/group1-twohop-diagnostic-20261103-v1",
+  "protocol": "kimi-two-hop-short-diagnostic-v1",
+  "expected_rows": 8,
+  "max_gpu_seconds": 1200,
+  "input_audit": "PASS: common and all four original prompt hashes match",
+  "storage_note": "Group disk soft quota grace expired; ephemeral RAM-backed directory, evidence copied to local repo before closing SSH. No historical assets removed.",
+  "incidents": [
+    {
+      "task_id": "d55ae2e3-2aa6-4248-a899-e12e576f802d",
+      "action": "gpu-submit --help unexpectedly enqueued a command; gpu-cancel sent immediately."
+    },
+    {
+      "action": "Input audit first attempt failed due unavailable quota-backed temp directory."
+    },
+    {
+      "action": "Input audit next attempt reached short prompt construction and failed because apply_chat_template defaults to BatchEncoding; fixed explicit return_dict and input_ids. Original source untouched."
+    }
+  ],
+  "quality_rows": 8,
+  "correct_by_backend": {
+    "native": 4,
+    "absorbed": 4
+  },
+  "strict_answer_only_rows": 2,
+  "all_normal_stops": true,
+  "local_evidence_copied": true,
+  "diagnostic_source_hashes_verified": true,
+  "original_environment_matches": true,
+  "real_1M_quality": false,
+  "finished_utc": "2026-11-03T15:28:56Z"
+}

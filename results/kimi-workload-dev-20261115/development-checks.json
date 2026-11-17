@@ -1,0 +1,22 @@
+{
+  "status": "local_development_checks_passed",
+  "new_tests": {
+    "passed": 10
+  },
+  "existing_simulator_regressions": {
+    "passed": 6,
+    "environment_blocked": 1,
+    "reason": "test_kimi_expanded_simulator imports bench.kimi_expanded_measure, which requires unavailable torch; frozen code was not changed"
+  },
+  "real_training_demo": {
+    "requests": 3,
+    "decode_steps": 48,
+    "report": "demo.json",
+    "timeline": "demo-trace.json"
+  },
+  "protected_artifacts_unchanged": 9,
+  "torch_imported_by_new_simulator": false,
+  "server_actions": [],
+  "independent_data_used": false,
+  "independent_validation_status": "not_complete"
+}

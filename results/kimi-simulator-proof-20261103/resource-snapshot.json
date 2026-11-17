@@ -1,0 +1,34 @@
+{
+  "time_utc": "2026-11-04T05:43:33Z",
+  "statuses": {
+    "replay-validation-isolated-r1": "COMPLETE",
+    "replay-calibration-isolated-r1": "COMPLETE",
+    "long-validation-r1": "COMPLETE",
+    "replay-calibration-passive-r1": "COMPLETE",
+    "replay-validation-r1": "COMPLETE",
+    "context-confirmation-r1": "COMPLETE",
+    "long-capture-r1": "COMPLETE",
+    "replay-calibration-r1": "COMPLETE",
+    "model-validation-r1": "COMPLETE",
+    "schedule-r1": "COMPLETE",
+    "capture-r1": "COMPLETE"
+  },
+  "active_experiment_pids": [],
+  "cpu": {
+    "0": {
+      "cpufreq/scaling_governor": "powersave",
+      "cpufreq/scaling_driver": "amd-pstate-epp",
+      "cpufreq/cpuinfo_min_freq": "400000",
+      "cpufreq/cpuinfo_max_freq": "5452000",
+      "cache/index3/shared_cpu_list": "0-5,12-17"
+    },
+    "6": {
+      "cpufreq/scaling_governor": "powersave",
+      "cpufreq/scaling_driver": "amd-pstate-epp",
+      "cpufreq/cpuinfo_min_freq": "400000",
+      "cpufreq/cpuinfo_max_freq": "5452000",
+      "cache/index3/shared_cpu_list": "6-11,18-23"
+    }
+  },
+  "keeper_pid": 349073
+}

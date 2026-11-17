@@ -1,0 +1,436 @@
+{
+  "kind": "replay",
+  "models": {
+    "adapter/0.0": {
+      "features": [
+        "fixed",
+        "cpu_active",
+        "mixed",
+        "cpu_runs",
+        "gpu_runs",
+        "cpu_tiles",
+        "gpu_tiles",
+        "cpu_ktokens",
+        "gpu_ktokens"
+      ],
+      "coefficients": [
+        0.17280949959836014,
+        0.0,
+        0.0,
+        0.0,
+        0.20625893374453405,
+        0.0,
+        0.10203518314995264,
+        0.0,
+        0.45569762652644363
+      ],
+      "p95_multiplier": 1.0167164897542353,
+      "train_points": 16,
+      "training_median_error": 0.0034974642767919024,
+      "training_max_error": 0.01788459455741762,
+      "minimum_history": 4097,
+      "maximum_history": 16400,
+      "fit": "nonnegative ridge geometry regression; no holdout timings consumed",
+      "relative_objective": true,
+      "p95_coefficients": [
+        0.1783943155963152,
+        0.0,
+        0.0,
+        0.0,
+        0.2179245596145854,
+        0.0,
+        0.09152462626569163,
+        0.0,
+        0.4687166691037344
+      ]
+    },
+    "adapter/0.25": {
+      "features": [
+        "fixed",
+        "cpu_active",
+        "mixed",
+        "cpu_runs",
+        "gpu_runs",
+        "cpu_tiles",
+        "gpu_tiles",
+        "cpu_ktokens",
+        "gpu_ktokens"
+      ],
+      "coefficients": [
+        0.1190251748694646,
+        0.13223694940883,
+        0.11164449295447021,
+        0.07919333664178824,
+        0.0,
+        0.061820157735156665,
+        0.3457876184839356,
+        0.5746815268780301,
+        0.4892014663867655
+      ],
+      "p95_multiplier": 1.0257733743298596,
+      "train_points": 16,
+      "training_median_error": 0.009206719679362568,
+      "training_max_error": 0.01740440250644464,
+      "minimum_history": 4097,
+      "maximum_history": 16400,
+      "fit": "nonnegative ridge geometry regression; no holdout timings consumed",
+      "relative_objective": true,
+      "p95_coefficients": [
+        0.11273886871403005,
+        0.12524960604825328,
+        0.10576732527700784,
+        0.14661791398093588,
+        0.0,
+        0.0,
+        0.3596967471725729,
+        0.5722868283659588,
+        0.520221579299998
+      ]
+    },
+    "adapter/1.0": {
+      "features": [
+        "fixed",
+        "cpu_active",
+        "mixed",
+        "cpu_runs",
+        "gpu_runs",
+        "cpu_tiles",
+        "gpu_tiles",
+        "cpu_ktokens",
+        "gpu_ktokens"
+      ],
+      "coefficients": [
+        0.18417616275365623,
+        0.17760795591112497,
+        0.0,
+        0.1243754741315177,
+        0.0,
+        0.0,
+        0.0,
+        1.258020545377097,
+        0.0
+      ],
+      "p95_multiplier": 1.112142929611535,
+      "train_points": 16,
+      "training_median_error": 0.007247411616085889,
+      "training_max_error": 0.04658037915679451,
+      "minimum_history": 4097,
+      "maximum_history": 16400,
+      "fit": "nonnegative ridge geometry regression; no holdout timings consumed",
+      "relative_objective": true,
+      "p95_coefficients": [
+        0.15349074679331648,
+        0.1479878086270915,
+        0.0,
+        0.14388695414735345,
+        0.0,
+        0.0,
+        0.0,
+        1.3909390024815675,
+        0.0
+      ]
+    },
+    "packed_concurrent/0.0": {
+      "features": [
+        "fixed",
+        "cpu_active",
+        "mixed",
+        "cpu_runs",
+        "gpu_runs",
+        "cpu_tiles",
+        "gpu_tiles",
+        "cpu_ktokens",
+        "gpu_ktokens"
+      ],
+      "coefficients": [
+        0.07189220431292387,
+        0.0,
+        0.0,
+        0.0,
+        0.06931772922584513,
+        0.0,
+        0.09097606017083472,
+        0.0,
+        0.16861808692145588
+      ],
+      "p95_multiplier": 1.0779440754107463,
+      "train_points": 16,
+      "training_median_error": 0.051710646122720826,
+      "training_max_error": 0.0957791767018244,
+      "minimum_history": 4097,
+      "maximum_history": 16400,
+      "fit": "nonnegative ridge geometry regression; no holdout timings consumed",
+      "relative_objective": true,
+      "p95_coefficients": [
+        0.07997975576175767,
+        0.0,
+        0.0,
+        0.0,
+        0.07711264103510448,
+        0.0,
+        0.07984767277760746,
+        0.0,
+        0.18815881142302884
+      ]
+    },
+    "packed_concurrent/0.25": {
+      "features": [
+        "fixed",
+        "cpu_active",
+        "mixed",
+        "cpu_runs",
+        "gpu_runs",
+        "cpu_tiles",
+        "gpu_tiles",
+        "cpu_ktokens",
+        "gpu_ktokens"
+      ],
+      "coefficients": [
+        0.030898804292721037,
+        0.051114667090919996,
+        0.049627338516784435,
+        0.032856059656176426,
+        0.016398305930821873,
+        0.05583911784282117,
+        0.22978030186863838,
+        0.3246234561506253,
+        0.20802479995385312
+      ],
+      "p95_multiplier": 1.333419305473819,
+      "train_points": 16,
+      "training_median_error": 0.14727746042584078,
+      "training_max_error": 0.21727084825604268,
+      "minimum_history": 4097,
+      "maximum_history": 16400,
+      "fit": "nonnegative ridge geometry regression; no holdout timings consumed",
+      "relative_objective": true,
+      "p95_coefficients": [
+        0.0035620964155320977,
+        0.006000805306327447,
+        0.006215736194183983,
+        0.004396277633294239,
+        0.002334804207338791,
+        0.23798995936686748,
+        0.21680742195154828,
+        0.435439254770119,
+        0.2578222388429583
+      ]
+    },
+    "packed_concurrent/1.0": {
+      "features": [
+        "fixed",
+        "cpu_active",
+        "mixed",
+        "cpu_runs",
+        "gpu_runs",
+        "cpu_tiles",
+        "gpu_tiles",
+        "cpu_ktokens",
+        "gpu_ktokens"
+      ],
+      "coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.31819484889410715,
+        0.0,
+        0.9454135418232302,
+        0.0
+      ],
+      "p95_multiplier": 1.4292815384752484,
+      "train_points": 16,
+      "training_median_error": 0.14952214961980304,
+      "training_max_error": 0.33646524670805683,
+      "minimum_history": 4097,
+      "maximum_history": 16400,
+      "fit": "nonnegative ridge geometry regression; no holdout timings consumed",
+      "relative_objective": true,
+      "p95_coefficients": [
+        0.09566460068621699,
+        0.10627476615039369,
+        0.0,
+        0.08969878938500143,
+        0.0,
+        0.0,
+        0.0,
+        1.6168058255925544,
+        0.0
+      ]
+    },
+    "packed_serial/0.0": {
+      "features": [
+        "fixed",
+        "cpu_active",
+        "mixed",
+        "cpu_runs",
+        "gpu_runs",
+        "cpu_tiles",
+        "gpu_tiles",
+        "cpu_ktokens",
+        "gpu_ktokens"
+      ],
+      "coefficients": [
+        0.07481557626881738,
+        0.0,
+        0.0,
+        0.0,
+        0.0721349526469832,
+        0.0,
+        0.08464949061949043,
+        0.0,
+        0.1757424164431075
+      ],
+      "p95_multiplier": 1.0880052753321963,
+      "train_points": 16,
+      "training_median_error": 0.054281346496381555,
+      "training_max_error": 0.09369266846849036,
+      "minimum_history": 4097,
+      "maximum_history": 16400,
+      "fit": "nonnegative ridge geometry regression; no holdout timings consumed",
+      "relative_objective": true,
+      "p95_coefficients": [
+        0.08253180433034871,
+        0.0,
+        0.0,
+        0.0,
+        0.07957185950803972,
+        0.0,
+        0.07371784060216334,
+        0.0,
+        0.19951448662165128
+      ]
+    },
+    "packed_serial/0.25": {
+      "features": [
+        "fixed",
+        "cpu_active",
+        "mixed",
+        "cpu_runs",
+        "gpu_runs",
+        "cpu_tiles",
+        "gpu_tiles",
+        "cpu_ktokens",
+        "gpu_ktokens"
+      ],
+      "coefficients": [
+        0.029995066463236304,
+        0.04965121603905723,
+        0.04811398475605343,
+        0.03178064741256479,
+        0.01582417766715658,
+        0.01623528325130305,
+        0.3238596058094243,
+        0.6918931662567626,
+        0.2603016584264018
+      ],
+      "p95_multiplier": 1.0221339562730725,
+      "train_points": 16,
+      "training_median_error": 0.0038096766252143513,
+      "training_max_error": 0.01146209766871095,
+      "minimum_history": 4097,
+      "maximum_history": 16400,
+      "fit": "nonnegative ridge geometry regression; no holdout timings consumed",
+      "relative_objective": true,
+      "p95_coefficients": [
+        0.0273548625780715,
+        0.04513067300919345,
+        0.04379339355169852,
+        0.028990538987789995,
+        0.014469281503957699,
+        0.0,
+        0.3627493686841004,
+        0.6747778938999348,
+        0.2783848877898995
+      ]
+    },
+    "packed_serial/1.0": {
+      "features": [
+        "fixed",
+        "cpu_active",
+        "mixed",
+        "cpu_runs",
+        "gpu_runs",
+        "cpu_tiles",
+        "gpu_tiles",
+        "cpu_ktokens",
+        "gpu_ktokens"
+      ],
+      "coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.12161541026718845,
+        0.0,
+        1.11174068608015,
+        0.0
+      ],
+      "p95_multiplier": 1.2858340830997426,
+      "train_points": 16,
+      "training_median_error": 0.08227461211237164,
+      "training_max_error": 0.22000386457991575,
+      "minimum_history": 4097,
+      "maximum_history": 16400,
+      "fit": "nonnegative ridge geometry regression; no holdout timings consumed",
+      "relative_objective": true,
+      "p95_coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.12716070304839414,
+        0.0,
+        1.1566747459232691,
+        0.0
+      ]
+    }
+  },
+  "baseline_geometry": false,
+  "execution_context": {
+    "wait_policy": "PASSIVE",
+    "gil_interval": 0.005,
+    "measurement_order": "blocked",
+    "threads": 4
+  },
+  "source_sha256": "ff5fd787672507b12c29a402fccbd1c05ab4db60d624b8301d8f7026d0f26e8e",
+  "additional_inputs": [],
+  "kernel_sha256": {
+    "kvoffload/kimi_capacity.py": "7e03834c5d3806072b0ad3d1003225c4a25322fb727c463209a8f119edfc7c41",
+    "kvoffload/kimi_cpu_attention.py": "3531d67b306ed0af82cb759f841fe207997590a91901fc51ee4ba29d1ec12deb",
+    "kvoffload/kimi_split.py": "3a791459e383b8cc31d0f472e48aec0c240c7fa141408152c3e9431441b9c1fd",
+    "kvoffload/kimi_microbound.py": "f0cdb3ae47ca1dc6f4f2a5d6a44cd7770a94eb0632071b54391a78acfbb4060d",
+    "kvoffload/kimi_microbound_capacity.py": "c799fc9bf3eb7376da3c6a5a034eea37bd636829df25406ae1cfcf0d9a556afe"
+  },
+  "thresholds": {
+    "p50": 0.1,
+    "p95": 0.2,
+    "step_median": 0.15,
+    "step_pass_fraction": 0.9,
+    "regret": 0.05,
+    "total_p50": 0.1
+  },
+  "domain": {
+    "host": "ece-nebula20",
+    "model_revision": "e1df551",
+    "batch": 1,
+    "intraop_threads": 4,
+    "dtype": "BF16 storage / FP32 MLA compute",
+    "backend": "split",
+    "prefill": "reference",
+    "software": "frozen archive; reference short convolution",
+    "cpu_shares": [
+      0,
+      0.25,
+      1
+    ],
+    "fractions": [
+      0.1,
+      1.0
+    ]
+  },
+  "status": "frozen_unvalidated_no_recommendations"
+}

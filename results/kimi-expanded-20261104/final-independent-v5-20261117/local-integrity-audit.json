@@ -1,0 +1,998 @@
+{
+  "status": "passed",
+  "checked_at": "2026-11-17T10:13:38.114462+00:00",
+  "bundle_sha256": "1a4583333a9751b557f2fe6119064ff7a36d84488ea4973ee06103af6e51bb4f",
+  "bundle_bytes": 2166292853,
+  "exported_files": 13884,
+  "historical_archive_files": 13774,
+  "successful_runs": [
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-49152-t1-v5-r1",
+      "data_sha256": "ca8b3091d5799313be5b394a95e344721b94b65cb64d12918eee9efbb9bc7e30",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-49152-t2-v5-r1",
+      "data_sha256": "3bdd400dd9a0f0a423c5a5993e4bb24a4fbde3647033c1224fb4a0c77b013807",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-49152-t4-v5-r1",
+      "data_sha256": "a066c5c8c66005ecdea7bce941caddf17a140adbbf4106016c2f87b654aa8902",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-49152-t6-v5-r1",
+      "data_sha256": "9a2d8cfe1203c0380c23c86e19d0b041e1ce29c711945d557952b897075a4b43",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-49152-t8-v5-r1",
+      "data_sha256": "d9925861e0617ea660bee8c4f6fafcce3b6fd612f98d6fb084cc9339ebaecde0",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-49152-t12-v5-r1",
+      "data_sha256": "8989c54ddab9a81d6a0af3e30133bc8980447879407c79836e2fc070143dd1e5",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-393216-t1-v5-r1",
+      "data_sha256": "f2b8e71c333cae76aab0c906f0cc8a9004e58d84d29ab2728477c3c43ecc7beb",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-393216-t2-v5-r1",
+      "data_sha256": "4738587d2ea51c8c7e8f6bea716ff8b85450817891f485919b2f107e597edb03",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-393216-t4-v5-r1",
+      "data_sha256": "7c114bdfe62d8cece5d394cb195774229473b148c5eca79dc8d698f1d0d08652",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-393216-t6-v5-r1-part01",
+      "data_sha256": "e0766f8a3638fdda5aa9a647b1d6a725f82fdb03e9603faa33fc5c2e15e5f754",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-393216-t6-v5-r1-part02",
+      "data_sha256": "e94b2afcdb55c4c41bd40b548237a83e5a35f82c2ac3a5d2c8f85f82a88a1a33",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-393216-t6-v5-r1-part03",
+      "data_sha256": "9d8ee7c5fce75c7eeb612bd6911204810ad4824e46b3f868b340c946c001d13d",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-393216-t6-v5-r1-part04",
+      "data_sha256": "8ad821961672ecef13b3635aee249979bbf03ad1e9878387b248e7cd858bad04",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-393216-t6-v5-r1-part05",
+      "data_sha256": "b9b1d4c00203999c37baa6aa994ca83958fe0677fda3b5e3ebe20e27233459ef",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-393216-t6-v5-r1-part06",
+      "data_sha256": "becb87152a121b5a99b92c03e056a250ab19be5de6d87ce4ab26476b6ec21f33",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-393216-t6-v5-r1-part07",
+      "data_sha256": "0e4bfac521a27aa24dffe9cf6b694d602fdd7ab53eca6abb2d21da36cf99d543",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-393216-t6-v5-r1-part08",
+      "data_sha256": "33ba6bbaf39147dc50ff00d8559ff6dae7fb66342c74cf98b06429d670017bab",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-393216-t8-v5-r1-part01",
+      "data_sha256": "ab924aefd55507c7e22731a614e6e427d8da7f66096b5cb3fbfdb55fbb6d671c",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-393216-t8-v5-r1-part02",
+      "data_sha256": "ab15395fe5a4463f5a79aa642298b624a2957aada637a5eeb32b6a55ee8877f4",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-393216-t8-v5-r1-part03",
+      "data_sha256": "72ab199bd2ee2959bc493ef5e16832854f88ec30ee82df3f8bcbb52c591bf56b",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-393216-t8-v5-r1-part04",
+      "data_sha256": "ff550ac547c394d3d1f52a6b7341df46959259d0dc2deb4a3257d5543138cba3",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-393216-t12-v5-r1-part01-retry1",
+      "data_sha256": "417f5c6953b3d44638c754d263898b422a04556e60ee5e314e1701232c337ab9",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-393216-t12-v5-r1-part02",
+      "data_sha256": "d61270d49cae99c67b02b42f2a9f1a252c8daa643abba2cb3bff11a7255a306c",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-393216-t12-v5-r1-part03",
+      "data_sha256": "bd17b178837c048e7da5f09b6ddab72a4ef349d8a29c19dd244f1df4abe4504d",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-393216-t12-v5-r1-part04",
+      "data_sha256": "ab21860f33be80a91b0830c5236225db723a02a81a68cdf9944bb78752704c64",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-786432-t1-v5-r1-part01",
+      "data_sha256": "20cbc33e4446c148a85f5c2cf693827a1e2f51e70ed9253de7db7837c954aa5f",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-786432-t1-v5-r1-part02",
+      "data_sha256": "0b09b26e6d26768bf35ebcd48b8be7df899e882167b3ee495bc76bce69afd29e",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-786432-t1-v5-r1-part03",
+      "data_sha256": "7ad0a3371ff76a1202735f2a32cddf858efa9a37818cb052a87d91050d59f133",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-786432-t1-v5-r1-part04",
+      "data_sha256": "ca55eac6f7c53c93e7b5dba1faf71ee3cd36b791e35405fce500799759206dfc",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-786432-t1-v5-r1-part05",
+      "data_sha256": "79f33d528629872719acf2d2eb8e3b78551d146fb1ce1ebc6e812874c206e4cd",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-786432-t1-v5-r1-part06",
+      "data_sha256": "e7cf92c1dc56ecaff1ee661a0b86d323fb1ddea91eb7d98991b85741735742d2",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-786432-t1-v5-r1-part07",
+      "data_sha256": "3f4acf28fd85feeb0bfba5e8aa876e1a82c890a847fd6e209046b520822f695d",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-786432-t1-v5-r1-part08",
+      "data_sha256": "364154e6fbda5fee16986a673cc12bbe34ea127c7a92ae2de6e8e2a54272d5fb",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-786432-t1-v5-r1-part09",
+      "data_sha256": "d2e84d3fdcbd0516901052e0fd71752628cb53271dd8ca1778fe75934208d7db",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-786432-t1-v5-r1-part10",
+      "data_sha256": "f67db04bb2fa0550c60f65c374cfd8d3b010a4fa79be0ffef81760bf230750eb",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-786432-t2-v5-r1-part01",
+      "data_sha256": "bfb5e3743a6608c69647fd743635903ea143dd937817336e0c912f09d25be463",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-786432-t2-v5-r1-part02",
+      "data_sha256": "825cd074d89e796b1a986766f596b9489ed15c8627e576dc918c9e59f64f0fc0",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-786432-t2-v5-r1-part03",
+      "data_sha256": "3d51a5ce73ac5e2cb5a85deaf3d9d062460079fe7ae59b2139b26909dd234309",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-786432-t2-v5-r1-part04",
+      "data_sha256": "bce9e5634a0a7b0830ad6f10f1168d641b3703e3d927e4f758a501111b30b4bb",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-786432-t2-v5-r1-part05",
+      "data_sha256": "66a0327f6059c4f36052578174e0ecf3596c7a205d8ede0b2d0045fb1032bede",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-786432-t2-v5-r1-part06",
+      "data_sha256": "103f83740d1b13a91b72f3932b610a72784468c3783524e7a342a79fb3ca68d5",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-786432-t2-v5-r1-part07",
+      "data_sha256": "5af45472d32babfbfd808602943a6bf7fc030e145458024b40249467184d34c8",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-786432-t2-v5-r1-part08",
+      "data_sha256": "f80b6ce843cba6dae9dcb29d8fd7317154b1a1a267c6ffd747438b8d6e0420a1",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-786432-t2-v5-r1-part09",
+      "data_sha256": "db666c44bf7a726b9f00461841e70bef65dfc04244c8a53291ac520beb45a8f1",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-786432-t2-v5-r1-part10",
+      "data_sha256": "e78a158842d4591d80d4c32db047a76fb59056513305ac09c629a33e43580310",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-786432-t4-v5-r1-part01",
+      "data_sha256": "3e9c4c385cc094f0ba55324bddda1daef00276167a2e3d78a4a015461e395c52",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-786432-t4-v5-r1-part02",
+      "data_sha256": "02045971754b26edfb41f4dbdf2adb9ac92f929d32df3a19c3cbccbf7955bd26",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-786432-t4-v5-r1-part03",
+      "data_sha256": "088a894d2d00656cb4edb2af54bf43f80952224ee5f9462653d2a41388a463f1",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-786432-t4-v5-r1-part04",
+      "data_sha256": "60b204bffbc4786fb8c9bb143038448ab8bef9e068842e7ac19e358b3618993d",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-786432-t4-v5-r1-part05",
+      "data_sha256": "2d2cd6110ba886fd786cbc6fe28cb8991af431b5d8380ed969d3671460f9b7aa",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-786432-t4-v5-r1-part06",
+      "data_sha256": "787453281ef926cd348f891fff1491af0503f0fcb090e1e94ad0f21333950d12",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-786432-t4-v5-r1-part07",
+      "data_sha256": "00e436dbd29de173434bd873fb08c30a6bd9772c89efd7e07e5ddbaaef0fa5ec",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-786432-t4-v5-r1-part08-retry1",
+      "data_sha256": "de5b86e8a81859d4e63acc201b776da8bb73c0991e415765071b4ef4f3eb999e",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-786432-t6-v5-r1-part01",
+      "data_sha256": "62bc6785d82bfc322e9ac9bf3d0da4b6004ae65b904d9afb66ec9450035169b0",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-786432-t6-v5-r1-part02",
+      "data_sha256": "828c7151162bdb09b8d8cd5727ad6249cadc72828d45dcb025a9637f4b26a6bf",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-786432-t6-v5-r1-part03",
+      "data_sha256": "c62f37a7e45b535a9c9d22692f231b1fcb805484976ea5f4043f662000e18950",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-786432-t6-v5-r1-part04",
+      "data_sha256": "6d07ef7790dc75cb287719a9ec54c026845ef9f875d71c75c09bd10c13c82950",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-786432-t6-v5-r1-part05",
+      "data_sha256": "45d3df6d694d1df17cd4dbda01bd74d31d15d5d637f7a9d6165246542e4eb3f3",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-786432-t6-v5-r1-part06",
+      "data_sha256": "ff4c67930de2c8dba9b9c233a4255e497d93c09a454e98d03e01b65eb1cd55c7",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/independent-786432-t6-v5-r1-part07",
+      "data_sha256": "5315d4c6ca79cc7ef29a74c8ae06a052e70ea4fe701f91478bb268cb0ef08702",
+      "raw_numeric_audit": "previously_passed_with_identical_archived_bytes",
+      "origin": "historical"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-786432-t6-v5-r1-part08",
+      "data_sha256": "fbfd680f760c6229e348980e518e6e9a511a2df6bbdd081b92301a9df012bcbf",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-786432-t6-v5-r1-part08-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-786432-t8-v5-r1-part01",
+      "data_sha256": "ca4490d3c20b26b13cbec8efe6d8e88738b49e6168b5b0738f304996c7464445",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-786432-t8-v5-r1-part01-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-786432-t8-v5-r1-part02-retry1",
+      "data_sha256": "406dbe51c20130c0d649ab4f33b6e57613c70ba9822bd220a7811f2bfde18cd8",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-786432-t8-v5-r1-part02-retry1-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-786432-t8-v5-r1-part03",
+      "data_sha256": "46e854cdfb8c997a67970abecf1242a155d6b7520380aa9c9997498dcd630456",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-786432-t8-v5-r1-part03-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-786432-t8-v5-r1-part04",
+      "data_sha256": "c9aaeaab5cdb26d0086e3a24df8fad7dc8d46f0130b496e877b635ee8efaa811",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-786432-t8-v5-r1-part04-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-786432-t12-v5-r1-part01",
+      "data_sha256": "4f1f598685796ff43284ed85bb76b839386a5329f4f667cf3008ff682e49109f",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-786432-t12-v5-r1-part01-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-786432-t12-v5-r1-part02",
+      "data_sha256": "42e913bed42a845ef271cddb3b12d8a4ebe3f6fd994477fbe4eb7c5785a64933",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-786432-t12-v5-r1-part02-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-786432-t12-v5-r1-part03",
+      "data_sha256": "40ef3fe79d9c711ae2c9314804dead09c9aaa8d94c8a4bbdf8e5c9d235ba7925",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-786432-t12-v5-r1-part03-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-786432-t12-v5-r1-part04",
+      "data_sha256": "274c777e8b8ccd90895f4977b25ba7236271d6bf0394783ae1eda06e56771471",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-786432-t12-v5-r1-part04-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t1-v5-r1-part01",
+      "data_sha256": "e446076d02fd909fd303754bf6e46887f6c2146c456520a9dc45f03d7de7c0af",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t1-v5-r1-part01-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t1-v5-r1-part02",
+      "data_sha256": "7a699b70c6ad45fe6699f0e92875af63f3ebbfed3b872fe353c1f4b36fc16b37",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t1-v5-r1-part02-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t1-v5-r1-part03",
+      "data_sha256": "e661ddd8d367b89a9d9935caf6ae6b5c834ca7ee3a0fc0a34f515ddc6d462287",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t1-v5-r1-part03-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t1-v5-r1-part04",
+      "data_sha256": "8322e0fa4ce6efbecfb78c37d8b360f8684d862e50a479920e561e30bd9cfb96",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t1-v5-r1-part04-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t1-v5-r1-part05",
+      "data_sha256": "777174ef1317fed3ef5588366a73304495d1099fbe7ca6f098e5d27f73129e19",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t1-v5-r1-part05-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t1-v5-r1-part06",
+      "data_sha256": "59d6288ec0f5335a0827807462d4130a13dbb503e7162103e96e450365780176",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t1-v5-r1-part06-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t1-v5-r1-part07",
+      "data_sha256": "230779f8f64c718a64de0e62466b37f8e8c7ee6f1e02eea4cea01defc8b0d74c",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t1-v5-r1-part07-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t1-v5-r1-part08",
+      "data_sha256": "41c14d4c6e5fc9a506ed14ceaa675aeeebf62dc0f3bba0b0a6dcafda013fdbfa",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t1-v5-r1-part08-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t1-v5-r1-part09",
+      "data_sha256": "100a3770e3613863760b0553b59d88c4b8a8f0bda26eb1d92d07e11695830def",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t1-v5-r1-part09-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t1-v5-r1-part10",
+      "data_sha256": "4cd57fa26c4c9312ea5d8ba16acf209e8d92f9f7d0b5f200a9ec506cccabcf6c",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t1-v5-r1-part10-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t2-v5-r1-part01",
+      "data_sha256": "c45fca2c33dfbf3f43f2d41ceaf874a6b886116a1f3a390d4d5d83c3d78660c1",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t2-v5-r1-part01-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t2-v5-r1-part02",
+      "data_sha256": "573d44ee727a750106d0b897e2f3d7514a5c4688193fc57e47a860a1466b0dd8",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t2-v5-r1-part02-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t2-v5-r1-part03",
+      "data_sha256": "a918a2c1895cf740827f49390f563e4e00154e35eb3ee5e83dced6eef7973df6",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t2-v5-r1-part03-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t2-v5-r1-part04",
+      "data_sha256": "6b6ee4f9d7ec23c3e9b1450b71cb1bbdbcdc7d8902cb4ce0fe031598d9762fef",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t2-v5-r1-part04-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t2-v5-r1-part05",
+      "data_sha256": "d2039dcb4686650275326e8eadee889d592b64986349f2c2e52bfa1338c96233",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t2-v5-r1-part05-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t2-v5-r1-part06",
+      "data_sha256": "f9ac9f1c378b5dbb7d74ca3e1208ae90d83bae0a0dc55903c145b8529d90735d",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t2-v5-r1-part06-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t2-v5-r1-part07",
+      "data_sha256": "2adc85419778a497ef6a1c0b16e61a16911095fdec3de7c536dfbdda2bcacb8b",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t2-v5-r1-part07-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t2-v5-r1-part08",
+      "data_sha256": "09565fb1ce1056d5eb46c42848782352af600118dadf2940b670e4d4027334d6",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t2-v5-r1-part08-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t2-v5-r1-part09",
+      "data_sha256": "1d3c2fc9f7c45e1df243b28d435101bd826dabc685699ec2cd5313233ed24911",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t2-v5-r1-part09-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t2-v5-r1-part10",
+      "data_sha256": "5fdd154d555e30dbbbfdf287f1f7b46140909a16cf5b8c8a541df50ac5d427a0",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t2-v5-r1-part10-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t4-v5-r1-part01",
+      "data_sha256": "025ec9d142059e7287d0e9ae028d73a794d274c500d19489d70fdf09746d56bc",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t4-v5-r1-part01-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t4-v5-r1-part02",
+      "data_sha256": "dc372911372475548479d47011f080c4ef8eeb8255f176f2cd10885a914bf39f",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t4-v5-r1-part02-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t4-v5-r1-part03",
+      "data_sha256": "0cd82ccf66e405f4d2b2acafe959d681f6975e574024a7a572a4311329eab51b",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t4-v5-r1-part03-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t4-v5-r1-part04",
+      "data_sha256": "ba5c199d6ea0c957fc38c5528eaf3aef42381b3e8c16b81d20aff1a566f97184",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t4-v5-r1-part04-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t4-v5-r1-part05",
+      "data_sha256": "945017b285408824dbb1d17766e2ee511f598b542aaafadbbb7cb568f04e4545",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t4-v5-r1-part05-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t4-v5-r1-part06",
+      "data_sha256": "508d7d7b400669ca69cf02b7d3805630849841b2f298a69104a0c9bbaa898076",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t4-v5-r1-part06-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t4-v5-r1-part07",
+      "data_sha256": "ef1317548086cca8c31ea72559c86ab3fefd6649924267d96b9ef357b4b3bc81",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t4-v5-r1-part07-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t4-v5-r1-part08",
+      "data_sha256": "9cdeb5d78df09327e74f75fc7f9d02b5324fd6e9e39f41e5f25e321ace7d736b",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t4-v5-r1-part08-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t6-v5-r1-part01",
+      "data_sha256": "5e2ce2f268346c502048307e6cdb1dc3f0557da5964d30234944ce6b8a3290ee",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t6-v5-r1-part01-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t6-v5-r1-part02",
+      "data_sha256": "fcbe8df2919878d05b925fd9fc2604ecfb660d5aa96293fde1b52e54c95db957",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t6-v5-r1-part02-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t6-v5-r1-part03",
+      "data_sha256": "2c8d86c049ae242def81a78f5bf5a5fdee8350d967391c97addca1a49d092f3b",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t6-v5-r1-part03-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t6-v5-r1-part04",
+      "data_sha256": "36279e0f998f2b685892144849280a29b584528a53bb0caaae9e20fb8e572b64",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t6-v5-r1-part04-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t6-v5-r1-part05",
+      "data_sha256": "0072f098709e76358c95a3ab6fa6eb38004e81ba89134420e0d767f487adc0ce",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t6-v5-r1-part05-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t6-v5-r1-part06",
+      "data_sha256": "e80304b271ac8f8b6f6c4210572788e28d1337831fdab7d9f81f7cae4a30a4c1",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t6-v5-r1-part06-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t6-v5-r1-part07",
+      "data_sha256": "56eec3cd74f3cfc24cb108d9b627d1592570d6a7c323b52de8bddfdfbe99172d",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t6-v5-r1-part07-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t6-v5-r1-part08",
+      "data_sha256": "b277de8227f509d26cecacda054543703f13266b853ba3592a0f7015d22477bf",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t6-v5-r1-part08-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t8-v5-r1-part01",
+      "data_sha256": "f85d5e2bea43b6b8a3016bac99996c0f06ef36ff441c6514c2da967b7b10a3a4",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t8-v5-r1-part01-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t8-v5-r1-part02",
+      "data_sha256": "7ed85994c3965782c50935f8afb31339bf7a502eb6f19441c02a2f94e01cc7fd",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t8-v5-r1-part02-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t8-v5-r1-part03",
+      "data_sha256": "11aecf016b24fa7e8dcae3ef0a7058c9eec2a38599693f42d50305da6625082b",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t8-v5-r1-part03-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t8-v5-r1-part04",
+      "data_sha256": "86600c8eaedb1d42c40192ada29d47fd441e1ab32f11eb91e1aec3425661b7dc",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t8-v5-r1-part04-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t12-v5-r1-part01",
+      "data_sha256": "7e6fafd06500e5c440dc601a71e35a028fa0ae2d2009d5ae3c0d32bc5852e083",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t12-v5-r1-part01-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t12-v5-r1-part02",
+      "data_sha256": "17b4b3296e5d76367be2a7071de5ccaccec7d7fec45f3ab2dbfe6498375b1114",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t12-v5-r1-part02-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t12-v5-r1-part03",
+      "data_sha256": "ea886092a342968eff3472f2a9fef7da62640d1790c89ceeb9d8ee01978a9636",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t12-v5-r1-part03-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-1048544-t12-v5-r1-part04",
+      "data_sha256": "6e937515e525b6597281e526419ef06cd387e113c6b2895add77e237159ca256",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-1048544-t12-v5-r1-part04-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-prefill-49152-v5-r1",
+      "data_sha256": "3e126d5df952f53e8b406779c5c98f655f9ebb0852e53e840881f4fc04958d2f",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-prefill-49152-v5-r1-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-prefill-393216-v5-r1",
+      "data_sha256": "270c5a3524028473a95d75a1971249f2d2cd50ca4d9b4b1cf272f922517a158e",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-prefill-393216-v5-r1-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-prefill-786432-v5-r1",
+      "data_sha256": "6a91fca7d0b27dbef44d3569ff74d447cc7519689aea90477e3c1b495257e17d",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-prefill-786432-v5-r1-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-prefill-1048064-v5-r1",
+      "data_sha256": "7a9eff51b701ac4d4078c357f48abad0397cf946a56535cc3685b89a72552810",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-prefill-1048064-v5-r1-audit.json"
+    },
+    {
+      "folder": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/independent-prefill-1048544-v5-r1",
+      "data_sha256": "f19a9f5c3fd8d00595a1f39a5af7af4e28c2d992cf923876ce2f4d5075b8615a",
+      "raw_numeric_audit": "remote_torch_audit_passed_identical_archived_bytes",
+      "origin": "server_v12",
+      "audit_report": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/final-independent-v5-20261117/evidence/server-v12/independent-prefill-1048544-v5-r1-audit.json"
+    }
+  ],
+  "protected_files_unchanged": 11,
+  "predictor_training_source_freeze_verified": true,
+  "local_metrics_match_server": true,
+  "metric_tolerance": 1e-11,
+  "decode_paths": 792,
+  "prefill_paths": 134,
+  "index_upload_paths": 5,
+  "acceptance_reports": {
+    "decode": "failed",
+    "prefill": "passed"
+  },
+  "independent_validation_passed": false,
+  "allocations": [
+    {
+      "name": "independent-server-v12-001",
+      "seconds": 78.0,
+      "status": "FAILED stale RUNNING"
+    },
+    {
+      "name": "independent-server-v12-002",
+      "seconds": 3961.0,
+      "status": "DEFERRED budget"
+    },
+    {
+      "name": "independent-server-v12-003",
+      "seconds": 5157.0,
+      "status": "DEFERRED budget"
+    },
+    {
+      "name": "independent-server-v12-004",
+      "seconds": 4208.0,
+      "status": "COMPLETE"
+    },
+    {
+      "name": "independent-server-v12-005",
+      "seconds": 3872.0,
+      "status": "DEFERRED budget"
+    },
+    {
+      "name": "independent-server-v12-006",
+      "seconds": 6303.0,
+      "status": "DEFERRED budget"
+    },
+    {
+      "name": "independent-server-v12-007",
+      "seconds": 4746.0,
+      "status": "DEFERRED budget"
+    },
+    {
+      "name": "independent-server-v12-008",
+      "seconds": 3465.0,
+      "status": "DEFERRED budget"
+    },
+    {
+      "name": "independent-server-v12-009",
+      "seconds": 4583.0,
+      "status": "DEFERRED budget"
+    },
+    {
+      "name": "independent-server-v12-010",
+      "seconds": 6294.0,
+      "status": "DEFERRED budget"
+    },
+    {
+      "name": "independent-server-v12-011",
+      "seconds": 2893.0,
+      "status": "DEFERRED budget"
+    },
+    {
+      "name": "independent-server-v12-012",
+      "seconds": 5421.0,
+      "status": "DEFERRED budget"
+    },
+    {
+      "name": "independent-server-v12-013",
+      "seconds": 5426.0,
+      "status": "DEFERRED budget"
+    },
+    {
+      "name": "independent-server-v12-014",
+      "seconds": 3211.0,
+      "status": "DEFERRED budget"
+    },
+    {
+      "name": "independent-server-v12-015",
+      "seconds": 4920.0,
+      "status": "DEFERRED budget"
+    },
+    {
+      "name": "independent-server-v12-016",
+      "seconds": 5404.0,
+      "status": "DEFERRED budget"
+    },
+    {
+      "name": "independent-server-v12-017",
+      "seconds": 5003.0,
+      "status": "DEFERRED budget"
+    },
+    {
+      "name": "independent-server-v12-018",
+      "seconds": 6122.0,
+      "status": "DEFERRED budget"
+    },
+    {
+      "name": "independent-server-v12-019",
+      "seconds": 4776.0,
+      "status": "DEFERRED budget"
+    },
+    {
+      "name": "independent-server-v12-020",
+      "seconds": 4663.0,
+      "status": "DEFERRED budget"
+    },
+    {
+      "name": "independent-server-v12-021",
+      "seconds": 5127.0,
+      "status": "DEFERRED budget"
+    },
+    {
+      "name": "independent-server-v12-022",
+      "seconds": 5324.0,
+      "status": "DEFERRED budget"
+    },
+    {
+      "name": "independent-server-v12-023",
+      "seconds": 3856.0,
+      "status": "DEFERRED budget"
+    },
+    {
+      "name": "independent-server-v12-024",
+      "seconds": 5520.0,
+      "status": "DEFERRED budget"
+    },
+    {
+      "name": "independent-server-v12-025",
+      "seconds": 3008.0,
+      "status": "COMPLETE"
+    },
+    {
+      "name": "independent-server-v12-026",
+      "seconds": 224.0,
+      "status": "COMPLETE"
+    },
+    {
+      "name": "independent-server-v12-027",
+      "seconds": 335.0,
+      "status": "COMPLETE"
+    },
+    {
+      "name": "independent-server-v12-028",
+      "seconds": 538.0,
+      "status": "COMPLETE"
+    },
+    {
+      "name": "independent-server-v12-029",
+      "seconds": 672.0,
+      "status": "COMPLETE"
+    },
+    {
+      "name": "independent-server-v12-030",
+      "seconds": 163.0,
+      "status": "COMPLETE"
+    }
+  ],
+  "telemetry": [
+    {
+      "file": "host-telemetry-r2.jsonl",
+      "sha256": "c14fbe393ce9dc20c3b61a04240dfb9df0437bd5453e0bafd8028a6118e3dba7",
+      "rows": 49434,
+      "samples": 49432,
+      "started": 1794014087.1388128,
+      "finished": 1794261308.9586809,
+      "stopped": true,
+      "stop_requested": true,
+      "max_sample_gap_seconds": 5.014772415161133
+    },
+    {
+      "file": "host-telemetry-r3.jsonl",
+      "sha256": "ca4735ea64aa626b984958eb9a4a85cddf8998d7d828e3ea878dd5973bc4b423",
+      "rows": 49881,
+      "samples": 49879,
+      "started": 1794261271.4733171,
+      "finished": 1794510727.4925613,
+      "stopped": true,
+      "stop_requested": true,
+      "max_sample_gap_seconds": 5.0257744789123535
+    },
+    {
+      "file": "host-telemetry-r4.jsonl",
+      "sha256": "ba065596a498e200c26f79a9a0a96a2b12a4cb6259c63ea1ba3c2994f019659a",
+      "rows": 47513,
+      "samples": 47511,
+      "started": 1794510725.6462102,
+      "finished": 1794748338.9787884,
+      "stopped": true,
+      "stop_requested": true,
+      "max_sample_gap_seconds": 5.01694917678833
+    },
+    {
+      "file": "host-telemetry-server-1794748337.jsonl",
+      "sha256": "edcf38b5a0091cc57250db40d0c3e65bf53439bed5934bc8922250a471cd09fc",
+      "rows": 32358,
+      "samples": 32356,
+      "started": 1794748337.8103063,
+      "finished": 1794910156.4247265,
+      "stopped": true,
+      "stop_requested": true,
+      "max_sample_gap_seconds": 5.011828899383545
+    },
+    {
+      "file": "host-telemetry.jsonl",
+      "sha256": "fc499648ef0c90fcf682b62f4c3136ef01953a5c05716ea859b2e9524ab094d9",
+      "rows": 31216,
+      "samples": 31214,
+      "started": 1793857989.468096,
+      "finished": 1794014100.2751396,
+      "stopped": true,
+      "stop_requested": true,
+      "max_sample_gap_seconds": 5.0364696979522705
+    }
+  ],
+  "raw_numeric_scope": "Torch numeric audits preserved and hash-bound; not rerun on Mac; all archived bytes verified locally"
+}

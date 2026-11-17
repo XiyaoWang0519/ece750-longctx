@@ -1,0 +1,21 @@
+{
+  "time": 1794910617.0320437,
+  "status": "passed",
+  "known_processes_exist": {
+    "2363045": false,
+    "2767061": false,
+    "2594739": false,
+    "2418980": false,
+    "1762061": false,
+    "2028151": false,
+    "1299342": false,
+    "661547": false,
+    "532793": false
+  },
+  "task_processes": [],
+  "remote_task_root_exists": false,
+  "remote_control_exists": false,
+  "keeper_exit_confirmed": true,
+  "telemetry_exit_confirmed": true,
+  "note": "After keeper exit the RAM task root is no longer visible in this new SSH session; local full evidence and prefix backups were verified before release. No directory was recreated."
+}

@@ -1,0 +1,17 @@
+{
+  "status": "development_prediction_not_independently_validated",
+  "axis": "execution",
+  "method": "delta_linear",
+  "predicted_time_reduction": 0.18021140691239235,
+  "empirical_gain_range": [
+    0.11000556002301498,
+    0.2504172538017697
+  ],
+  "resolution": "unresolved",
+  "empirical_direction": "candidate_faster",
+  "resolution_reason": "Training validation did not demonstrate reliable 2-3% resolution; candidate not promoted",
+  "recommendations_enabled": false,
+  "requires_new_independent_validation": true,
+  "uncertainty_label": "Training blocked-CV empirical error range; not a confidence interval or guarantee",
+  "scope": "Same measured hardware and kernels, fixed 16-step decode; interpolation only"
+}

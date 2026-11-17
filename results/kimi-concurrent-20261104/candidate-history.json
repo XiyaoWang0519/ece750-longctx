@@ -1,0 +1,18 @@
+[
+  {
+    "candidate": "predictor-v1.json",
+    "status": "not_independently_tested",
+    "reason": "training CV full concurrent share .25 error12.50%; targeted training refinement before blind validation"
+  },
+  {
+    "candidate": "predictor-v2.json",
+    "status": "rejected_before_independent_test",
+    "reason": "cross-process baseline drift15-16%; pooled CV13.17%; diagnosing profiler carryover"
+  },
+  {
+    "candidate": "predictor-v3.json",
+    "status": "frozen_before_independent_validation",
+    "maximum_blocked_cv_normalized_error": 0.06394,
+    "maximum_cross_process_control_drift": 0.0088642
+  }
+]

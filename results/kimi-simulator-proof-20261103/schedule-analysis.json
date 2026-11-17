@@ -1,0 +1,4804 @@
+{
+  "runs": {
+    "default-0": {
+      "cases": {
+        "16384/0.1": {
+          "summaries": {
+            "serial/0.0": {
+              "n": 100,
+              "p50_ms": 0.307042,
+              "p95_ms": 0.32762455,
+              "min_ms": 0.277842,
+              "max_ms": 0.411196
+            },
+            "concurrent/0.0": {
+              "n": 100,
+              "p50_ms": 0.308805,
+              "p95_ms": 0.3458213,
+              "min_ms": 0.278494,
+              "max_ms": 0.545019
+            },
+            "serial/0.25": {
+              "n": 100,
+              "p50_ms": 0.6722275,
+              "p95_ms": 0.9220049499999998,
+              "min_ms": 0.59172,
+              "max_ms": 1.264894
+            },
+            "concurrent/0.25": {
+              "n": 100,
+              "p50_ms": 0.6944915,
+              "p95_ms": 0.7344525,
+              "min_ms": 0.506591,
+              "max_ms": 1.170931
+            },
+            "serial/1.0": {
+              "n": 100,
+              "p50_ms": 0.7268355,
+              "p95_ms": 0.95800945,
+              "min_ms": 0.481503,
+              "max_ms": 1.209229
+            },
+            "concurrent/1.0": {
+              "n": 100,
+              "p50_ms": 0.8458019999999999,
+              "p95_ms": 1.2405040999999999,
+              "min_ms": 0.709039,
+              "max_ms": 11.202132
+            }
+          },
+          "scheduler_all_threads_cpu_ms": 2907.225748,
+          "scheduler_all_threads_runqueue_wait_ms": 64.360224,
+          "clean_samples_wall_sum_ms": 372.4321609999997,
+          "scope": "scheduler window includes warmup and bookkeeping; totals are diagnostic, not additive latency"
+        },
+        "4096/0.1": {
+          "summaries": {
+            "serial/0.0": {
+              "n": 100,
+              "p50_ms": 0.256205,
+              "p95_ms": 0.2696845,
+              "min_ms": 0.238783,
+              "max_ms": 0.280547
+            },
+            "concurrent/0.0": {
+              "n": 100,
+              "p50_ms": 0.2543925,
+              "p95_ms": 0.2714465,
+              "min_ms": 0.241498,
+              "max_ms": 4.687842
+            },
+            "serial/0.25": {
+              "n": 100,
+              "p50_ms": 0.5054645,
+              "p95_ms": 0.55292215,
+              "min_ms": 0.482634,
+              "max_ms": 3.444841
+            },
+            "concurrent/0.25": {
+              "n": 100,
+              "p50_ms": 0.5720055,
+              "p95_ms": 0.6444422499999994,
+              "min_ms": 0.418667,
+              "max_ms": 7.246585
+            },
+            "serial/1.0": {
+              "n": 100,
+              "p50_ms": 0.2436705,
+              "p95_ms": 0.3608431,
+              "min_ms": 0.212543,
+              "max_ms": 0.447701
+            },
+            "concurrent/1.0": {
+              "n": 100,
+              "p50_ms": 0.378406,
+              "p95_ms": 0.47656794999999974,
+              "min_ms": 0.237732,
+              "max_ms": 3.160008
+            }
+          },
+          "scheduler_all_threads_cpu_ms": 1876.716482,
+          "scheduler_all_threads_runqueue_wait_ms": 89.990512,
+          "clean_samples_wall_sum_ms": 249.358102,
+          "scope": "scheduler window includes warmup and bookkeeping; totals are diagnostic, not additive latency"
+        },
+        "131072/1.0": {
+          "summaries": {
+            "serial/0.0": {
+              "n": 100,
+              "p50_ms": 14.091252,
+              "p95_ms": 15.0519588,
+              "min_ms": 12.78547,
+              "max_ms": 22.297792
+            },
+            "concurrent/0.0": {
+              "n": 100,
+              "p50_ms": 14.181809999999999,
+              "p95_ms": 15.16077865,
+              "min_ms": 12.639438,
+              "max_ms": 19.454035
+            },
+            "serial/0.25": {
+              "n": 100,
+              "p50_ms": 23.6543305,
+              "p95_ms": 28.662240499999996,
+              "min_ms": 22.966759,
+              "max_ms": 36.036402
+            },
+            "concurrent/0.25": {
+              "n": 100,
+              "p50_ms": 24.4772675,
+              "p95_ms": 31.78162315,
+              "min_ms": 18.7213,
+              "max_ms": 34.606397
+            },
+            "serial/1.0": {
+              "n": 100,
+              "p50_ms": 47.859939999999995,
+              "p95_ms": 50.8025557,
+              "min_ms": 46.827449,
+              "max_ms": 63.688529
+            },
+            "concurrent/1.0": {
+              "n": 100,
+              "p50_ms": 47.839633500000005,
+              "p95_ms": 49.22866065,
+              "min_ms": 47.214117,
+              "max_ms": 62.99205
+            }
+          },
+          "scheduler_all_threads_cpu_ms": 79624.441034,
+          "scheduler_all_threads_runqueue_wait_ms": 4494.778077,
+          "clean_samples_wall_sum_ms": 17531.998426,
+          "scope": "scheduler window includes warmup and bookkeeping; totals are diagnostic, not additive latency"
+        },
+        "131072/0.1": {
+          "summaries": {
+            "serial/0.0": {
+              "n": 100,
+              "p50_ms": 1.728339,
+              "p95_ms": 5.31571645,
+              "min_ms": 1.094195,
+              "max_ms": 8.400099
+            },
+            "concurrent/0.0": {
+              "n": 100,
+              "p50_ms": 1.8185315,
+              "p95_ms": 5.007880749999999,
+              "min_ms": 1.172043,
+              "max_ms": 8.268268
+            },
+            "serial/0.25": {
+              "n": 100,
+              "p50_ms": 2.991275,
+              "p95_ms": 8.32753625,
+              "min_ms": 2.387663,
+              "max_ms": 10.416406
+            },
+            "concurrent/0.25": {
+              "n": 100,
+              "p50_ms": 5.7891525,
+              "p95_ms": 9.644460849999998,
+              "min_ms": 1.863985,
+              "max_ms": 18.390608
+            },
+            "serial/1.0": {
+              "n": 100,
+              "p50_ms": 5.448614,
+              "p95_ms": 10.14274435,
+              "min_ms": 5.036402,
+              "max_ms": 12.421115
+            },
+            "concurrent/1.0": {
+              "n": 100,
+              "p50_ms": 6.8674475,
+              "p95_ms": 11.380834399999998,
+              "min_ms": 5.005946,
+              "max_ms": 20.744068
+            }
+          },
+          "scheduler_all_threads_cpu_ms": 15083.048594,
+          "scheduler_all_threads_runqueue_wait_ms": 1668.302578,
+          "clean_samples_wall_sum_ms": 2807.300181000002,
+          "scope": "scheduler window includes warmup and bookkeeping; totals are diagnostic, not additive latency"
+        }
+      },
+      "environment": {
+        "event": "started",
+        "time": 1793768288.006577,
+        "args": {
+          "output": "default-0.jsonl",
+          "threads": 4,
+          "gil_us": 5000,
+          "repeat_id": 0,
+          "repeats": 100,
+          "cases": "calibrate"
+        },
+        "wait_policy": "default",
+        "parallel_info": "ATen/Parallel:\n\tat::get_num_threads() : 4\n\tat::get_num_interop_threads() : 1\nOpenMP 201511 (a.k.a. OpenMP 4.5)\n\tomp_get_max_threads() : 4\nIntel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications\n\tmkl_get_max_threads() : 4\nIntel(R) MKL-DNN v3.12.0 (Git Hash 80afa71049cd69a3df32adcccb623b12cd7baa22)\nstd::thread::hardware_concurrency() : 24\nEnvironment variables:\n\tOMP_NUM_THREADS : 4\n\tMKL_NUM_THREADS : 4\nATen parallel backend: OpenMP\n",
+        "affinity": {
+          "349901": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "349904": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "349905": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "349906": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "gil_interval": 0.005
+      }
+    },
+    "default-1": {
+      "cases": {
+        "131072/0.1": {
+          "summaries": {
+            "serial/0.0": {
+              "n": 100,
+              "p50_ms": 1.6811975000000001,
+              "p95_ms": 6.5511904,
+              "min_ms": 1.15009,
+              "max_ms": 8.386377
+            },
+            "concurrent/0.0": {
+              "n": 100,
+              "p50_ms": 1.74877,
+              "p95_ms": 6.737431249999997,
+              "min_ms": 1.069257,
+              "max_ms": 8.430916
+            },
+            "serial/0.25": {
+              "n": 100,
+              "p50_ms": 3.090992,
+              "p95_ms": 9.2631284,
+              "min_ms": 2.355063,
+              "max_ms": 18.572282
+            },
+            "concurrent/0.25": {
+              "n": 100,
+              "p50_ms": 6.305076,
+              "p95_ms": 9.25328105,
+              "min_ms": 1.854331,
+              "max_ms": 15.684389
+            },
+            "serial/1.0": {
+              "n": 100,
+              "p50_ms": 5.8726234999999996,
+              "p95_ms": 9.147465949999999,
+              "min_ms": 5.11445,
+              "max_ms": 12.14201
+            },
+            "concurrent/1.0": {
+              "n": 100,
+              "p50_ms": 7.365219,
+              "p95_ms": 12.47327159999999,
+              "min_ms": 5.034969,
+              "max_ms": 20.610092
+            }
+          },
+          "scheduler_all_threads_cpu_ms": 15346.339814,
+          "scheduler_all_threads_runqueue_wait_ms": 1709.354968,
+          "clean_samples_wall_sum_ms": 2901.420396000001,
+          "scope": "scheduler window includes warmup and bookkeeping; totals are diagnostic, not additive latency"
+        },
+        "131072/1.0": {
+          "summaries": {
+            "serial/0.0": {
+              "n": 100,
+              "p50_ms": 14.0580495,
+              "p95_ms": 15.004524850000001,
+              "min_ms": 12.232288,
+              "max_ms": 17.200665
+            },
+            "concurrent/0.0": {
+              "n": 100,
+              "p50_ms": 14.0577595,
+              "p95_ms": 14.92219505,
+              "min_ms": 11.101867,
+              "max_ms": 21.980175
+            },
+            "serial/0.25": {
+              "n": 100,
+              "p50_ms": 24.0952075,
+              "p95_ms": 27.8774938,
+              "min_ms": 22.675103,
+              "max_ms": 34.86149
+            },
+            "concurrent/0.25": {
+              "n": 100,
+              "p50_ms": 23.978945500000002,
+              "p95_ms": 31.22440545,
+              "min_ms": 15.68464,
+              "max_ms": 37.357658
+            },
+            "serial/1.0": {
+              "n": 100,
+              "p50_ms": 50.179011,
+              "p95_ms": 53.98450354999999,
+              "min_ms": 48.533788,
+              "max_ms": 73.547298
+            },
+            "concurrent/1.0": {
+              "n": 100,
+              "p50_ms": 48.2904585,
+              "p95_ms": 51.3911621,
+              "min_ms": 47.485914,
+              "max_ms": 59.008242
+            }
+          },
+          "scheduler_all_threads_cpu_ms": 80819.998736,
+          "scheduler_all_threads_runqueue_wait_ms": 3959.905314,
+          "clean_samples_wall_sum_ms": 17684.12934,
+          "scope": "scheduler window includes warmup and bookkeeping; totals are diagnostic, not additive latency"
+        },
+        "4096/0.1": {
+          "summaries": {
+            "serial/0.0": {
+              "n": 100,
+              "p50_ms": 0.256791,
+              "p95_ms": 0.27052055,
+              "min_ms": 0.242979,
+              "max_ms": 1.760117
+            },
+            "concurrent/0.0": {
+              "n": 100,
+              "p50_ms": 0.257922,
+              "p95_ms": 0.268855,
+              "min_ms": 0.241287,
+              "max_ms": 0.275259
+            },
+            "serial/0.25": {
+              "n": 100,
+              "p50_ms": 0.5122690000000001,
+              "p95_ms": 0.5357406,
+              "min_ms": 0.481693,
+              "max_ms": 0.570258
+            },
+            "concurrent/0.25": {
+              "n": 100,
+              "p50_ms": 0.5668575,
+              "p95_ms": 0.60733265,
+              "min_ms": 0.413539,
+              "max_ms": 4.568259
+            },
+            "serial/1.0": {
+              "n": 100,
+              "p50_ms": 0.24885400000000002,
+              "p95_ms": 0.3053021,
+              "min_ms": 0.212103,
+              "max_ms": 0.317223
+            },
+            "concurrent/1.0": {
+              "n": 100,
+              "p50_ms": 0.3690115,
+              "p95_ms": 0.39670745,
+              "min_ms": 0.232033,
+              "max_ms": 5.200812
+            }
+          },
+          "scheduler_all_threads_cpu_ms": 1773.653236,
+          "scheduler_all_threads_runqueue_wait_ms": 62.506842,
+          "clean_samples_wall_sum_ms": 229.17053500000003,
+          "scope": "scheduler window includes warmup and bookkeeping; totals are diagnostic, not additive latency"
+        },
+        "16384/0.1": {
+          "summaries": {
+            "serial/0.0": {
+              "n": 100,
+              "p50_ms": 0.31291599999999997,
+              "p95_ms": 0.3727661499999996,
+              "min_ms": 0.280146,
+              "max_ms": 2.158063
+            },
+            "concurrent/0.0": {
+              "n": 100,
+              "p50_ms": 0.3147535,
+              "p95_ms": 0.56220845,
+              "min_ms": 0.274318,
+              "max_ms": 2.739077
+            },
+            "serial/0.25": {
+              "n": 100,
+              "p50_ms": 0.7740075,
+              "p95_ms": 0.9828116499999996,
+              "min_ms": 0.59827,
+              "max_ms": 3.117252
+            },
+            "concurrent/0.25": {
+              "n": 100,
+              "p50_ms": 0.6389765000000001,
+              "p95_ms": 3.4612830499999974,
+              "min_ms": 0.495383,
+              "max_ms": 7.897103
+            },
+            "serial/1.0": {
+              "n": 100,
+              "p50_ms": 0.853418,
+              "p95_ms": 1.0174762,
+              "min_ms": 0.502203,
+              "max_ms": 1.914673
+            },
+            "concurrent/1.0": {
+              "n": 100,
+              "p50_ms": 0.890029,
+              "p95_ms": 1.28566985,
+              "min_ms": 0.533301,
+              "max_ms": 7.684019
+            }
+          },
+          "scheduler_all_threads_cpu_ms": 3188.657771,
+          "scheduler_all_threads_runqueue_wait_ms": 111.019414,
+          "clean_samples_wall_sum_ms": 429.30859900000013,
+          "scope": "scheduler window includes warmup and bookkeeping; totals are diagnostic, not additive latency"
+        }
+      },
+      "environment": {
+        "event": "started",
+        "time": 1793768433.7297623,
+        "args": {
+          "output": "default-1.jsonl",
+          "threads": 4,
+          "gil_us": 5000,
+          "repeat_id": 1,
+          "repeats": 100,
+          "cases": "calibrate"
+        },
+        "wait_policy": "default",
+        "parallel_info": "ATen/Parallel:\n\tat::get_num_threads() : 4\n\tat::get_num_interop_threads() : 1\nOpenMP 201511 (a.k.a. OpenMP 4.5)\n\tomp_get_max_threads() : 4\nIntel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications\n\tmkl_get_max_threads() : 4\nIntel(R) MKL-DNN v3.12.0 (Git Hash 80afa71049cd69a3df32adcccb623b12cd7baa22)\nstd::thread::hardware_concurrency() : 24\nEnvironment variables:\n\tOMP_NUM_THREADS : 4\n\tMKL_NUM_THREADS : 4\nATen parallel backend: OpenMP\n",
+        "affinity": {
+          "350435": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "350437": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "350438": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "350439": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "gil_interval": 0.005
+      }
+    },
+    "passive-0": {
+      "cases": {
+        "16384/0.1": {
+          "summaries": {
+            "serial/0.0": {
+              "n": 100,
+              "p50_ms": 0.3103775,
+              "p95_ms": 0.3355191,
+              "min_ms": 0.289641,
+              "max_ms": 0.372988
+            },
+            "concurrent/0.0": {
+              "n": 100,
+              "p50_ms": 0.313291,
+              "p95_ms": 0.34809995,
+              "min_ms": 0.290812,
+              "max_ms": 0.517047
+            },
+            "serial/0.25": {
+              "n": 100,
+              "p50_ms": 0.6659325,
+              "p95_ms": 0.73662445,
+              "min_ms": 0.628906,
+              "max_ms": 0.807639
+            },
+            "concurrent/0.25": {
+              "n": 100,
+              "p50_ms": 0.48458749999999995,
+              "p95_ms": 0.654429,
+              "min_ms": 0.428772,
+              "max_ms": 0.894931
+            },
+            "serial/1.0": {
+              "n": 100,
+              "p50_ms": 0.5747295,
+              "p95_ms": 0.6070936499999999,
+              "min_ms": 0.523426,
+              "max_ms": 0.993722
+            },
+            "concurrent/1.0": {
+              "n": 100,
+              "p50_ms": 0.5911595000000001,
+              "p95_ms": 1.0146544,
+              "min_ms": 0.52587,
+              "max_ms": 1.090619
+            }
+          },
+          "scheduler_all_threads_cpu_ms": 623.022017,
+          "scheduler_all_threads_runqueue_wait_ms": 1.202383,
+          "clean_samples_wall_sum_ms": 309.14449899999977,
+          "scope": "scheduler window includes warmup and bookkeeping; totals are diagnostic, not additive latency"
+        },
+        "4096/0.1": {
+          "summaries": {
+            "serial/0.0": {
+              "n": 100,
+              "p50_ms": 0.26288,
+              "p95_ms": 0.2788827,
+              "min_ms": 0.240786,
+              "max_ms": 0.288569
+            },
+            "concurrent/0.0": {
+              "n": 100,
+              "p50_ms": 0.26303,
+              "p95_ms": 0.27501624999999996,
+              "min_ms": 0.24341,
+              "max_ms": 0.283621
+            },
+            "serial/0.25": {
+              "n": 100,
+              "p50_ms": 0.546952,
+              "p95_ms": 0.56214155,
+              "min_ms": 0.506761,
+              "max_ms": 0.570127
+            },
+            "concurrent/0.25": {
+              "n": 100,
+              "p50_ms": 0.457671,
+              "p95_ms": 0.6245665499999999,
+              "min_ms": 0.410044,
+              "max_ms": 0.667956
+            },
+            "serial/1.0": {
+              "n": 100,
+              "p50_ms": 0.273581,
+              "p95_ms": 0.29105105000000003,
+              "min_ms": 0.240316,
+              "max_ms": 0.379647
+            },
+            "concurrent/1.0": {
+              "n": 100,
+              "p50_ms": 0.45571300000000003,
+              "p95_ms": 0.6297796499999999,
+              "min_ms": 0.400279,
+              "max_ms": 0.655407
+            }
+          },
+          "scheduler_all_threads_cpu_ms": 385.544565,
+          "scheduler_all_threads_runqueue_wait_ms": 0.034715,
+          "clean_samples_wall_sum_ms": 231.44789699999984,
+          "scope": "scheduler window includes warmup and bookkeeping; totals are diagnostic, not additive latency"
+        },
+        "131072/1.0": {
+          "summaries": {
+            "serial/0.0": {
+              "n": 100,
+              "p50_ms": 14.0776365,
+              "p95_ms": 14.19767145,
+              "min_ms": 11.242883,
+              "max_ms": 14.598359
+            },
+            "concurrent/0.0": {
+              "n": 100,
+              "p50_ms": 14.0769245,
+              "p95_ms": 14.32493795,
+              "min_ms": 11.228111,
+              "max_ms": 14.801056
+            },
+            "serial/0.25": {
+              "n": 100,
+              "p50_ms": 23.9426835,
+              "p95_ms": 24.73706045,
+              "min_ms": 23.096186,
+              "max_ms": 25.461134
+            },
+            "concurrent/0.25": {
+              "n": 100,
+              "p50_ms": 18.8463755,
+              "p95_ms": 21.4072525,
+              "min_ms": 16.016986,
+              "max_ms": 24.066412
+            },
+            "serial/1.0": {
+              "n": 100,
+              "p50_ms": 49.861016500000005,
+              "p95_ms": 54.92643365,
+              "min_ms": 49.388203,
+              "max_ms": 61.833306
+            },
+            "concurrent/1.0": {
+              "n": 100,
+              "p50_ms": 49.437022999999996,
+              "p95_ms": 54.106550549999994,
+              "min_ms": 48.596258,
+              "max_ms": 63.848211
+            }
+          },
+          "scheduler_all_threads_cpu_ms": 58952.07656,
+          "scheduler_all_threads_runqueue_wait_ms": 1105.505571,
+          "clean_samples_wall_sum_ms": 17178.78836500001,
+          "scope": "scheduler window includes warmup and bookkeeping; totals are diagnostic, not additive latency"
+        },
+        "131072/0.1": {
+          "summaries": {
+            "serial/0.0": {
+              "n": 100,
+              "p50_ms": 1.651718,
+              "p95_ms": 2.0084808499999998,
+              "min_ms": 1.115697,
+              "max_ms": 2.032131
+            },
+            "concurrent/0.0": {
+              "n": 100,
+              "p50_ms": 1.674773,
+              "p95_ms": 2.02177515,
+              "min_ms": 1.184011,
+              "max_ms": 2.089139
+            },
+            "serial/0.25": {
+              "n": 100,
+              "p50_ms": 3.0268794999999997,
+              "p95_ms": 3.48545725,
+              "min_ms": 2.528587,
+              "max_ms": 3.564723
+            },
+            "concurrent/0.25": {
+              "n": 100,
+              "p50_ms": 2.3599,
+              "p95_ms": 2.60693915,
+              "min_ms": 2.085192,
+              "max_ms": 3.116471
+            },
+            "serial/1.0": {
+              "n": 100,
+              "p50_ms": 5.6659945,
+              "p95_ms": 6.0583741,
+              "min_ms": 5.358822,
+              "max_ms": 6.410802
+            },
+            "concurrent/1.0": {
+              "n": 100,
+              "p50_ms": 5.6594695,
+              "p95_ms": 6.4496151500000005,
+              "min_ms": 5.134991,
+              "max_ms": 7.288247
+            }
+          },
+          "scheduler_all_threads_cpu_ms": 6270.086337,
+          "scheduler_all_threads_runqueue_wait_ms": 77.996603,
+          "clean_samples_wall_sum_ms": 2029.3346179999985,
+          "scope": "scheduler window includes warmup and bookkeeping; totals are diagnostic, not additive latency"
+        }
+      },
+      "environment": {
+        "event": "started",
+        "time": 1793768314.3294864,
+        "args": {
+          "output": "passive-0.jsonl",
+          "threads": 4,
+          "gil_us": 5000,
+          "repeat_id": 0,
+          "repeats": 100,
+          "cases": "calibrate"
+        },
+        "wait_policy": "PASSIVE",
+        "parallel_info": "ATen/Parallel:\n\tat::get_num_threads() : 4\n\tat::get_num_interop_threads() : 1\nOpenMP 201511 (a.k.a. OpenMP 4.5)\n\tomp_get_max_threads() : 4\nIntel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications\n\tmkl_get_max_threads() : 4\nIntel(R) MKL-DNN v3.12.0 (Git Hash 80afa71049cd69a3df32adcccb623b12cd7baa22)\nstd::thread::hardware_concurrency() : 24\nEnvironment variables:\n\tOMP_NUM_THREADS : 4\n\tMKL_NUM_THREADS : 4\nATen parallel backend: OpenMP\n",
+        "affinity": {
+          "349986": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "349988": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "349989": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "349990": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "gil_interval": 0.005
+      }
+    },
+    "passive-1": {
+      "cases": {
+        "131072/0.1": {
+          "summaries": {
+            "serial/0.0": {
+              "n": 100,
+              "p50_ms": 1.6006245,
+              "p95_ms": 1.9853265500000001,
+              "min_ms": 1.079703,
+              "max_ms": 2.014815
+            },
+            "concurrent/0.0": {
+              "n": 100,
+              "p50_ms": 1.647116,
+              "p95_ms": 1.99435895,
+              "min_ms": 1.123619,
+              "max_ms": 2.243252
+            },
+            "serial/0.25": {
+              "n": 100,
+              "p50_ms": 3.116986,
+              "p95_ms": 3.51704305,
+              "min_ms": 2.449035,
+              "max_ms": 3.729033
+            },
+            "concurrent/0.25": {
+              "n": 100,
+              "p50_ms": 2.2406129999999997,
+              "p95_ms": 2.59992505,
+              "min_ms": 1.639854,
+              "max_ms": 2.917949
+            },
+            "serial/1.0": {
+              "n": 100,
+              "p50_ms": 5.7585245,
+              "p95_ms": 6.14993005,
+              "min_ms": 5.500627,
+              "max_ms": 6.858633
+            },
+            "concurrent/1.0": {
+              "n": 100,
+              "p50_ms": 5.8650365,
+              "p95_ms": 6.8025348999999995,
+              "min_ms": 5.350279,
+              "max_ms": 7.516103
+            }
+          },
+          "scheduler_all_threads_cpu_ms": 6279.268443,
+          "scheduler_all_threads_runqueue_wait_ms": 29.19625,
+          "clean_samples_wall_sum_ms": 2048.5190350000003,
+          "scope": "scheduler window includes warmup and bookkeeping; totals are diagnostic, not additive latency"
+        },
+        "131072/1.0": {
+          "summaries": {
+            "serial/0.0": {
+              "n": 100,
+              "p50_ms": 14.0597975,
+              "p95_ms": 14.21155465,
+              "min_ms": 12.408816,
+              "max_ms": 14.756878
+            },
+            "concurrent/0.0": {
+              "n": 100,
+              "p50_ms": 14.069602,
+              "p95_ms": 14.212163649999999,
+              "min_ms": 12.34535,
+              "max_ms": 15.010974
+            },
+            "serial/0.25": {
+              "n": 100,
+              "p50_ms": 24.325027499999997,
+              "p95_ms": 25.0649282,
+              "min_ms": 23.329557,
+              "max_ms": 27.416255
+            },
+            "concurrent/0.25": {
+              "n": 100,
+              "p50_ms": 19.139619,
+              "p95_ms": 20.25596905,
+              "min_ms": 17.713044,
+              "max_ms": 21.68042
+            },
+            "serial/1.0": {
+              "n": 100,
+              "p50_ms": 51.317516999999995,
+              "p95_ms": 53.01044155,
+              "min_ms": 50.430022,
+              "max_ms": 56.219088
+            },
+            "concurrent/1.0": {
+              "n": 100,
+              "p50_ms": 50.012806999999995,
+              "p95_ms": 60.06838175,
+              "min_ms": 48.758419,
+              "max_ms": 69.349712
+            }
+          },
+          "scheduler_all_threads_cpu_ms": 59547.620027,
+          "scheduler_all_threads_runqueue_wait_ms": 1044.992436,
+          "clean_samples_wall_sum_ms": 17429.149927000006,
+          "scope": "scheduler window includes warmup and bookkeeping; totals are diagnostic, not additive latency"
+        },
+        "4096/0.1": {
+          "summaries": {
+            "serial/0.0": {
+              "n": 100,
+              "p50_ms": 0.26309499999999997,
+              "p95_ms": 0.2828439,
+              "min_ms": 0.247947,
+              "max_ms": 0.293547
+            },
+            "concurrent/0.0": {
+              "n": 100,
+              "p50_ms": 0.26401149999999995,
+              "p95_ms": 0.28148115,
+              "min_ms": 0.244872,
+              "max_ms": 0.583688
+            },
+            "serial/0.25": {
+              "n": 100,
+              "p50_ms": 0.554128,
+              "p95_ms": 0.57804865,
+              "min_ms": 0.520893,
+              "max_ms": 0.743541
+            },
+            "concurrent/0.25": {
+              "n": 100,
+              "p50_ms": 0.5520555,
+              "p95_ms": 0.6573510499999999,
+              "min_ms": 0.409763,
+              "max_ms": 0.678933
+            },
+            "serial/1.0": {
+              "n": 100,
+              "p50_ms": 0.2928155,
+              "p95_ms": 0.31418224999999994,
+              "min_ms": 0.246334,
+              "max_ms": 0.571339
+            },
+            "concurrent/1.0": {
+              "n": 100,
+              "p50_ms": 0.459003,
+              "p95_ms": 0.63445465,
+              "min_ms": 0.312005,
+              "max_ms": 0.659183
+            }
+          },
+          "scheduler_all_threads_cpu_ms": 394.068807,
+          "scheduler_all_threads_runqueue_wait_ms": 0.028772,
+          "clean_samples_wall_sum_ms": 239.34321299999985,
+          "scope": "scheduler window includes warmup and bookkeeping; totals are diagnostic, not additive latency"
+        },
+        "16384/0.1": {
+          "summaries": {
+            "serial/0.0": {
+              "n": 100,
+              "p50_ms": 0.30927550000000004,
+              "p95_ms": 0.33620205,
+              "min_ms": 0.290512,
+              "max_ms": 0.34888
+            },
+            "concurrent/0.0": {
+              "n": 100,
+              "p50_ms": 0.31353149999999996,
+              "p95_ms": 0.3421545,
+              "min_ms": 0.287818,
+              "max_ms": 0.418867
+            },
+            "serial/0.25": {
+              "n": 100,
+              "p50_ms": 0.6828384999999999,
+              "p95_ms": 0.82015255,
+              "min_ms": 0.633293,
+              "max_ms": 1.095897
+            },
+            "concurrent/0.25": {
+              "n": 100,
+              "p50_ms": 0.6918425,
+              "p95_ms": 0.8954538,
+              "min_ms": 0.635086,
+              "max_ms": 0.920039
+            },
+            "serial/1.0": {
+              "n": 100,
+              "p50_ms": 0.7029245,
+              "p95_ms": 1.0232859499999998,
+              "min_ms": 0.546652,
+              "max_ms": 1.168678
+            },
+            "concurrent/1.0": {
+              "n": 100,
+              "p50_ms": 1.088701,
+              "p95_ms": 1.5419174,
+              "min_ms": 0.961213,
+              "max_ms": 1.588636
+            }
+          },
+          "scheduler_all_threads_cpu_ms": 854.186046,
+          "scheduler_all_threads_runqueue_wait_ms": 0.077844,
+          "clean_samples_wall_sum_ms": 396.1280189999999,
+          "scope": "scheduler window includes warmup and bookkeeping; totals are diagnostic, not additive latency"
+        }
+      },
+      "environment": {
+        "event": "started",
+        "time": 1793768460.304633,
+        "args": {
+          "output": "passive-1.jsonl",
+          "threads": 4,
+          "gil_us": 5000,
+          "repeat_id": 1,
+          "repeats": 100,
+          "cases": "calibrate"
+        },
+        "wait_policy": "PASSIVE",
+        "parallel_info": "ATen/Parallel:\n\tat::get_num_threads() : 4\n\tat::get_num_interop_threads() : 1\nOpenMP 201511 (a.k.a. OpenMP 4.5)\n\tomp_get_max_threads() : 4\nIntel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications\n\tmkl_get_max_threads() : 4\nIntel(R) MKL-DNN v3.12.0 (Git Hash 80afa71049cd69a3df32adcccb623b12cd7baa22)\nstd::thread::hardware_concurrency() : 24\nEnvironment variables:\n\tOMP_NUM_THREADS : 4\n\tMKL_NUM_THREADS : 4\nATen parallel backend: OpenMP\n",
+        "affinity": {
+          "350518": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "350520": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "350521": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "350522": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "gil_interval": 0.005
+      }
+    },
+    "passive-shortgil-0": {
+      "cases": {
+        "16384/0.1": {
+          "summaries": {
+            "serial/0.0": {
+              "n": 100,
+              "p50_ms": 0.30948549999999997,
+              "p95_ms": 0.3328115,
+              "min_ms": 0.290181,
+              "max_ms": 0.484528
+            },
+            "concurrent/0.0": {
+              "n": 100,
+              "p50_ms": 0.3109235,
+              "p95_ms": 0.3415509,
+              "min_ms": 0.290913,
+              "max_ms": 0.529225
+            },
+            "serial/0.25": {
+              "n": 100,
+              "p50_ms": 0.6708855,
+              "p95_ms": 0.7924991,
+              "min_ms": 0.629118,
+              "max_ms": 0.838937
+            },
+            "concurrent/0.25": {
+              "n": 100,
+              "p50_ms": 0.679128,
+              "p95_ms": 0.8778047,
+              "min_ms": 0.433709,
+              "max_ms": 1.047473
+            },
+            "serial/1.0": {
+              "n": 100,
+              "p50_ms": 0.6464785,
+              "p95_ms": 1.06670745,
+              "min_ms": 0.542996,
+              "max_ms": 1.170901
+            },
+            "concurrent/1.0": {
+              "n": 100,
+              "p50_ms": 1.0926025,
+              "p95_ms": 1.5224616,
+              "min_ms": 0.544348,
+              "max_ms": 1.557009
+            }
+          },
+          "scheduler_all_threads_cpu_ms": 807.381976,
+          "scheduler_all_threads_runqueue_wait_ms": 0.272212,
+          "clean_samples_wall_sum_ms": 380.23500299999984,
+          "scope": "scheduler window includes warmup and bookkeeping; totals are diagnostic, not additive latency"
+        },
+        "4096/0.1": {
+          "summaries": {
+            "serial/0.0": {
+              "n": 100,
+              "p50_ms": 0.26670550000000004,
+              "p95_ms": 0.28340519999999997,
+              "min_ms": 0.246395,
+              "max_ms": 0.290322
+            },
+            "concurrent/0.0": {
+              "n": 100,
+              "p50_ms": 0.263636,
+              "p95_ms": 0.28417555,
+              "min_ms": 0.247356,
+              "max_ms": 0.297153
+            },
+            "serial/0.25": {
+              "n": 100,
+              "p50_ms": 0.5544039999999999,
+              "p95_ms": 0.5736986,
+              "min_ms": 0.515965,
+              "max_ms": 0.612451
+            },
+            "concurrent/0.25": {
+              "n": 100,
+              "p50_ms": 0.5539375,
+              "p95_ms": 0.65675935,
+              "min_ms": 0.506791,
+              "max_ms": 0.986842
+            },
+            "serial/1.0": {
+              "n": 100,
+              "p50_ms": 0.288749,
+              "p95_ms": 0.3056501,
+              "min_ms": 0.24976,
+              "max_ms": 0.417626
+            },
+            "concurrent/1.0": {
+              "n": 100,
+              "p50_ms": 0.431647,
+              "p95_ms": 0.56090005,
+              "min_ms": 0.305635,
+              "max_ms": 0.651571
+            }
+          },
+          "scheduler_all_threads_cpu_ms": 380.940021,
+          "scheduler_all_threads_runqueue_wait_ms": 0.015833,
+          "clean_samples_wall_sum_ms": 235.6723560000004,
+          "scope": "scheduler window includes warmup and bookkeeping; totals are diagnostic, not additive latency"
+        },
+        "131072/1.0": {
+          "summaries": {
+            "serial/0.0": {
+              "n": 100,
+              "p50_ms": 14.0832445,
+              "p95_ms": 14.19562365,
+              "min_ms": 12.360343,
+              "max_ms": 14.581762
+            },
+            "concurrent/0.0": {
+              "n": 100,
+              "p50_ms": 14.0789525,
+              "p95_ms": 14.253082999999998,
+              "min_ms": 11.11619,
+              "max_ms": 14.611197
+            },
+            "serial/0.25": {
+              "n": 100,
+              "p50_ms": 24.067943,
+              "p95_ms": 24.7267021,
+              "min_ms": 23.038868,
+              "max_ms": 25.265594
+            },
+            "concurrent/0.25": {
+              "n": 100,
+              "p50_ms": 19.023764999999997,
+              "p95_ms": 21.5027152,
+              "min_ms": 15.970144,
+              "max_ms": 23.403312
+            },
+            "serial/1.0": {
+              "n": 100,
+              "p50_ms": 50.276993000000004,
+              "p95_ms": 52.25612495,
+              "min_ms": 49.353778,
+              "max_ms": 57.74965
+            },
+            "concurrent/1.0": {
+              "n": 100,
+              "p50_ms": 49.657801,
+              "p95_ms": 52.5519126,
+              "min_ms": 48.724952,
+              "max_ms": 62.385723
+            }
+          },
+          "scheduler_all_threads_cpu_ms": 59008.987461,
+          "scheduler_all_threads_runqueue_wait_ms": 1094.499338,
+          "clean_samples_wall_sum_ms": 17236.067420000007,
+          "scope": "scheduler window includes warmup and bookkeeping; totals are diagnostic, not additive latency"
+        },
+        "131072/0.1": {
+          "summaries": {
+            "serial/0.0": {
+              "n": 100,
+              "p50_ms": 1.6460089999999998,
+              "p95_ms": 2.0103512,
+              "min_ms": 1.123879,
+              "max_ms": 2.350936
+            },
+            "concurrent/0.0": {
+              "n": 100,
+              "p50_ms": 1.690807,
+              "p95_ms": 2.0028787500000003,
+              "min_ms": 1.148497,
+              "max_ms": 2.094556
+            },
+            "serial/0.25": {
+              "n": 100,
+              "p50_ms": 3.0084020000000002,
+              "p95_ms": 3.46577435,
+              "min_ms": 2.47836,
+              "max_ms": 3.606076
+            },
+            "concurrent/0.25": {
+              "n": 100,
+              "p50_ms": 2.324356,
+              "p95_ms": 2.5144537,
+              "min_ms": 2.072453,
+              "max_ms": 2.819359
+            },
+            "serial/1.0": {
+              "n": 100,
+              "p50_ms": 5.4907775,
+              "p95_ms": 5.96194475,
+              "min_ms": 5.218799,
+              "max_ms": 6.172029
+            },
+            "concurrent/1.0": {
+              "n": 100,
+              "p50_ms": 5.5317405,
+              "p95_ms": 5.8910448,
+              "min_ms": 5.160751,
+              "max_ms": 6.053188
+            }
+          },
+          "scheduler_all_threads_cpu_ms": 6198.505308,
+          "scheduler_all_threads_runqueue_wait_ms": 92.549284,
+          "clean_samples_wall_sum_ms": 1989.7038019999995,
+          "scope": "scheduler window includes warmup and bookkeeping; totals are diagnostic, not additive latency"
+        }
+      },
+      "environment": {
+        "event": "started",
+        "time": 1793768365.6097717,
+        "args": {
+          "output": "passive-shortgil-0.jsonl",
+          "threads": 4,
+          "gil_us": 100,
+          "repeat_id": 0,
+          "repeats": 100,
+          "cases": "calibrate"
+        },
+        "wait_policy": "PASSIVE",
+        "parallel_info": "ATen/Parallel:\n\tat::get_num_threads() : 4\n\tat::get_num_interop_threads() : 1\nOpenMP 201511 (a.k.a. OpenMP 4.5)\n\tomp_get_max_threads() : 4\nIntel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications\n\tmkl_get_max_threads() : 4\nIntel(R) MKL-DNN v3.12.0 (Git Hash 80afa71049cd69a3df32adcccb623b12cd7baa22)\nstd::thread::hardware_concurrency() : 24\nEnvironment variables:\n\tOMP_NUM_THREADS : 4\n\tMKL_NUM_THREADS : 4\nATen parallel backend: OpenMP\n",
+        "affinity": {
+          "350218": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "350220": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "350221": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "350222": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "gil_interval": 9.999999999999999e-05
+      }
+    },
+    "passive-shortgil-1": {
+      "cases": {
+        "131072/0.1": {
+          "summaries": {
+            "serial/0.0": {
+              "n": 100,
+              "p50_ms": 1.5954915,
+              "p95_ms": 1.9821825,
+              "min_ms": 0.993181,
+              "max_ms": 2.016077
+            },
+            "concurrent/0.0": {
+              "n": 100,
+              "p50_ms": 1.6689284999999998,
+              "p95_ms": 1.9691071,
+              "min_ms": 1.068626,
+              "max_ms": 1.992741
+            },
+            "serial/0.25": {
+              "n": 100,
+              "p50_ms": 3.0761595,
+              "p95_ms": 3.4447521,
+              "min_ms": 2.432159,
+              "max_ms": 3.74709
+            },
+            "concurrent/0.25": {
+              "n": 100,
+              "p50_ms": 2.3335195,
+              "p95_ms": 2.6257227999999997,
+              "min_ms": 1.751254,
+              "max_ms": 2.764124
+            },
+            "serial/1.0": {
+              "n": 100,
+              "p50_ms": 5.645958,
+              "p95_ms": 6.509394299999999,
+              "min_ms": 5.272931,
+              "max_ms": 7.168884
+            },
+            "concurrent/1.0": {
+              "n": 100,
+              "p50_ms": 5.726095,
+              "p95_ms": 6.5695330499999995,
+              "min_ms": 5.126878,
+              "max_ms": 7.087612
+            }
+          },
+          "scheduler_all_threads_cpu_ms": 6002.539118,
+          "scheduler_all_threads_runqueue_wait_ms": 45.464731,
+          "clean_samples_wall_sum_ms": 2028.8933669999988,
+          "scope": "scheduler window includes warmup and bookkeeping; totals are diagnostic, not additive latency"
+        },
+        "131072/1.0": {
+          "summaries": {
+            "serial/0.0": {
+              "n": 100,
+              "p50_ms": 14.055791,
+              "p95_ms": 14.19568375,
+              "min_ms": 12.480385,
+              "max_ms": 14.273422
+            },
+            "concurrent/0.0": {
+              "n": 100,
+              "p50_ms": 14.080292499999999,
+              "p95_ms": 14.2033755,
+              "min_ms": 12.416968,
+              "max_ms": 14.684747
+            },
+            "serial/0.25": {
+              "n": 100,
+              "p50_ms": 24.006717000000002,
+              "p95_ms": 24.91326405,
+              "min_ms": 23.625217,
+              "max_ms": 27.428572
+            },
+            "concurrent/0.25": {
+              "n": 100,
+              "p50_ms": 17.989068500000002,
+              "p95_ms": 20.27357975,
+              "min_ms": 15.971896,
+              "max_ms": 25.060701
+            },
+            "serial/1.0": {
+              "n": 100,
+              "p50_ms": 50.3614805,
+              "p95_ms": 52.4541521,
+              "min_ms": 49.728333,
+              "max_ms": 63.162388
+            },
+            "concurrent/1.0": {
+              "n": 100,
+              "p50_ms": 47.861674,
+              "p95_ms": 53.79229405,
+              "min_ms": 46.237532,
+              "max_ms": 63.151972
+            }
+          },
+          "scheduler_all_threads_cpu_ms": 58003.007364,
+          "scheduler_all_threads_runqueue_wait_ms": 1116.35271,
+          "clean_samples_wall_sum_ms": 16968.711089999997,
+          "scope": "scheduler window includes warmup and bookkeeping; totals are diagnostic, not additive latency"
+        },
+        "4096/0.1": {
+          "summaries": {
+            "serial/0.0": {
+              "n": 100,
+              "p50_ms": 0.26313,
+              "p95_ms": 0.27563405,
+              "min_ms": 0.249189,
+              "max_ms": 0.293647
+            },
+            "concurrent/0.0": {
+              "n": 100,
+              "p50_ms": 0.264227,
+              "p95_ms": 0.27787975000000004,
+              "min_ms": 0.24971,
+              "max_ms": 0.294698
+            },
+            "serial/0.25": {
+              "n": 100,
+              "p50_ms": 0.550217,
+              "p95_ms": 0.56867005,
+              "min_ms": 0.518198,
+              "max_ms": 0.579351
+            },
+            "concurrent/0.25": {
+              "n": 100,
+              "p50_ms": 0.465518,
+              "p95_ms": 0.62201,
+              "min_ms": 0.405316,
+              "max_ms": 0.682018
+            },
+            "serial/1.0": {
+              "n": 100,
+              "p50_ms": 0.275529,
+              "p95_ms": 0.31103814999999996,
+              "min_ms": 0.237051,
+              "max_ms": 0.625301
+            },
+            "concurrent/1.0": {
+              "n": 100,
+              "p50_ms": 0.435122,
+              "p95_ms": 0.59931655,
+              "min_ms": 0.32268,
+              "max_ms": 0.646793
+            }
+          },
+          "scheduler_all_threads_cpu_ms": 371.056371,
+          "scheduler_all_threads_runqueue_wait_ms": 0.039811,
+          "clean_samples_wall_sum_ms": 227.77563100000023,
+          "scope": "scheduler window includes warmup and bookkeeping; totals are diagnostic, not additive latency"
+        },
+        "16384/0.1": {
+          "summaries": {
+            "serial/0.0": {
+              "n": 100,
+              "p50_ms": 0.3066665,
+              "p95_ms": 0.33093715,
+              "min_ms": 0.285765,
+              "max_ms": 0.338765
+            },
+            "concurrent/0.0": {
+              "n": 100,
+              "p50_ms": 0.3093005,
+              "p95_ms": 0.33274175,
+              "min_ms": 0.288368,
+              "max_ms": 0.380319
+            },
+            "serial/0.25": {
+              "n": 100,
+              "p50_ms": 0.6702095,
+              "p95_ms": 0.7936057,
+              "min_ms": 0.632191,
+              "max_ms": 1.129618
+            },
+            "concurrent/0.25": {
+              "n": 100,
+              "p50_ms": 0.6663135,
+              "p95_ms": 0.8663470999999999,
+              "min_ms": 0.485137,
+              "max_ms": 1.019161
+            },
+            "serial/1.0": {
+              "n": 100,
+              "p50_ms": 0.63464,
+              "p95_ms": 1.0045312,
+              "min_ms": 0.531488,
+              "max_ms": 1.113534
+            },
+            "concurrent/1.0": {
+              "n": 100,
+              "p50_ms": 1.0451595,
+              "p95_ms": 1.4193822999999999,
+              "min_ms": 0.780577,
+              "max_ms": 1.565902
+            }
+          },
+          "scheduler_all_threads_cpu_ms": 788.359686,
+          "scheduler_all_threads_runqueue_wait_ms": 0.419133,
+          "clean_samples_wall_sum_ms": 372.6191440000006,
+          "scope": "scheduler window includes warmup and bookkeeping; totals are diagnostic, not additive latency"
+        }
+      },
+      "environment": {
+        "event": "started",
+        "time": 1793768511.6423955,
+        "args": {
+          "output": "passive-shortgil-1.jsonl",
+          "threads": 4,
+          "gil_us": 100,
+          "repeat_id": 1,
+          "repeats": 100,
+          "cases": "calibrate"
+        },
+        "wait_policy": "PASSIVE",
+        "parallel_info": "ATen/Parallel:\n\tat::get_num_threads() : 4\n\tat::get_num_interop_threads() : 1\nOpenMP 201511 (a.k.a. OpenMP 4.5)\n\tomp_get_max_threads() : 4\nIntel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications\n\tmkl_get_max_threads() : 4\nIntel(R) MKL-DNN v3.12.0 (Git Hash 80afa71049cd69a3df32adcccb623b12cd7baa22)\nstd::thread::hardware_concurrency() : 24\nEnvironment variables:\n\tOMP_NUM_THREADS : 4\n\tMKL_NUM_THREADS : 4\nATen parallel backend: OpenMP\n",
+        "affinity": {
+          "350645": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "350647": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "350648": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "350649": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "gil_interval": 9.999999999999999e-05
+      }
+    },
+    "shortgil-0": {
+      "cases": {
+        "16384/0.1": {
+          "summaries": {
+            "serial/0.0": {
+              "n": 100,
+              "p50_ms": 0.310457,
+              "p95_ms": 0.3400996,
+              "min_ms": 0.292164,
+              "max_ms": 0.693846
+            },
+            "concurrent/0.0": {
+              "n": 100,
+              "p50_ms": 0.3138025,
+              "p95_ms": 0.36995279999999997,
+              "min_ms": 0.293506,
+              "max_ms": 0.584889
+            },
+            "serial/0.25": {
+              "n": 100,
+              "p50_ms": 0.6920029999999999,
+              "p95_ms": 0.82236245,
+              "min_ms": 0.664911,
+              "max_ms": 1.085301
+            },
+            "concurrent/0.25": {
+              "n": 100,
+              "p50_ms": 0.6576105,
+              "p95_ms": 0.7432691499999999,
+              "min_ms": 0.503075,
+              "max_ms": 0.916995
+            },
+            "serial/1.0": {
+              "n": 100,
+              "p50_ms": 0.751308,
+              "p95_ms": 0.9875541499999999,
+              "min_ms": 0.68332,
+              "max_ms": 1.422884
+            },
+            "concurrent/1.0": {
+              "n": 100,
+              "p50_ms": 0.5949245000000001,
+              "p95_ms": 1.2919692,
+              "min_ms": 0.524769,
+              "max_ms": 3.073265
+            }
+          },
+          "scheduler_all_threads_cpu_ms": 2858.335757,
+          "scheduler_all_threads_runqueue_wait_ms": 65.980071,
+          "clean_samples_wall_sum_ms": 360.52219600000024,
+          "scope": "scheduler window includes warmup and bookkeeping; totals are diagnostic, not additive latency"
+        },
+        "4096/0.1": {
+          "summaries": {
+            "serial/0.0": {
+              "n": 100,
+              "p50_ms": 0.2568455,
+              "p95_ms": 0.28292959999999995,
+              "min_ms": 0.239244,
+              "max_ms": 0.582777
+            },
+            "concurrent/0.0": {
+              "n": 100,
+              "p50_ms": 0.2551985,
+              "p95_ms": 0.27295814999999995,
+              "min_ms": 0.237432,
+              "max_ms": 0.292485
+            },
+            "serial/0.25": {
+              "n": 100,
+              "p50_ms": 0.502565,
+              "p95_ms": 0.6001674,
+              "min_ms": 0.476335,
+              "max_ms": 0.633113
+            },
+            "concurrent/0.25": {
+              "n": 100,
+              "p50_ms": 0.553958,
+              "p95_ms": 0.5819845499999999,
+              "min_ms": 0.447321,
+              "max_ms": 0.82164
+            },
+            "serial/1.0": {
+              "n": 100,
+              "p50_ms": 0.2413575,
+              "p95_ms": 0.38640125000000003,
+              "min_ms": 0.212503,
+              "max_ms": 0.420239
+            },
+            "concurrent/1.0": {
+              "n": 100,
+              "p50_ms": 0.328059,
+              "p95_ms": 0.48736574999999993,
+              "min_ms": 0.292535,
+              "max_ms": 0.566672
+            }
+          },
+          "scheduler_all_threads_cpu_ms": 1743.820553,
+          "scheduler_all_threads_runqueue_wait_ms": 39.881059,
+          "clean_samples_wall_sum_ms": 218.81298500000005,
+          "scope": "scheduler window includes warmup and bookkeeping; totals are diagnostic, not additive latency"
+        },
+        "131072/1.0": {
+          "summaries": {
+            "serial/0.0": {
+              "n": 100,
+              "p50_ms": 14.0847865,
+              "p95_ms": 14.860498849999999,
+              "min_ms": 12.443149,
+              "max_ms": 22.184459
+            },
+            "concurrent/0.0": {
+              "n": 100,
+              "p50_ms": 14.0860985,
+              "p95_ms": 14.79326195,
+              "min_ms": 11.326199,
+              "max_ms": 15.188175
+            },
+            "serial/0.25": {
+              "n": 100,
+              "p50_ms": 23.729518,
+              "p95_ms": 27.154997599999998,
+              "min_ms": 22.753593,
+              "max_ms": 35.100426
+            },
+            "concurrent/0.25": {
+              "n": 100,
+              "p50_ms": 24.7499465,
+              "p95_ms": 32.678309549999994,
+              "min_ms": 15.955793,
+              "max_ms": 36.595881
+            },
+            "serial/1.0": {
+              "n": 100,
+              "p50_ms": 49.2287645,
+              "p95_ms": 54.05479425,
+              "min_ms": 47.397494,
+              "max_ms": 63.359787
+            },
+            "concurrent/1.0": {
+              "n": 100,
+              "p50_ms": 48.2129645,
+              "p95_ms": 54.369824449999996,
+              "min_ms": 47.419808,
+              "max_ms": 63.346636
+            }
+          },
+          "scheduler_all_threads_cpu_ms": 80570.681143,
+          "scheduler_all_threads_runqueue_wait_ms": 4443.035016,
+          "clean_samples_wall_sum_ms": 17734.148526000008,
+          "scope": "scheduler window includes warmup and bookkeeping; totals are diagnostic, not additive latency"
+        },
+        "131072/0.1": {
+          "summaries": {
+            "serial/0.0": {
+              "n": 100,
+              "p50_ms": 1.7104725,
+              "p95_ms": 4.4891062999999995,
+              "min_ms": 1.159504,
+              "max_ms": 5.661352
+            },
+            "concurrent/0.0": {
+              "n": 100,
+              "p50_ms": 1.8120665,
+              "p95_ms": 5.575906799999999,
+              "min_ms": 1.167015,
+              "max_ms": 9.42022
+            },
+            "serial/0.25": {
+              "n": 100,
+              "p50_ms": 3.0020465,
+              "p95_ms": 7.217128449999998,
+              "min_ms": 2.395304,
+              "max_ms": 10.111703
+            },
+            "concurrent/0.25": {
+              "n": 100,
+              "p50_ms": 6.3981885,
+              "p95_ms": 9.66133405,
+              "min_ms": 2.076128,
+              "max_ms": 12.057813
+            },
+            "serial/1.0": {
+              "n": 100,
+              "p50_ms": 5.447132,
+              "p95_ms": 8.9765624,
+              "min_ms": 4.91712,
+              "max_ms": 10.135148
+            },
+            "concurrent/1.0": {
+              "n": 100,
+              "p50_ms": 6.828517,
+              "p95_ms": 10.593640749999997,
+              "min_ms": 4.938533,
+              "max_ms": 17.064709
+            }
+          },
+          "scheduler_all_threads_cpu_ms": 15104.701261,
+          "scheduler_all_threads_runqueue_wait_ms": 1742.826018,
+          "clean_samples_wall_sum_ms": 2797.233077000002,
+          "scope": "scheduler window includes warmup and bookkeeping; totals are diagnostic, not additive latency"
+        }
+      },
+      "environment": {
+        "event": "started",
+        "time": 1793768339.1702373,
+        "args": {
+          "output": "shortgil-0.jsonl",
+          "threads": 4,
+          "gil_us": 100,
+          "repeat_id": 0,
+          "repeats": 100,
+          "cases": "calibrate"
+        },
+        "wait_policy": "default",
+        "parallel_info": "ATen/Parallel:\n\tat::get_num_threads() : 4\n\tat::get_num_interop_threads() : 1\nOpenMP 201511 (a.k.a. OpenMP 4.5)\n\tomp_get_max_threads() : 4\nIntel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications\n\tmkl_get_max_threads() : 4\nIntel(R) MKL-DNN v3.12.0 (Git Hash 80afa71049cd69a3df32adcccb623b12cd7baa22)\nstd::thread::hardware_concurrency() : 24\nEnvironment variables:\n\tOMP_NUM_THREADS : 4\n\tMKL_NUM_THREADS : 4\nATen parallel backend: OpenMP\n",
+        "affinity": {
+          "350078": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "350080": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "350081": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "350082": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "gil_interval": 9.999999999999999e-05
+      }
+    },
+    "shortgil-1": {
+      "cases": {
+        "131072/0.1": {
+          "summaries": {
+            "serial/0.0": {
+              "n": 100,
+              "p50_ms": 1.6272199999999999,
+              "p95_ms": 5.709652449999997,
+              "min_ms": 1.127836,
+              "max_ms": 8.788308
+            },
+            "concurrent/0.0": {
+              "n": 100,
+              "p50_ms": 1.7347345,
+              "p95_ms": 4.823429799999999,
+              "min_ms": 1.126604,
+              "max_ms": 8.465377
+            },
+            "serial/0.25": {
+              "n": 100,
+              "p50_ms": 3.151148,
+              "p95_ms": 7.040748799999999,
+              "min_ms": 2.400742,
+              "max_ms": 10.607055
+            },
+            "concurrent/0.25": {
+              "n": 100,
+              "p50_ms": 5.896875,
+              "p95_ms": 9.756254949999997,
+              "min_ms": 1.84719,
+              "max_ms": 12.213739
+            },
+            "serial/1.0": {
+              "n": 100,
+              "p50_ms": 5.7145425,
+              "p95_ms": 10.014035349999999,
+              "min_ms": 5.045344,
+              "max_ms": 12.010169
+            },
+            "concurrent/1.0": {
+              "n": 100,
+              "p50_ms": 6.8464145,
+              "p95_ms": 10.732062749999997,
+              "min_ms": 4.988688,
+              "max_ms": 14.386464
+            }
+          },
+          "scheduler_all_threads_cpu_ms": 14988.931803,
+          "scheduler_all_threads_runqueue_wait_ms": 1557.446549,
+          "clean_samples_wall_sum_ms": 2763.227039,
+          "scope": "scheduler window includes warmup and bookkeeping; totals are diagnostic, not additive latency"
+        },
+        "131072/1.0": {
+          "summaries": {
+            "serial/0.0": {
+              "n": 100,
+              "p50_ms": 14.0712495,
+              "p95_ms": 14.521876149999999,
+              "min_ms": 10.95869,
+              "max_ms": 17.100994
+            },
+            "concurrent/0.0": {
+              "n": 100,
+              "p50_ms": 14.071109499999999,
+              "p95_ms": 14.518709399999999,
+              "min_ms": 10.985781,
+              "max_ms": 16.891304
+            },
+            "serial/0.25": {
+              "n": 100,
+              "p50_ms": 23.911112,
+              "p95_ms": 27.11660915,
+              "min_ms": 22.989149,
+              "max_ms": 33.314787
+            },
+            "concurrent/0.25": {
+              "n": 100,
+              "p50_ms": 23.759982,
+              "p95_ms": 31.1837344,
+              "min_ms": 15.808266,
+              "max_ms": 34.297351
+            },
+            "serial/1.0": {
+              "n": 100,
+              "p50_ms": 49.539260999999996,
+              "p95_ms": 51.0376888,
+              "min_ms": 47.977971,
+              "max_ms": 59.924754
+            },
+            "concurrent/1.0": {
+              "n": 100,
+              "p50_ms": 48.105500500000005,
+              "p95_ms": 50.44006675,
+              "min_ms": 46.33323,
+              "max_ms": 59.519338
+            }
+          },
+          "scheduler_all_threads_cpu_ms": 80229.099005,
+          "scheduler_all_threads_runqueue_wait_ms": 3980.894048,
+          "clean_samples_wall_sum_ms": 17538.85305,
+          "scope": "scheduler window includes warmup and bookkeeping; totals are diagnostic, not additive latency"
+        },
+        "4096/0.1": {
+          "summaries": {
+            "serial/0.0": {
+              "n": 100,
+              "p50_ms": 0.2518385,
+              "p95_ms": 0.26503760000000004,
+              "min_ms": 0.237741,
+              "max_ms": 0.268519
+            },
+            "concurrent/0.0": {
+              "n": 100,
+              "p50_ms": 0.25343499999999997,
+              "p95_ms": 0.26483955000000003,
+              "min_ms": 0.238592,
+              "max_ms": 0.270201
+            },
+            "serial/0.25": {
+              "n": 100,
+              "p50_ms": 0.49944500000000003,
+              "p95_ms": 0.50780505,
+              "min_ms": 0.476164,
+              "max_ms": 0.518209
+            },
+            "concurrent/0.25": {
+              "n": 100,
+              "p50_ms": 0.552951,
+              "p95_ms": 0.5663535500000001,
+              "min_ms": 0.529816,
+              "max_ms": 0.598761
+            },
+            "serial/1.0": {
+              "n": 100,
+              "p50_ms": 0.23833700000000002,
+              "p95_ms": 0.2452655,
+              "min_ms": 0.21042,
+              "max_ms": 0.246335
+            },
+            "concurrent/1.0": {
+              "n": 100,
+              "p50_ms": 0.324334,
+              "p95_ms": 0.3310095,
+              "min_ms": 0.292034,
+              "max_ms": 0.334149
+            }
+          },
+          "scheduler_all_threads_cpu_ms": 1666.916558,
+          "scheduler_all_threads_runqueue_wait_ms": 49.479443,
+          "clean_samples_wall_sum_ms": 211.3568200000002,
+          "scope": "scheduler window includes warmup and bookkeeping; totals are diagnostic, not additive latency"
+        },
+        "16384/0.1": {
+          "summaries": {
+            "serial/0.0": {
+              "n": 100,
+              "p50_ms": 0.296356,
+              "p95_ms": 0.3217641,
+              "min_ms": 0.279145,
+              "max_ms": 0.552841
+            },
+            "concurrent/0.0": {
+              "n": 100,
+              "p50_ms": 0.2991295,
+              "p95_ms": 0.3207507,
+              "min_ms": 0.278273,
+              "max_ms": 0.334429
+            },
+            "serial/0.25": {
+              "n": 100,
+              "p50_ms": 0.6224019999999999,
+              "p95_ms": 0.65374005,
+              "min_ms": 0.594815,
+              "max_ms": 0.678002
+            },
+            "concurrent/0.25": {
+              "n": 100,
+              "p50_ms": 0.7192540000000001,
+              "p95_ms": 0.804004,
+              "min_ms": 0.490185,
+              "max_ms": 3.322804
+            },
+            "serial/1.0": {
+              "n": 100,
+              "p50_ms": 0.5643235,
+              "p95_ms": 0.61943855,
+              "min_ms": 0.482824,
+              "max_ms": 0.687406
+            },
+            "concurrent/1.0": {
+              "n": 100,
+              "p50_ms": 0.8548505,
+              "p95_ms": 1.1876064,
+              "min_ms": 0.704762,
+              "max_ms": 1.55829
+            }
+          },
+          "scheduler_all_threads_cpu_ms": 2642.953537,
+          "scheduler_all_threads_runqueue_wait_ms": 97.471141,
+          "clean_samples_wall_sum_ms": 338.6530269999997,
+          "scope": "scheduler window includes warmup and bookkeeping; totals are diagnostic, not additive latency"
+        }
+      },
+      "environment": {
+        "event": "started",
+        "time": 1793768485.5392962,
+        "args": {
+          "output": "shortgil-1.jsonl",
+          "threads": 4,
+          "gil_us": 100,
+          "repeat_id": 1,
+          "repeats": 100,
+          "cases": "calibrate"
+        },
+        "wait_policy": "default",
+        "parallel_info": "ATen/Parallel:\n\tat::get_num_threads() : 4\n\tat::get_num_interop_threads() : 1\nOpenMP 201511 (a.k.a. OpenMP 4.5)\n\tomp_get_max_threads() : 4\nIntel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications\n\tmkl_get_max_threads() : 4\nIntel(R) MKL-DNN v3.12.0 (Git Hash 80afa71049cd69a3df32adcccb623b12cd7baa22)\nstd::thread::hardware_concurrency() : 24\nEnvironment variables:\n\tOMP_NUM_THREADS : 4\n\tMKL_NUM_THREADS : 4\nATen parallel backend: OpenMP\n",
+        "affinity": {
+          "350613": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "350615": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "350616": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "350617": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "gil_interval": 9.999999999999999e-05
+      }
+    },
+    "single-0": {
+      "cases": {
+        "16384/0.1": {
+          "summaries": {
+            "serial/0.0": {
+              "n": 100,
+              "p50_ms": 0.3291355,
+              "p95_ms": 0.40410114999999996,
+              "min_ms": 0.304103,
+              "max_ms": 0.520592
+            },
+            "concurrent/0.0": {
+              "n": 100,
+              "p50_ms": 0.330167,
+              "p95_ms": 0.48991139999999994,
+              "min_ms": 0.304904,
+              "max_ms": 0.568155
+            },
+            "serial/0.25": {
+              "n": 100,
+              "p50_ms": 0.798359,
+              "p95_ms": 1.28802195,
+              "min_ms": 0.76234,
+              "max_ms": 1.33482
+            },
+            "concurrent/0.25": {
+              "n": 100,
+              "p50_ms": 0.6060019999999999,
+              "p95_ms": 0.9048735,
+              "min_ms": 0.49967,
+              "max_ms": 0.925097
+            },
+            "serial/1.0": {
+              "n": 100,
+              "p50_ms": 1.2210275,
+              "p95_ms": 1.7471322,
+              "min_ms": 1.151772,
+              "max_ms": 1.823764
+            },
+            "concurrent/1.0": {
+              "n": 100,
+              "p50_ms": 1.432119,
+              "p95_ms": 1.7894511499999999,
+              "min_ms": 1.15063,
+              "max_ms": 1.842112
+            }
+          },
+          "scheduler_all_threads_cpu_ms": 579.842534,
+          "scheduler_all_threads_runqueue_wait_ms": 0.024688,
+          "clean_samples_wall_sum_ms": 490.43262200000015,
+          "scope": "scheduler window includes warmup and bookkeeping; totals are diagnostic, not additive latency"
+        },
+        "4096/0.1": {
+          "summaries": {
+            "serial/0.0": {
+              "n": 100,
+              "p50_ms": 0.25627500000000003,
+              "p95_ms": 0.2690627,
+              "min_ms": 0.243661,
+              "max_ms": 0.435072
+            },
+            "concurrent/0.0": {
+              "n": 100,
+              "p50_ms": 0.255649,
+              "p95_ms": 0.26956355000000004,
+              "min_ms": 0.240777,
+              "max_ms": 0.274428
+            },
+            "serial/0.25": {
+              "n": 100,
+              "p50_ms": 0.5408275,
+              "p95_ms": 0.5533825,
+              "min_ms": 0.516826,
+              "max_ms": 0.556596
+            },
+            "concurrent/0.25": {
+              "n": 100,
+              "p50_ms": 0.423554,
+              "p95_ms": 0.47938505000000003,
+              "min_ms": 0.405937,
+              "max_ms": 0.491348
+            },
+            "serial/1.0": {
+              "n": 100,
+              "p50_ms": 0.396303,
+              "p95_ms": 0.4033426,
+              "min_ms": 0.366928,
+              "max_ms": 0.405207
+            },
+            "concurrent/1.0": {
+              "n": 100,
+              "p50_ms": 0.377915,
+              "p95_ms": 0.7522051,
+              "min_ms": 0.367198,
+              "max_ms": 0.761418
+            }
+          },
+          "scheduler_all_threads_cpu_ms": 282.929969,
+          "scheduler_all_threads_runqueue_wait_ms": 0.014283,
+          "clean_samples_wall_sum_ms": 232.762062,
+          "scope": "scheduler window includes warmup and bookkeeping; totals are diagnostic, not additive latency"
+        },
+        "131072/1.0": {
+          "summaries": {
+            "serial/0.0": {
+              "n": 100,
+              "p50_ms": 15.6500375,
+              "p95_ms": 15.771791250000001,
+              "min_ms": 15.529934,
+              "max_ms": 15.870923
+            },
+            "concurrent/0.0": {
+              "n": 100,
+              "p50_ms": 15.641459000000001,
+              "p95_ms": 15.747320649999999,
+              "min_ms": 15.519378,
+              "max_ms": 16.158841
+            },
+            "serial/0.25": {
+              "n": 100,
+              "p50_ms": 38.412138,
+              "p95_ms": 38.796788850000006,
+              "min_ms": 38.181162,
+              "max_ms": 39.126098
+            },
+            "concurrent/0.25": {
+              "n": 100,
+              "p50_ms": 31.1275765,
+              "p95_ms": 31.70250405,
+              "min_ms": 30.62732,
+              "max_ms": 32.364202
+            },
+            "serial/1.0": {
+              "n": 100,
+              "p50_ms": 105.8904505,
+              "p95_ms": 107.43968525,
+              "min_ms": 104.362035,
+              "max_ms": 112.368847
+            },
+            "concurrent/1.0": {
+              "n": 100,
+              "p50_ms": 107.5356085,
+              "p95_ms": 108.01352655,
+              "min_ms": 107.065589,
+              "max_ms": 108.746897
+            }
+          },
+          "scheduler_all_threads_cpu_ms": 36204.250647,
+          "scheduler_all_threads_runqueue_wait_ms": 3.508156,
+          "clean_samples_wall_sum_ms": 31439.479431000003,
+          "scope": "scheduler window includes warmup and bookkeeping; totals are diagnostic, not additive latency"
+        },
+        "131072/0.1": {
+          "summaries": {
+            "serial/0.0": {
+              "n": 100,
+              "p50_ms": 1.9265210000000002,
+              "p95_ms": 2.17197155,
+              "min_ms": 1.5446,
+              "max_ms": 2.214609
+            },
+            "concurrent/0.0": {
+              "n": 100,
+              "p50_ms": 1.9417185,
+              "p95_ms": 2.1793226000000003,
+              "min_ms": 1.618082,
+              "max_ms": 2.384377
+            },
+            "serial/0.25": {
+              "n": 100,
+              "p50_ms": 4.424776,
+              "p95_ms": 4.8086679,
+              "min_ms": 4.107098,
+              "max_ms": 4.968307
+            },
+            "concurrent/0.25": {
+              "n": 100,
+              "p50_ms": 3.4951920000000003,
+              "p95_ms": 3.686569,
+              "min_ms": 3.237374,
+              "max_ms": 3.775864
+            },
+            "serial/1.0": {
+              "n": 100,
+              "p50_ms": 10.941379,
+              "p95_ms": 11.4195952,
+              "min_ms": 10.800469,
+              "max_ms": 11.693888
+            },
+            "concurrent/1.0": {
+              "n": 100,
+              "p50_ms": 10.9992675,
+              "p95_ms": 11.21564525,
+              "min_ms": 10.750944,
+              "max_ms": 11.309323
+            }
+          },
+          "scheduler_all_threads_cpu_ms": 3939.560679,
+          "scheduler_all_threads_runqueue_wait_ms": 0.79288,
+          "clean_samples_wall_sum_ms": 3390.1861589999985,
+          "scope": "scheduler window includes warmup and bookkeeping; totals are diagnostic, not additive latency"
+        }
+      },
+      "environment": {
+        "event": "started",
+        "time": 1793768390.5790234,
+        "args": {
+          "output": "single-0.jsonl",
+          "threads": 1,
+          "gil_us": 5000,
+          "repeat_id": 0,
+          "repeats": 100,
+          "cases": "calibrate"
+        },
+        "wait_policy": "default",
+        "parallel_info": "ATen/Parallel:\n\tat::get_num_threads() : 1\n\tat::get_num_interop_threads() : 1\nOpenMP 201511 (a.k.a. OpenMP 4.5)\n\tomp_get_max_threads() : 1\nIntel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications\n\tmkl_get_max_threads() : 1\nIntel(R) MKL-DNN v3.12.0 (Git Hash 80afa71049cd69a3df32adcccb623b12cd7baa22)\nstd::thread::hardware_concurrency() : 24\nEnvironment variables:\n\tOMP_NUM_THREADS : 1\n\tMKL_NUM_THREADS : 1\nATen parallel backend: OpenMP\n",
+        "affinity": {
+          "350354": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "gil_interval": 0.005
+      }
+    },
+    "single-1": {
+      "cases": {
+        "131072/0.1": {
+          "summaries": {
+            "serial/0.0": {
+              "n": 100,
+              "p50_ms": 1.9209070000000001,
+              "p95_ms": 2.17893325,
+              "min_ms": 1.568826,
+              "max_ms": 2.190402
+            },
+            "concurrent/0.0": {
+              "n": 100,
+              "p50_ms": 1.9402915,
+              "p95_ms": 2.18702465,
+              "min_ms": 1.559162,
+              "max_ms": 2.210142
+            },
+            "serial/0.25": {
+              "n": 100,
+              "p50_ms": 4.4165735,
+              "p95_ms": 4.80144385,
+              "min_ms": 4.011923,
+              "max_ms": 4.935077
+            },
+            "concurrent/0.25": {
+              "n": 100,
+              "p50_ms": 3.5272805,
+              "p95_ms": 3.68105295,
+              "min_ms": 2.766979,
+              "max_ms": 3.72775
+            },
+            "serial/1.0": {
+              "n": 100,
+              "p50_ms": 11.109714,
+              "p95_ms": 11.438657549999999,
+              "min_ms": 10.743473,
+              "max_ms": 11.812578
+            },
+            "concurrent/1.0": {
+              "n": 100,
+              "p50_ms": 10.9600165,
+              "p95_ms": 11.1715565,
+              "min_ms": 10.606053,
+              "max_ms": 11.447843
+            }
+          },
+          "scheduler_all_threads_cpu_ms": 3947.057583,
+          "scheduler_all_threads_runqueue_wait_ms": 0.123533,
+          "clean_samples_wall_sum_ms": 3395.574746,
+          "scope": "scheduler window includes warmup and bookkeeping; totals are diagnostic, not additive latency"
+        },
+        "131072/1.0": {
+          "summaries": {
+            "serial/0.0": {
+              "n": 100,
+              "p50_ms": 15.605747999999998,
+              "p95_ms": 15.68727985,
+              "min_ms": 15.47513,
+              "max_ms": 15.71255
+            },
+            "concurrent/0.0": {
+              "n": 100,
+              "p50_ms": 15.618963,
+              "p95_ms": 15.688573100000001,
+              "min_ms": 15.465935,
+              "max_ms": 15.728875
+            },
+            "serial/0.25": {
+              "n": 100,
+              "p50_ms": 38.944578,
+              "p95_ms": 39.470374,
+              "min_ms": 38.766088,
+              "max_ms": 40.206147
+            },
+            "concurrent/0.25": {
+              "n": 100,
+              "p50_ms": 30.960023,
+              "p95_ms": 31.36504765,
+              "min_ms": 30.366591,
+              "max_ms": 31.645976
+            },
+            "serial/1.0": {
+              "n": 100,
+              "p50_ms": 105.85945749999999,
+              "p95_ms": 106.51611225,
+              "min_ms": 105.323387,
+              "max_ms": 114.441587
+            },
+            "concurrent/1.0": {
+              "n": 100,
+              "p50_ms": 107.00137000000001,
+              "p95_ms": 107.35853995000001,
+              "min_ms": 106.14003,
+              "max_ms": 107.424033
+            }
+          },
+          "scheduler_all_threads_cpu_ms": 36166.557328,
+          "scheduler_all_threads_runqueue_wait_ms": 2.298029,
+          "clean_samples_wall_sum_ms": 31411.291803999975,
+          "scope": "scheduler window includes warmup and bookkeeping; totals are diagnostic, not additive latency"
+        },
+        "4096/0.1": {
+          "summaries": {
+            "serial/0.0": {
+              "n": 100,
+              "p50_ms": 0.257286,
+              "p95_ms": 0.2666346,
+              "min_ms": 0.24319,
+              "max_ms": 0.274928
+            },
+            "concurrent/0.0": {
+              "n": 100,
+              "p50_ms": 0.257887,
+              "p95_ms": 0.2678536,
+              "min_ms": 0.246435,
+              "max_ms": 0.682588
+            },
+            "serial/0.25": {
+              "n": 100,
+              "p50_ms": 0.5410375000000001,
+              "p95_ms": 0.5545454999999999,
+              "min_ms": 0.513912,
+              "max_ms": 0.566412
+            },
+            "concurrent/0.25": {
+              "n": 100,
+              "p50_ms": 0.42504600000000003,
+              "p95_ms": 0.48488654999999997,
+              "min_ms": 0.399468,
+              "max_ms": 0.657651
+            },
+            "serial/1.0": {
+              "n": 100,
+              "p50_ms": 0.396108,
+              "p95_ms": 0.413839,
+              "min_ms": 0.366077,
+              "max_ms": 0.417365
+            },
+            "concurrent/1.0": {
+              "n": 100,
+              "p50_ms": 0.3777645,
+              "p95_ms": 0.75193155,
+              "min_ms": 0.364444,
+              "max_ms": 0.793166
+            }
+          },
+          "scheduler_all_threads_cpu_ms": 279.97723,
+          "scheduler_all_threads_runqueue_wait_ms": 0.005548,
+          "clean_samples_wall_sum_ms": 233.83728399999998,
+          "scope": "scheduler window includes warmup and bookkeeping; totals are diagnostic, not additive latency"
+        },
+        "16384/0.1": {
+          "summaries": {
+            "serial/0.0": {
+              "n": 100,
+              "p50_ms": 0.332771,
+              "p95_ms": 0.5057542499999998,
+              "min_ms": 0.313237,
+              "max_ms": 0.617759
+            },
+            "concurrent/0.0": {
+              "n": 100,
+              "p50_ms": 0.3368525,
+              "p95_ms": 0.4548361499999999,
+              "min_ms": 0.312776,
+              "max_ms": 0.577979
+            },
+            "serial/0.25": {
+              "n": 100,
+              "p50_ms": 0.80525,
+              "p95_ms": 1.2842857499999998,
+              "min_ms": 0.770431,
+              "max_ms": 1.351646
+            },
+            "concurrent/0.25": {
+              "n": 100,
+              "p50_ms": 0.7292045,
+              "p95_ms": 0.9068855,
+              "min_ms": 0.503426,
+              "max_ms": 0.920761
+            },
+            "serial/1.0": {
+              "n": 100,
+              "p50_ms": 1.232364,
+              "p95_ms": 1.5572722999999993,
+              "min_ms": 1.147626,
+              "max_ms": 1.815251
+            },
+            "concurrent/1.0": {
+              "n": 100,
+              "p50_ms": 1.2404265,
+              "p95_ms": 1.78826145,
+              "min_ms": 1.148267,
+              "max_ms": 1.875683
+            }
+          },
+          "scheduler_all_threads_cpu_ms": 588.446943,
+          "scheduler_all_threads_runqueue_wait_ms": 0.021251,
+          "clean_samples_wall_sum_ms": 490.6622009999995,
+          "scope": "scheduler window includes warmup and bookkeeping; totals are diagnostic, not additive latency"
+        }
+      },
+      "environment": {
+        "event": "started",
+        "time": 1793768536.306282,
+        "args": {
+          "output": "single-1.jsonl",
+          "threads": 1,
+          "gil_us": 5000,
+          "repeat_id": 1,
+          "repeats": 100,
+          "cases": "calibrate"
+        },
+        "wait_policy": "default",
+        "parallel_info": "ATen/Parallel:\n\tat::get_num_threads() : 1\n\tat::get_num_interop_threads() : 1\nOpenMP 201511 (a.k.a. OpenMP 4.5)\n\tomp_get_max_threads() : 1\nIntel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications\n\tmkl_get_max_threads() : 1\nIntel(R) MKL-DNN v3.12.0 (Git Hash 80afa71049cd69a3df32adcccb623b12cd7baa22)\nstd::thread::hardware_concurrency() : 24\nEnvironment variables:\n\tOMP_NUM_THREADS : 1\n\tMKL_NUM_THREADS : 1\nATen parallel backend: OpenMP\n",
+        "affinity": {
+          "350677": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "gil_interval": 0.005
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "repeat": 0,
+      "mode": "passive",
+      "case": "16384/0.1",
+      "variant": "serial/0.0",
+      "baseline_p50": 0.307042,
+      "p50": 0.3103775,
+      "p50_ratio": 1.0108633346577993,
+      "baseline_p95": 0.32762455,
+      "p95": 0.3355191
+    },
+    {
+      "repeat": 0,
+      "mode": "passive",
+      "case": "16384/0.1",
+      "variant": "concurrent/0.0",
+      "baseline_p50": 0.308805,
+      "p50": 0.313291,
+      "p50_ratio": 1.0145269668561065,
+      "baseline_p95": 0.3458213,
+      "p95": 0.34809995
+    },
+    {
+      "repeat": 0,
+      "mode": "passive",
+      "case": "16384/0.1",
+      "variant": "serial/0.25",
+      "baseline_p50": 0.6722275,
+      "p50": 0.6659325,
+      "p50_ratio": 0.9906356107121473,
+      "baseline_p95": 0.9220049499999998,
+      "p95": 0.73662445
+    },
+    {
+      "repeat": 0,
+      "mode": "passive",
+      "case": "16384/0.1",
+      "variant": "concurrent/0.25",
+      "baseline_p50": 0.6944915,
+      "p50": 0.48458749999999995,
+      "p50_ratio": 0.6977587198691415,
+      "baseline_p95": 0.7344525,
+      "p95": 0.654429
+    },
+    {
+      "repeat": 0,
+      "mode": "passive",
+      "case": "16384/0.1",
+      "variant": "serial/1.0",
+      "baseline_p50": 0.7268355,
+      "p50": 0.5747295,
+      "p50_ratio": 0.7907284385531527,
+      "baseline_p95": 0.95800945,
+      "p95": 0.6070936499999999
+    },
+    {
+      "repeat": 0,
+      "mode": "passive",
+      "case": "16384/0.1",
+      "variant": "concurrent/1.0",
+      "baseline_p50": 0.8458019999999999,
+      "p50": 0.5911595000000001,
+      "p50_ratio": 0.6989336747844059,
+      "baseline_p95": 1.2405040999999999,
+      "p95": 1.0146544
+    },
+    {
+      "repeat": 0,
+      "mode": "passive",
+      "case": "4096/0.1",
+      "variant": "serial/0.0",
+      "baseline_p50": 0.256205,
+      "p50": 0.26288,
+      "p50_ratio": 1.0260533557112468,
+      "baseline_p95": 0.2696845,
+      "p95": 0.2788827
+    },
+    {
+      "repeat": 0,
+      "mode": "passive",
+      "case": "4096/0.1",
+      "variant": "concurrent/0.0",
+      "baseline_p50": 0.2543925,
+      "p50": 0.26303,
+      "p50_ratio": 1.033953438092711,
+      "baseline_p95": 0.2714465,
+      "p95": 0.27501624999999996
+    },
+    {
+      "repeat": 0,
+      "mode": "passive",
+      "case": "4096/0.1",
+      "variant": "serial/0.25",
+      "baseline_p50": 0.5054645,
+      "p50": 0.546952,
+      "p50_ratio": 1.0820779698673202,
+      "baseline_p95": 0.55292215,
+      "p95": 0.56214155
+    },
+    {
+      "repeat": 0,
+      "mode": "passive",
+      "case": "4096/0.1",
+      "variant": "concurrent/0.25",
+      "baseline_p50": 0.5720055,
+      "p50": 0.457671,
+      "p50_ratio": 0.8001164324468909,
+      "baseline_p95": 0.6444422499999994,
+      "p95": 0.6245665499999999
+    },
+    {
+      "repeat": 0,
+      "mode": "passive",
+      "case": "4096/0.1",
+      "variant": "serial/1.0",
+      "baseline_p50": 0.2436705,
+      "p50": 0.273581,
+      "p50_ratio": 1.1227497789022471,
+      "baseline_p95": 0.3608431,
+      "p95": 0.29105105000000003
+    },
+    {
+      "repeat": 0,
+      "mode": "passive",
+      "case": "4096/0.1",
+      "variant": "concurrent/1.0",
+      "baseline_p50": 0.378406,
+      "p50": 0.45571300000000003,
+      "p50_ratio": 1.2042964435024814,
+      "baseline_p95": 0.47656794999999974,
+      "p95": 0.6297796499999999
+    },
+    {
+      "repeat": 0,
+      "mode": "passive",
+      "case": "131072/1.0",
+      "variant": "serial/0.0",
+      "baseline_p50": 14.091252,
+      "p50": 14.0776365,
+      "p50_ratio": 0.9990337622235412,
+      "baseline_p95": 15.0519588,
+      "p95": 14.19767145
+    },
+    {
+      "repeat": 0,
+      "mode": "passive",
+      "case": "131072/1.0",
+      "variant": "concurrent/0.0",
+      "baseline_p50": 14.181809999999999,
+      "p50": 14.0769245,
+      "p50_ratio": 0.9926042232973085,
+      "baseline_p95": 15.16077865,
+      "p95": 14.32493795
+    },
+    {
+      "repeat": 0,
+      "mode": "passive",
+      "case": "131072/1.0",
+      "variant": "serial/0.25",
+      "baseline_p50": 23.6543305,
+      "p50": 23.9426835,
+      "p50_ratio": 1.0121902837199304,
+      "baseline_p95": 28.662240499999996,
+      "p95": 24.73706045
+    },
+    {
+      "repeat": 0,
+      "mode": "passive",
+      "case": "131072/1.0",
+      "variant": "concurrent/0.25",
+      "baseline_p50": 24.4772675,
+      "p50": 18.8463755,
+      "p50_ratio": 0.7699542238528055,
+      "baseline_p95": 31.78162315,
+      "p95": 21.4072525
+    },
+    {
+      "repeat": 0,
+      "mode": "passive",
+      "case": "131072/1.0",
+      "variant": "serial/1.0",
+      "baseline_p50": 47.859939999999995,
+      "p50": 49.861016500000005,
+      "p50_ratio": 1.0418110950410722,
+      "baseline_p95": 50.8025557,
+      "p95": 54.92643365
+    },
+    {
+      "repeat": 0,
+      "mode": "passive",
+      "case": "131072/1.0",
+      "variant": "concurrent/1.0",
+      "baseline_p50": 47.839633500000005,
+      "p50": 49.437022999999996,
+      "p50_ratio": 1.0333905045489111,
+      "baseline_p95": 49.22866065,
+      "p95": 54.106550549999994
+    },
+    {
+      "repeat": 0,
+      "mode": "passive",
+      "case": "131072/0.1",
+      "variant": "serial/0.0",
+      "baseline_p50": 1.728339,
+      "p50": 1.651718,
+      "p50_ratio": 0.9556678406261734,
+      "baseline_p95": 5.31571645,
+      "p95": 2.0084808499999998
+    },
+    {
+      "repeat": 0,
+      "mode": "passive",
+      "case": "131072/0.1",
+      "variant": "concurrent/0.0",
+      "baseline_p50": 1.8185315,
+      "p50": 1.674773,
+      "p50_ratio": 0.920948028670386,
+      "baseline_p95": 5.007880749999999,
+      "p95": 2.02177515
+    },
+    {
+      "repeat": 0,
+      "mode": "passive",
+      "case": "131072/0.1",
+      "variant": "serial/0.25",
+      "baseline_p50": 2.991275,
+      "p50": 3.0268794999999997,
+      "p50_ratio": 1.0119027839299295,
+      "baseline_p95": 8.32753625,
+      "p95": 3.48545725
+    },
+    {
+      "repeat": 0,
+      "mode": "passive",
+      "case": "131072/0.1",
+      "variant": "concurrent/0.25",
+      "baseline_p50": 5.7891525,
+      "p50": 2.3599,
+      "p50_ratio": 0.40764170575917635,
+      "baseline_p95": 9.644460849999998,
+      "p95": 2.60693915
+    },
+    {
+      "repeat": 0,
+      "mode": "passive",
+      "case": "131072/0.1",
+      "variant": "serial/1.0",
+      "baseline_p50": 5.448614,
+      "p50": 5.6659945,
+      "p50_ratio": 1.0398964764250138,
+      "baseline_p95": 10.14274435,
+      "p95": 6.0583741
+    },
+    {
+      "repeat": 0,
+      "mode": "passive",
+      "case": "131072/0.1",
+      "variant": "concurrent/1.0",
+      "baseline_p50": 6.8674475,
+      "p50": 5.6594695,
+      "p50_ratio": 0.824100875907679,
+      "baseline_p95": 11.380834399999998,
+      "p95": 6.4496151500000005
+    },
+    {
+      "repeat": 0,
+      "mode": "shortgil",
+      "case": "16384/0.1",
+      "variant": "serial/0.0",
+      "baseline_p50": 0.307042,
+      "p50": 0.310457,
+      "p50_ratio": 1.011122256889937,
+      "baseline_p95": 0.32762455,
+      "p95": 0.3400996
+    },
+    {
+      "repeat": 0,
+      "mode": "shortgil",
+      "case": "16384/0.1",
+      "variant": "concurrent/0.0",
+      "baseline_p50": 0.308805,
+      "p50": 0.3138025,
+      "p50_ratio": 1.0161833519534982,
+      "baseline_p95": 0.3458213,
+      "p95": 0.36995279999999997
+    },
+    {
+      "repeat": 0,
+      "mode": "shortgil",
+      "case": "16384/0.1",
+      "variant": "serial/0.25",
+      "baseline_p50": 0.6722275,
+      "p50": 0.6920029999999999,
+      "p50_ratio": 1.0294178682068198,
+      "baseline_p95": 0.9220049499999998,
+      "p95": 0.82236245
+    },
+    {
+      "repeat": 0,
+      "mode": "shortgil",
+      "case": "16384/0.1",
+      "variant": "concurrent/0.25",
+      "baseline_p50": 0.6944915,
+      "p50": 0.6576105,
+      "p50_ratio": 0.946894958397619,
+      "baseline_p95": 0.7344525,
+      "p95": 0.7432691499999999
+    },
+    {
+      "repeat": 0,
+      "mode": "shortgil",
+      "case": "16384/0.1",
+      "variant": "serial/1.0",
+      "baseline_p50": 0.7268355,
+      "p50": 0.751308,
+      "p50_ratio": 1.0336699294407057,
+      "baseline_p95": 0.95800945,
+      "p95": 0.9875541499999999
+    },
+    {
+      "repeat": 0,
+      "mode": "shortgil",
+      "case": "16384/0.1",
+      "variant": "concurrent/1.0",
+      "baseline_p50": 0.8458019999999999,
+      "p50": 0.5949245000000001,
+      "p50_ratio": 0.7033850712105199,
+      "baseline_p95": 1.2405040999999999,
+      "p95": 1.2919692
+    },
+    {
+      "repeat": 0,
+      "mode": "shortgil",
+      "case": "4096/0.1",
+      "variant": "serial/0.0",
+      "baseline_p50": 0.256205,
+      "p50": 0.2568455,
+      "p50_ratio": 1.0024999512109443,
+      "baseline_p95": 0.2696845,
+      "p95": 0.28292959999999995
+    },
+    {
+      "repeat": 0,
+      "mode": "shortgil",
+      "case": "4096/0.1",
+      "variant": "concurrent/0.0",
+      "baseline_p50": 0.2543925,
+      "p50": 0.2551985,
+      "p50_ratio": 1.0031683323997365,
+      "baseline_p95": 0.2714465,
+      "p95": 0.27295814999999995
+    },
+    {
+      "repeat": 0,
+      "mode": "shortgil",
+      "case": "4096/0.1",
+      "variant": "serial/0.25",
+      "baseline_p50": 0.5054645,
+      "p50": 0.502565,
+      "p50_ratio": 0.9942636921089415,
+      "baseline_p95": 0.55292215,
+      "p95": 0.6001674
+    },
+    {
+      "repeat": 0,
+      "mode": "shortgil",
+      "case": "4096/0.1",
+      "variant": "concurrent/0.25",
+      "baseline_p50": 0.5720055,
+      "p50": 0.553958,
+      "p50_ratio": 0.9684487299510232,
+      "baseline_p95": 0.6444422499999994,
+      "p95": 0.5819845499999999
+    },
+    {
+      "repeat": 0,
+      "mode": "shortgil",
+      "case": "4096/0.1",
+      "variant": "serial/1.0",
+      "baseline_p50": 0.2436705,
+      "p50": 0.2413575,
+      "p50_ratio": 0.9905076732718979,
+      "baseline_p95": 0.3608431,
+      "p95": 0.38640125000000003
+    },
+    {
+      "repeat": 0,
+      "mode": "shortgil",
+      "case": "4096/0.1",
+      "variant": "concurrent/1.0",
+      "baseline_p50": 0.378406,
+      "p50": 0.328059,
+      "p50_ratio": 0.8669497840943324,
+      "baseline_p95": 0.47656794999999974,
+      "p95": 0.48736574999999993
+    },
+    {
+      "repeat": 0,
+      "mode": "shortgil",
+      "case": "131072/1.0",
+      "variant": "serial/0.0",
+      "baseline_p50": 14.091252,
+      "p50": 14.0847865,
+      "p50_ratio": 0.9995411692303848,
+      "baseline_p95": 15.0519588,
+      "p95": 14.860498849999999
+    },
+    {
+      "repeat": 0,
+      "mode": "shortgil",
+      "case": "131072/1.0",
+      "variant": "concurrent/0.0",
+      "baseline_p50": 14.181809999999999,
+      "p50": 14.0860985,
+      "p50_ratio": 0.9932511082858959,
+      "baseline_p95": 15.16077865,
+      "p95": 14.79326195
+    },
+    {
+      "repeat": 0,
+      "mode": "shortgil",
+      "case": "131072/1.0",
+      "variant": "serial/0.25",
+      "baseline_p50": 23.6543305,
+      "p50": 23.729518,
+      "p50_ratio": 1.003178593450362,
+      "baseline_p95": 28.662240499999996,
+      "p95": 27.154997599999998
+    },
+    {
+      "repeat": 0,
+      "mode": "shortgil",
+      "case": "131072/1.0",
+      "variant": "concurrent/0.25",
+      "baseline_p50": 24.4772675,
+      "p50": 24.7499465,
+      "p50_ratio": 1.0111400915155255,
+      "baseline_p95": 31.78162315,
+      "p95": 32.678309549999994
+    },
+    {
+      "repeat": 0,
+      "mode": "shortgil",
+      "case": "131072/1.0",
+      "variant": "serial/1.0",
+      "baseline_p50": 47.859939999999995,
+      "p50": 49.2287645,
+      "p50_ratio": 1.028600631342204,
+      "baseline_p95": 50.8025557,
+      "p95": 54.05479425
+    },
+    {
+      "repeat": 0,
+      "mode": "shortgil",
+      "case": "131072/1.0",
+      "variant": "concurrent/1.0",
+      "baseline_p50": 47.839633500000005,
+      "p50": 48.2129645,
+      "p50_ratio": 1.0078038014233532,
+      "baseline_p95": 49.22866065,
+      "p95": 54.369824449999996
+    },
+    {
+      "repeat": 0,
+      "mode": "shortgil",
+      "case": "131072/0.1",
+      "variant": "serial/0.0",
+      "baseline_p50": 1.728339,
+      "p50": 1.7104725,
+      "p50_ratio": 0.9896626182710684,
+      "baseline_p95": 5.31571645,
+      "p95": 4.4891062999999995
+    },
+    {
+      "repeat": 0,
+      "mode": "shortgil",
+      "case": "131072/0.1",
+      "variant": "concurrent/0.0",
+      "baseline_p50": 1.8185315,
+      "p50": 1.8120665,
+      "p50_ratio": 0.9964449337281208,
+      "baseline_p95": 5.007880749999999,
+      "p95": 5.575906799999999
+    },
+    {
+      "repeat": 0,
+      "mode": "shortgil",
+      "case": "131072/0.1",
+      "variant": "serial/0.25",
+      "baseline_p50": 2.991275,
+      "p50": 3.0020465,
+      "p50_ratio": 1.003600972829312,
+      "baseline_p95": 8.32753625,
+      "p95": 7.217128449999998
+    },
+    {
+      "repeat": 0,
+      "mode": "shortgil",
+      "case": "131072/0.1",
+      "variant": "concurrent/0.25",
+      "baseline_p50": 5.7891525,
+      "p50": 6.3981885,
+      "p50_ratio": 1.105202963646233,
+      "baseline_p95": 9.644460849999998,
+      "p95": 9.66133405
+    },
+    {
+      "repeat": 0,
+      "mode": "shortgil",
+      "case": "131072/0.1",
+      "variant": "serial/1.0",
+      "baseline_p50": 5.448614,
+      "p50": 5.447132,
+      "p50_ratio": 0.9997280042227252,
+      "baseline_p95": 10.14274435,
+      "p95": 8.9765624
+    },
+    {
+      "repeat": 0,
+      "mode": "shortgil",
+      "case": "131072/0.1",
+      "variant": "concurrent/1.0",
+      "baseline_p50": 6.8674475,
+      "p50": 6.828517,
+      "p50_ratio": 0.9943311543335424,
+      "baseline_p95": 11.380834399999998,
+      "p95": 10.593640749999997
+    },
+    {
+      "repeat": 0,
+      "mode": "passive-shortgil",
+      "case": "16384/0.1",
+      "variant": "serial/0.0",
+      "baseline_p50": 0.307042,
+      "p50": 0.30948549999999997,
+      "p50_ratio": 1.007958194644381,
+      "baseline_p95": 0.32762455,
+      "p95": 0.3328115
+    },
+    {
+      "repeat": 0,
+      "mode": "passive-shortgil",
+      "case": "16384/0.1",
+      "variant": "concurrent/0.0",
+      "baseline_p50": 0.308805,
+      "p50": 0.3109235,
+      "p50_ratio": 1.0068603163808878,
+      "baseline_p95": 0.3458213,
+      "p95": 0.3415509
+    },
+    {
+      "repeat": 0,
+      "mode": "passive-shortgil",
+      "case": "16384/0.1",
+      "variant": "serial/0.25",
+      "baseline_p50": 0.6722275,
+      "p50": 0.6708855,
+      "p50_ratio": 0.9980036520374428,
+      "baseline_p95": 0.9220049499999998,
+      "p95": 0.7924991
+    },
+    {
+      "repeat": 0,
+      "mode": "passive-shortgil",
+      "case": "16384/0.1",
+      "variant": "concurrent/0.25",
+      "baseline_p50": 0.6944915,
+      "p50": 0.679128,
+      "p50_ratio": 0.9778780589827232,
+      "baseline_p95": 0.7344525,
+      "p95": 0.8778047
+    },
+    {
+      "repeat": 0,
+      "mode": "passive-shortgil",
+      "case": "16384/0.1",
+      "variant": "serial/1.0",
+      "baseline_p50": 0.7268355,
+      "p50": 0.6464785,
+      "p50_ratio": 0.8894426593087431,
+      "baseline_p95": 0.95800945,
+      "p95": 1.06670745
+    },
+    {
+      "repeat": 0,
+      "mode": "passive-shortgil",
+      "case": "16384/0.1",
+      "variant": "concurrent/1.0",
+      "baseline_p50": 0.8458019999999999,
+      "p50": 1.0926025,
+      "p50_ratio": 1.2917946517033538,
+      "baseline_p95": 1.2405040999999999,
+      "p95": 1.5224616
+    },
+    {
+      "repeat": 0,
+      "mode": "passive-shortgil",
+      "case": "4096/0.1",
+      "variant": "serial/0.0",
+      "baseline_p50": 0.256205,
+      "p50": 0.26670550000000004,
+      "p50_ratio": 1.0409847582990184,
+      "baseline_p95": 0.2696845,
+      "p95": 0.28340519999999997
+    },
+    {
+      "repeat": 0,
+      "mode": "passive-shortgil",
+      "case": "4096/0.1",
+      "variant": "concurrent/0.0",
+      "baseline_p50": 0.2543925,
+      "p50": 0.263636,
+      "p50_ratio": 1.036335583792761,
+      "baseline_p95": 0.2714465,
+      "p95": 0.28417555
+    },
+    {
+      "repeat": 0,
+      "mode": "passive-shortgil",
+      "case": "4096/0.1",
+      "variant": "serial/0.25",
+      "baseline_p50": 0.5054645,
+      "p50": 0.5544039999999999,
+      "p50_ratio": 1.096820844985157,
+      "baseline_p95": 0.55292215,
+      "p95": 0.5736986
+    },
+    {
+      "repeat": 0,
+      "mode": "passive-shortgil",
+      "case": "4096/0.1",
+      "variant": "concurrent/0.25",
+      "baseline_p50": 0.5720055,
+      "p50": 0.5539375,
+      "p50_ratio": 0.9684128911347881,
+      "baseline_p95": 0.6444422499999994,
+      "p95": 0.65675935
+    },
+    {
+      "repeat": 0,
+      "mode": "passive-shortgil",
+      "case": "4096/0.1",
+      "variant": "serial/1.0",
+      "baseline_p50": 0.2436705,
+      "p50": 0.288749,
+      "p50_ratio": 1.184997773632836,
+      "baseline_p95": 0.3608431,
+      "p95": 0.3056501
+    },
+    {
+      "repeat": 0,
+      "mode": "passive-shortgil",
+      "case": "4096/0.1",
+      "variant": "concurrent/1.0",
+      "baseline_p50": 0.378406,
+      "p50": 0.431647,
+      "p50_ratio": 1.1406980861825657,
+      "baseline_p95": 0.47656794999999974,
+      "p95": 0.56090005
+    },
+    {
+      "repeat": 0,
+      "mode": "passive-shortgil",
+      "case": "131072/1.0",
+      "variant": "serial/0.0",
+      "baseline_p50": 14.091252,
+      "p50": 14.0832445,
+      "p50_ratio": 0.9994317396353425,
+      "baseline_p95": 15.0519588,
+      "p95": 14.19562365
+    },
+    {
+      "repeat": 0,
+      "mode": "passive-shortgil",
+      "case": "131072/1.0",
+      "variant": "concurrent/0.0",
+      "baseline_p50": 14.181809999999999,
+      "p50": 14.0789525,
+      "p50_ratio": 0.9927472233798085,
+      "baseline_p95": 15.16077865,
+      "p95": 14.253082999999998
+    },
+    {
+      "repeat": 0,
+      "mode": "passive-shortgil",
+      "case": "131072/1.0",
+      "variant": "serial/0.25",
+      "baseline_p50": 23.6543305,
+      "p50": 24.067943,
+      "p50_ratio": 1.0174856988660068,
+      "baseline_p95": 28.662240499999996,
+      "p95": 24.7267021
+    },
+    {
+      "repeat": 0,
+      "mode": "passive-shortgil",
+      "case": "131072/1.0",
+      "variant": "concurrent/0.25",
+      "baseline_p50": 24.4772675,
+      "p50": 19.023764999999997,
+      "p50_ratio": 0.7772013358925786,
+      "baseline_p95": 31.78162315,
+      "p95": 21.5027152
+    },
+    {
+      "repeat": 0,
+      "mode": "passive-shortgil",
+      "case": "131072/1.0",
+      "variant": "serial/1.0",
+      "baseline_p50": 47.859939999999995,
+      "p50": 50.276993000000004,
+      "p50_ratio": 1.0505026333087757,
+      "baseline_p95": 50.8025557,
+      "p95": 52.25612495
+    },
+    {
+      "repeat": 0,
+      "mode": "passive-shortgil",
+      "case": "131072/1.0",
+      "variant": "concurrent/1.0",
+      "baseline_p50": 47.839633500000005,
+      "p50": 49.657801,
+      "p50_ratio": 1.0380054646530683,
+      "baseline_p95": 49.22866065,
+      "p95": 52.5519126
+    },
+    {
+      "repeat": 0,
+      "mode": "passive-shortgil",
+      "case": "131072/0.1",
+      "variant": "serial/0.0",
+      "baseline_p50": 1.728339,
+      "p50": 1.6460089999999998,
+      "p50_ratio": 0.9523646691997344,
+      "baseline_p95": 5.31571645,
+      "p95": 2.0103512
+    },
+    {
+      "repeat": 0,
+      "mode": "passive-shortgil",
+      "case": "131072/0.1",
+      "variant": "concurrent/0.0",
+      "baseline_p50": 1.8185315,
+      "p50": 1.690807,
+      "p50_ratio": 0.9297650329400398,
+      "baseline_p95": 5.007880749999999,
+      "p95": 2.0028787500000003
+    },
+    {
+      "repeat": 0,
+      "mode": "passive-shortgil",
+      "case": "131072/0.1",
+      "variant": "serial/0.25",
+      "baseline_p50": 2.991275,
+      "p50": 3.0084020000000002,
+      "p50_ratio": 1.0057256521048719,
+      "baseline_p95": 8.32753625,
+      "p95": 3.46577435
+    },
+    {
+      "repeat": 0,
+      "mode": "passive-shortgil",
+      "case": "131072/0.1",
+      "variant": "concurrent/0.25",
+      "baseline_p50": 5.7891525,
+      "p50": 2.324356,
+      "p50_ratio": 0.40150194696028474,
+      "baseline_p95": 9.644460849999998,
+      "p95": 2.5144537
+    },
+    {
+      "repeat": 0,
+      "mode": "passive-shortgil",
+      "case": "131072/0.1",
+      "variant": "serial/1.0",
+      "baseline_p50": 5.448614,
+      "p50": 5.4907775,
+      "p50_ratio": 1.0077383899832142,
+      "baseline_p95": 10.14274435,
+      "p95": 5.96194475
+    },
+    {
+      "repeat": 0,
+      "mode": "passive-shortgil",
+      "case": "131072/0.1",
+      "variant": "concurrent/1.0",
+      "baseline_p50": 6.8674475,
+      "p50": 5.5317405,
+      "p50_ratio": 0.8055016802094228,
+      "baseline_p95": 11.380834399999998,
+      "p95": 5.8910448
+    },
+    {
+      "repeat": 0,
+      "mode": "single",
+      "case": "16384/0.1",
+      "variant": "serial/0.0",
+      "baseline_p50": 0.307042,
+      "p50": 0.3291355,
+      "p50_ratio": 1.071955953908586,
+      "baseline_p95": 0.32762455,
+      "p95": 0.40410114999999996
+    },
+    {
+      "repeat": 0,
+      "mode": "single",
+      "case": "16384/0.1",
+      "variant": "concurrent/0.0",
+      "baseline_p50": 0.308805,
+      "p50": 0.330167,
+      "p50_ratio": 1.069176341056654,
+      "baseline_p95": 0.3458213,
+      "p95": 0.48991139999999994
+    },
+    {
+      "repeat": 0,
+      "mode": "single",
+      "case": "16384/0.1",
+      "variant": "serial/0.25",
+      "baseline_p50": 0.6722275,
+      "p50": 0.798359,
+      "p50_ratio": 1.1876321632185534,
+      "baseline_p95": 0.9220049499999998,
+      "p95": 1.28802195
+    },
+    {
+      "repeat": 0,
+      "mode": "single",
+      "case": "16384/0.1",
+      "variant": "concurrent/0.25",
+      "baseline_p50": 0.6944915,
+      "p50": 0.6060019999999999,
+      "p50_ratio": 0.8725837537248474,
+      "baseline_p95": 0.7344525,
+      "p95": 0.9048735
+    },
+    {
+      "repeat": 0,
+      "mode": "single",
+      "case": "16384/0.1",
+      "variant": "serial/1.0",
+      "baseline_p50": 0.7268355,
+      "p50": 1.2210275,
+      "p50_ratio": 1.6799227610649177,
+      "baseline_p95": 0.95800945,
+      "p95": 1.7471322
+    },
+    {
+      "repeat": 0,
+      "mode": "single",
+      "case": "16384/0.1",
+      "variant": "concurrent/1.0",
+      "baseline_p50": 0.8458019999999999,
+      "p50": 1.432119,
+      "p50_ratio": 1.6932083395404598,
+      "baseline_p95": 1.2405040999999999,
+      "p95": 1.7894511499999999
+    },
+    {
+      "repeat": 0,
+      "mode": "single",
+      "case": "4096/0.1",
+      "variant": "serial/0.0",
+      "baseline_p50": 0.256205,
+      "p50": 0.25627500000000003,
+      "p50_ratio": 1.0002732187115786,
+      "baseline_p95": 0.2696845,
+      "p95": 0.2690627
+    },
+    {
+      "repeat": 0,
+      "mode": "single",
+      "case": "4096/0.1",
+      "variant": "concurrent/0.0",
+      "baseline_p50": 0.2543925,
+      "p50": 0.255649,
+      "p50_ratio": 1.0049392179407806,
+      "baseline_p95": 0.2714465,
+      "p95": 0.26956355000000004
+    },
+    {
+      "repeat": 0,
+      "mode": "single",
+      "case": "4096/0.1",
+      "variant": "serial/0.25",
+      "baseline_p50": 0.5054645,
+      "p50": 0.5408275,
+      "p50_ratio": 1.069961391947407,
+      "baseline_p95": 0.55292215,
+      "p95": 0.5533825
+    },
+    {
+      "repeat": 0,
+      "mode": "single",
+      "case": "4096/0.1",
+      "variant": "concurrent/0.25",
+      "baseline_p50": 0.5720055,
+      "p50": 0.423554,
+      "p50_ratio": 0.7404719010568955,
+      "baseline_p95": 0.6444422499999994,
+      "p95": 0.47938505000000003
+    },
+    {
+      "repeat": 0,
+      "mode": "single",
+      "case": "4096/0.1",
+      "variant": "serial/1.0",
+      "baseline_p50": 0.2436705,
+      "p50": 0.396303,
+      "p50_ratio": 1.6263889145382802,
+      "baseline_p95": 0.3608431,
+      "p95": 0.4033426
+    },
+    {
+      "repeat": 0,
+      "mode": "single",
+      "case": "4096/0.1",
+      "variant": "concurrent/1.0",
+      "baseline_p50": 0.378406,
+      "p50": 0.377915,
+      "p50_ratio": 0.9987024518638711,
+      "baseline_p95": 0.47656794999999974,
+      "p95": 0.7522051
+    },
+    {
+      "repeat": 0,
+      "mode": "single",
+      "case": "131072/1.0",
+      "variant": "serial/0.0",
+      "baseline_p50": 14.091252,
+      "p50": 15.6500375,
+      "p50_ratio": 1.1106207950861995,
+      "baseline_p95": 15.0519588,
+      "p95": 15.771791250000001
+    },
+    {
+      "repeat": 0,
+      "mode": "single",
+      "case": "131072/1.0",
+      "variant": "concurrent/0.0",
+      "baseline_p50": 14.181809999999999,
+      "p50": 15.641459000000001,
+      "p50_ratio": 1.1029240273279646,
+      "baseline_p95": 15.16077865,
+      "p95": 15.747320649999999
+    },
+    {
+      "repeat": 0,
+      "mode": "single",
+      "case": "131072/1.0",
+      "variant": "serial/0.25",
+      "baseline_p50": 23.6543305,
+      "p50": 38.412138,
+      "p50_ratio": 1.6238945338148547,
+      "baseline_p95": 28.662240499999996,
+      "p95": 38.796788850000006
+    },
+    {
+      "repeat": 0,
+      "mode": "single",
+      "case": "131072/1.0",
+      "variant": "concurrent/0.25",
+      "baseline_p50": 24.4772675,
+      "p50": 31.1275765,
+      "p50_ratio": 1.271693276220477,
+      "baseline_p95": 31.78162315,
+      "p95": 31.70250405
+    },
+    {
+      "repeat": 0,
+      "mode": "single",
+      "case": "131072/1.0",
+      "variant": "serial/1.0",
+      "baseline_p50": 47.859939999999995,
+      "p50": 105.8904505,
+      "p50_ratio": 2.212506963025863,
+      "baseline_p95": 50.8025557,
+      "p95": 107.43968525
+    },
+    {
+      "repeat": 0,
+      "mode": "single",
+      "case": "131072/1.0",
+      "variant": "concurrent/1.0",
+      "baseline_p50": 47.839633500000005,
+      "p50": 107.5356085,
+      "p50_ratio": 2.2478351239877283,
+      "baseline_p95": 49.22866065,
+      "p95": 108.01352655
+    },
+    {
+      "repeat": 0,
+      "mode": "single",
+      "case": "131072/0.1",
+      "variant": "serial/0.0",
+      "baseline_p50": 1.728339,
+      "p50": 1.9265210000000002,
+      "p50_ratio": 1.114666162136016,
+      "baseline_p95": 5.31571645,
+      "p95": 2.17197155
+    },
+    {
+      "repeat": 0,
+      "mode": "single",
+      "case": "131072/0.1",
+      "variant": "concurrent/0.0",
+      "baseline_p50": 1.8185315,
+      "p50": 1.9417185,
+      "p50_ratio": 1.0677398219387455,
+      "baseline_p95": 5.007880749999999,
+      "p95": 2.1793226000000003
+    },
+    {
+      "repeat": 0,
+      "mode": "single",
+      "case": "131072/0.1",
+      "variant": "serial/0.25",
+      "baseline_p50": 2.991275,
+      "p50": 4.424776,
+      "p50_ratio": 1.4792274197457604,
+      "baseline_p95": 8.32753625,
+      "p95": 4.8086679
+    },
+    {
+      "repeat": 0,
+      "mode": "single",
+      "case": "131072/0.1",
+      "variant": "concurrent/0.25",
+      "baseline_p50": 5.7891525,
+      "p50": 3.4951920000000003,
+      "p50_ratio": 0.6037484761370512,
+      "baseline_p95": 9.644460849999998,
+      "p95": 3.686569
+    },
+    {
+      "repeat": 0,
+      "mode": "single",
+      "case": "131072/0.1",
+      "variant": "serial/1.0",
+      "baseline_p50": 5.448614,
+      "p50": 10.941379,
+      "p50_ratio": 2.0081031616480813,
+      "baseline_p95": 10.14274435,
+      "p95": 11.4195952
+    },
+    {
+      "repeat": 0,
+      "mode": "single",
+      "case": "131072/0.1",
+      "variant": "concurrent/1.0",
+      "baseline_p50": 6.8674475,
+      "p50": 10.9992675,
+      "p50_ratio": 1.6016529431058628,
+      "baseline_p95": 11.380834399999998,
+      "p95": 11.21564525
+    },
+    {
+      "repeat": 1,
+      "mode": "passive",
+      "case": "131072/0.1",
+      "variant": "serial/0.0",
+      "baseline_p50": 1.6811975000000001,
+      "p50": 1.6006245,
+      "p50_ratio": 0.9520740424608053,
+      "baseline_p95": 6.5511904,
+      "p95": 1.9853265500000001
+    },
+    {
+      "repeat": 1,
+      "mode": "passive",
+      "case": "131072/0.1",
+      "variant": "concurrent/0.0",
+      "baseline_p50": 1.74877,
+      "p50": 1.647116,
+      "p50_ratio": 0.9418711437181563,
+      "baseline_p95": 6.737431249999997,
+      "p95": 1.99435895
+    },
+    {
+      "repeat": 1,
+      "mode": "passive",
+      "case": "131072/0.1",
+      "variant": "serial/0.25",
+      "baseline_p50": 3.090992,
+      "p50": 3.116986,
+      "p50_ratio": 1.0084095979543137,
+      "baseline_p95": 9.2631284,
+      "p95": 3.51704305
+    },
+    {
+      "repeat": 1,
+      "mode": "passive",
+      "case": "131072/0.1",
+      "variant": "concurrent/0.25",
+      "baseline_p50": 6.305076,
+      "p50": 2.2406129999999997,
+      "p50_ratio": 0.35536653325035256,
+      "baseline_p95": 9.25328105,
+      "p95": 2.59992505
+    },
+    {
+      "repeat": 1,
+      "mode": "passive",
+      "case": "131072/0.1",
+      "variant": "serial/1.0",
+      "baseline_p50": 5.8726234999999996,
+      "p50": 5.7585245,
+      "p50_ratio": 0.9805710343937425,
+      "baseline_p95": 9.147465949999999,
+      "p95": 6.14993005
+    },
+    {
+      "repeat": 1,
+      "mode": "passive",
+      "case": "131072/0.1",
+      "variant": "concurrent/1.0",
+      "baseline_p50": 7.365219,
+      "p50": 5.8650365,
+      "p50_ratio": 0.7963152894706865,
+      "baseline_p95": 12.47327159999999,
+      "p95": 6.8025348999999995
+    },
+    {
+      "repeat": 1,
+      "mode": "passive",
+      "case": "131072/1.0",
+      "variant": "serial/0.0",
+      "baseline_p50": 14.0580495,
+      "p50": 14.0597975,
+      "p50_ratio": 1.0001243415738437,
+      "baseline_p95": 15.004524850000001,
+      "p95": 14.21155465
+    },
+    {
+      "repeat": 1,
+      "mode": "passive",
+      "case": "131072/1.0",
+      "variant": "concurrent/0.0",
+      "baseline_p50": 14.0577595,
+      "p50": 14.069602,
+      "p50_ratio": 1.000842417314082,
+      "baseline_p95": 14.92219505,
+      "p95": 14.212163649999999
+    },
+    {
+      "repeat": 1,
+      "mode": "passive",
+      "case": "131072/1.0",
+      "variant": "serial/0.25",
+      "baseline_p50": 24.0952075,
+      "p50": 24.325027499999997,
+      "p50_ratio": 1.0095379963007165,
+      "baseline_p95": 27.8774938,
+      "p95": 25.0649282
+    },
+    {
+      "repeat": 1,
+      "mode": "passive",
+      "case": "131072/1.0",
+      "variant": "concurrent/0.25",
+      "baseline_p50": 23.978945500000002,
+      "p50": 19.139619,
+      "p50_ratio": 0.7981843488488682,
+      "baseline_p95": 31.22440545,
+      "p95": 20.25596905
+    },
+    {
+      "repeat": 1,
+      "mode": "passive",
+      "case": "131072/1.0",
+      "variant": "serial/1.0",
+      "baseline_p50": 50.179011,
+      "p50": 51.317516999999995,
+      "p50_ratio": 1.0226888887865884,
+      "baseline_p95": 53.98450354999999,
+      "p95": 53.01044155
+    },
+    {
+      "repeat": 1,
+      "mode": "passive",
+      "case": "131072/1.0",
+      "variant": "concurrent/1.0",
+      "baseline_p50": 48.2904585,
+      "p50": 50.012806999999995,
+      "p50_ratio": 1.03566643501635,
+      "baseline_p95": 51.3911621,
+      "p95": 60.06838175
+    },
+    {
+      "repeat": 1,
+      "mode": "passive",
+      "case": "4096/0.1",
+      "variant": "serial/0.0",
+      "baseline_p50": 0.256791,
+      "p50": 0.26309499999999997,
+      "p50_ratio": 1.0245491469716617,
+      "baseline_p95": 0.27052055,
+      "p95": 0.2828439
+    },
+    {
+      "repeat": 1,
+      "mode": "passive",
+      "case": "4096/0.1",
+      "variant": "concurrent/0.0",
+      "baseline_p50": 0.257922,
+      "p50": 0.26401149999999995,
+      "p50_ratio": 1.023609851040237,
+      "baseline_p95": 0.268855,
+      "p95": 0.28148115
+    },
+    {
+      "repeat": 1,
+      "mode": "passive",
+      "case": "4096/0.1",
+      "variant": "serial/0.25",
+      "baseline_p50": 0.5122690000000001,
+      "p50": 0.554128,
+      "p50_ratio": 1.0817129281685987,
+      "baseline_p95": 0.5357406,
+      "p95": 0.57804865
+    },
+    {
+      "repeat": 1,
+      "mode": "passive",
+      "case": "4096/0.1",
+      "variant": "concurrent/0.25",
+      "baseline_p50": 0.5668575,
+      "p50": 0.5520555,
+      "p50_ratio": 0.9738876172583056,
+      "baseline_p95": 0.60733265,
+      "p95": 0.6573510499999999
+    },
+    {
+      "repeat": 1,
+      "mode": "passive",
+      "case": "4096/0.1",
+      "variant": "serial/1.0",
+      "baseline_p50": 0.24885400000000002,
+      "p50": 0.2928155,
+      "p50_ratio": 1.176655790142011,
+      "baseline_p95": 0.3053021,
+      "p95": 0.31418224999999994
+    },
+    {
+      "repeat": 1,
+      "mode": "passive",
+      "case": "4096/0.1",
+      "variant": "concurrent/1.0",
+      "baseline_p50": 0.3690115,
+      "p50": 0.459003,
+      "p50_ratio": 1.2438718034532799,
+      "baseline_p95": 0.39670745,
+      "p95": 0.63445465
+    },
+    {
+      "repeat": 1,
+      "mode": "passive",
+      "case": "16384/0.1",
+      "variant": "serial/0.0",
+      "baseline_p50": 0.31291599999999997,
+      "p50": 0.30927550000000004,
+      "p50_ratio": 0.9883658873307855,
+      "baseline_p95": 0.3727661499999996,
+      "p95": 0.33620205
+    },
+    {
+      "repeat": 1,
+      "mode": "passive",
+      "case": "16384/0.1",
+      "variant": "concurrent/0.0",
+      "baseline_p50": 0.3147535,
+      "p50": 0.31353149999999996,
+      "p50_ratio": 0.9961175967860562,
+      "baseline_p95": 0.56220845,
+      "p95": 0.3421545
+    },
+    {
+      "repeat": 1,
+      "mode": "passive",
+      "case": "16384/0.1",
+      "variant": "serial/0.25",
+      "baseline_p50": 0.7740075,
+      "p50": 0.6828384999999999,
+      "p50_ratio": 0.8822117356743958,
+      "baseline_p95": 0.9828116499999996,
+      "p95": 0.82015255
+    },
+    {
+      "repeat": 1,
+      "mode": "passive",
+      "case": "16384/0.1",
+      "variant": "concurrent/0.25",
+      "baseline_p50": 0.6389765000000001,
+      "p50": 0.6918425,
+      "p50_ratio": 1.0827354370622393,
+      "baseline_p95": 3.4612830499999974,
+      "p95": 0.8954538
+    },
+    {
+      "repeat": 1,
+      "mode": "passive",
+      "case": "16384/0.1",
+      "variant": "serial/1.0",
+      "baseline_p50": 0.853418,
+      "p50": 0.7029245,
+      "p50_ratio": 0.823657926127642,
+      "baseline_p95": 1.0174762,
+      "p95": 1.0232859499999998
+    },
+    {
+      "repeat": 1,
+      "mode": "passive",
+      "case": "16384/0.1",
+      "variant": "concurrent/1.0",
+      "baseline_p50": 0.890029,
+      "p50": 1.088701,
+      "p50_ratio": 1.2232196928414691,
+      "baseline_p95": 1.28566985,
+      "p95": 1.5419174
+    },
+    {
+      "repeat": 1,
+      "mode": "shortgil",
+      "case": "131072/0.1",
+      "variant": "serial/0.0",
+      "baseline_p50": 1.6811975000000001,
+      "p50": 1.6272199999999999,
+      "p50_ratio": 0.9678934212072049,
+      "baseline_p95": 6.5511904,
+      "p95": 5.709652449999997
+    },
+    {
+      "repeat": 1,
+      "mode": "shortgil",
+      "case": "131072/0.1",
+      "variant": "concurrent/0.0",
+      "baseline_p50": 1.74877,
+      "p50": 1.7347345,
+      "p50_ratio": 0.9919740732057389,
+      "baseline_p95": 6.737431249999997,
+      "p95": 4.823429799999999
+    },
+    {
+      "repeat": 1,
+      "mode": "shortgil",
+      "case": "131072/0.1",
+      "variant": "serial/0.25",
+      "baseline_p50": 3.090992,
+      "p50": 3.151148,
+      "p50_ratio": 1.0194617132622796,
+      "baseline_p95": 9.2631284,
+      "p95": 7.040748799999999
+    },
+    {
+      "repeat": 1,
+      "mode": "shortgil",
+      "case": "131072/0.1",
+      "variant": "concurrent/0.25",
+      "baseline_p50": 6.305076,
+      "p50": 5.896875,
+      "p50_ratio": 0.9352583537454584,
+      "baseline_p95": 9.25328105,
+      "p95": 9.756254949999997
+    },
+    {
+      "repeat": 1,
+      "mode": "shortgil",
+      "case": "131072/0.1",
+      "variant": "serial/1.0",
+      "baseline_p50": 5.8726234999999996,
+      "p50": 5.7145425,
+      "p50_ratio": 0.9730817070088013,
+      "baseline_p95": 9.147465949999999,
+      "p95": 10.014035349999999
+    },
+    {
+      "repeat": 1,
+      "mode": "shortgil",
+      "case": "131072/0.1",
+      "variant": "concurrent/1.0",
+      "baseline_p50": 7.365219,
+      "p50": 6.8464145,
+      "p50_ratio": 0.9295602072389157,
+      "baseline_p95": 12.47327159999999,
+      "p95": 10.732062749999997
+    },
+    {
+      "repeat": 1,
+      "mode": "shortgil",
+      "case": "131072/1.0",
+      "variant": "serial/0.0",
+      "baseline_p50": 14.0580495,
+      "p50": 14.0712495,
+      "p50_ratio": 1.0009389638299397,
+      "baseline_p95": 15.004524850000001,
+      "p95": 14.521876149999999
+    },
+    {
+      "repeat": 1,
+      "mode": "shortgil",
+      "case": "131072/1.0",
+      "variant": "concurrent/0.0",
+      "baseline_p50": 14.0577595,
+      "p50": 14.071109499999999,
+      "p50_ratio": 1.0009496534636262,
+      "baseline_p95": 14.92219505,
+      "p95": 14.518709399999999
+    },
+    {
+      "repeat": 1,
+      "mode": "shortgil",
+      "case": "131072/1.0",
+      "variant": "serial/0.25",
+      "baseline_p50": 24.0952075,
+      "p50": 23.911112,
+      "p50_ratio": 0.9923596632234853,
+      "baseline_p95": 27.8774938,
+      "p95": 27.11660915
+    },
+    {
+      "repeat": 1,
+      "mode": "shortgil",
+      "case": "131072/1.0",
+      "variant": "concurrent/0.25",
+      "baseline_p50": 23.978945500000002,
+      "p50": 23.759982,
+      "p50_ratio": 0.9908685100435296,
+      "baseline_p95": 31.22440545,
+      "p95": 31.1837344
+    },
+    {
+      "repeat": 1,
+      "mode": "shortgil",
+      "case": "131072/1.0",
+      "variant": "serial/1.0",
+      "baseline_p50": 50.179011,
+      "p50": 49.539260999999996,
+      "p50_ratio": 0.9872506454939893,
+      "baseline_p95": 53.98450354999999,
+      "p95": 51.0376888
+    },
+    {
+      "repeat": 1,
+      "mode": "shortgil",
+      "case": "131072/1.0",
+      "variant": "concurrent/1.0",
+      "baseline_p50": 48.2904585,
+      "p50": 48.105500500000005,
+      "p50_ratio": 0.9961698851958509,
+      "baseline_p95": 51.3911621,
+      "p95": 50.44006675
+    },
+    {
+      "repeat": 1,
+      "mode": "shortgil",
+      "case": "4096/0.1",
+      "variant": "serial/0.0",
+      "baseline_p50": 0.256791,
+      "p50": 0.2518385,
+      "p50_ratio": 0.9807138879477865,
+      "baseline_p95": 0.27052055,
+      "p95": 0.26503760000000004
+    },
+    {
+      "repeat": 1,
+      "mode": "shortgil",
+      "case": "4096/0.1",
+      "variant": "concurrent/0.0",
+      "baseline_p50": 0.257922,
+      "p50": 0.25343499999999997,
+      "p50_ratio": 0.9826032676545622,
+      "baseline_p95": 0.268855,
+      "p95": 0.26483955000000003
+    },
+    {
+      "repeat": 1,
+      "mode": "shortgil",
+      "case": "4096/0.1",
+      "variant": "serial/0.25",
+      "baseline_p50": 0.5122690000000001,
+      "p50": 0.49944500000000003,
+      "p50_ratio": 0.9749662774831191,
+      "baseline_p95": 0.5357406,
+      "p95": 0.50780505
+    },
+    {
+      "repeat": 1,
+      "mode": "shortgil",
+      "case": "4096/0.1",
+      "variant": "concurrent/0.25",
+      "baseline_p50": 0.5668575,
+      "p50": 0.552951,
+      "p50_ratio": 0.9754673793678305,
+      "baseline_p95": 0.60733265,
+      "p95": 0.5663535500000001
+    },
+    {
+      "repeat": 1,
+      "mode": "shortgil",
+      "case": "4096/0.1",
+      "variant": "serial/1.0",
+      "baseline_p50": 0.24885400000000002,
+      "p50": 0.23833700000000002,
+      "p50_ratio": 0.9577382722399479,
+      "baseline_p95": 0.3053021,
+      "p95": 0.2452655
+    },
+    {
+      "repeat": 1,
+      "mode": "shortgil",
+      "case": "4096/0.1",
+      "variant": "concurrent/1.0",
+      "baseline_p50": 0.3690115,
+      "p50": 0.324334,
+      "p50_ratio": 0.8789265375198334,
+      "baseline_p95": 0.39670745,
+      "p95": 0.3310095
+    },
+    {
+      "repeat": 1,
+      "mode": "shortgil",
+      "case": "16384/0.1",
+      "variant": "serial/0.0",
+      "baseline_p50": 0.31291599999999997,
+      "p50": 0.296356,
+      "p50_ratio": 0.9470784491684671,
+      "baseline_p95": 0.3727661499999996,
+      "p95": 0.3217641
+    },
+    {
+      "repeat": 1,
+      "mode": "shortgil",
+      "case": "16384/0.1",
+      "variant": "concurrent/0.0",
+      "baseline_p50": 0.3147535,
+      "p50": 0.2991295,
+      "p50_ratio": 0.9503611556344885,
+      "baseline_p95": 0.56220845,
+      "p95": 0.3207507
+    },
+    {
+      "repeat": 1,
+      "mode": "shortgil",
+      "case": "16384/0.1",
+      "variant": "serial/0.25",
+      "baseline_p50": 0.7740075,
+      "p50": 0.6224019999999999,
+      "p50_ratio": 0.804129158955178,
+      "baseline_p95": 0.9828116499999996,
+      "p95": 0.65374005
+    },
+    {
+      "repeat": 1,
+      "mode": "shortgil",
+      "case": "16384/0.1",
+      "variant": "concurrent/0.25",
+      "baseline_p50": 0.6389765000000001,
+      "p50": 0.7192540000000001,
+      "p50_ratio": 1.125634510815343,
+      "baseline_p95": 3.4612830499999974,
+      "p95": 0.804004
+    },
+    {
+      "repeat": 1,
+      "mode": "shortgil",
+      "case": "16384/0.1",
+      "variant": "serial/1.0",
+      "baseline_p50": 0.853418,
+      "p50": 0.5643235,
+      "p50_ratio": 0.6612509930655317,
+      "baseline_p95": 1.0174762,
+      "p95": 0.61943855
+    },
+    {
+      "repeat": 1,
+      "mode": "shortgil",
+      "case": "16384/0.1",
+      "variant": "concurrent/1.0",
+      "baseline_p50": 0.890029,
+      "p50": 0.8548505,
+      "p50_ratio": 0.9604748834026756,
+      "baseline_p95": 1.28566985,
+      "p95": 1.1876064
+    },
+    {
+      "repeat": 1,
+      "mode": "passive-shortgil",
+      "case": "131072/0.1",
+      "variant": "serial/0.0",
+      "baseline_p50": 1.6811975000000001,
+      "p50": 1.5954915,
+      "p50_ratio": 0.9490208616179836,
+      "baseline_p95": 6.5511904,
+      "p95": 1.9821825
+    },
+    {
+      "repeat": 1,
+      "mode": "passive-shortgil",
+      "case": "131072/0.1",
+      "variant": "concurrent/0.0",
+      "baseline_p50": 1.74877,
+      "p50": 1.6689284999999998,
+      "p50_ratio": 0.9543441962064765,
+      "baseline_p95": 6.737431249999997,
+      "p95": 1.9691071
+    },
+    {
+      "repeat": 1,
+      "mode": "passive-shortgil",
+      "case": "131072/0.1",
+      "variant": "serial/0.25",
+      "baseline_p50": 3.090992,
+      "p50": 3.0761595,
+      "p50_ratio": 0.9952013787159593,
+      "baseline_p95": 9.2631284,
+      "p95": 3.4447521
+    },
+    {
+      "repeat": 1,
+      "mode": "passive-shortgil",
+      "case": "131072/0.1",
+      "variant": "concurrent/0.25",
+      "baseline_p50": 6.305076,
+      "p50": 2.3335195,
+      "p50_ratio": 0.37010172438841343,
+      "baseline_p95": 9.25328105,
+      "p95": 2.6257227999999997
+    },
+    {
+      "repeat": 1,
+      "mode": "passive-shortgil",
+      "case": "131072/0.1",
+      "variant": "serial/1.0",
+      "baseline_p50": 5.8726234999999996,
+      "p50": 5.645958,
+      "p50_ratio": 0.9614030254110452,
+      "baseline_p95": 9.147465949999999,
+      "p95": 6.509394299999999
+    },
+    {
+      "repeat": 1,
+      "mode": "passive-shortgil",
+      "case": "131072/0.1",
+      "variant": "concurrent/1.0",
+      "baseline_p50": 7.365219,
+      "p50": 5.726095,
+      "p50_ratio": 0.7774507451849022,
+      "baseline_p95": 12.47327159999999,
+      "p95": 6.5695330499999995
+    },
+    {
+      "repeat": 1,
+      "mode": "passive-shortgil",
+      "case": "131072/1.0",
+      "variant": "serial/0.0",
+      "baseline_p50": 14.0580495,
+      "p50": 14.055791,
+      "p50_ratio": 0.9998393447113698,
+      "baseline_p95": 15.004524850000001,
+      "p95": 14.19568375
+    },
+    {
+      "repeat": 1,
+      "mode": "passive-shortgil",
+      "case": "131072/1.0",
+      "variant": "concurrent/0.0",
+      "baseline_p50": 14.0577595,
+      "p50": 14.080292499999999,
+      "p50_ratio": 1.0016028870034375,
+      "baseline_p95": 14.92219505,
+      "p95": 14.2033755
+    },
+    {
+      "repeat": 1,
+      "mode": "passive-shortgil",
+      "case": "131072/1.0",
+      "variant": "serial/0.25",
+      "baseline_p50": 24.0952075,
+      "p50": 24.006717000000002,
+      "p50_ratio": 0.9963274647043401,
+      "baseline_p95": 27.8774938,
+      "p95": 24.91326405
+    },
+    {
+      "repeat": 1,
+      "mode": "passive-shortgil",
+      "case": "131072/1.0",
+      "variant": "concurrent/0.25",
+      "baseline_p50": 23.978945500000002,
+      "p50": 17.989068500000002,
+      "p50_ratio": 0.7502026517387931,
+      "baseline_p95": 31.22440545,
+      "p95": 20.27357975
+    },
+    {
+      "repeat": 1,
+      "mode": "passive-shortgil",
+      "case": "131072/1.0",
+      "variant": "serial/1.0",
+      "baseline_p50": 50.179011,
+      "p50": 50.3614805,
+      "p50_ratio": 1.0036363709918474,
+      "baseline_p95": 53.98450354999999,
+      "p95": 52.4541521
+    },
+    {
+      "repeat": 1,
+      "mode": "passive-shortgil",
+      "case": "131072/1.0",
+      "variant": "concurrent/1.0",
+      "baseline_p50": 48.2904585,
+      "p50": 47.861674,
+      "p50_ratio": 0.9911207200486614,
+      "baseline_p95": 51.3911621,
+      "p95": 53.79229405
+    },
+    {
+      "repeat": 1,
+      "mode": "passive-shortgil",
+      "case": "4096/0.1",
+      "variant": "serial/0.0",
+      "baseline_p50": 0.256791,
+      "p50": 0.26313,
+      "p50_ratio": 1.0246854445833382,
+      "baseline_p95": 0.27052055,
+      "p95": 0.27563405
+    },
+    {
+      "repeat": 1,
+      "mode": "passive-shortgil",
+      "case": "4096/0.1",
+      "variant": "concurrent/0.0",
+      "baseline_p50": 0.257922,
+      "p50": 0.264227,
+      "p50_ratio": 1.0244453749583207,
+      "baseline_p95": 0.268855,
+      "p95": 0.27787975000000004
+    },
+    {
+      "repeat": 1,
+      "mode": "passive-shortgil",
+      "case": "4096/0.1",
+      "variant": "serial/0.25",
+      "baseline_p50": 0.5122690000000001,
+      "p50": 0.550217,
+      "p50_ratio": 1.0740782674727534,
+      "baseline_p95": 0.5357406,
+      "p95": 0.56867005
+    },
+    {
+      "repeat": 1,
+      "mode": "passive-shortgil",
+      "case": "4096/0.1",
+      "variant": "concurrent/0.25",
+      "baseline_p50": 0.5668575,
+      "p50": 0.465518,
+      "p50_ratio": 0.8212257930785073,
+      "baseline_p95": 0.60733265,
+      "p95": 0.62201
+    },
+    {
+      "repeat": 1,
+      "mode": "passive-shortgil",
+      "case": "4096/0.1",
+      "variant": "serial/1.0",
+      "baseline_p50": 0.24885400000000002,
+      "p50": 0.275529,
+      "p50_ratio": 1.10719136521816,
+      "baseline_p95": 0.3053021,
+      "p95": 0.31103814999999996
+    },
+    {
+      "repeat": 1,
+      "mode": "passive-shortgil",
+      "case": "4096/0.1",
+      "variant": "concurrent/1.0",
+      "baseline_p50": 0.3690115,
+      "p50": 0.435122,
+      "p50_ratio": 1.179155663170389,
+      "baseline_p95": 0.39670745,
+      "p95": 0.59931655
+    },
+    {
+      "repeat": 1,
+      "mode": "passive-shortgil",
+      "case": "16384/0.1",
+      "variant": "serial/0.0",
+      "baseline_p50": 0.31291599999999997,
+      "p50": 0.3066665,
+      "p50_ratio": 0.9800281864781604,
+      "baseline_p95": 0.3727661499999996,
+      "p95": 0.33093715
+    },
+    {
+      "repeat": 1,
+      "mode": "passive-shortgil",
+      "case": "16384/0.1",
+      "variant": "concurrent/0.0",
+      "baseline_p50": 0.3147535,
+      "p50": 0.3093005,
+      "p50_ratio": 0.9826753316484168,
+      "baseline_p95": 0.56220845,
+      "p95": 0.33274175
+    },
+    {
+      "repeat": 1,
+      "mode": "passive-shortgil",
+      "case": "16384/0.1",
+      "variant": "serial/0.25",
+      "baseline_p50": 0.7740075,
+      "p50": 0.6702095,
+      "p50_ratio": 0.8658953563111469,
+      "baseline_p95": 0.9828116499999996,
+      "p95": 0.7936057
+    },
+    {
+      "repeat": 1,
+      "mode": "passive-shortgil",
+      "case": "16384/0.1",
+      "variant": "concurrent/0.25",
+      "baseline_p50": 0.6389765000000001,
+      "p50": 0.6663135,
+      "p50_ratio": 1.04278248104586,
+      "baseline_p95": 3.4612830499999974,
+      "p95": 0.8663470999999999
+    },
+    {
+      "repeat": 1,
+      "mode": "passive-shortgil",
+      "case": "16384/0.1",
+      "variant": "serial/1.0",
+      "baseline_p50": 0.853418,
+      "p50": 0.63464,
+      "p50_ratio": 0.7436449664759824,
+      "baseline_p95": 1.0174762,
+      "p95": 1.0045312
+    },
+    {
+      "repeat": 1,
+      "mode": "passive-shortgil",
+      "case": "16384/0.1",
+      "variant": "concurrent/1.0",
+      "baseline_p50": 0.890029,
+      "p50": 1.0451595,
+      "p50_ratio": 1.1742982532029855,
+      "baseline_p95": 1.28566985,
+      "p95": 1.4193822999999999
+    },
+    {
+      "repeat": 1,
+      "mode": "single",
+      "case": "131072/0.1",
+      "variant": "serial/0.0",
+      "baseline_p50": 1.6811975000000001,
+      "p50": 1.9209070000000001,
+      "p50_ratio": 1.1425825936571996,
+      "baseline_p95": 6.5511904,
+      "p95": 2.17893325
+    },
+    {
+      "repeat": 1,
+      "mode": "single",
+      "case": "131072/0.1",
+      "variant": "concurrent/0.0",
+      "baseline_p50": 1.74877,
+      "p50": 1.9402915,
+      "p50_ratio": 1.1095178325337238,
+      "baseline_p95": 6.737431249999997,
+      "p95": 2.18702465
+    },
+    {
+      "repeat": 1,
+      "mode": "single",
+      "case": "131072/0.1",
+      "variant": "serial/0.25",
+      "baseline_p50": 3.090992,
+      "p50": 4.4165735,
+      "p50_ratio": 1.4288530995874464,
+      "baseline_p95": 9.2631284,
+      "p95": 4.80144385
+    },
+    {
+      "repeat": 1,
+      "mode": "single",
+      "case": "131072/0.1",
+      "variant": "concurrent/0.25",
+      "baseline_p50": 6.305076,
+      "p50": 3.5272805,
+      "p50_ratio": 0.5594350488400139,
+      "baseline_p95": 9.25328105,
+      "p95": 3.68105295
+    },
+    {
+      "repeat": 1,
+      "mode": "single",
+      "case": "131072/0.1",
+      "variant": "serial/1.0",
+      "baseline_p50": 5.8726234999999996,
+      "p50": 11.109714,
+      "p50_ratio": 1.8917803942309601,
+      "baseline_p95": 9.147465949999999,
+      "p95": 11.438657549999999
+    },
+    {
+      "repeat": 1,
+      "mode": "single",
+      "case": "131072/0.1",
+      "variant": "concurrent/1.0",
+      "baseline_p50": 7.365219,
+      "p50": 10.9600165,
+      "p50_ratio": 1.4880774760397486,
+      "baseline_p95": 12.47327159999999,
+      "p95": 11.1715565
+    },
+    {
+      "repeat": 1,
+      "mode": "single",
+      "case": "131072/1.0",
+      "variant": "serial/0.0",
+      "baseline_p50": 14.0580495,
+      "p50": 15.605747999999998,
+      "p50_ratio": 1.1100934023599789,
+      "baseline_p95": 15.004524850000001,
+      "p95": 15.68727985
+    },
+    {
+      "repeat": 1,
+      "mode": "single",
+      "case": "131072/1.0",
+      "variant": "concurrent/0.0",
+      "baseline_p50": 14.0577595,
+      "p50": 15.618963,
+      "p50_ratio": 1.1110563528989097,
+      "baseline_p95": 14.92219505,
+      "p95": 15.688573100000001
+    },
+    {
+      "repeat": 1,
+      "mode": "single",
+      "case": "131072/1.0",
+      "variant": "serial/0.25",
+      "baseline_p50": 24.0952075,
+      "p50": 38.944578,
+      "p50_ratio": 1.6162790048601987,
+      "baseline_p95": 27.8774938,
+      "p95": 39.470374
+    },
+    {
+      "repeat": 1,
+      "mode": "single",
+      "case": "131072/1.0",
+      "variant": "concurrent/0.25",
+      "baseline_p50": 23.978945500000002,
+      "p50": 30.960023,
+      "p50_ratio": 1.2911336322108076,
+      "baseline_p95": 31.22440545,
+      "p95": 31.36504765
+    },
+    {
+      "repeat": 1,
+      "mode": "single",
+      "case": "131072/1.0",
+      "variant": "serial/1.0",
+      "baseline_p50": 50.179011,
+      "p50": 105.85945749999999,
+      "p50_ratio": 2.109636188325832,
+      "baseline_p95": 53.98450354999999,
+      "p95": 106.51611225
+    },
+    {
+      "repeat": 1,
+      "mode": "single",
+      "case": "131072/1.0",
+      "variant": "concurrent/1.0",
+      "baseline_p50": 48.2904585,
+      "p50": 107.00137000000001,
+      "p50_ratio": 2.2157869965140216,
+      "baseline_p95": 51.3911621,
+      "p95": 107.35853995000001
+    },
+    {
+      "repeat": 1,
+      "mode": "single",
+      "case": "4096/0.1",
+      "variant": "serial/0.0",
+      "baseline_p50": 0.256791,
+      "p50": 0.257286,
+      "p50_ratio": 1.0019276376508524,
+      "baseline_p95": 0.27052055,
+      "p95": 0.2666346
+    },
+    {
+      "repeat": 1,
+      "mode": "single",
+      "case": "4096/0.1",
+      "variant": "concurrent/0.0",
+      "baseline_p50": 0.257922,
+      "p50": 0.257887,
+      "p50_ratio": 0.9998643000597079,
+      "baseline_p95": 0.268855,
+      "p95": 0.2678536
+    },
+    {
+      "repeat": 1,
+      "mode": "single",
+      "case": "4096/0.1",
+      "variant": "serial/0.25",
+      "baseline_p50": 0.5122690000000001,
+      "p50": 0.5410375000000001,
+      "p50_ratio": 1.05615897116554,
+      "baseline_p95": 0.5357406,
+      "p95": 0.5545454999999999
+    },
+    {
+      "repeat": 1,
+      "mode": "single",
+      "case": "4096/0.1",
+      "variant": "concurrent/0.25",
+      "baseline_p50": 0.5668575,
+      "p50": 0.42504600000000003,
+      "p50_ratio": 0.749828660642225,
+      "baseline_p95": 0.60733265,
+      "p95": 0.48488654999999997
+    },
+    {
+      "repeat": 1,
+      "mode": "single",
+      "case": "4096/0.1",
+      "variant": "serial/1.0",
+      "baseline_p50": 0.24885400000000002,
+      "p50": 0.396108,
+      "p50_ratio": 1.5917284833677576,
+      "baseline_p95": 0.3053021,
+      "p95": 0.413839
+    },
+    {
+      "repeat": 1,
+      "mode": "single",
+      "case": "4096/0.1",
+      "variant": "concurrent/1.0",
+      "baseline_p50": 0.3690115,
+      "p50": 0.3777645,
+      "p50_ratio": 1.0237201279634918,
+      "baseline_p95": 0.39670745,
+      "p95": 0.75193155
+    },
+    {
+      "repeat": 1,
+      "mode": "single",
+      "case": "16384/0.1",
+      "variant": "serial/0.0",
+      "baseline_p50": 0.31291599999999997,
+      "p50": 0.332771,
+      "p50_ratio": 1.063451533318846,
+      "baseline_p95": 0.3727661499999996,
+      "p95": 0.5057542499999998
+    },
+    {
+      "repeat": 1,
+      "mode": "single",
+      "case": "16384/0.1",
+      "variant": "concurrent/0.0",
+      "baseline_p50": 0.3147535,
+      "p50": 0.3368525,
+      "p50_ratio": 1.0702104980564155,
+      "baseline_p95": 0.56220845,
+      "p95": 0.4548361499999999
+    },
+    {
+      "repeat": 1,
+      "mode": "single",
+      "case": "16384/0.1",
+      "variant": "serial/0.25",
+      "baseline_p50": 0.7740075,
+      "p50": 0.80525,
+      "p50_ratio": 1.0403645959502976,
+      "baseline_p95": 0.9828116499999996,
+      "p95": 1.2842857499999998
+    },
+    {
+      "repeat": 1,
+      "mode": "single",
+      "case": "16384/0.1",
+      "variant": "concurrent/0.25",
+      "baseline_p50": 0.6389765000000001,
+      "p50": 0.7292045,
+      "p50_ratio": 1.1412070709955686,
+      "baseline_p95": 3.4612830499999974,
+      "p95": 0.9068855
+    },
+    {
+      "repeat": 1,
+      "mode": "single",
+      "case": "16384/0.1",
+      "variant": "serial/1.0",
+      "baseline_p50": 0.853418,
+      "p50": 1.232364,
+      "p50_ratio": 1.4440332873222734,
+      "baseline_p95": 1.0174762,
+      "p95": 1.5572722999999993
+    },
+    {
+      "repeat": 1,
+      "mode": "single",
+      "case": "16384/0.1",
+      "variant": "concurrent/1.0",
+      "baseline_p50": 0.890029,
+      "p50": 1.2404265,
+      "p50_ratio": 1.393692228006054,
+      "baseline_p95": 1.28566985,
+      "p95": 1.78826145
+    }
+  ]
+}

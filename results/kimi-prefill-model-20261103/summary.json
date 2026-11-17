@@ -1,0 +1,212 @@
+{
+  "status": "STOPPED_GATE",
+  "quality_rows_validated": 2,
+  "pairs_validated": 1,
+  "stages_passed": [],
+  "timing": {},
+  "gate_stop": {
+    "time_utc": "2026-11-03T16:01:32Z",
+    "event": "validation_stopped",
+    "context_budget": 16384,
+    "case_id": "16384-needle-9101",
+    "reasons": [
+      "logit_drift_exceeds_gate"
+    ],
+    "completed_pairs": 1,
+    "no_automatic_larger_stage": true
+  },
+  "max_per_step_relative_logit_l2": 0.0561215877532959,
+  "unique_context_cases": 1,
+  "unique_correct_by_backend": {
+    "reference": 1,
+    "flash_tiled": 1
+  },
+  "peak_allocated_bytes": {
+    "reference": 99323035136,
+    "flash_tiled": 99310648832
+  },
+  "pairs": [
+    {
+      "time_utc": "2026-11-03T16:01:32Z",
+      "event": "pair_complete",
+      "case_id": "16384-needle-9101",
+      "context_budget": 16384,
+      "repeat": 0,
+      "prompt_sha256": "b6a2c2505faa1842c545c6a93453e63b55ef79a08e89ebd9abc432745cfb30b3",
+      "relative_logit_l2": 0.03385939449071884,
+      "relative_logit_l2_per_step": [
+        0.02008185349404812,
+        0.04049442708492279,
+        0.037562184035778046,
+        0.0561215877532959,
+        0.011368226259946823,
+        0.017004940658807755,
+        0.043928906321525574,
+        0.02551356703042984,
+        0.04700324684381485
+      ],
+      "max_abs_logit_difference": 0.90625,
+      "teacher_top1_agreement": 1.0,
+      "kl_reference_to_candidate_per_step": [
+        0.000274317164439708,
+        0.006085769739001989,
+        0.005864473059773445,
+        0.00032122910488396883,
+        0.0013829739764332771,
+        0.0015668469714000821,
+        0.002587501425296068,
+        0.00618996936827898,
+        1.0660285624908283e-05
+      ],
+      "generated_ids_identical": true,
+      "prefill_speedup": 1.3443533200101279,
+      "gate_pass": false,
+      "gate_failures": [
+        "logit_drift_exceeds_gate"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "time_utc": "2026-11-03T16:01:27Z",
+      "event": "quality",
+      "case_id": "16384-needle-9101",
+      "context_budget": 16384,
+      "task": "needle",
+      "repeat": 0,
+      "backend": "reference",
+      "prompt_tokens": 15011,
+      "prompt_sha256": "b6a2c2505faa1842c545c6a93453e63b55ef79a08e89ebd9abc432745cfb30b3",
+      "answer": "3526062",
+      "prefill_seconds": 5.212030265014619,
+      "prefill_memory": {
+        "allocated_bytes": 98353774080,
+        "reserved_bytes": 99423879168,
+        "peak_allocated_bytes": 99323035136,
+        "peak_reserved_bytes": 100938022912,
+        "device_free_bytes": 1763246080,
+        "device_total_bytes": 101975851008
+      },
+      "setup_memory": {
+        "allocated_bytes": 98388704768,
+        "reserved_bytes": 99423879168,
+        "peak_allocated_bytes": 98388704768,
+        "peak_reserved_bytes": 99423879168,
+        "device_free_bytes": 1763246080,
+        "device_total_bytes": 101975851008
+      },
+      "decode_memory": {
+        "allocated_bytes": 98383986176,
+        "reserved_bytes": 99423879168,
+        "peak_allocated_bytes": 98430296064,
+        "peak_reserved_bytes": 99423879168,
+        "device_free_bytes": 1763246080,
+        "device_total_bytes": 101975851008
+      },
+      "index_bytes": 33030144,
+      "prefill_counters": {},
+      "prediction": "3526062",
+      "generated_ids": [
+        33867,
+        37771,
+        17
+      ],
+      "generated_tokens": 3,
+      "stop_id": 163586,
+      "hit_output_limit": false,
+      "teacher_logit_sha256": "90ca8797bb80668ac2c39f5aa9fdc59305f3187644f0ebad6bf8c0b3850bf6ef",
+      "teacher_top1_ids": [
+        33867,
+        1008,
+        646,
+        60943,
+        57441,
+        382,
+        274,
+        646,
+        60943
+      ],
+      "correct": true,
+      "strict_answer_only": true,
+      "distinct_codes": [
+        "3526062"
+      ]
+    },
+    {
+      "time_utc": "2026-11-03T16:01:32Z",
+      "event": "quality",
+      "case_id": "16384-needle-9101",
+      "context_budget": 16384,
+      "task": "needle",
+      "repeat": 0,
+      "backend": "flash_tiled",
+      "prompt_tokens": 15011,
+      "prompt_sha256": "b6a2c2505faa1842c545c6a93453e63b55ef79a08e89ebd9abc432745cfb30b3",
+      "answer": "3526062",
+      "prefill_seconds": 3.8769795019179583,
+      "prefill_memory": {
+        "allocated_bytes": 98355871232,
+        "reserved_bytes": 100053024768,
+        "peak_allocated_bytes": 99310648832,
+        "peak_reserved_bytes": 101051269120,
+        "device_free_bytes": 1134100480,
+        "device_total_bytes": 101975851008
+      },
+      "setup_memory": {
+        "allocated_bytes": 98389229056,
+        "reserved_bytes": 100053024768,
+        "peak_allocated_bytes": 98389229056,
+        "peak_reserved_bytes": 100053024768,
+        "device_free_bytes": 1134100480,
+        "device_total_bytes": 101975851008
+      },
+      "decode_memory": {
+        "allocated_bytes": 98382413312,
+        "reserved_bytes": 100053024768,
+        "peak_allocated_bytes": 98428723200,
+        "peak_reserved_bytes": 100053024768,
+        "device_free_bytes": 1134100480,
+        "device_total_bytes": 101975851008
+      },
+      "index_bytes": 33030144,
+      "prefill_counters": {
+        "flash_tiles": 294,
+        "masked_tiles": 210,
+        "kv_h2d_bytes": 1917062784
+      },
+      "prediction": "3526062",
+      "generated_ids": [
+        33867,
+        37771,
+        17
+      ],
+      "generated_tokens": 3,
+      "stop_id": 163586,
+      "hit_output_limit": false,
+      "teacher_logit_sha256": "c6a2a91fc617590e0df0b12154d204fce23e0b3781d1d585655f842d5d06473d",
+      "teacher_top1_ids": [
+        33867,
+        1008,
+        646,
+        60943,
+        57441,
+        382,
+        274,
+        646,
+        60943
+      ],
+      "correct": true,
+      "strict_answer_only": true,
+      "distinct_codes": [
+        "3526062"
+      ]
+    }
+  ],
+  "real_1M_validated": false,
+  "limitations": [
+    "Eight synthetic context-cases from three reused seeds; not a broad benchmark. Repeated needle cases measure timing noise, not extra quality samples.",
+    "Same full-history absorbed decode; fine10 output quality not compared.",
+    "Logit comparison uses the prompt-final position and eight identical teacher-forced inputs; metrics are not a proof of general quality preservation.",
+    "Full logit tensors are hashed but not archived; raw predictions, top1 IDs and computed numerical diagnostics are retained."
+  ]
+}

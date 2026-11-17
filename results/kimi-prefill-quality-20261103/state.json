@@ -1,0 +1,23 @@
+{
+  "status": "STOPPED_GATE",
+  "task_id": "fecd5969-54bf-471c-abfd-ae88bbc3b8f1",
+  "stages": [
+    32768,
+    131072
+  ],
+  "pairs_per_stage": 12,
+  "gate": "both 12/12 correct, normal stops, finite logits",
+  "no_1M": true,
+  "stage_32k": {
+    "reference_correct": 12,
+    "flash_correct": 12,
+    "pairs": 12,
+    "gate_pass": true
+  },
+  "source_hashes_verified": true,
+  "quality_rows": 48,
+  "pairs": 24,
+  "reason": "reference output limit in 128K two_hop_13005; no scored answer regression",
+  "protocol_verified": true,
+  "rescore_verified": true
+}

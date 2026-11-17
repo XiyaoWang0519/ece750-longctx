@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+: "${KIMI_BASELINE_DIR:?}" "${KIMI_CONTROL_DIR:?}" "${KIMI_PYTHON:?}" "${KIMI_ARTIFACT_DIR:?}"
+env -u OMP_WAIT_POLICY KIMI_RUN_DIR="$KIMI_BASELINE_DIR" KIMI_DATASET=all KIMI_ORDER_SEED=6602 bash "$KIMI_BASELINE_DIR/scripts/kimi_sim_replay_job.sh"
+env OMP_WAIT_POLICY=PASSIVE KIMI_RUN_DIR="$KIMI_CONTROL_DIR" KIMI_DATASET=train KIMI_ORDER_SEED=7701 KIMI_REPLAY_ORDER=blocked bash "$KIMI_CONTROL_DIR/scripts/kimi_sim_replay_job.sh"

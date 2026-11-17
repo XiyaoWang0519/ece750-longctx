@@ -29,3 +29,21 @@ results/**/*.pid
 results/**/*.lock
 
 # Frozen event evidence is explicitly staged with git add -f; new runs remain local.
+!results/kimi-twohop-diagnostic-20261103/events.jsonl
+!results/kimi-singlehop-1m-20261103/events.jsonl
+!results/kimi-prefill-flash-20261103/events.jsonl
+!results/kimi-prefill-model-20261103/events.jsonl
+!results/kimi-prefill-drift-20261103/events.jsonl
+!results/kimi-prefill-factorial-20261103/events.jsonl
+!results/kimi-prefill-quality-20261103/events.jsonl
+!results/kimi-prefill-stop512-20261103/events.jsonl
+!results/kimi-prefill-fine10-combo-20261103/events.jsonl
+
+# Local run trees contain copies of the source per allocation and full tensor evidence.
+# Keep the November checkpoint's reviewed evidence and simulator inputs explicitly in Git.
+results/kimi-*-20261103/*/
+results/kimi-concurrent-20261104/*/
+results/kimi-expanded-20261104/*
+results/**/preexisting-status.txt
+results/**/preexisting-capacity.diff
+results/**/work-state.json

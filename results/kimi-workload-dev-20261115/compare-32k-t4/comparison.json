@@ -1,0 +1,534 @@
+{
+  "status": "training_only_descriptive_comparison_not_independent_validation",
+  "recommendations_enabled": false,
+  "workload": "train-32768",
+  "trace": "results/kimi-expanded-20261104/calibration-short-t4-r2/measure.jsonl",
+  "steps": 16,
+  "threads": 4,
+  "repeats": 6,
+  "initialization": "prepared_prefix",
+  "fraction": 1.0,
+  "backend": "split",
+  "cost_basis": "sum of per-step predicted p50; measured column is median repeated trajectory sum",
+  "models": {
+    "decode": {
+      "path": "results/kimi-expanded-20261104/training-refined-v5.json",
+      "sha256": "17c18a5ed94b0c913e17215e4b791720b38f75fed26c8801bae5c4e6fc33a0c4"
+    },
+    "prefill": {
+      "path": "results/kimi-expanded-20261104/prefill-training-refined-v5.json",
+      "sha256": "2f7e1e7c6fb8e8ed8ab418cd9277858a20876aa19ad5c276c5098347b6edc636"
+    }
+  },
+  "training_inputs": {
+    "results/kimi-expanded-20261104/calibration-short-t4-r2/measure.jsonl": "29a7e5367a3bedfb575973b34ccf78a0b2c58abde38a488c3befc190aaf49b5c"
+  },
+  "simulator_sha256": "64e0ccb01bd7a4d6414a7009cc1713abb843543503ee4794f94744046a666e01",
+  "comparison_source_sha256": "787d5e80335104b53e8559a763e67082df3ff5684fa303cb6760098fffa49ee5",
+  "predicted_fastest": "split-f1.0-s0.0-serial-p0",
+  "measured_training_fastest": "split-f1.0-s0.0-concurrent-p1",
+  "predicted_choice_training_slowdown_vs_best": 0.006569338452178997,
+  "maximum_absolute_training_error": 0.018356587612599617,
+  "results": [
+    {
+      "config": {
+        "name": "split-f1.0-s0.0-concurrent-p0",
+        "backend": "split",
+        "fraction": 1.0,
+        "share": 0.0,
+        "execution": "concurrent",
+        "prefetch": false,
+        "key_tile": 4096
+      },
+      "predicted_total_ms": 1273.8291599825473,
+      "predicted_mean_step_ms": 79.6143224989092,
+      "measured_training_total_median_ms": 1276.5815435,
+      "measured_repeat_totals_ms": [
+        1292.109645,
+        1273.599194,
+        1270.132174,
+        1277.117147,
+        1276.04594,
+        1277.120465
+      ],
+      "relative_error": -0.0021560577398812564,
+      "predicted_speedup_vs_gpu_attention_serial_no_prefetch": 0.9905533358953365,
+      "measured_training_speedup_vs_same_baseline": 1.003119719237896
+    },
+    {
+      "config": {
+        "name": "split-f1.0-s0.0-concurrent-p1",
+        "backend": "split",
+        "fraction": 1.0,
+        "share": 0.0,
+        "execution": "concurrent",
+        "prefetch": true,
+        "key_tile": 4096
+      },
+      "predicted_total_ms": 1270.978681673679,
+      "predicted_mean_step_ms": 79.43616760460493,
+      "measured_training_total_median_ms": 1272.206564,
+      "measured_repeat_totals_ms": [
+        1270.205815,
+        1273.750407,
+        1276.43225,
+        1270.370889,
+        1276.171957,
+        1270.662721
+      ],
+      "relative_error": -0.0009651595590424167,
+      "predicted_speedup_vs_gpu_attention_serial_no_prefetch": 0.9927748922742591,
+      "measured_training_speedup_vs_same_baseline": 1.006569338452179
+    },
+    {
+      "config": {
+        "name": "split-f1.0-s0.0-serial-p0",
+        "backend": "split",
+        "fraction": 1.0,
+        "share": 0.0,
+        "execution": "serial",
+        "prefetch": false,
+        "key_tile": 4096
+      },
+      "predicted_total_ms": 1261.7957237814664,
+      "predicted_mean_step_ms": 78.86223273634165,
+      "measured_training_total_median_ms": 1280.5641194999998,
+      "measured_repeat_totals_ms": [
+        1288.54824,
+        1296.285704,
+        1282.324625,
+        1278.803614,
+        1276.0817710000001,
+        1274.655456
+      ],
+      "relative_error": -0.014656349832651516,
+      "predicted_speedup_vs_gpu_attention_serial_no_prefetch": 1.0,
+      "measured_training_speedup_vs_same_baseline": 1.0
+    },
+    {
+      "config": {
+        "name": "split-f1.0-s0.0-serial-p1",
+        "backend": "split",
+        "fraction": 1.0,
+        "share": 0.0,
+        "execution": "serial",
+        "prefetch": true,
+        "key_tile": 4096
+      },
+      "predicted_total_ms": 1273.2813551477648,
+      "predicted_mean_step_ms": 79.5800846967353,
+      "measured_training_total_median_ms": 1274.053574,
+      "measured_repeat_totals_ms": [
+        1291.409019,
+        1273.4744170000001,
+        1271.813493,
+        1276.237338,
+        1273.438108,
+        1274.632731
+      ],
+      "relative_error": -0.0006061117585588471,
+      "predicted_speedup_vs_gpu_attention_serial_no_prefetch": 0.9909795024329361,
+      "measured_training_speedup_vs_same_baseline": 1.0051101033997805
+    },
+    {
+      "config": {
+        "name": "split-f1.0-s0.25-concurrent-p0",
+        "backend": "split",
+        "fraction": 1.0,
+        "share": 0.25,
+        "execution": "concurrent",
+        "prefetch": false,
+        "key_tile": 4096
+      },
+      "predicted_total_ms": 1312.52633209691,
+      "predicted_mean_step_ms": 82.03289575605687,
+      "measured_training_total_median_ms": 1308.9255135,
+      "measured_repeat_totals_ms": [
+        1321.2084380000001,
+        1304.964271,
+        1312.303738,
+        1309.516321,
+        1307.418157,
+        1308.334706
+      ],
+      "relative_error": 0.0027509728856009996,
+      "predicted_speedup_vs_gpu_attention_serial_no_prefetch": 0.9613488833900988,
+      "measured_training_speedup_vs_same_baseline": 0.9783323086703664
+    },
+    {
+      "config": {
+        "name": "split-f1.0-s0.25-concurrent-p1",
+        "backend": "split",
+        "fraction": 1.0,
+        "share": 0.25,
+        "execution": "concurrent",
+        "prefetch": true,
+        "key_tile": 4096
+      },
+      "predicted_total_ms": 1320.3168122815634,
+      "predicted_mean_step_ms": 82.51980076759772,
+      "measured_training_total_median_ms": 1318.828965,
+      "measured_repeat_totals_ms": [
+        1340.3863920000001,
+        1318.890164,
+        1314.098762,
+        1323.191317,
+        1318.767766,
+        1316.2198720000001
+      ],
+      "relative_error": 0.0011281578741815235,
+      "predicted_speedup_vs_gpu_attention_serial_no_prefetch": 0.955676480102552,
+      "measured_training_speedup_vs_same_baseline": 0.9709857407476639
+    },
+    {
+      "config": {
+        "name": "split-f1.0-s0.25-serial-p0",
+        "backend": "split",
+        "fraction": 1.0,
+        "share": 0.25,
+        "execution": "serial",
+        "prefetch": false,
+        "key_tile": 4096
+      },
+      "predicted_total_ms": 1567.3529962080825,
+      "predicted_mean_step_ms": 97.95956226300515,
+      "measured_training_total_median_ms": 1596.662267,
+      "measured_repeat_totals_ms": [
+        1604.071044,
+        1596.945172,
+        1585.091216,
+        1604.654128,
+        1596.379362,
+        1589.5519709999999
+      ],
+      "relative_error": -0.018356587612599617,
+      "predicted_speedup_vs_gpu_attention_serial_no_prefetch": 0.8050488478563191,
+      "measured_training_speedup_vs_same_baseline": 0.8020256668970307
+    },
+    {
+      "config": {
+        "name": "split-f1.0-s0.25-serial-p1",
+        "backend": "split",
+        "fraction": 1.0,
+        "share": 0.25,
+        "execution": "serial",
+        "prefetch": true,
+        "key_tile": 4096
+      },
+      "predicted_total_ms": 1583.047285484468,
+      "predicted_mean_step_ms": 98.94045534277925,
+      "measured_training_total_median_ms": 1589.6082525000002,
+      "measured_repeat_totals_ms": [
+        1591.092863,
+        1578.625745,
+        1591.5531190000002,
+        1588.123642,
+        1583.237678,
+        1615.962196
+      ],
+      "relative_error": -0.0041274112695462994,
+      "predicted_speedup_vs_gpu_attention_serial_no_prefetch": 0.7970676146892939,
+      "measured_training_speedup_vs_same_baseline": 0.8055847203146045
+    },
+    {
+      "config": {
+        "name": "split-f1.0-s0.5-concurrent-p0",
+        "backend": "split",
+        "fraction": 1.0,
+        "share": 0.5,
+        "execution": "concurrent",
+        "prefetch": false,
+        "key_tile": 4096
+      },
+      "predicted_total_ms": 1620.220384643961,
+      "predicted_mean_step_ms": 101.26377404024757,
+      "measured_training_total_median_ms": 1615.0745955000002,
+      "measured_repeat_totals_ms": [
+        1643.217164,
+        1624.757008,
+        1616.059218,
+        1614.089973,
+        1606.466332,
+        1610.41284
+      ],
+      "relative_error": 0.0031860999846684557,
+      "predicted_speedup_vs_gpu_attention_serial_no_prefetch": 0.7787803040502682,
+      "measured_training_speedup_vs_same_baseline": 0.7928823368703651
+    },
+    {
+      "config": {
+        "name": "split-f1.0-s0.5-concurrent-p1",
+        "backend": "split",
+        "fraction": 1.0,
+        "share": 0.5,
+        "execution": "concurrent",
+        "prefetch": true,
+        "key_tile": 4096
+      },
+      "predicted_total_ms": 1629.669292576764,
+      "predicted_mean_step_ms": 101.85433078604775,
+      "measured_training_total_median_ms": 1629.4692705,
+      "measured_repeat_totals_ms": [
+        1627.138012,
+        1634.480688,
+        1620.447795,
+        1649.422161,
+        1623.940632,
+        1631.800529
+      ],
+      "relative_error": 0.00012275289898688868,
+      "predicted_speedup_vs_gpu_attention_serial_no_prefetch": 0.7742648950489632,
+      "measured_training_speedup_vs_same_baseline": 0.7858780418160699
+    },
+    {
+      "config": {
+        "name": "split-f1.0-s0.5-serial-p0",
+        "backend": "split",
+        "fraction": 1.0,
+        "share": 0.5,
+        "execution": "serial",
+        "prefetch": false,
+        "key_tile": 4096
+      },
+      "predicted_total_ms": 1739.608289243122,
+      "predicted_mean_step_ms": 108.72551807769513,
+      "measured_training_total_median_ms": 1770.546981,
+      "measured_repeat_totals_ms": [
+        1802.52207,
+        1776.979944,
+        1772.006136,
+        1759.914566,
+        1768.32003,
+        1769.087826
+      ],
+      "relative_error": -0.017474086871958505,
+      "predicted_speedup_vs_gpu_attention_serial_no_prefetch": 0.7253332440318822,
+      "measured_training_speedup_vs_same_baseline": 0.7232590455051019
+    },
+    {
+      "config": {
+        "name": "split-f1.0-s0.5-serial-p1",
+        "backend": "split",
+        "fraction": 1.0,
+        "share": 0.5,
+        "execution": "serial",
+        "prefetch": true,
+        "key_tile": 4096
+      },
+      "predicted_total_ms": 1777.1195244111705,
+      "predicted_mean_step_ms": 111.06997027569815,
+      "measured_training_total_median_ms": 1773.325825,
+      "measured_repeat_totals_ms": [
+        1787.837472,
+        1777.628207,
+        1774.231413,
+        1772.420237,
+        1766.4740689999999,
+        1761.367311
+      ],
+      "relative_error": 0.0021393132371321233,
+      "predicted_speedup_vs_gpu_attention_serial_no_prefetch": 0.710022993078954,
+      "measured_training_speedup_vs_same_baseline": 0.7221256812746185
+    },
+    {
+      "config": {
+        "name": "split-f1.0-s0.75-concurrent-p0",
+        "backend": "split",
+        "fraction": 1.0,
+        "share": 0.75,
+        "execution": "concurrent",
+        "prefetch": false,
+        "key_tile": 4096
+      },
+      "predicted_total_ms": 1874.6657526439608,
+      "predicted_mean_step_ms": 117.16660954024755,
+      "measured_training_total_median_ms": 1875.9277655,
+      "measured_repeat_totals_ms": [
+        1879.488484,
+        1876.282101,
+        1879.623357,
+        1875.57343,
+        1869.876851,
+        1872.0969969999999
+      ],
+      "relative_error": -0.000672740645588199,
+      "predicted_speedup_vs_gpu_attention_serial_no_prefetch": 0.6730777057200066,
+      "measured_training_speedup_vs_same_baseline": 0.682629759551901
+    },
+    {
+      "config": {
+        "name": "split-f1.0-s0.75-concurrent-p1",
+        "backend": "split",
+        "fraction": 1.0,
+        "share": 0.75,
+        "execution": "concurrent",
+        "prefetch": true,
+        "key_tile": 4096
+      },
+      "predicted_total_ms": 1891.2987405767637,
+      "predicted_mean_step_ms": 118.20617128604773,
+      "measured_training_total_median_ms": 1890.512886,
+      "measured_repeat_totals_ms": [
+        1898.890758,
+        1897.391649,
+        1880.960038,
+        1892.179617,
+        1885.657766,
+        1888.846155
+      ],
+      "relative_error": 0.00041568326911889386,
+      "predicted_speedup_vs_gpu_attention_serial_no_prefetch": 0.6671583376599054,
+      "measured_training_speedup_vs_same_baseline": 0.6773633382681952
+    },
+    {
+      "config": {
+        "name": "split-f1.0-s0.75-serial-p0",
+        "backend": "split",
+        "fraction": 1.0,
+        "share": 0.75,
+        "execution": "serial",
+        "prefetch": false,
+        "key_tile": 4096
+      },
+      "predicted_total_ms": 1912.2106798029936,
+      "predicted_mean_step_ms": 119.5131674876871,
+      "measured_training_total_median_ms": 1928.262606,
+      "measured_repeat_totals_ms": [
+        1940.158077,
+        1924.309078,
+        1972.627041,
+        1932.216134,
+        1922.036881,
+        1906.7499169999999
+      ],
+      "relative_error": -0.008324554003722895,
+      "predicted_speedup_vs_gpu_attention_serial_no_prefetch": 0.6598622929516655,
+      "measured_training_speedup_vs_same_baseline": 0.6641025530005014
+    },
+    {
+      "config": {
+        "name": "split-f1.0-s0.75-serial-p1",
+        "backend": "split",
+        "fraction": 1.0,
+        "share": 0.75,
+        "execution": "serial",
+        "prefetch": true,
+        "key_tile": 4096
+      },
+      "predicted_total_ms": 1938.4843804111706,
+      "predicted_mean_step_ms": 121.15527377569816,
+      "measured_training_total_median_ms": 1937.79216,
+      "measured_repeat_totals_ms": [
+        1935.765257,
+        1959.303011,
+        1939.819063,
+        1933.9935150000001,
+        1928.812797,
+        1944.1756129999999
+      ],
+      "relative_error": 0.0003572211847377993,
+      "predicted_speedup_vs_gpu_attention_serial_no_prefetch": 0.6509186953127927,
+      "measured_training_speedup_vs_same_baseline": 0.6608366706881506
+    },
+    {
+      "config": {
+        "name": "split-f1.0-s1.0-concurrent-p0",
+        "backend": "split",
+        "fraction": 1.0,
+        "share": 1.0,
+        "execution": "concurrent",
+        "prefetch": false,
+        "key_tile": 4096
+      },
+      "predicted_total_ms": 2134.6982464821067,
+      "predicted_mean_step_ms": 133.41864040513167,
+      "measured_training_total_median_ms": 2135.2176425,
+      "measured_repeat_totals_ms": [
+        2128.624248,
+        2132.628753,
+        2131.77984,
+        2141.542188,
+        2137.806532,
+        2140.38843
+      ],
+      "relative_error": -0.00024325202618924457,
+      "predicted_speedup_vs_gpu_attention_serial_no_prefetch": 0.5910885652624922,
+      "measured_training_speedup_vs_same_baseline": 0.5997347033910151
+    },
+    {
+      "config": {
+        "name": "split-f1.0-s1.0-concurrent-p1",
+        "backend": "split",
+        "fraction": 1.0,
+        "share": 1.0,
+        "execution": "concurrent",
+        "prefetch": true,
+        "key_tile": 4096
+      },
+      "predicted_total_ms": 2138.7904964541185,
+      "predicted_mean_step_ms": 133.6744060283824,
+      "measured_training_total_median_ms": 2141.9703950000003,
+      "measured_repeat_totals_ms": [
+        2146.777121,
+        2146.662423,
+        2134.61405,
+        2141.200069,
+        2142.740721,
+        2137.603537
+      ],
+      "relative_error": -0.0014845669918243098,
+      "predicted_speedup_vs_gpu_attention_serial_no_prefetch": 0.5899576072894406,
+      "measured_training_speedup_vs_same_baseline": 0.5978439863077565
+    },
+    {
+      "config": {
+        "name": "split-f1.0-s1.0-serial-p0",
+        "backend": "split",
+        "fraction": 1.0,
+        "share": 1.0,
+        "execution": "serial",
+        "prefetch": false,
+        "key_tile": 4096
+      },
+      "predicted_total_ms": 2032.6675082924305,
+      "predicted_mean_step_ms": 127.0417192682769,
+      "measured_training_total_median_ms": 2036.312183,
+      "measured_repeat_totals_ms": [
+        2085.257986,
+        2033.288796,
+        2041.174253,
+        2039.33557,
+        2004.411666,
+        2009.34958
+      ],
+      "relative_error": -0.0017898408397282184,
+      "predicted_speedup_vs_gpu_attention_serial_no_prefetch": 0.6207585444416607,
+      "measured_training_speedup_vs_same_baseline": 0.628864341229549
+    },
+    {
+      "config": {
+        "name": "split-f1.0-s1.0-serial-p1",
+        "backend": "split",
+        "fraction": 1.0,
+        "share": 1.0,
+        "execution": "serial",
+        "prefetch": true,
+        "key_tile": 4096
+      },
+      "predicted_total_ms": 2014.0235893285067,
+      "predicted_mean_step_ms": 125.87647433303167,
+      "measured_training_total_median_ms": 2021.1232545,
+      "measured_repeat_totals_ms": [
+        2032.94049,
+        2000.378886,
+        2004.959716,
+        2012.453541,
+        2029.792968,
+        2037.518
+      ],
+      "relative_error": -0.0035127324153467754,
+      "predicted_speedup_vs_gpu_attention_serial_no_prefetch": 0.6265049379099678,
+      "measured_training_speedup_vs_same_baseline": 0.6335903150136161
+    }
+  ]
+}

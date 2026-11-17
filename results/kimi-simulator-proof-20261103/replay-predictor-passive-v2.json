@@ -1,0 +1,178 @@
+{
+  "kind": "replay",
+  "models": {
+    "adapter": {
+      "features": [
+        "fixed",
+        "cpu_active",
+        "mixed",
+        "cpu_runs",
+        "gpu_runs",
+        "cpu_tiles",
+        "gpu_tiles",
+        "cpu_ktokens",
+        "gpu_ktokens"
+      ],
+      "coefficients": [
+        0.14606125231934994,
+        0.20605264228821782,
+        0.06316641952903551,
+        0.1265471578787537,
+        0.0,
+        0.0,
+        0.32979688831345577,
+        1.2696790794537935,
+        0.23710177879298347
+      ],
+      "p95_multiplier": 1.0589341217935768,
+      "train_points": 48,
+      "training_median_error": 0.014802280429772788,
+      "training_max_error": 0.0490778159841631,
+      "minimum_history": 4097,
+      "maximum_history": 16400,
+      "fit": "nonnegative ridge geometry regression; no holdout timings consumed",
+      "relative_objective": true,
+      "p95_coefficients": [
+        0.15061283183918553,
+        0.14101086051786507,
+        0.09364326627660134,
+        0.14641126258066944,
+        0.0,
+        0.0,
+        0.3328771605341317,
+        1.4014711556667356,
+        0.23431049763685505
+      ]
+    },
+    "packed_serial": {
+      "features": [
+        "fixed",
+        "cpu_active",
+        "mixed",
+        "cpu_runs",
+        "gpu_runs",
+        "cpu_tiles",
+        "gpu_tiles",
+        "cpu_ktokens",
+        "gpu_ktokens"
+      ],
+      "coefficients": [
+        0.0013560392333008687,
+        0.0,
+        0.16647365387537555,
+        0.0,
+        0.11138571009444327,
+        0.10820769988147368,
+        0.12268105149320153,
+        1.1658803788586682,
+        0.14659018745888408
+      ],
+      "p95_multiplier": 1.2299670965060796,
+      "train_points": 48,
+      "training_median_error": 0.05510814485840024,
+      "training_max_error": 0.19671093233166237,
+      "minimum_history": 4097,
+      "maximum_history": 16400,
+      "fit": "nonnegative ridge geometry regression; no holdout timings consumed",
+      "relative_objective": true,
+      "p95_coefficients": [
+        0.030371121434018735,
+        0.0,
+        0.1889754031142253,
+        0.0,
+        0.08464331304727421,
+        0.07966139606482607,
+        0.1282695342980854,
+        1.2425370118420624,
+        0.1529262769418609
+      ]
+    },
+    "packed_concurrent": {
+      "features": [
+        "fixed",
+        "cpu_active",
+        "mixed",
+        "cpu_runs",
+        "gpu_runs",
+        "cpu_tiles",
+        "gpu_tiles",
+        "cpu_ktokens",
+        "gpu_ktokens"
+      ],
+      "coefficients": [
+        0.09889265002662556,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.19398068123426587,
+        0.1506313553338376,
+        1.018930379882281,
+        0.08962013763811891
+      ],
+      "p95_multiplier": 1.3453591146994845,
+      "train_points": 48,
+      "training_median_error": 0.1034300585406743,
+      "training_max_error": 0.31992402714522045,
+      "minimum_history": 4097,
+      "maximum_history": 16400,
+      "fit": "nonnegative ridge geometry regression; no holdout timings consumed",
+      "relative_objective": true,
+      "p95_coefficients": [
+        0.14076634005026747,
+        0.010507661382005352,
+        0.0,
+        0.010499264704286951,
+        0.0,
+        0.15658069606340722,
+        0.11235013393688498,
+        1.3813895408509227,
+        0.13276909136538012
+      ]
+    }
+  },
+  "baseline_geometry": false,
+  "execution_context": {
+    "wait_policy": "PASSIVE",
+    "gil_interval": 0.005,
+    "measurement_order": "blocked",
+    "threads": 4
+  },
+  "source_sha256": "ff5fd787672507b12c29a402fccbd1c05ab4db60d624b8301d8f7026d0f26e8e",
+  "additional_inputs": [],
+  "kernel_sha256": {
+    "kvoffload/kimi_capacity.py": "7e03834c5d3806072b0ad3d1003225c4a25322fb727c463209a8f119edfc7c41",
+    "kvoffload/kimi_cpu_attention.py": "3531d67b306ed0af82cb759f841fe207997590a91901fc51ee4ba29d1ec12deb",
+    "kvoffload/kimi_split.py": "3a791459e383b8cc31d0f472e48aec0c240c7fa141408152c3e9431441b9c1fd",
+    "kvoffload/kimi_microbound.py": "f0cdb3ae47ca1dc6f4f2a5d6a44cd7770a94eb0632071b54391a78acfbb4060d",
+    "kvoffload/kimi_microbound_capacity.py": "c799fc9bf3eb7376da3c6a5a034eea37bd636829df25406ae1cfcf0d9a556afe"
+  },
+  "thresholds": {
+    "p50": 0.1,
+    "p95": 0.2,
+    "step_median": 0.15,
+    "step_pass_fraction": 0.9,
+    "regret": 0.05,
+    "total_p50": 0.1
+  },
+  "domain": {
+    "host": "ece-nebula20",
+    "model_revision": "e1df551",
+    "batch": 1,
+    "intraop_threads": 4,
+    "dtype": "BF16 storage / FP32 MLA compute",
+    "backend": "split",
+    "prefill": "reference",
+    "software": "frozen archive; reference short convolution",
+    "cpu_shares": [
+      0,
+      0.25,
+      1
+    ],
+    "fractions": [
+      0.1,
+      1.0
+    ]
+  },
+  "status": "frozen_unvalidated_no_recommendations"
+}

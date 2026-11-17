@@ -1,0 +1,10 @@
+{
+  "time": 1793840980.2544808,
+  "predictor_sha256": "35e25ccddd7ed8b3c652e5d228a3d9cbe5ee15d31d94f96b742a865e89101dd9",
+  "simulator_source_sha256": "0bf62a88c2463ee7737c09d9f1d7cbbc902d7db9799abc8f666c804880efe4aa",
+  "holdout_decode_timing_started": false,
+  "accepted_inputs": [
+    "calibration-clean-r1/calibrate_clean.jsonl",
+    "refinement-r1/refine.jsonl"
+  ]
+}

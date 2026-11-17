@@ -112,11 +112,17 @@ def exact_mla_attention(module, query, storage, query_start, query_tile=64, key_
 class KimiCapacityOffload:
     """Adapter for the native Transformers KimiLinearAttention implementation."""
     def __init__(self, model, capacity, query_tile=64, key_tile=8192,
-                 decode_backend="expanded", history_fraction=1.0, decode_key_tile=32768, selector=None):
-        if decode_backend not in ("expanded", "absorbed", "selected") or not 0 < history_fraction <= 1:
+                 decode_backend="expanded", history_fraction=1.0, decode_key_tile=32768, selector=None,
+                 prefill_backend="reference", split_cpu_share=0.,
+                 split_execution="serial", split_worker_cpus=None):
+        if decode_backend not in ("expanded", "absorbed", "selected", "split") or not 0 < history_fraction <= 1:
             raise ValueError("Unknown decode backend or invalid history fraction")
         if history_fraction != 1 and decode_backend != "absorbed":
             raise ValueError("History selection requires the diagnostic absorbed backend")
+        if prefill_backend not in ("reference", "flash_tiled"):
+            raise ValueError("Unknown prefill backend")
+        self.prefill_backend = prefill_backend
+        self.prefill_stats = {}
         self.model = model
         self.capacity = capacity
         self.query_tile = query_tile
@@ -128,6 +134,16 @@ class KimiCapacityOffload:
         self.decode_backend = decode_backend
         self.history_fraction = history_fraction
         self.selection_stats = []
+        if not 0 <= split_cpu_share <= 1:
+            raise ValueError("Split CPU share must be in [0,1]")
+        self.split_cpu_share = split_cpu_share
+        self.split_stats = []
+        if split_execution not in ('serial', 'concurrent'):
+            raise ValueError('Unknown split execution mode')
+        self.split_execution = split_execution
+        self.split_worker_cpus = split_worker_cpus
+        self.split_worker = None
+        self.split_observer = None
         self.selector = selector
         if decode_backend == "selected" and selector is None:
             raise ValueError("Selected decode requires a block selector")
@@ -178,12 +194,25 @@ class KimiCapacityOffload:
                     owner.selector.observe(module, store, latent, shared, start)
                 if owner.diagnostics is not None:
                     owner.diagnostics.transfer("d2h", (latent.numel() + shared.numel()) * latent.element_size())
-            if count == 1 and owner.decode_backend == "selected":
+            if count == 1 and owner.decode_backend == "split":
+                from kvoffload.kimi_split import split_decode, SplitCPUWorker
+                if owner.split_execution == 'concurrent' and owner.split_worker is None:
+                    owner.split_worker = SplitCPUWorker(owner.split_worker_cpus,
+                                                        torch.get_num_threads())
+                output = split_decode(module, query, store, owner.decode_key_tile,
+                                      owner.split_cpu_share, owner.selector, owner.split_stats,
+                                      cpu_worker=owner.split_worker if owner.split_execution == 'concurrent' else None,
+                                      observer=owner.split_observer)
+            elif count == 1 and owner.decode_backend == "selected":
                 output = owner.selector.decode(module, query, store, owner.decode_key_tile)
             elif count == 1 and owner.decode_backend == "absorbed":
                 from kvoffload.kimi_latent import absorbed_decode
                 output = absorbed_decode(module, query, store, owner.decode_key_tile,
                                          owner.history_fraction, owner.selection_stats)
+            elif count > 1 and owner.prefill_backend == "flash_tiled":
+                from kvoffload.kimi_prefill import flash_mla_prefill
+                output = flash_mla_prefill(module, query, store, start, owner.query_tile, owner.key_tile,
+                                          owner.prefill_stats)
             else:
                 output = exact_mla_attention(module, query, store, start, owner.query_tile, owner.key_tile,
                                              owner.diagnostics)
@@ -194,10 +223,15 @@ class KimiCapacityOffload:
 
     def clear(self):
         self.stores.clear()
+        self.prefill_stats.clear()
+        self.split_stats.clear()
         if self.selector is not None:
             self.selector.clear()
 
     def close(self):
+        if self.split_worker is not None:
+            self.split_worker.close()
+            self.split_worker = None
         for idx, original in self.originals.items():
             self.model.model.layers[idx].self_attn.forward = original
         self.clear()

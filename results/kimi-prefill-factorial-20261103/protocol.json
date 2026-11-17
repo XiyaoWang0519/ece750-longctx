@@ -1,0 +1,62 @@
+{
+  "protocol": "kimi-prefill-factorial-v1",
+  "stages": [
+    16384
+  ],
+  "cases": [
+    {
+      "id": "16384-needle-9101",
+      "context_budget": 16384,
+      "task": "needle",
+      "seed": 9101,
+      "answer": "3526062",
+      "prompt_tokens": 15011,
+      "prompt_sha256": "b6a2c2505faa1842c545c6a93453e63b55ef79a08e89ebd9abc432745cfb30b3",
+      "fact_insertion_positions": [
+        1556,
+        2394,
+        5700,
+        7243,
+        7929,
+        9645,
+        10169,
+        13293
+      ],
+      "repeats": 1
+    }
+  ],
+  "backends": [
+    "reference",
+    "short_only",
+    "lse_lse",
+    "max_lse",
+    "lse_max",
+    "max_max"
+  ],
+  "teacher_forced_ids": [
+    382,
+    274,
+    11114,
+    60943,
+    82433,
+    382,
+    274,
+    11114
+  ],
+  "seed": 17,
+  "scope": "Boundary x merge 2x2; all past partials fixed FP32; short prefixes reference; no Flash. Separate short-only intervention.",
+  "fixed_input_probe": {
+    "query_starts": [
+      0,
+      3584,
+      4096,
+      8192,
+      14848
+    ],
+    "layers": "all seven MLA",
+    "timing": "instrumented diagnostic, not benchmark"
+  },
+  "model": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
+  "revision": "e1df551a447157d4658b573f9a695d57658590e9",
+  "corpus_sha256": "2d5bb2ad5f422765e714617e21fa31bbaf8958aa79682c86fca6660fcc5d1b2b"
+}

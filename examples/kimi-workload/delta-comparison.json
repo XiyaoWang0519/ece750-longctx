@@ -1,0 +1,22 @@
+{
+  "n": 32768,
+  "threads": 4,
+  "baseline": {
+    "backend": "split",
+    "fraction": 1.0,
+    "execution": "serial",
+    "prefetch": false,
+    "key_tile": 4096,
+    "share": 0.25
+  },
+  "candidate": {
+    "backend": "split",
+    "fraction": 1.0,
+    "execution": "concurrent",
+    "prefetch": false,
+    "key_tile": 4096,
+    "share": 0.25
+  },
+  "trace": "results/kimi-expanded-20261104/calibration-short-t4-r2/measure.jsonl",
+  "workload": "train-32768"
+}

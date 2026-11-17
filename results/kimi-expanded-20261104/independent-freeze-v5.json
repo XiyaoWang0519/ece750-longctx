@@ -1,0 +1,2936 @@
+{
+  "frozen_at": 1794166102.7177541,
+  "latest_training_finished": 1794159852.8543332,
+  "predictors": {
+    "decode": {
+      "path": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/training-refined-v5.json",
+      "sha256": "17c18a5ed94b0c913e17215e4b791720b38f75fed26c8801bae5c4e6fc33a0c4",
+      "validation_plan": {
+        "workloads": {
+          "hold-49152": 49152,
+          "hold-393216": 393216,
+          "hold-786432": 786432,
+          "hold-1048544": 1048544
+        },
+        "configs_by_threads": {
+          "1": [
+            {
+              "name": "expanded-full",
+              "backend": "expanded",
+              "fraction": 1.0,
+              "share": 0.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "absorbed-full",
+              "backend": "absorbed",
+              "fraction": 1.0,
+              "share": 0.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 32768
+            },
+            {
+              "name": "selected-fine10",
+              "backend": "selected",
+              "fraction": 0.1,
+              "share": 0.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 32768
+            },
+            {
+              "name": "split-f0.1-s0.0-serial-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s1.0-serial-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 1.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.0-serial-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.0-serial-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.0,
+              "execution": "serial",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s1.0-serial-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 1.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.0-concurrent-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.0,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s1.0-concurrent-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 1.0,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.0-concurrent-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.0,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.0-concurrent-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.0,
+              "execution": "concurrent",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s1.0-concurrent-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 1.0,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s1.0-serial-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 1.0,
+              "execution": "serial",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s1.0-concurrent-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 1.0,
+              "execution": "concurrent",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.125-concurrent-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.125,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.375-concurrent-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.375,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.625-concurrent-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.625,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.875-concurrent-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.875,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.125-serial-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.125,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.375-serial-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.375,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.625-serial-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.625,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.875-serial-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.875,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.125-concurrent-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.125,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.375-concurrent-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.375,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.625-concurrent-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.625,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.875-concurrent-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.875,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.125-concurrent-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.125,
+              "execution": "concurrent",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.375-concurrent-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.375,
+              "execution": "concurrent",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.625-concurrent-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.625,
+              "execution": "concurrent",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.875-concurrent-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.875,
+              "execution": "concurrent",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.125-serial-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.125,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.375-serial-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.375,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.625-serial-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.625,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.875-serial-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.875,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.125-serial-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.125,
+              "execution": "serial",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.375-serial-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.375,
+              "execution": "serial",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.625-serial-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.625,
+              "execution": "serial",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.875-serial-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.875,
+              "execution": "serial",
+              "prefetch": true,
+              "key_tile": 4096
+            }
+          ],
+          "2": [
+            {
+              "name": "expanded-full",
+              "backend": "expanded",
+              "fraction": 1.0,
+              "share": 0.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "absorbed-full",
+              "backend": "absorbed",
+              "fraction": 1.0,
+              "share": 0.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 32768
+            },
+            {
+              "name": "selected-fine10",
+              "backend": "selected",
+              "fraction": 0.1,
+              "share": 0.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 32768
+            },
+            {
+              "name": "split-f0.1-s0.0-serial-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s1.0-serial-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 1.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.0-serial-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.0-serial-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.0,
+              "execution": "serial",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s1.0-serial-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 1.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.0-concurrent-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.0,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s1.0-concurrent-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 1.0,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.0-concurrent-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.0,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.0-concurrent-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.0,
+              "execution": "concurrent",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s1.0-concurrent-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 1.0,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s1.0-serial-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 1.0,
+              "execution": "serial",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s1.0-concurrent-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 1.0,
+              "execution": "concurrent",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.125-concurrent-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.125,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.375-concurrent-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.375,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.625-concurrent-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.625,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.875-concurrent-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.875,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.125-serial-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.125,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.375-serial-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.375,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.625-serial-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.625,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.875-serial-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.875,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.125-concurrent-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.125,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.375-concurrent-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.375,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.625-concurrent-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.625,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.875-concurrent-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.875,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.125-concurrent-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.125,
+              "execution": "concurrent",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.375-concurrent-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.375,
+              "execution": "concurrent",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.625-concurrent-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.625,
+              "execution": "concurrent",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.875-concurrent-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.875,
+              "execution": "concurrent",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.125-serial-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.125,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.375-serial-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.375,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.625-serial-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.625,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.875-serial-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.875,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.125-serial-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.125,
+              "execution": "serial",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.375-serial-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.375,
+              "execution": "serial",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.625-serial-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.625,
+              "execution": "serial",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.875-serial-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.875,
+              "execution": "serial",
+              "prefetch": true,
+              "key_tile": 4096
+            }
+          ],
+          "4": [
+            {
+              "name": "expanded-full",
+              "backend": "expanded",
+              "fraction": 1.0,
+              "share": 0.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "absorbed-full",
+              "backend": "absorbed",
+              "fraction": 1.0,
+              "share": 0.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 32768
+            },
+            {
+              "name": "selected-fine10",
+              "backend": "selected",
+              "fraction": 0.1,
+              "share": 0.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 32768
+            },
+            {
+              "name": "split-f0.1-s0.0-serial-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s1.0-serial-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 1.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.0-serial-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.0-serial-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.0,
+              "execution": "serial",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s1.0-serial-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 1.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.0-concurrent-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.0,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s1.0-concurrent-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 1.0,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.0-concurrent-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.0,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.0-concurrent-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.0,
+              "execution": "concurrent",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s1.0-concurrent-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 1.0,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s1.0-serial-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 1.0,
+              "execution": "serial",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s1.0-concurrent-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 1.0,
+              "execution": "concurrent",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.125-concurrent-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.125,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.375-concurrent-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.375,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.625-concurrent-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.625,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.875-concurrent-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.875,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.125-serial-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.125,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.375-serial-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.375,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.625-serial-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.625,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.875-serial-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.875,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.125-concurrent-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.125,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.375-concurrent-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.375,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.625-concurrent-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.625,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.875-concurrent-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.875,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.125-concurrent-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.125,
+              "execution": "concurrent",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.375-concurrent-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.375,
+              "execution": "concurrent",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.625-concurrent-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.625,
+              "execution": "concurrent",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.875-concurrent-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.875,
+              "execution": "concurrent",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.125-serial-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.125,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.375-serial-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.375,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.625-serial-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.625,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.875-serial-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.875,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.125-serial-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.125,
+              "execution": "serial",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.375-serial-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.375,
+              "execution": "serial",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.625-serial-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.625,
+              "execution": "serial",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.875-serial-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.875,
+              "execution": "serial",
+              "prefetch": true,
+              "key_tile": 4096
+            }
+          ],
+          "6": [
+            {
+              "name": "expanded-full",
+              "backend": "expanded",
+              "fraction": 1.0,
+              "share": 0.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "absorbed-full",
+              "backend": "absorbed",
+              "fraction": 1.0,
+              "share": 0.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 32768
+            },
+            {
+              "name": "selected-fine10",
+              "backend": "selected",
+              "fraction": 0.1,
+              "share": 0.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 32768
+            },
+            {
+              "name": "split-f0.1-s0.0-serial-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s1.0-serial-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 1.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.0-serial-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.0-serial-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.0,
+              "execution": "serial",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s1.0-serial-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 1.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.0-concurrent-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.0,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s1.0-concurrent-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 1.0,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.0-concurrent-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.0,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.0-concurrent-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.0,
+              "execution": "concurrent",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s1.0-concurrent-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 1.0,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s1.0-serial-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 1.0,
+              "execution": "serial",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s1.0-concurrent-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 1.0,
+              "execution": "concurrent",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.125-concurrent-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.125,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.375-concurrent-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.375,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.625-concurrent-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.625,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.875-concurrent-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.875,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.125-serial-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.125,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.375-serial-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.375,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.625-serial-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.625,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.875-serial-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.875,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.125-concurrent-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.125,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.375-concurrent-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.375,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.625-concurrent-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.625,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.875-concurrent-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.875,
+              "execution": "concurrent",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.125-concurrent-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.125,
+              "execution": "concurrent",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.375-concurrent-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.375,
+              "execution": "concurrent",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.625-concurrent-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.625,
+              "execution": "concurrent",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.875-concurrent-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.875,
+              "execution": "concurrent",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.125-serial-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.125,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.375-serial-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.375,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.625-serial-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.625,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.875-serial-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.875,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.125-serial-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.125,
+              "execution": "serial",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.375-serial-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.375,
+              "execution": "serial",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.625-serial-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.625,
+              "execution": "serial",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.875-serial-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.875,
+              "execution": "serial",
+              "prefetch": true,
+              "key_tile": 4096
+            }
+          ],
+          "8": [
+            {
+              "name": "expanded-full",
+              "backend": "expanded",
+              "fraction": 1.0,
+              "share": 0.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "absorbed-full",
+              "backend": "absorbed",
+              "fraction": 1.0,
+              "share": 0.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 32768
+            },
+            {
+              "name": "selected-fine10",
+              "backend": "selected",
+              "fraction": 0.1,
+              "share": 0.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 32768
+            },
+            {
+              "name": "split-f0.1-s0.0-serial-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s1.0-serial-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 1.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.0-serial-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.0-serial-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.0,
+              "execution": "serial",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s1.0-serial-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 1.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s1.0-serial-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 1.0,
+              "execution": "serial",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.125-serial-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.125,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.375-serial-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.375,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.625-serial-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.625,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.875-serial-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.875,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.125-serial-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.125,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.375-serial-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.375,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.625-serial-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.625,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.875-serial-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.875,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.125-serial-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.125,
+              "execution": "serial",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.375-serial-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.375,
+              "execution": "serial",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.625-serial-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.625,
+              "execution": "serial",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.875-serial-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.875,
+              "execution": "serial",
+              "prefetch": true,
+              "key_tile": 4096
+            }
+          ],
+          "12": [
+            {
+              "name": "expanded-full",
+              "backend": "expanded",
+              "fraction": 1.0,
+              "share": 0.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "absorbed-full",
+              "backend": "absorbed",
+              "fraction": 1.0,
+              "share": 0.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 32768
+            },
+            {
+              "name": "selected-fine10",
+              "backend": "selected",
+              "fraction": 0.1,
+              "share": 0.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 32768
+            },
+            {
+              "name": "split-f0.1-s0.0-serial-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s1.0-serial-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 1.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.0-serial-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.0-serial-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.0,
+              "execution": "serial",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s1.0-serial-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 1.0,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s1.0-serial-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 1.0,
+              "execution": "serial",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.125-serial-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.125,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.375-serial-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.375,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.625-serial-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.625,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f0.1-s0.875-serial-p0",
+              "backend": "split",
+              "fraction": 0.1,
+              "share": 0.875,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.125-serial-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.125,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.375-serial-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.375,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.625-serial-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.625,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.875-serial-p0",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.875,
+              "execution": "serial",
+              "prefetch": false,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.125-serial-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.125,
+              "execution": "serial",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.375-serial-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.375,
+              "execution": "serial",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.625-serial-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.625,
+              "execution": "serial",
+              "prefetch": true,
+              "key_tile": 4096
+            },
+            {
+              "name": "split-f1.0-s0.875-serial-p1",
+              "backend": "split",
+              "fraction": 1.0,
+              "share": 0.875,
+              "execution": "serial",
+              "prefetch": true,
+              "key_tile": 4096
+            }
+          ]
+        },
+        "content": "holdout-inventory.txt",
+        "content_manifest": "holdout-text-manifest.json",
+        "steps": 32,
+        "repeats": 6
+      },
+      "training": [
+        {
+          "path": "results/kimi-expanded-20261104/calibration-1m-t4-r2/measure.jsonl",
+          "sha256": "9989fdbc445fa0f9349bb216117ddcdf0dbbc89279e81bcf872e480eae4c3dc6"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/calibration-mid-t1-r1/measure.jsonl",
+          "sha256": "e472b470d8e44d8fc3fe9491e1e524f16a715b04e2ec08d2c5cb876cbb10c64e"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/calibration-mid-t2-r1/measure.jsonl",
+          "sha256": "08d27bcdbdb68efb4658e702822b81fa6ffd88e18316f9386c0b961679e0fe96"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/calibration-mid-t4-r1/measure.jsonl",
+          "sha256": "64c919cac6f6f124a252944835613dcbb233c7d377b69f449289c7cece05a05d"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/calibration-short-t1-r1/measure.jsonl",
+          "sha256": "5740d1c6aaa89a4a40b54e6339e5fca3325ab394386d9bd5ee0fe0b31e1478d8"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/calibration-short-t12-r1/measure.jsonl",
+          "sha256": "9c9e37a8f5f85a3366fe83fc32acfa0a304976866a13bda7b8010c9be93e8fbc"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/calibration-short-t2-r1/measure.jsonl",
+          "sha256": "eec9b0bfdc15d4c62260870539cbe64b69967d7062943cde6d3523230974c1d4"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/calibration-short-t4-r2/measure.jsonl",
+          "sha256": "29a7e5367a3bedfb575973b34ccf78a0b2c58abde38a488c3befc190aaf49b5c"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/calibration-short-t6-r1/measure.jsonl",
+          "sha256": "4fd82642b6dfcbfe0a60a368a8afc326e68ee8f4a019a3974e83f6999887598d"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/calibration-short-t8-r1/measure.jsonl",
+          "sha256": "144d185f37d1a385bd7810b8504fe396a1336ebefb62c0fe3cfa8da909ed5ef9"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/calibration-mid-t6-r1/measure.jsonl",
+          "sha256": "384246d8aa6b39ccc0ad127cef88a8e71b57b727d9a7d1f479a8433470ba1c3e"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/calibration-mid-t8-r1/measure.jsonl",
+          "sha256": "4d24591602bda690fe16bec331c65eb1f8a4de407ade645a289c0ce2217d6820"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/calibration-mid-t12-r1/measure.jsonl",
+          "sha256": "ab263acab051ec6258bb3112d807f9138d14e8b12ab2b0c731facbf1011c7c5a"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/calibration-1m-t1-r1/measure.jsonl",
+          "sha256": "93661703f7c9acdfd75a3644ddbca1aa4562449d63c52eb4c120ef9df989a234"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/calibration-1m-t2-r1/measure.jsonl",
+          "sha256": "ad79b90370251b543b5db29deb7188546eaed5d9e83f21e7bf64fdcd991879bc"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/calibration-1m-t6-r1/measure.jsonl",
+          "sha256": "755d237007dc43d6a813f1e276c357b9e1a9047470e9a308e7b3c0942a5b2b7a"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/calibration-1m-t8-r1/measure.jsonl",
+          "sha256": "61855c5f3cb5611e2857554d860826a0eb79fcab8d4ba8f607c918c1d9360114"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/calibration-1m-t12-r1/measure.jsonl",
+          "sha256": "b282ea1494a7147722bff7e492601ca8f0c7f829e36df8022d485df4c531b7b3"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/refine-share-short-t4-r1/measure.jsonl",
+          "sha256": "7f29f4f7b5d9fd5e3ec547ac910f26cfeeda8400bf0f91855f9821d13df7cebe"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/refine-share-short-t1-r1/measure.jsonl",
+          "sha256": "d86d4d5e175ee325185c2cd375db1f79571c3bf6fb629154a375402fd3a5400e"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/refine-share-short-t2-r1/measure.jsonl",
+          "sha256": "674a37b0c6d7934d6089540a4ffe2c7a57bf49619d19495da21fc6f84b2f0eb8"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/refine-share-short-t6-r1/measure.jsonl",
+          "sha256": "fe908d5849af116f7e65d556daff817376af43b58e52856c4cbd5a039db7d6f2"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/calibration-short-t8-repeat-r1/measure.jsonl",
+          "sha256": "2ab9748ab1ee8dbfc3047bcc5cff74297cfc5a7d7fbc0ddcb42529579482be78"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/refine-share-mid-t4-r1/measure.jsonl",
+          "sha256": "b7982ed7261a4fad657bddf8ff282b1737adeb6cb425d57060ba6ba7c25a7a40"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/refine-share-mid-t1-r1/measure.jsonl",
+          "sha256": "bdeea8ae110e90d1b2f66577d8183c74a67b40e4d4f56cb6b9bd2f0ee7d8ecba"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/refine-share-mid-t2-r1/measure.jsonl",
+          "sha256": "7389d2125188c4a03669753689ac46cf0abebf61558c6266cef47b20649de986"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/refine-share-mid-t6-r1/measure.jsonl",
+          "sha256": "76141cf9a9623f1661a18638ed4f847b342f1c5c6255ffd96ed2036aeaf1bd5f"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/refine-share-1m-t4-r1/measure.jsonl",
+          "sha256": "8bafd7e1a117742fbd4e9eec2435e042a30cb24d3f55899be77dd2c4a3941867"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/refine-share-1m-t1-r1/measure.jsonl",
+          "sha256": "c0ee54aca32b7b79fa9fedbda8177991d0967f541c6c2e5a4307fb23b5e16937"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/refine-share-1m-t2-r1/measure.jsonl",
+          "sha256": "7e0ec0180b308fa0c039e3ad0e029b2015aae952ba5dd07bbcb129db0ec2d436"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/refine-share-1m-t6-r1/measure.jsonl",
+          "sha256": "536683082254676a31a45d9217e062a6932e2d1d56afc256c5b82d290583a226"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/gap-cache-t1-r1/measure.jsonl",
+          "sha256": "def39f333b8902eb91f914ba0e0b59f103b61e111106ea51e1f81f762ea93ff9"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/gap-cache-t2-r1/measure.jsonl",
+          "sha256": "99efa26603e0e02e533967c4a156972dfb77d3aa465d6d1ca5bbaaff4653205a"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/gap-cache-t4-r1/measure.jsonl",
+          "sha256": "6365db5aab7ee2a6a5a2748c55b46f13e80eac5e9436e6aa61042ef63f857b55"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/gap-cache-t6-r1/measure.jsonl",
+          "sha256": "a325a05ce57f38ff113b0be1ce08600b0697dd4c17b9904b5a4cd22c60411628"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/gap-cache-t8-r1/measure.jsonl",
+          "sha256": "be16357bcf0bb42610c55b8f407eb697e1c8aa2dd20eba9d72db8219d1bd3f62"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/gap-cache-t12-r1/measure.jsonl",
+          "sha256": "3e2afafa37533e3e74f8577fbe1e9a1c2f6e636bfca91acecbaf7957f55f2714"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/gap-share-short-t1-r1/measure.jsonl",
+          "sha256": "decb127f1b5881e08815e82eb1876ae092421f66e4a514421c08094a5c6bf5c1"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/gap-share-mid-t1-r1/measure.jsonl",
+          "sha256": "c5ff9079a3c70cebcf96236024a87de5ee4c083676674ea2ca7333107dc95f81"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/gap-share-1m-t1-r1/measure.jsonl",
+          "sha256": "1c1aeb1ae6b66997cbc54a0f43fb81d512423a45b62fb7767fdc0430e4741e2c"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/gap-share-short-t6-r1/measure.jsonl",
+          "sha256": "d4d5858aca21a3ca1b626b040b7de5f64f569a53644a8b14fcf4be66fa27bb19"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/gap-share-mid-t6-r1/measure.jsonl",
+          "sha256": "fafae1f6cbcc476ab5fe5a7c0988ee8f57162b3061f119fccdb4790dcb032419"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/gap-share-1m-t6-r1/measure.jsonl",
+          "sha256": "cbfee8aa8c41daff57f831be3598c275ebba19d62c3b465d26ab7fd92b6b5eeb"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/crossover-short-t2-r1/measure.jsonl",
+          "sha256": "1408847f9ae24b116d135f132756b6a7488804dd895f1042db07967f3be8eb78"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/crossover-cache-t2-r1/measure.jsonl",
+          "sha256": "2d9f352abde862051a0b1c1a7e757604225d3215ba39f0ebbc0c16390e6368c1"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/crossover-mid-t2-r1/measure.jsonl",
+          "sha256": "25c372fb2fe186aae76cfc78d352c8cf53ff4e742fbd98272c58a907a039c970"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/crossover-1m-t2-r1/measure.jsonl",
+          "sha256": "2cc20876fc9e8d6dcaadf321b95d8b50e8d889189b6d04971019e08db4a01605"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/crossover-short-t4-r1/measure.jsonl",
+          "sha256": "e519149c62b6fcf6a7990bbcc308ddbbd2134f5d326cf4adc72a4716ef9820cd"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/crossover-cache-t4-r1/measure.jsonl",
+          "sha256": "e595c394dc6b8ae354099fbdc1ff35536e6cb32620251cbc630ffd0a18b9e08e"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/crossover-mid-t4-r1/measure.jsonl",
+          "sha256": "a13c6412d8f7f14a677cb7a675ea7095fd53e45582788e3636f140e0b12d703a"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/crossover-1m-t4-r1/measure.jsonl",
+          "sha256": "17ade6a6bcbe4d71c6b70082ca456f4d9cb4a41c126c93bf672acc738092d8a7"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/crossover-cache-t1-r1/measure.jsonl",
+          "sha256": "b36a10efd1711706b22f7cb3174f4a11db5ff88cb85829866ae1300308e604fa"
+        }
+      ]
+    },
+    "prefill": {
+      "path": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/prefill-training-refined-v5.json",
+      "sha256": "2f7e1e7c6fb8e8ed8ab418cd9277858a20876aa19ad5c276c5098347b6edc636",
+      "validation_plan": {
+        "cases": [
+          [
+            "empty-prefix",
+            0,
+            32,
+            "reference"
+          ],
+          [
+            "empty-prefix",
+            0,
+            32,
+            "flash_tiled"
+          ],
+          [
+            "empty-prefix",
+            0,
+            33,
+            "reference"
+          ],
+          [
+            "empty-prefix",
+            0,
+            33,
+            "flash_tiled"
+          ],
+          [
+            "empty-prefix",
+            0,
+            96,
+            "reference"
+          ],
+          [
+            "empty-prefix",
+            0,
+            96,
+            "flash_tiled"
+          ],
+          [
+            "empty-prefix",
+            0,
+            192,
+            "reference"
+          ],
+          [
+            "empty-prefix",
+            0,
+            192,
+            "flash_tiled"
+          ],
+          [
+            "empty-prefix",
+            0,
+            255,
+            "reference"
+          ],
+          [
+            "empty-prefix",
+            0,
+            255,
+            "flash_tiled"
+          ],
+          [
+            "empty-prefix",
+            0,
+            256,
+            "reference"
+          ],
+          [
+            "empty-prefix",
+            0,
+            256,
+            "flash_tiled"
+          ],
+          [
+            "empty-prefix",
+            0,
+            257,
+            "reference"
+          ],
+          [
+            "empty-prefix",
+            0,
+            257,
+            "flash_tiled"
+          ],
+          [
+            "empty-prefix",
+            0,
+            384,
+            "reference"
+          ],
+          [
+            "empty-prefix",
+            0,
+            384,
+            "flash_tiled"
+          ],
+          [
+            "empty-prefix",
+            0,
+            480,
+            "reference"
+          ],
+          [
+            "empty-prefix",
+            0,
+            480,
+            "flash_tiled"
+          ],
+          [
+            "empty-prefix",
+            0,
+            511,
+            "reference"
+          ],
+          [
+            "empty-prefix",
+            0,
+            511,
+            "flash_tiled"
+          ],
+          [
+            "empty-prefix",
+            0,
+            512,
+            "reference"
+          ],
+          [
+            "empty-prefix",
+            0,
+            512,
+            "flash_tiled"
+          ],
+          [
+            "empty-prefix-reserved1m",
+            0,
+            32,
+            "reference"
+          ],
+          [
+            "empty-prefix-reserved1m",
+            0,
+            32,
+            "flash_tiled"
+          ],
+          [
+            "empty-prefix-reserved1m",
+            0,
+            33,
+            "reference"
+          ],
+          [
+            "empty-prefix-reserved1m",
+            0,
+            33,
+            "flash_tiled"
+          ],
+          [
+            "empty-prefix-reserved1m",
+            0,
+            96,
+            "reference"
+          ],
+          [
+            "empty-prefix-reserved1m",
+            0,
+            96,
+            "flash_tiled"
+          ],
+          [
+            "empty-prefix-reserved1m",
+            0,
+            192,
+            "reference"
+          ],
+          [
+            "empty-prefix-reserved1m",
+            0,
+            192,
+            "flash_tiled"
+          ],
+          [
+            "empty-prefix-reserved1m",
+            0,
+            255,
+            "reference"
+          ],
+          [
+            "empty-prefix-reserved1m",
+            0,
+            255,
+            "flash_tiled"
+          ],
+          [
+            "empty-prefix-reserved1m",
+            0,
+            256,
+            "reference"
+          ],
+          [
+            "empty-prefix-reserved1m",
+            0,
+            256,
+            "flash_tiled"
+          ],
+          [
+            "empty-prefix-reserved1m",
+            0,
+            257,
+            "reference"
+          ],
+          [
+            "empty-prefix-reserved1m",
+            0,
+            257,
+            "flash_tiled"
+          ],
+          [
+            "empty-prefix-reserved1m",
+            0,
+            384,
+            "reference"
+          ],
+          [
+            "empty-prefix-reserved1m",
+            0,
+            384,
+            "flash_tiled"
+          ],
+          [
+            "empty-prefix-reserved1m",
+            0,
+            480,
+            "reference"
+          ],
+          [
+            "empty-prefix-reserved1m",
+            0,
+            480,
+            "flash_tiled"
+          ],
+          [
+            "empty-prefix-reserved1m",
+            0,
+            511,
+            "reference"
+          ],
+          [
+            "empty-prefix-reserved1m",
+            0,
+            511,
+            "flash_tiled"
+          ],
+          [
+            "empty-prefix-reserved1m",
+            0,
+            512,
+            "reference"
+          ],
+          [
+            "empty-prefix-reserved1m",
+            0,
+            512,
+            "flash_tiled"
+          ],
+          [
+            "hold-1048064",
+            1048064,
+            32,
+            "reference"
+          ],
+          [
+            "hold-1048064",
+            1048064,
+            32,
+            "flash_tiled"
+          ],
+          [
+            "hold-1048064",
+            1048064,
+            33,
+            "reference"
+          ],
+          [
+            "hold-1048064",
+            1048064,
+            33,
+            "flash_tiled"
+          ],
+          [
+            "hold-1048064",
+            1048064,
+            96,
+            "reference"
+          ],
+          [
+            "hold-1048064",
+            1048064,
+            96,
+            "flash_tiled"
+          ],
+          [
+            "hold-1048064",
+            1048064,
+            192,
+            "reference"
+          ],
+          [
+            "hold-1048064",
+            1048064,
+            192,
+            "flash_tiled"
+          ],
+          [
+            "hold-1048064",
+            1048064,
+            255,
+            "reference"
+          ],
+          [
+            "hold-1048064",
+            1048064,
+            255,
+            "flash_tiled"
+          ],
+          [
+            "hold-1048064",
+            1048064,
+            256,
+            "reference"
+          ],
+          [
+            "hold-1048064",
+            1048064,
+            256,
+            "flash_tiled"
+          ],
+          [
+            "hold-1048064",
+            1048064,
+            257,
+            "reference"
+          ],
+          [
+            "hold-1048064",
+            1048064,
+            257,
+            "flash_tiled"
+          ],
+          [
+            "hold-1048064",
+            1048064,
+            384,
+            "reference"
+          ],
+          [
+            "hold-1048064",
+            1048064,
+            384,
+            "flash_tiled"
+          ],
+          [
+            "hold-1048064",
+            1048064,
+            480,
+            "reference"
+          ],
+          [
+            "hold-1048064",
+            1048064,
+            480,
+            "flash_tiled"
+          ],
+          [
+            "hold-1048064",
+            1048064,
+            511,
+            "reference"
+          ],
+          [
+            "hold-1048064",
+            1048064,
+            511,
+            "flash_tiled"
+          ],
+          [
+            "hold-1048064",
+            1048064,
+            512,
+            "reference"
+          ],
+          [
+            "hold-1048064",
+            1048064,
+            512,
+            "flash_tiled"
+          ],
+          [
+            "hold-1048544",
+            1048544,
+            32,
+            "reference"
+          ],
+          [
+            "hold-1048544",
+            1048544,
+            32,
+            "flash_tiled"
+          ],
+          [
+            "hold-393216",
+            393216,
+            32,
+            "reference"
+          ],
+          [
+            "hold-393216",
+            393216,
+            32,
+            "flash_tiled"
+          ],
+          [
+            "hold-393216",
+            393216,
+            33,
+            "reference"
+          ],
+          [
+            "hold-393216",
+            393216,
+            33,
+            "flash_tiled"
+          ],
+          [
+            "hold-393216",
+            393216,
+            96,
+            "reference"
+          ],
+          [
+            "hold-393216",
+            393216,
+            96,
+            "flash_tiled"
+          ],
+          [
+            "hold-393216",
+            393216,
+            192,
+            "reference"
+          ],
+          [
+            "hold-393216",
+            393216,
+            192,
+            "flash_tiled"
+          ],
+          [
+            "hold-393216",
+            393216,
+            255,
+            "reference"
+          ],
+          [
+            "hold-393216",
+            393216,
+            255,
+            "flash_tiled"
+          ],
+          [
+            "hold-393216",
+            393216,
+            256,
+            "reference"
+          ],
+          [
+            "hold-393216",
+            393216,
+            256,
+            "flash_tiled"
+          ],
+          [
+            "hold-393216",
+            393216,
+            257,
+            "reference"
+          ],
+          [
+            "hold-393216",
+            393216,
+            257,
+            "flash_tiled"
+          ],
+          [
+            "hold-393216",
+            393216,
+            384,
+            "reference"
+          ],
+          [
+            "hold-393216",
+            393216,
+            384,
+            "flash_tiled"
+          ],
+          [
+            "hold-393216",
+            393216,
+            480,
+            "reference"
+          ],
+          [
+            "hold-393216",
+            393216,
+            480,
+            "flash_tiled"
+          ],
+          [
+            "hold-393216",
+            393216,
+            511,
+            "reference"
+          ],
+          [
+            "hold-393216",
+            393216,
+            511,
+            "flash_tiled"
+          ],
+          [
+            "hold-393216",
+            393216,
+            512,
+            "reference"
+          ],
+          [
+            "hold-393216",
+            393216,
+            512,
+            "flash_tiled"
+          ],
+          [
+            "hold-49152",
+            49152,
+            32,
+            "reference"
+          ],
+          [
+            "hold-49152",
+            49152,
+            32,
+            "flash_tiled"
+          ],
+          [
+            "hold-49152",
+            49152,
+            33,
+            "reference"
+          ],
+          [
+            "hold-49152",
+            49152,
+            33,
+            "flash_tiled"
+          ],
+          [
+            "hold-49152",
+            49152,
+            96,
+            "reference"
+          ],
+          [
+            "hold-49152",
+            49152,
+            96,
+            "flash_tiled"
+          ],
+          [
+            "hold-49152",
+            49152,
+            192,
+            "reference"
+          ],
+          [
+            "hold-49152",
+            49152,
+            192,
+            "flash_tiled"
+          ],
+          [
+            "hold-49152",
+            49152,
+            255,
+            "reference"
+          ],
+          [
+            "hold-49152",
+            49152,
+            255,
+            "flash_tiled"
+          ],
+          [
+            "hold-49152",
+            49152,
+            256,
+            "reference"
+          ],
+          [
+            "hold-49152",
+            49152,
+            256,
+            "flash_tiled"
+          ],
+          [
+            "hold-49152",
+            49152,
+            257,
+            "reference"
+          ],
+          [
+            "hold-49152",
+            49152,
+            257,
+            "flash_tiled"
+          ],
+          [
+            "hold-49152",
+            49152,
+            384,
+            "reference"
+          ],
+          [
+            "hold-49152",
+            49152,
+            384,
+            "flash_tiled"
+          ],
+          [
+            "hold-49152",
+            49152,
+            480,
+            "reference"
+          ],
+          [
+            "hold-49152",
+            49152,
+            480,
+            "flash_tiled"
+          ],
+          [
+            "hold-49152",
+            49152,
+            511,
+            "reference"
+          ],
+          [
+            "hold-49152",
+            49152,
+            511,
+            "flash_tiled"
+          ],
+          [
+            "hold-49152",
+            49152,
+            512,
+            "reference"
+          ],
+          [
+            "hold-49152",
+            49152,
+            512,
+            "flash_tiled"
+          ],
+          [
+            "hold-786432",
+            786432,
+            32,
+            "reference"
+          ],
+          [
+            "hold-786432",
+            786432,
+            32,
+            "flash_tiled"
+          ],
+          [
+            "hold-786432",
+            786432,
+            33,
+            "reference"
+          ],
+          [
+            "hold-786432",
+            786432,
+            33,
+            "flash_tiled"
+          ],
+          [
+            "hold-786432",
+            786432,
+            96,
+            "reference"
+          ],
+          [
+            "hold-786432",
+            786432,
+            96,
+            "flash_tiled"
+          ],
+          [
+            "hold-786432",
+            786432,
+            192,
+            "reference"
+          ],
+          [
+            "hold-786432",
+            786432,
+            192,
+            "flash_tiled"
+          ],
+          [
+            "hold-786432",
+            786432,
+            255,
+            "reference"
+          ],
+          [
+            "hold-786432",
+            786432,
+            255,
+            "flash_tiled"
+          ],
+          [
+            "hold-786432",
+            786432,
+            256,
+            "reference"
+          ],
+          [
+            "hold-786432",
+            786432,
+            256,
+            "flash_tiled"
+          ],
+          [
+            "hold-786432",
+            786432,
+            257,
+            "reference"
+          ],
+          [
+            "hold-786432",
+            786432,
+            257,
+            "flash_tiled"
+          ],
+          [
+            "hold-786432",
+            786432,
+            384,
+            "reference"
+          ],
+          [
+            "hold-786432",
+            786432,
+            384,
+            "flash_tiled"
+          ],
+          [
+            "hold-786432",
+            786432,
+            480,
+            "reference"
+          ],
+          [
+            "hold-786432",
+            786432,
+            480,
+            "flash_tiled"
+          ],
+          [
+            "hold-786432",
+            786432,
+            511,
+            "reference"
+          ],
+          [
+            "hold-786432",
+            786432,
+            511,
+            "flash_tiled"
+          ],
+          [
+            "hold-786432",
+            786432,
+            512,
+            "reference"
+          ],
+          [
+            "hold-786432",
+            786432,
+            512,
+            "flash_tiled"
+          ]
+        ],
+        "repeats": 6,
+        "index_upload_cases": [
+          [
+            "hold-1048064",
+            1048064,
+            1048576
+          ],
+          [
+            "hold-1048544",
+            1048544,
+            1048576
+          ],
+          [
+            "hold-393216",
+            393216,
+            393728
+          ],
+          [
+            "hold-49152",
+            49152,
+            49664
+          ],
+          [
+            "hold-786432",
+            786432,
+            786944
+          ]
+        ],
+        "capacity_by_workload": {
+          "empty-prefix": 512,
+          "hold-49152": 49664,
+          "hold-393216": 393728,
+          "hold-786432": 786944,
+          "hold-1048064": 1048576,
+          "hold-1048544": 1048576,
+          "empty-prefix-reserved1m": 1048576
+        },
+        "query_boundary_rationale": "Unseen q33/255/257/511 test partial tiles and the q256 tile-count transition, before any independent timing is collected."
+      },
+      "training": [
+        {
+          "path": "results/kimi-expanded-20261104/prefill-mid-r1/prefill.jsonl",
+          "sha256": "b496ef7ef09f56ba61c0d55a9091e749befe4cc597f3e356f7c743195218cf55"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/prefill-short-r2/prefill.jsonl",
+          "sha256": "c987290d9d9f4304e1a560ad44769c55dff64980fd3dc09d01be8694597bae20"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/prefill-1m-r1/prefill.jsonl",
+          "sha256": "6c150239e44bf15c5f40ccafc1955a20f31b770ad434b1874e78f458ffbba24c"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/prefill-1m-boundary-r1/prefill.jsonl",
+          "sha256": "87bd51608d7e98da5844b4d6fe184f52275ab144373ef9552826e888a303ba4a"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/prefill-cache-refine-r1/prefill.jsonl",
+          "sha256": "80235b637a8a23b6d5ce7034ed6c5db7ce6804925a37ca72aa7f0bf4cfe11908"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/prefill-query-cache-r1/prefill.jsonl",
+          "sha256": "87a830fcd0a64f70dcdb2329c9fa97578d9688fe292c63fa835123acc3205f3c"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/prefill-query-short-r1/prefill.jsonl",
+          "sha256": "02fb910cb62a9cc861dba2f0e8b30313b6db0c657b867c3245b890167ff8e12a"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/prefill-query-mid-r1/prefill.jsonl",
+          "sha256": "c2eda134f73eab3c58ea30b867b76022b3fb971bd1d8945ef31ea182f05023a3"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/prefill-query-1m-r1/prefill.jsonl",
+          "sha256": "c2f79d53c29d2b109144de9b927762f4e4b93c848d07fb73f2d6307ae00ce3bf"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/gap-prefill-short-r1/prefill.jsonl",
+          "sha256": "fccfcf8db3c069a0e50939a3b3fcc5ff544941462da37cee5b6e958b628045fa"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/gap-prefill-cache-r1/prefill.jsonl",
+          "sha256": "49b0e5b05c7ac787fd72b0d88412db8721752af26248a38b3309679732fc5772"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/gap-prefill-mid-r1/prefill.jsonl",
+          "sha256": "5dff38e562272ea1ac9c015043eae016297592db85da2b6bf379ec37cdd34423"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/gap-prefill-1m-r1/prefill.jsonl",
+          "sha256": "67cea63e2c32d23f39127311650ecc15d9811a2ad1a23ff51bb45fe8015274ed"
+        },
+        {
+          "path": "results/kimi-expanded-20261104/upload-transition-prefill-r1/prefill.jsonl",
+          "sha256": "310989fea4f7c8176f4a85daa4eaed7ebddf5a03898aa2a8772fad78af1ff5af"
+        }
+      ]
+    }
+  }
+}

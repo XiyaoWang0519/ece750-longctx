@@ -1,0 +1,203 @@
+{
+  "status": "COMPLETE",
+  "component_only": true,
+  "performance_rows_validated": 12,
+  "flash_kernel_check": {
+    "time_utc": "2026-11-03T15:52:18Z",
+    "event": "flash_kernel_passed",
+    "relative_l2": 0.002008420415222645,
+    "lse_max_abs": 7.152557373046875e-07,
+    "op": "aten::_scaled_dot_product_flash_attention",
+    "qk_width": 192,
+    "value_width": 128
+  },
+  "numerical_checks": [
+    {
+      "time_utc": "2026-11-03T15:52:18Z",
+      "event": "numerical_passed",
+      "history_tokens": 8192,
+      "relative_l2": 0.0024824650026857853,
+      "counters": {
+        "flash_tiles": 1,
+        "masked_tiles": 1,
+        "kv_h2d_bytes": 9437184
+      }
+    },
+    {
+      "time_utc": "2026-11-03T15:52:20Z",
+      "event": "numerical_passed",
+      "history_tokens": 32768,
+      "relative_l2": 0.0024919449351727962,
+      "counters": {
+        "flash_tiles": 7,
+        "masked_tiles": 1,
+        "kv_h2d_bytes": 37748736
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "history_tokens": 8192,
+      "repeat": 0,
+      "speedup": 1.294439613488695
+    },
+    {
+      "history_tokens": 8192,
+      "repeat": 1,
+      "speedup": 1.3030138772328688
+    },
+    {
+      "history_tokens": 8192,
+      "repeat": 2,
+      "speedup": 1.3374436276973534
+    },
+    {
+      "history_tokens": 32768,
+      "repeat": 0,
+      "speedup": 2.825138714881564
+    },
+    {
+      "history_tokens": 32768,
+      "repeat": 1,
+      "speedup": 2.744324572905706
+    },
+    {
+      "history_tokens": 32768,
+      "repeat": 2,
+      "speedup": 2.7205244718959474
+    }
+  ],
+  "median_component_speedup": {
+    "8192": 1.3030138772328688,
+    "32768": 2.744324572905706
+  },
+  "measurements": [
+    {
+      "time_utc": "2026-11-03T15:52:19Z",
+      "event": "performance",
+      "history_tokens": 8192,
+      "query_tokens": 512,
+      "repeat": 0,
+      "backend": "reference",
+      "seconds": 0.007073214277625084,
+      "incremental_peak_allocated_bytes": 952930304
+    },
+    {
+      "time_utc": "2026-11-03T15:52:19Z",
+      "event": "performance",
+      "history_tokens": 8192,
+      "query_tokens": 512,
+      "repeat": 0,
+      "backend": "flash_tiled",
+      "seconds": 0.005464306101202965,
+      "incremental_peak_allocated_bytes": 940281856
+    },
+    {
+      "time_utc": "2026-11-03T15:52:19Z",
+      "event": "performance",
+      "history_tokens": 8192,
+      "query_tokens": 512,
+      "repeat": 1,
+      "backend": "flash_tiled",
+      "seconds": 0.005438786931335926,
+      "incremental_peak_allocated_bytes": 940281856
+    },
+    {
+      "time_utc": "2026-11-03T15:52:19Z",
+      "event": "performance",
+      "history_tokens": 8192,
+      "query_tokens": 512,
+      "repeat": 1,
+      "backend": "reference",
+      "seconds": 0.007086814846843481,
+      "incremental_peak_allocated_bytes": 952930304
+    },
+    {
+      "time_utc": "2026-11-03T15:52:19Z",
+      "event": "performance",
+      "history_tokens": 8192,
+      "query_tokens": 512,
+      "repeat": 2,
+      "backend": "reference",
+      "seconds": 0.007131283171474934,
+      "incremental_peak_allocated_bytes": 952930304
+    },
+    {
+      "time_utc": "2026-11-03T15:52:19Z",
+      "event": "performance",
+      "history_tokens": 8192,
+      "query_tokens": 512,
+      "repeat": 2,
+      "backend": "flash_tiled",
+      "seconds": 0.005332025233656168,
+      "incremental_peak_allocated_bytes": 940281856
+    },
+    {
+      "time_utc": "2026-11-03T15:52:20Z",
+      "event": "performance",
+      "history_tokens": 32768,
+      "query_tokens": 512,
+      "repeat": 0,
+      "backend": "reference",
+      "seconds": 0.027345396112650633,
+      "incremental_peak_allocated_bytes": 952930304
+    },
+    {
+      "time_utc": "2026-11-03T15:52:20Z",
+      "event": "performance",
+      "history_tokens": 32768,
+      "query_tokens": 512,
+      "repeat": 0,
+      "backend": "flash_tiled",
+      "seconds": 0.009679310955107212,
+      "incremental_peak_allocated_bytes": 940281856
+    },
+    {
+      "time_utc": "2026-11-03T15:52:20Z",
+      "event": "performance",
+      "history_tokens": 32768,
+      "query_tokens": 512,
+      "repeat": 1,
+      "backend": "flash_tiled",
+      "seconds": 0.009656985756009817,
+      "incremental_peak_allocated_bytes": 940281856
+    },
+    {
+      "time_utc": "2026-11-03T15:52:20Z",
+      "event": "performance",
+      "history_tokens": 32768,
+      "query_tokens": 512,
+      "repeat": 1,
+      "backend": "reference",
+      "seconds": 0.02650190331041813,
+      "incremental_peak_allocated_bytes": 952930304
+    },
+    {
+      "time_utc": "2026-11-03T15:52:20Z",
+      "event": "performance",
+      "history_tokens": 32768,
+      "query_tokens": 512,
+      "repeat": 2,
+      "backend": "reference",
+      "seconds": 0.02636817004531622,
+      "incremental_peak_allocated_bytes": 952930304
+    },
+    {
+      "time_utc": "2026-11-03T15:52:21Z",
+      "event": "performance",
+      "history_tokens": 32768,
+      "query_tokens": 512,
+      "repeat": 2,
+      "backend": "flash_tiled",
+      "seconds": 0.00969231128692627,
+      "incremental_peak_allocated_bytes": 940281856
+    }
+  ],
+  "full_model_quality_validated": false,
+  "real_1M_prefill_speedup_measured": false,
+  "limitations": [
+    "Synthetic Q/KV with real projection weights; no full model resident.",
+    "Timing includes component H2D, expansion, attention, merge; excludes KDA/MoE and full checkpoint.",
+    "Full-model memory headroom, BF16 routing drift and 1M task quality remain unvalidated."
+  ]
+}

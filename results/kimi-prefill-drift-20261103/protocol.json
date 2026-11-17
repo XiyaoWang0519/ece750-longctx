@@ -1,0 +1,57 @@
+{
+  "protocol": "kimi-prefill-drift-v1",
+  "stages": [
+    16384
+  ],
+  "cases": [
+    {
+      "id": "16384-needle-9101",
+      "context_budget": 16384,
+      "task": "needle",
+      "seed": 9101,
+      "answer": "3526062",
+      "prompt_tokens": 15011,
+      "prompt_sha256": "b6a2c2505faa1842c545c6a93453e63b55ef79a08e89ebd9abc432745cfb30b3",
+      "fact_insertion_positions": [
+        1556,
+        2394,
+        5700,
+        7243,
+        7929,
+        9645,
+        10169,
+        13293
+      ],
+      "repeats": 1
+    }
+  ],
+  "backends": [
+    "reference",
+    "reference_repeat",
+    "dense",
+    "dense_keep_short",
+    "rounded",
+    "flash_tiled"
+  ],
+  "teacher_forced_ids": [
+    382,
+    274,
+    11114,
+    60943,
+    82433,
+    382,
+    274,
+    11114
+  ],
+  "seed": 17,
+  "scope": "Six fresh prefills of identical 15011-token input. Diagnostic only; original 5% gate unchanged.",
+  "variants": {
+    "dense": "FP32 past tile output and LSE; candidate boundary and merge",
+    "dense_keep_short": "dense plus original SDPA path for history <=4096",
+    "rounded": "dense with past tile output rounded BF16 before merge",
+    "flash_tiled": "unmodified candidate Flash past tiles"
+  },
+  "model": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
+  "revision": "e1df551a447157d4658b573f9a695d57658590e9",
+  "corpus_sha256": "2d5bb2ad5f422765e714617e21fa31bbaf8958aa79682c86fca6660fcc5d1b2b"
+}

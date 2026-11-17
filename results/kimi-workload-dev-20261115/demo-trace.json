@@ -1,0 +1,1079 @@
+{
+  "traceEvents": [
+    {
+      "name": "prefill",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 0.0,
+      "dur": 116052.56898534304,
+      "args": {
+        "request_id": "request-1",
+        "n": 0,
+        "query_tokens": 512,
+        "backend": "flash_tiled"
+      }
+    },
+    {
+      "name": "prefill",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 116052.56898534304,
+      "dur": 115342.54920359307,
+      "args": {
+        "request_id": "request-1",
+        "n": 512,
+        "query_tokens": 512,
+        "backend": "flash_tiled"
+      }
+    },
+    {
+      "name": "prefill",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 231395.11818893612,
+      "dur": 116403.98113768896,
+      "args": {
+        "request_id": "request-1",
+        "n": 1024,
+        "query_tokens": 512,
+        "backend": "flash_tiled"
+      }
+    },
+    {
+      "name": "prefill",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 347799.09932662506,
+      "dur": 117466.20413216592,
+      "args": {
+        "request_id": "request-1",
+        "n": 1536,
+        "query_tokens": 512,
+        "backend": "flash_tiled"
+      }
+    },
+    {
+      "name": "prefill",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 465265.303458791,
+      "dur": 118529.2120309432,
+      "args": {
+        "request_id": "request-1",
+        "n": 2048,
+        "query_tokens": 512,
+        "backend": "flash_tiled"
+      }
+    },
+    {
+      "name": "prefill",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 583794.5154897341,
+      "dur": 119592.99872584711,
+      "args": {
+        "request_id": "request-1",
+        "n": 2560,
+        "query_tokens": 512,
+        "backend": "flash_tiled"
+      }
+    },
+    {
+      "name": "prefill",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 703387.5142155812,
+      "dur": 120657.55815623807,
+      "args": {
+        "request_id": "request-1",
+        "n": 3072,
+        "query_tokens": 512,
+        "backend": "flash_tiled"
+      }
+    },
+    {
+      "name": "prefill",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 824045.0723718194,
+      "dur": 121722.88430864087,
+      "args": {
+        "request_id": "request-1",
+        "n": 3584,
+        "query_tokens": 512,
+        "backend": "flash_tiled"
+      }
+    },
+    {
+      "name": "index_upload",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 945767.9566804604,
+      "dur": 1122.55046962426,
+      "args": {
+        "request_id": "request-1",
+        "payload_bytes": 4644864,
+        "capacity": 4608
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 946890.5071500846,
+      "dur": 39230.8247228557,
+      "args": {
+        "request_id": "request-1",
+        "step": 0,
+        "context_tokens": 4097
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 986121.3318729402,
+      "dur": 36707.81407775786,
+      "args": {
+        "request_id": "request-1",
+        "step": 1,
+        "context_tokens": 4098
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 1022829.1459506982,
+      "dur": 36708.07029744246,
+      "args": {
+        "request_id": "request-1",
+        "step": 2,
+        "context_tokens": 4099
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 1059537.2162481407,
+      "dur": 36708.32651712705,
+      "args": {
+        "request_id": "request-1",
+        "step": 3,
+        "context_tokens": 4100
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 1096245.5427652677,
+      "dur": 36708.58273681165,
+      "args": {
+        "request_id": "request-1",
+        "step": 4,
+        "context_tokens": 4101
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 1132954.1255020793,
+      "dur": 36708.838956496234,
+      "args": {
+        "request_id": "request-1",
+        "step": 5,
+        "context_tokens": 4102
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 1169662.9644585755,
+      "dur": 36709.09517618084,
+      "args": {
+        "request_id": "request-1",
+        "step": 6,
+        "context_tokens": 4103
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 1206372.0596347563,
+      "dur": 36709.35139586542,
+      "args": {
+        "request_id": "request-1",
+        "step": 7,
+        "context_tokens": 4104
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 1243081.411030622,
+      "dur": 36709.60761555003,
+      "args": {
+        "request_id": "request-1",
+        "step": 8,
+        "context_tokens": 4105
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 1279791.018646172,
+      "dur": 36709.863835234624,
+      "args": {
+        "request_id": "request-1",
+        "step": 9,
+        "context_tokens": 4106
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 1316500.8824814067,
+      "dur": 36710.120054919214,
+      "args": {
+        "request_id": "request-1",
+        "step": 10,
+        "context_tokens": 4107
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 1353211.002536326,
+      "dur": 36710.37627460382,
+      "args": {
+        "request_id": "request-1",
+        "step": 11,
+        "context_tokens": 4108
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 1389921.3788109296,
+      "dur": 36710.63249428841,
+      "args": {
+        "request_id": "request-1",
+        "step": 12,
+        "context_tokens": 4109
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 1426632.0113052179,
+      "dur": 36710.88871397301,
+      "args": {
+        "request_id": "request-1",
+        "step": 13,
+        "context_tokens": 4110
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 1463342.900019191,
+      "dur": 36711.1449336576,
+      "args": {
+        "request_id": "request-1",
+        "step": 14,
+        "context_tokens": 4111
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 1500054.0449528485,
+      "dur": 36711.401153342194,
+      "args": {
+        "request_id": "request-1",
+        "step": 15,
+        "context_tokens": 4112
+      }
+    },
+    {
+      "name": "prefill",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 1536765.4461061906,
+      "dur": 116052.56898534304,
+      "args": {
+        "request_id": "request-2",
+        "n": 0,
+        "query_tokens": 512,
+        "backend": "flash_tiled"
+      }
+    },
+    {
+      "name": "prefill",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 1652818.0150915335,
+      "dur": 115342.54920359307,
+      "args": {
+        "request_id": "request-2",
+        "n": 512,
+        "query_tokens": 512,
+        "backend": "flash_tiled"
+      }
+    },
+    {
+      "name": "prefill",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 1768160.5642951268,
+      "dur": 116403.98113768896,
+      "args": {
+        "request_id": "request-2",
+        "n": 1024,
+        "query_tokens": 512,
+        "backend": "flash_tiled"
+      }
+    },
+    {
+      "name": "prefill",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 1884564.5454328158,
+      "dur": 117466.20413216592,
+      "args": {
+        "request_id": "request-2",
+        "n": 1536,
+        "query_tokens": 512,
+        "backend": "flash_tiled"
+      }
+    },
+    {
+      "name": "prefill",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 2002030.7495649818,
+      "dur": 118529.2120309432,
+      "args": {
+        "request_id": "request-2",
+        "n": 2048,
+        "query_tokens": 512,
+        "backend": "flash_tiled"
+      }
+    },
+    {
+      "name": "prefill",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 2120559.961595925,
+      "dur": 119592.99872584711,
+      "args": {
+        "request_id": "request-2",
+        "n": 2560,
+        "query_tokens": 512,
+        "backend": "flash_tiled"
+      }
+    },
+    {
+      "name": "prefill",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 2240152.9603217724,
+      "dur": 120657.55815623807,
+      "args": {
+        "request_id": "request-2",
+        "n": 3072,
+        "query_tokens": 512,
+        "backend": "flash_tiled"
+      }
+    },
+    {
+      "name": "prefill",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 2360810.5184780103,
+      "dur": 121722.88430864087,
+      "args": {
+        "request_id": "request-2",
+        "n": 3584,
+        "query_tokens": 512,
+        "backend": "flash_tiled"
+      }
+    },
+    {
+      "name": "index_upload",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 2482533.402786651,
+      "dur": 1122.55046962426,
+      "args": {
+        "request_id": "request-2",
+        "payload_bytes": 4644864,
+        "capacity": 4608
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 2483655.9532562755,
+      "dur": 54344.27858361282,
+      "args": {
+        "request_id": "request-2",
+        "step": 0,
+        "context_tokens": 4097
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 2538000.2318398883,
+      "dur": 51118.629481852084,
+      "args": {
+        "request_id": "request-2",
+        "step": 1,
+        "context_tokens": 4098
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 2589118.8613217403,
+      "dur": 51119.04428377088,
+      "args": {
+        "request_id": "request-2",
+        "step": 2,
+        "context_tokens": 4099
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 2640237.9056055117,
+      "dur": 51121.80280104881,
+      "args": {
+        "request_id": "request-2",
+        "step": 3,
+        "context_tokens": 4100
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 2691359.7084065606,
+      "dur": 51122.217602967605,
+      "args": {
+        "request_id": "request-2",
+        "step": 4,
+        "context_tokens": 4101
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 2742481.9260095283,
+      "dur": 51124.976120245534,
+      "args": {
+        "request_id": "request-2",
+        "step": 5,
+        "context_tokens": 4102
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 2793606.902129774,
+      "dur": 51125.39092216432,
+      "args": {
+        "request_id": "request-2",
+        "step": 6,
+        "context_tokens": 4103
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 2844732.293051938,
+      "dur": 51128.149439442255,
+      "args": {
+        "request_id": "request-2",
+        "step": 7,
+        "context_tokens": 4104
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 2895860.44249138,
+      "dur": 51128.56424136104,
+      "args": {
+        "request_id": "request-2",
+        "step": 8,
+        "context_tokens": 4105
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 2946989.006732741,
+      "dur": 51131.32275863897,
+      "args": {
+        "request_id": "request-2",
+        "step": 9,
+        "context_tokens": 4106
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 2998120.3294913797,
+      "dur": 51131.73756055777,
+      "args": {
+        "request_id": "request-2",
+        "step": 10,
+        "context_tokens": 4107
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 3049252.0670519373,
+      "dur": 51134.49607783569,
+      "args": {
+        "request_id": "request-2",
+        "step": 11,
+        "context_tokens": 4108
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 3100386.563129773,
+      "dur": 51134.91087975449,
+      "args": {
+        "request_id": "request-2",
+        "step": 12,
+        "context_tokens": 4109
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 3151521.4740095274,
+      "dur": 51137.66939703242,
+      "args": {
+        "request_id": "request-2",
+        "step": 13,
+        "context_tokens": 4110
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 3202659.1434065597,
+      "dur": 51138.084198951205,
+      "args": {
+        "request_id": "request-2",
+        "step": 14,
+        "context_tokens": 4111
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 3253797.227605511,
+      "dur": 51140.84271622915,
+      "args": {
+        "request_id": "request-2",
+        "step": 15,
+        "context_tokens": 4112
+      }
+    },
+    {
+      "name": "prefill",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 3304938.07032174,
+      "dur": 116052.56898534304,
+      "args": {
+        "request_id": "request-3",
+        "n": 0,
+        "query_tokens": 512,
+        "backend": "flash_tiled"
+      }
+    },
+    {
+      "name": "prefill",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 3420990.639307083,
+      "dur": 115342.54920359307,
+      "args": {
+        "request_id": "request-3",
+        "n": 512,
+        "query_tokens": 512,
+        "backend": "flash_tiled"
+      }
+    },
+    {
+      "name": "prefill",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 3536333.1885106764,
+      "dur": 116403.98113768896,
+      "args": {
+        "request_id": "request-3",
+        "n": 1024,
+        "query_tokens": 512,
+        "backend": "flash_tiled"
+      }
+    },
+    {
+      "name": "prefill",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 3652737.169648365,
+      "dur": 117466.20413216592,
+      "args": {
+        "request_id": "request-3",
+        "n": 1536,
+        "query_tokens": 512,
+        "backend": "flash_tiled"
+      }
+    },
+    {
+      "name": "prefill",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 3770203.373780531,
+      "dur": 118529.2120309432,
+      "args": {
+        "request_id": "request-3",
+        "n": 2048,
+        "query_tokens": 512,
+        "backend": "flash_tiled"
+      }
+    },
+    {
+      "name": "prefill",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 3888732.585811474,
+      "dur": 119592.99872584711,
+      "args": {
+        "request_id": "request-3",
+        "n": 2560,
+        "query_tokens": 512,
+        "backend": "flash_tiled"
+      }
+    },
+    {
+      "name": "prefill",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 4008325.5845373212,
+      "dur": 120657.55815623807,
+      "args": {
+        "request_id": "request-3",
+        "n": 3072,
+        "query_tokens": 512,
+        "backend": "flash_tiled"
+      }
+    },
+    {
+      "name": "prefill",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 4128983.1426935596,
+      "dur": 121722.88430864087,
+      "args": {
+        "request_id": "request-3",
+        "n": 3584,
+        "query_tokens": 512,
+        "backend": "flash_tiled"
+      }
+    },
+    {
+      "name": "index_upload",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 4250706.0270022005,
+      "dur": 1122.55046962426,
+      "args": {
+        "request_id": "request-3",
+        "payload_bytes": 4644864,
+        "capacity": 4608
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 4251828.577471824,
+      "dur": 40725.36160923618,
+      "args": {
+        "request_id": "request-3",
+        "step": 0,
+        "context_tokens": 4097
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 4292553.93908106,
+      "dur": 38294.150316483196,
+      "args": {
+        "request_id": "request-3",
+        "step": 1,
+        "context_tokens": 4098
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 4330848.089397543,
+      "dur": 38294.711483003295,
+      "args": {
+        "request_id": "request-3",
+        "step": 2,
+        "context_tokens": 4099
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 4369142.800880546,
+      "dur": 38295.272649523395,
+      "args": {
+        "request_id": "request-3",
+        "step": 3,
+        "context_tokens": 4100
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 4407438.07353007,
+      "dur": 38295.833816043494,
+      "args": {
+        "request_id": "request-3",
+        "step": 4,
+        "context_tokens": 4101
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 4445733.907346113,
+      "dur": 38296.3949825636,
+      "args": {
+        "request_id": "request-3",
+        "step": 5,
+        "context_tokens": 4102
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 4484030.302328676,
+      "dur": 38296.9561490837,
+      "args": {
+        "request_id": "request-3",
+        "step": 6,
+        "context_tokens": 4103
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 4522327.25847776,
+      "dur": 38297.5173156038,
+      "args": {
+        "request_id": "request-3",
+        "step": 7,
+        "context_tokens": 4104
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 4560624.775793363,
+      "dur": 38298.07848212389,
+      "args": {
+        "request_id": "request-3",
+        "step": 8,
+        "context_tokens": 4105
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 4598922.854275487,
+      "dur": 38298.63964864399,
+      "args": {
+        "request_id": "request-3",
+        "step": 9,
+        "context_tokens": 4106
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 4637221.493924132,
+      "dur": 38299.2008151641,
+      "args": {
+        "request_id": "request-3",
+        "step": 10,
+        "context_tokens": 4107
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 4675520.694739295,
+      "dur": 38299.7619816842,
+      "args": {
+        "request_id": "request-3",
+        "step": 11,
+        "context_tokens": 4108
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 4713820.45672098,
+      "dur": 38300.3231482043,
+      "args": {
+        "request_id": "request-3",
+        "step": 12,
+        "context_tokens": 4109
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 4752120.779869184,
+      "dur": 38300.8843147244,
+      "args": {
+        "request_id": "request-3",
+        "step": 13,
+        "context_tokens": 4110
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 4790421.664183908,
+      "dur": 38301.44548124449,
+      "args": {
+        "request_id": "request-3",
+        "step": 14,
+        "context_tokens": 4111
+      }
+    },
+    {
+      "name": "decode",
+      "cat": "predicted",
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "ts": 4828723.109665153,
+      "dur": 38302.006647764596,
+      "args": {
+        "request_id": "request-3",
+        "step": 15,
+        "context_tokens": 4112
+      }
+    }
+  ],
+  "displayTimeUnit": "ms"
+}

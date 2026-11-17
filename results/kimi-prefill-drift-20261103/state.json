@@ -1,0 +1,16 @@
+{
+  "status": "COMPLETE",
+  "task_id": "10b5312f-6acd-4cc7-8c83-bd1abbc7b286",
+  "failed_launch": {
+    "task_id": "cbeb46b0-483e-49c6-af23-72cd1d5923e7",
+    "reason": "launcher log in quota-constrained home; exited before experiment started"
+  },
+  "remote_dir": "/dev/shm/group1-prefill-drift-20261103-v1",
+  "original_gate_unchanged": true,
+  "real_1M_restarted": false,
+  "cpu_tests_passed": 15,
+  "source_hashes_verified": true,
+  "tensor_hashes_verified": true,
+  "environment_matches_prior": true,
+  "original_reference_and_flash_logit_hashes_match": true
+}

@@ -1,0 +1,256 @@
+{
+  "protocol": "kimi-1m-singlehop-v1",
+  "common_sha256": "14e21e0756a343eff8b722d4de6bbdd789d468d5175d2cc468d60e4742da11e6",
+  "original_anchor_sha256": "283ea043825f8314de3b464fa45ef9f6896e233ced275245b31f4a83a7990f55",
+  "suite": {
+    "seed": 20261023,
+    "common_tokens": 1048064,
+    "source_tokens": 786425,
+    "corpus_repeated": true,
+    "cache_replay": false,
+    "source_note": "Repeated corpus token stream is fully processed by the model; no KV replay.",
+    "case_count": 4,
+    "independent_passages": 1
+  },
+  "cases": [
+    {
+      "id": "anchor_before",
+      "question": "Find the person assigned to KEY_FDLAURA, then their access code. Output only its seven digits.",
+      "suffix_ids": [
+        198,
+        12469,
+        276,
+        2463,
+        17660,
+        308,
+        15413,
+        1951,
+        19260,
+        32,
+        65297,
+        11,
+        1780,
+        1110,
+        3199,
+        3253,
+        13,
+        17400,
+        1609,
+        1682,
+        12878,
+        35627,
+        13,
+        163586,
+        163588,
+        69702,
+        163601
+      ],
+      "suffix_rendered": "\nFind the person assigned to KEY_FDLAURA, then their access code. Output only its seven digits.<|im_end|><|im_assistant|>assistant<|im_middle|>",
+      "prompt_sha256": "283ea043825f8314de3b464fa45ef9f6896e233ced275245b31f4a83a7990f55",
+      "prompt_tokens": 1048091,
+      "answer": "9203083",
+      "answer_type": "code",
+      "target_spans": [
+        {
+          "start": 830711,
+          "end_exclusive": 830728,
+          "blocks": [
+            6489,
+            6490
+          ],
+          "text": "The person assigned to KEY_FDLAURA is PERSON_SBASFXY."
+        },
+        {
+          "start": 109305,
+          "end_exclusive": 109322,
+          "blocks": [
+            853,
+            854
+          ],
+          "text": "The access code assigned to PERSON_SBASFXY is 9203083."
+        }
+      ]
+    },
+    {
+      "id": "person",
+      "question": "Who is the person assigned to KEY_FDLAURA? Output only the person's identifier.",
+      "suffix_ids": [
+        198,
+        24328,
+        387,
+        276,
+        2463,
+        17660,
+        308,
+        15413,
+        1951,
+        19260,
+        32,
+        65297,
+        30,
+        17400,
+        1609,
+        276,
+        77585,
+        19335,
+        13,
+        163586,
+        163588,
+        69702,
+        163601
+      ],
+      "suffix_rendered": "\nWho is the person assigned to KEY_FDLAURA? Output only the person's identifier.<|im_end|><|im_assistant|>assistant<|im_middle|>",
+      "prompt_sha256": "e56e39331fffb1bdf1bcee6e468f73ae09a6e32202f8d228487960c638c293f9",
+      "prompt_tokens": 1048087,
+      "answer": "PERSON_SBASFXY",
+      "answer_type": "person",
+      "target_spans": [
+        {
+          "start": 830711,
+          "end_exclusive": 830728,
+          "blocks": [
+            6489,
+            6490
+          ],
+          "text": "The person assigned to KEY_FDLAURA is PERSON_SBASFXY."
+        },
+        {
+          "start": 109305,
+          "end_exclusive": 109322,
+          "blocks": [
+            853,
+            854
+          ],
+          "text": "The access code assigned to PERSON_SBASFXY is 9203083."
+        }
+      ]
+    },
+    {
+      "id": "code",
+      "question": "What is the access code assigned to PERSON_SBASFXY? Output only its seven digits.",
+      "suffix_ids": [
+        198,
+        5376,
+        387,
+        276,
+        3199,
+        3253,
+        17660,
+        308,
+        129447,
+        103956,
+        2563,
+        18193,
+        56,
+        30,
+        17400,
+        1609,
+        1682,
+        12878,
+        35627,
+        13,
+        163586,
+        163588,
+        69702,
+        163601
+      ],
+      "suffix_rendered": "\nWhat is the access code assigned to PERSON_SBASFXY? Output only its seven digits.<|im_end|><|im_assistant|>assistant<|im_middle|>",
+      "prompt_sha256": "e2362c95a84decb7cda4c20c55ccb51257450a340f5947e4bc7fbf760633d719",
+      "prompt_tokens": 1048088,
+      "answer": "9203083",
+      "answer_type": "code",
+      "target_spans": [
+        {
+          "start": 830711,
+          "end_exclusive": 830728,
+          "blocks": [
+            6489,
+            6490
+          ],
+          "text": "The person assigned to KEY_FDLAURA is PERSON_SBASFXY."
+        },
+        {
+          "start": 109305,
+          "end_exclusive": 109322,
+          "blocks": [
+            853,
+            854
+          ],
+          "text": "The access code assigned to PERSON_SBASFXY is 9203083."
+        }
+      ]
+    },
+    {
+      "id": "anchor_after",
+      "question": "Find the person assigned to KEY_FDLAURA, then their access code. Output only its seven digits.",
+      "suffix_ids": [
+        198,
+        12469,
+        276,
+        2463,
+        17660,
+        308,
+        15413,
+        1951,
+        19260,
+        32,
+        65297,
+        11,
+        1780,
+        1110,
+        3199,
+        3253,
+        13,
+        17400,
+        1609,
+        1682,
+        12878,
+        35627,
+        13,
+        163586,
+        163588,
+        69702,
+        163601
+      ],
+      "suffix_rendered": "\nFind the person assigned to KEY_FDLAURA, then their access code. Output only its seven digits.<|im_end|><|im_assistant|>assistant<|im_middle|>",
+      "prompt_sha256": "283ea043825f8314de3b464fa45ef9f6896e233ced275245b31f4a83a7990f55",
+      "prompt_tokens": 1048091,
+      "answer": "9203083",
+      "answer_type": "code",
+      "target_spans": [
+        {
+          "start": 830711,
+          "end_exclusive": 830728,
+          "blocks": [
+            6489,
+            6490
+          ],
+          "text": "The person assigned to KEY_FDLAURA is PERSON_SBASFXY."
+        },
+        {
+          "start": 109305,
+          "end_exclusive": 109322,
+          "blocks": [
+            853,
+            854
+          ],
+          "text": "The access code assigned to PERSON_SBASFXY is 9203083."
+        }
+      ]
+    }
+  ],
+  "max_new_tokens": 256,
+  "policies": [
+    "full",
+    "fine10"
+  ],
+  "seed": 17,
+  "expected_rows": 8,
+  "independent_passages": 1,
+  "scope": "Three question interventions; identical anchor repeated before/after. Not eight independent questions.",
+  "stopping": "Original tokenizer/generation-config EOS union; never suppress EOS.",
+  "scoring": "Unique seven-digit code or unique PERSON_[A-Z]{7}; explanations allowed; truncation reported separately.",
+  "model": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
+  "revision": "e1df551a447157d4658b573f9a695d57658590e9",
+  "corpus_sha256": "2d5bb2ad5f422765e714617e21fa31bbaf8958aa79682c86fca6660fcc5d1b2b"
+}

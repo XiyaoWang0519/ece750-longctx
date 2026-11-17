@@ -1,0 +1,68 @@
+{
+  "protocol": "kimi-prefill-stop512-v1",
+  "stages": [
+    131072
+  ],
+  "cases": [
+    {
+      "id": "131072-two_hop-13005",
+      "context_budget": 131072,
+      "task": "two_hop",
+      "seed": 13005,
+      "answer": "7909985",
+      "prompt_tokens": 129857,
+      "prompt_sha256": "60f44037eb34d84d26d2db3debc5569595826abf2dda5326cd09cfb6b4249084",
+      "fact_insertion_positions": [
+        3816,
+        11119,
+        15736,
+        18072,
+        18345,
+        20546,
+        30171,
+        52155,
+        58460,
+        67382,
+        88156,
+        90112,
+        93680,
+        103637,
+        119116,
+        123030
+      ],
+      "repeats": 1
+    }
+  ],
+  "expected_rows": 2,
+  "expected_pairs": 1,
+  "backends": [
+    "reference",
+    "flash_tiled"
+  ],
+  "decode_backend": "absorbed",
+  "max_new_tokens": 512,
+  "prefill_chunk": 512,
+  "key_tile": 4096,
+  "teacher_forced_ids": [
+    382,
+    274,
+    11114,
+    60943,
+    82433,
+    382,
+    274,
+    11114
+  ],
+  "seed": 17,
+  "gates": {
+    "relative_logit_l2_max": null,
+    "require_reference_correct": true,
+    "require_candidate_correct": true,
+    "require_normal_stops": true
+  },
+  "timing": "Synchronized whole-model prefill including CPU index build, excluding model load, index upload, teacher forcing and generation.",
+  "scope": "Single previously capped 128K two-hop case, both backends; only generation cap raised to 512. Historical 256-cap result unchanged.",
+  "model": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
+  "revision": "e1df551a447157d4658b573f9a695d57658590e9",
+  "corpus_sha256": "2d5bb2ad5f422765e714617e21fa31bbaf8958aa79682c86fca6660fcc5d1b2b"
+}

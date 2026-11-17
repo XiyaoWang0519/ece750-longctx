@@ -1,0 +1,115 @@
+{
+  "protocol": "kimi-1m-input-audit-v1",
+  "model_revision": "e1df551a447157d4658b573f9a695d57658590e9",
+  "corpus_sha256": "2d5bb2ad5f422765e714617e21fa31bbaf8958aa79682c86fca6660fcc5d1b2b",
+  "common_sha256": "14e21e0756a343eff8b722d4de6bbdd789d468d5175d2cc468d60e4742da11e6",
+  "metadata_hashes_verified": true,
+  "source_hashes_verified": true,
+  "all_original_prompt_hashes_match": true,
+  "special_tokens_in_common": {
+    "163587": {
+      "text": "<|im_user|>",
+      "count": 1
+    },
+    "163601": {
+      "text": "<|im_middle|>",
+      "count": 1
+    }
+  },
+  "stop_tokens": {
+    "163585": "[EOS]",
+    "163586": "<|im_end|>"
+  },
+  "cases": [
+    {
+      "task": "needle",
+      "sample": 0,
+      "prompt_tokens": 1048087,
+      "prompt_sha256": "af6f1e590969dc84f8c05bee82f25d0576eea328d3c46ca699b02fc0c2d643ad",
+      "suffix_rendered": "\nWhat is the access code for KEY_VHHQPWB? Output only its seven digits.<|im_end|><|im_assistant|>assistant<|im_middle|>",
+      "facts": [
+        "The access code for KEY_VHHQPWB is 8860937."
+      ],
+      "entity_counts": {
+        "8860937": {
+          "background": 0,
+          "passage": 1
+        },
+        "KEY_VHHQPWB": {
+          "background": 0,
+          "passage": 1
+        }
+      }
+    },
+    {
+      "task": "needle",
+      "sample": 1,
+      "prompt_tokens": 1048088,
+      "prompt_sha256": "2e1b9ba3940685493cc8ac406223f932f6b08b2ec631d9750652a268b0092d86",
+      "suffix_rendered": "\nWhat is the access code for KEY_HSAUDYF? Output only its seven digits.<|im_end|><|im_assistant|>assistant<|im_middle|>",
+      "facts": [
+        "The access code for KEY_HSAUDYF is 6507323."
+      ],
+      "entity_counts": {
+        "6507323": {
+          "background": 0,
+          "passage": 1
+        },
+        "KEY_HSAUDYF": {
+          "background": 0,
+          "passage": 1
+        }
+      }
+    },
+    {
+      "task": "two_hop",
+      "sample": 0,
+      "prompt_tokens": 1048091,
+      "prompt_sha256": "6446b99b07e90d96f6b583605cf33f9b922adb04497893ca1b153486be66042e",
+      "suffix_rendered": "\nFind the person assigned to KEY_WEHEGNW, then their access code. Output only its seven digits.<|im_end|><|im_assistant|>assistant<|im_middle|>",
+      "facts": [
+        "The person assigned to KEY_WEHEGNW is PERSON_EKJUUYR.",
+        "The access code assigned to PERSON_EKJUUYR is 1920980."
+      ],
+      "entity_counts": {
+        "1920980": {
+          "background": 0,
+          "passage": 1
+        },
+        "KEY_WEHEGNW": {
+          "background": 0,
+          "passage": 1
+        },
+        "PERSON_EKJUUYR": {
+          "background": 0,
+          "passage": 2
+        }
+      }
+    },
+    {
+      "task": "two_hop",
+      "sample": 1,
+      "prompt_tokens": 1048091,
+      "prompt_sha256": "283ea043825f8314de3b464fa45ef9f6896e233ced275245b31f4a83a7990f55",
+      "suffix_rendered": "\nFind the person assigned to KEY_FDLAURA, then their access code. Output only its seven digits.<|im_end|><|im_assistant|>assistant<|im_middle|>",
+      "facts": [
+        "The person assigned to KEY_FDLAURA is PERSON_SBASFXY.",
+        "The access code assigned to PERSON_SBASFXY is 9203083."
+      ],
+      "entity_counts": {
+        "9203083": {
+          "background": 0,
+          "passage": 1
+        },
+        "KEY_FDLAURA": {
+          "background": 0,
+          "passage": 1
+        },
+        "PERSON_SBASFXY": {
+          "background": 0,
+          "passage": 2
+        }
+      }
+    }
+  ]
+}

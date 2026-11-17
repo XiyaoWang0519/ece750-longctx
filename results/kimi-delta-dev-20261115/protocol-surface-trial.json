@@ -1,0 +1,15 @@
+{
+  "version": "training-delta-v1",
+  "data": "Only 52 SHA-bound entries in frozen training-refined-v5 training list; no independent logs or reports used",
+  "target": "relative reduction in median 16-step decode total; same source/workload, one factor changed",
+  "axes": ["prefetch", "execution", "share"],
+  "methods": ["absolute_linear", "absolute_log", "delta_linear", "delta_log"],
+  "absolute_baseline": "independently interpolate per-config measured mean-step latency; no full-data frozen coefficient reuse inside CV",
+  "delta_model": "prefetch/execution interpolate within-run log ratios; share uses connected within-run pair log-ratio constraints with anchored piecewise-linear log-cost curve",
+  "outer_validation": "All interior context lengths, all interior CPU shares; remove held value globally from all sources before fitting or constructing training pairs",
+  "inner_selection": "Blocked CV on outer training only; choose per-axis median of fold-balanced mean absolute gain errors; assess small effects separately but do not optimize on independent results",
+  "uncertainty": "Inner validation residual 95th percentile as empirical error band for outer fold; not a confidence interval or independent guarantee",
+  "deliverable": "Separate local relative-comparison candidate and full training-validation report; no server/frozen model mutation",
+  "success_reporting": "Report 2-3% effect errors, sign accuracy, empirical-band coverage and abstention; do not claim 2-3% resolution unless evidence supports it",
+  "new_independent_validation": "Required for any future certification; existing exposed independent corpus cannot certify this new candidate"
+}

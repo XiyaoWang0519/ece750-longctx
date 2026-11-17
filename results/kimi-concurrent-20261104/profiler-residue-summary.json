@@ -1,0 +1,180 @@
+{
+  "runs": {
+    "profiler": {
+      "source_sha256": "3ba6223e095880df7ebb4f8cd4f594f974ebaf5c0ada46134e8ff12b7b46afe8",
+      "clean_samples": 864,
+      "summaries": [
+        {
+          "phase": "before",
+          "variant": "0.1/0.25/concurrent",
+          "p50_ms": 59.7834945,
+          "p95_ms": 62.895041750000004
+        },
+        {
+          "phase": "before",
+          "variant": "1.0/0.0/serial",
+          "p50_ms": 57.880195,
+          "p95_ms": 61.346113
+        },
+        {
+          "phase": "before",
+          "variant": "1.0/0.25/concurrent",
+          "p50_ms": 60.5560245,
+          "p95_ms": 65.3928265
+        },
+        {
+          "phase": "after_spans",
+          "variant": "0.1/0.25/concurrent",
+          "p50_ms": 59.600040500000006,
+          "p95_ms": 66.7396765
+        },
+        {
+          "phase": "after_spans",
+          "variant": "1.0/0.25/concurrent",
+          "p50_ms": 60.207439,
+          "p95_ms": 67.807057
+        },
+        {
+          "phase": "after_spans",
+          "variant": "1.0/0.0/serial",
+          "p50_ms": 57.447306,
+          "p95_ms": 65.21190825000001
+        },
+        {
+          "phase": "after_intervention",
+          "variant": "0.1/0.25/concurrent",
+          "p50_ms": 70.8336055,
+          "p95_ms": 78.18999875
+        },
+        {
+          "phase": "after_intervention",
+          "variant": "1.0/0.0/serial",
+          "p50_ms": 68.6995545,
+          "p95_ms": 76.66216275
+        },
+        {
+          "phase": "after_intervention",
+          "variant": "1.0/0.25/concurrent",
+          "p50_ms": 70.70916600000001,
+          "p95_ms": 78.23501475
+        }
+      ],
+      "changes": [
+        {
+          "variant": "0.1/0.25/concurrent",
+          "relative_change": 0.1884825061486326,
+          "trajectory_bootstrap_95pct": [
+            0.1829748898978254,
+            0.19498518426187528
+          ]
+        },
+        {
+          "variant": "1.0/0.0/serial",
+          "relative_change": 0.19587077764795469,
+          "trajectory_bootstrap_95pct": [
+            0.1941947439054842,
+            0.19803991879406296
+          ]
+        },
+        {
+          "variant": "1.0/0.25/concurrent",
+          "relative_change": 0.17442573832114028,
+          "trajectory_bootstrap_95pct": [
+            0.17160917052600963,
+            0.17721398607089475
+          ]
+        }
+      ]
+    },
+    "sham": {
+      "source_sha256": "3ca8ebfcd98d5e009e6b36d1599d29c58f446c185f9dd4de45c874439f021cf3",
+      "clean_samples": 864,
+      "summaries": [
+        {
+          "phase": "before",
+          "variant": "0.1/0.25/concurrent",
+          "p50_ms": 59.788176,
+          "p95_ms": 68.01822275
+        },
+        {
+          "phase": "before",
+          "variant": "1.0/0.0/serial",
+          "p50_ms": 57.5484445,
+          "p95_ms": 65.21155325000001
+        },
+        {
+          "phase": "before",
+          "variant": "1.0/0.25/concurrent",
+          "p50_ms": 60.3283475,
+          "p95_ms": 63.95171525
+        },
+        {
+          "phase": "after_spans",
+          "variant": "0.1/0.25/concurrent",
+          "p50_ms": 59.9322045,
+          "p95_ms": 67.21068825
+        },
+        {
+          "phase": "after_spans",
+          "variant": "1.0/0.25/concurrent",
+          "p50_ms": 60.4728815,
+          "p95_ms": 67.36461
+        },
+        {
+          "phase": "after_spans",
+          "variant": "1.0/0.0/serial",
+          "p50_ms": 57.444280500000005,
+          "p95_ms": 65.5192135
+        },
+        {
+          "phase": "after_intervention",
+          "variant": "0.1/0.25/concurrent",
+          "p50_ms": 59.722535,
+          "p95_ms": 66.86335025
+        },
+        {
+          "phase": "after_intervention",
+          "variant": "1.0/0.0/serial",
+          "p50_ms": 57.3545035,
+          "p95_ms": 60.29870175
+        },
+        {
+          "phase": "after_intervention",
+          "variant": "1.0/0.25/concurrent",
+          "p50_ms": 60.550118499999996,
+          "p95_ms": 67.9029365
+        }
+      ],
+      "changes": [
+        {
+          "variant": "0.1/0.25/concurrent",
+          "relative_change": -0.0034984446467341,
+          "trajectory_bootstrap_95pct": [
+            -0.008624938294684692,
+            0.0019490913130655318
+          ]
+        },
+        {
+          "variant": "1.0/0.0/serial",
+          "relative_change": -0.0015628535899235851,
+          "trajectory_bootstrap_95pct": [
+            -0.006709347150342326,
+            0.0011102529123475345
+          ]
+        },
+        {
+          "variant": "1.0/0.25/concurrent",
+          "relative_change": 0.0012772171274821886,
+          "trajectory_bootstrap_95pct": [
+            -0.004032278097080208,
+            0.004936890505130329
+          ]
+        }
+      ]
+    }
+  },
+  "same_variant_logits_all_phases_processes_bit_hash_equal": true,
+  "interpretation": "CPU+CUDA profiler changes later uninstrumented latency on this stack; observer-only sham is stable",
+  "action": "keep every accepted clean timing process free of profiler; separate diagnostic processes",
+  "scope": "resident16K prefix, full GPU0/parallel.25 and fine10 parallel.25; no claim about exact profiler internals"
+}

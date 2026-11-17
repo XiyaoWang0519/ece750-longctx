@@ -1,0 +1,8 @@
+{
+  "baseline_only_matches_full_input": true,
+  "candidate_trajectory_rows_in_baseline": 0,
+  "predictions": 72,
+  "joint_choices": 4,
+  "recommendations_enabled": true,
+  "baseline_sha256": "45cceb370280b903c8a634793d371161b53f5b2bdba388dad726f88618a0a928"
+}

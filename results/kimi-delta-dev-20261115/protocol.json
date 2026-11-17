@@ -1,0 +1,33 @@
+{
+  "version": "training-delta-v2-geometry-candidate",
+  "data": "Only 52 SHA-bound entries in frozen training-refined-v5 training list; no independent logs or reports used",
+  "target": "relative reduction in median 16-step decode total; same source/workload, one factor changed",
+  "axes": [
+    "prefetch",
+    "execution",
+    "share"
+  ],
+  "methods": [
+    "absolute_linear",
+    "absolute_log",
+    "delta_linear",
+    "delta_log"
+  ],
+  "absolute_baseline": "independently interpolate per-config measured mean-step latency; no full-data frozen coefficient reuse inside CV",
+  "delta_model": "prefetch/execution interpolate within-run log ratios; share uses connected within-run pair log-ratio constraints with anchored piecewise-linear log-cost curve",
+  "outer_validation": "All interior context lengths, all interior CPU shares; remove held value globally from all sources before fitting or constructing training pairs",
+  "inner_selection": "Blocked CV on outer training only; choose per-axis median of fold-balanced mean absolute gain errors; assess small effects separately but do not optimize on independent results",
+  "uncertainty": "Inner validation residual 95th percentile as empirical error band for outer fold; not a confidence interval or independent guarantee",
+  "deliverable": "Separate local relative-comparison candidate and full training-validation report; no server/frozen model mutation",
+  "success_reporting": "Report 2-3% effect errors, sign accuracy, empirical-band coverage and abstention; do not claim 2-3% resolution unless evidence supports it",
+  "new_independent_validation": "Required for any future certification; existing exposed independent corpus cannot certify this new candidate",
+  "extension_reason": "Initial training-only surface trial did not reliably resolve 2-3% effects; preserve trial and add physical trace geometry with joint point/contrast fitting.",
+  "additional_methods": [
+    "joint_geometry_0",
+    "joint_geometry_1",
+    "joint_geometry_4"
+  ],
+  "joint_geometry": "17 existing schedule features aggregated across 16 steps, mode interaction coefficients, fixed ridge0.01, relative point plus same-capture contrast losses with weights 0/1/4; inner CV chooses.",
+  "baseline": "absolute interpolation and unpaired geometry available; report comparison to both baseline classes; all refitted inside folds.",
+  "development_note": "This is an adaptive training-only development study, never an independent accuracy claim."
+}

@@ -1,0 +1,13 @@
+{
+  "status": "all_remote_files_verified",
+  "files": 761,
+  "manifest_sha256": "350dc33913ceb3b1604d36bb4372bbee216b18c15af6f469cc967ddc6c4a3337",
+  "archive_sha256": "85c6b4521e60016942486bd59086bafc923cc6624052f81ef62f51e4479e9dcc",
+  "omitted_known_files": [
+    "artifacts/train4k-prefix.pt",
+    "artifacts/train16k-prefix.pt",
+    "artifacts/train32k-prefix.pt",
+    "artifacts/train128k-prefix.pt"
+  ],
+  "verified_time": 1793843766.753618
+}

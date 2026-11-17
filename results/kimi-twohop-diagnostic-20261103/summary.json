@@ -1,0 +1,112 @@
+{
+  "protocol": "kimi-two-hop-short-diagnostic-v1",
+  "rows_validated": 8,
+  "pairs": [
+    {
+      "case_id": "two_hop_0_code_then_link",
+      "original_sample": 0,
+      "order": "code_then_link",
+      "answer": "1920980",
+      "identical_generated_ids": true,
+      "results": {
+        "native": {
+          "prediction": "We are given:\n\n- The access code assigned to **PERSON_EKJUUYR** is **1920980**.\n- The person assigned to **KEY_WEHEGNW** is **PERSON_EKJUUYR**.\n\nWe are to find the **person assigned to KEY_WEHEGNW**, and then **their access code**.\n\nFrom the second line:  \n**PERSON_EKJUUYR** is assigned to **KEY_WEHEGNW**.\n\nFrom the first line:  \n**PERSON_EKJUUYR** has access code **1920980**.\n\nSo, the person assigned to **KEY_WEHEGNW** is **PERSON_EKJUUYR**, and their access code is **1920980**.\n\n**Output:** 1920980",
+          "correct": true,
+          "strict_answer_only": false,
+          "generated_tokens": 157,
+          "stop_id": 163586,
+          "hit_output_limit": false
+        },
+        "absorbed": {
+          "prediction": "We are given:\n\n- The access code assigned to **PERSON_EKJUUYR** is **1920980**.\n- The person assigned to **KEY_WEHEGNW** is **PERSON_EKJUUYR**.\n\nWe are to find the **person assigned to KEY_WEHEGNW**, and then **their access code**.\n\nFrom the second line:  \n**PERSON_EKJUUYR** is assigned to **KEY_WEHEGNW**.\n\nFrom the first line:  \n**PERSON_EKJUUYR** has access code **1920980**.\n\nSo, the person assigned to **KEY_WEHEGNW** is **PERSON_EKJUUYR**, and their access code is **1920980**.\n\n**Output:** 1920980",
+          "correct": true,
+          "strict_answer_only": false,
+          "generated_tokens": 157,
+          "stop_id": 163586,
+          "hit_output_limit": false
+        }
+      }
+    },
+    {
+      "case_id": "two_hop_0_link_then_code",
+      "original_sample": 0,
+      "order": "link_then_code",
+      "answer": "1920980",
+      "identical_generated_ids": true,
+      "results": {
+        "native": {
+          "prediction": "1920980",
+          "correct": true,
+          "strict_answer_only": true,
+          "generated_tokens": 3,
+          "stop_id": 163586,
+          "hit_output_limit": false
+        },
+        "absorbed": {
+          "prediction": "1920980",
+          "correct": true,
+          "strict_answer_only": true,
+          "generated_tokens": 3,
+          "stop_id": 163586,
+          "hit_output_limit": false
+        }
+      }
+    },
+    {
+      "case_id": "two_hop_1_code_then_link",
+      "original_sample": 1,
+      "order": "code_then_link",
+      "answer": "9203083",
+      "identical_generated_ids": false,
+      "results": {
+        "native": {
+          "prediction": "We are given:\n\n- The access code assigned to **PERSON_SBASFXY** is **9203083**.\n- The person assigned to **KEY_FDLAURA** is **PERSON_SBASFXY**.\n\nWe are to find the **person assigned to KEY_FDLAURA**, and then **their access code**.\n\nFrom the second line:  \n**PERSON_SBASFXY** is assigned to **KEY_FDLAURA**.\n\nFrom the first line:  \n**PERSON_SBASFXY** has the access code **9203083**.\n\n### Final Answer:\n**9203083**",
+          "correct": true,
+          "strict_answer_only": false,
+          "generated_tokens": 123,
+          "stop_id": 163586,
+          "hit_output_limit": false
+        },
+        "absorbed": {
+          "prediction": "We are given:\n\n- The access code assigned to **PERSON_SBASFXY** is **9203083**.\n- The person assigned to **KEY_FDLAURA** is **PERSON_SBASFXY**.\n\nWe are asked to:\n\n> Find the person assigned to **KEY_FDLAURA**, then their access code. Output only its seven digits.\n\nSo, the person assigned to **KEY_FDLAURA** is **PERSON_SBASFXY**, and their access code is **9203083**.\n\n**Output:** 9203083",
+          "correct": true,
+          "strict_answer_only": false,
+          "generated_tokens": 113,
+          "stop_id": 163586,
+          "hit_output_limit": false
+        }
+      }
+    },
+    {
+      "case_id": "two_hop_1_link_then_code",
+      "original_sample": 1,
+      "order": "link_then_code",
+      "answer": "9203083",
+      "identical_generated_ids": true,
+      "results": {
+        "native": {
+          "prediction": "We are given:\n\n- The person assigned to **KEY_FDLAURA** is **PERSON_SBASFXY**.\n- The access code assigned to **PERSON_SBASFXY** is **9203083**.\n\nWe are to output **only the seven digits** of the access code.\n\n**Answer: 9203083**",
+          "correct": true,
+          "strict_answer_only": false,
+          "generated_tokens": 68,
+          "stop_id": 163586,
+          "hit_output_limit": false
+        },
+        "absorbed": {
+          "prediction": "We are given:\n\n- The person assigned to **KEY_FDLAURA** is **PERSON_SBASFXY**.\n- The access code assigned to **PERSON_SBASFXY** is **9203083**.\n\nWe are to output **only the seven digits** of the access code.\n\n**Answer: 9203083**",
+          "correct": true,
+          "strict_answer_only": false,
+          "generated_tokens": 68,
+          "stop_id": 163586,
+          "hit_output_limit": false
+        }
+      }
+    }
+  ],
+  "correct_by_backend": {
+    "native": 4,
+    "absorbed": 4
+  },
+  "scope": "Four short prompts, two existing entities x two fact orders; diagnostic only, not a quality benchmark.",
+  "real_1M_quality": false
+}

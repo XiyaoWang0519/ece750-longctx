@@ -1,0 +1,10 @@
+{
+  "status": "released",
+  "time_utc": "2026-11-04T05:50:12Z",
+  "completed_snapshots": 11,
+  "active_experiment_pids": [],
+  "keeper_pid": 349073,
+  "keeper_state_after": "absent",
+  "client_verified_files": 582,
+  "remote_manifest_sha256": "3a969ea16ecab4711f843e841aadbc57f03656844cd2c7f8ec2af2d701f434c6"
+}

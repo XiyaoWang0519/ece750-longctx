@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "status": "ready_for_scoped_performance_simulator",
+  "hardware": "ece-nebula20: Threadripper PRO9945WX / RTX PRO6000 Blackwell Max-Q96GB",
+  "model_revision": "Kimi Linear48B-A3B-Instruct e1df551a447157d4658b573f9a695d57658590e9",
+  "real_model": {
+    "predictor": "model-predictor-joint-v2.json",
+    "backend": "serial split adapter",
+    "prefix_tokens": [
+      4096,
+      131072
+    ],
+    "batch": 1,
+    "decode_steps_validated": 16,
+    "cpu_shares": [
+      0.0,
+      0.25,
+      1.0
+    ],
+    "selector_fractions": [
+      0.1,
+      1.0
+    ],
+    "calibration_prefixes": [
+      4096,
+      16384,
+      32768,
+      131072
+    ],
+    "blind_validation_prefixes": [
+      65536
+    ],
+    "earlier_blind_and_joint_regression_prefixes": [
+      8192,
+      12288
+    ],
+    "input": "per-step GPU-baseline selected block IDs for seven MLA layers; repartition for each CPU share",
+    "timing_scope": "synchronized model forward including selector/KV append/all layers; reset/load/tokenization/argmax excluded",
+    "weights_resident": true,
+    "short_convolution": "PyTorch reference fallback",
+    "semantics": "CPU share concerns selected MLA attention only; model weights/KDA remain on GPU",
+    "gates": [
+      "model-long-validation-v2.json",
+      "model-short-regression-v2.json"
+    ],
+    "cpu_affinity_allowed_cores": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ]
+  },
+  "components": {
+    "predictor": "replay-predictor-isolated-v4.json",
+    "eligibility": {
+      "adapter/0.0": {
+        "pass_": true,
+        "holdout_points": 16,
+        "max_p50_error": 0.027618763394943242,
+        "max_p95_error": 0.02597077934955137
+      },
+      "adapter/0.25": {
+        "pass_": true,
+        "holdout_points": 16,
+        "max_p50_error": 0.06017044972717105,
+        "max_p95_error": 0.09283893176250631
+      },
+      "adapter/1.0": {
+        "pass_": false,
+        "holdout_points": 16,
+        "max_p50_error": 0.10317014256164876,
+        "max_p95_error": 0.09989419679135048
+      },
+      "packed_concurrent/0.0": {
+        "pass_": true,
+        "holdout_points": 16,
+        "max_p50_error": 0.0515514871964866,
+        "max_p95_error": 0.08171050222526734
+      },
+      "packed_concurrent/0.25": {
+        "pass_": true,
+        "holdout_points": 16,
+        "max_p50_error": 0.06655892780981089,
+        "max_p95_error": 0.08521532453876633
+      },
+      "packed_concurrent/1.0": {
+        "pass_": false,
+        "holdout_points": 16,
+        "max_p50_error": 0.12389743630890923,
+        "max_p95_error": 0.12008163418908079
+      },
+      "packed_serial/0.0": {
+        "pass_": true,
+        "holdout_points": 16,
+        "max_p50_error": 0.045027045732287135,
+        "max_p95_error": 0.04839029393325024
+      },
+      "packed_serial/0.25": {
+        "pass_": true,
+        "holdout_points": 16,
+        "max_p50_error": 0.03650421489441659,
+        "max_p95_error": 0.06573237206795264
+      },
+      "packed_serial/1.0": {
+        "pass_": true,
+        "holdout_points": 16,
+        "max_p50_error": 0.043615018675987986,
+        "max_p95_error": 0.10940854158302599
+      }
+    },
+    "complete_operation_gates": {
+      "adapter": {
+        "pass_": false,
+        "eligible_for_prediction": false,
+        "holdout_points": 48
+      },
+      "packed_concurrent": {
+        "pass_": false,
+        "eligible_for_prediction": false,
+        "holdout_points": 48
+      },
+      "packed_serial": {
+        "pass_": true,
+        "eligible_for_prediction": true,
+        "holdout_points": 48
+      }
+    },
+    "runtime": {
+      "wait_policy": "PASSIVE",
+      "order": "blocked repeated path",
+      "main_cpu_cores": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "worker_cpu_cores": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "interop_threads": 1,
+      "gil_interval_seconds": 0.005,
+      "cpu_compute_core_budget": 8,
+      "intraop_threads_per_pool": 4
+    },
+    "full_history_range": [
+      4097,
+      16400
+    ],
+    "dtype": "BF16 stored / FP32 MLA compute",
+    "heads": 32,
+    "rank": 512,
+    "shared_dim": 64,
+    "cpu_shares": [
+      0.0,
+      0.25,
+      1.0
+    ],
+    "selector_fractions": [
+      0.1,
+      1.0
+    ],
+    "model_weights_resident": false,
+    "packed_scope": "gather/transfers/attention/merge; excludes selection/query absorption/final value projection",
+    "adapter_scope": "contiguous-run split including absorption/final projection; excludes selector/current append",
+    "calibrated_shapes_note": "derived training prefixes cover tile boundaries/working-set bends; new tensors/process are held out",
+    "rejection_rule": "reject any variant with pass_=false, missing interpolation bracket, or mismatched runtime/kernel/device/shape"
+  },
+  "prohibitions": [
+    "do not use standalone component costs as additive resident-model costs without validation",
+    "do not use controlled PASSIVE/blocked costs for default or arbitrary interleaved execution",
+    "do not infer concurrent whole-model performance: integration remains serial",
+    "no1M,other hardware/model/dtype,batching,prefill pipeline,per-layer adaptive policy or rare-tail extrapolation",
+    "performance simulation does not predict answer quality,EOS,MoE routing or selected blocks"
+  ],
+  "retained_failures": [
+    "replay-validation-v1.json",
+    "replay-validation-isolated-v4-audited.json"
+  ],
+  "evidence": {
+    "audit": "audit.json",
+    "protocol": "docs/kimi-simulator-proof-protocol-20261103.md",
+    "raw_tensor_directories": [
+      "artifacts",
+      "artifacts-long"
+    ],
+    "manifest": "evidence.sha256",
+    "clean_samples": 115416
+  },
+  "predictor_sha256": {
+    "model-predictor-joint-v2.json": "b3e3e01ce7665bd30f3288957a41e0124678a932bcacdbbf256b7f44d067ecb5",
+    "replay-predictor-isolated-v4.json": "96ccbb08e65d2e5c60e9e17200f17079193767809ebe123e0c2213a340c7b296"
+  }
+}

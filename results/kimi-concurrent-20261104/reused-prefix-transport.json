@@ -1,0 +1,37 @@
+{
+  "all_verified": true,
+  "records": [
+    {
+      "workload": "train4k",
+      "source": "results/kimi-simulator-proof-20261103/artifacts/train4k-prefix.pt",
+      "destination": "results/kimi-concurrent-20261104/artifacts/train4k-prefix.pt",
+      "sha256": "d5c9b9f573bac6005969886a2f63fefe78ecea4b7f67400809892d1021d889e3",
+      "bytes": 85292513,
+      "method": "already_present"
+    },
+    {
+      "workload": "train16k",
+      "source": "results/kimi-simulator-proof-20261103/artifacts/train16k-prefix.pt",
+      "destination": "results/kimi-concurrent-20261104/artifacts/train16k-prefix.pt",
+      "sha256": "e883cdd32474ca28688286274655cf1370ee3ccb49b87d9a27e57d9a1dd37f12",
+      "bytes": 209253932,
+      "method": "apfs_clone"
+    },
+    {
+      "workload": "train32k",
+      "source": "results/kimi-simulator-proof-20261103/artifacts-long/train32k-prefix.pt",
+      "destination": "results/kimi-concurrent-20261104/artifacts/train32k-prefix.pt",
+      "sha256": "96710010e22b7f7c01377e8284b1a7ded7e8464c247d296eef84c0c48d9fcae1",
+      "bytes": 374535724,
+      "method": "apfs_clone"
+    },
+    {
+      "workload": "train128k",
+      "source": "results/kimi-simulator-proof-20261103/artifacts-long/train128k-prefix.pt",
+      "destination": "results/kimi-concurrent-20261104/artifacts/train128k-prefix.pt",
+      "sha256": "e1f28b068e146eda771d6078303818e0746a869725e112f03aa5e033a0099e79",
+      "bytes": 1366226615,
+      "method": "apfs_clone"
+    }
+  ]
+}

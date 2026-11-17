@@ -1,0 +1,12 @@
+{
+  "status": "COMPLETE",
+  "task_id": "92b27141-bcd4-4be9-9309-1be8b80946c4",
+  "max_new_tokens": 512,
+  "case": "131072-two_hop-13005",
+  "no_1M": true,
+  "source_hashes_verified": true,
+  "environment_matches_prior": true,
+  "reference_tokens": 367,
+  "flash_tokens": 245,
+  "both_correct_normal_stop": true
+}

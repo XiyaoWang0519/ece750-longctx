@@ -1,0 +1,304 @@
+{
+  "sources": [
+    {
+      "run": "calibration-clean-r1",
+      "status": "COMPLETE",
+      "verified": true
+    },
+    {
+      "run": "calibration-r1",
+      "status": "COMPLETE",
+      "verified": true
+    },
+    {
+      "run": "profiler-residue-r1",
+      "status": "COMPLETE",
+      "verified": true
+    },
+    {
+      "run": "refinement-r1",
+      "status": "COMPLETE",
+      "verified": true
+    },
+    {
+      "run": "smoke-r1",
+      "status": "COMPLETE",
+      "verified": true
+    },
+    {
+      "run": "validation-r1",
+      "status": "COMPLETE",
+      "verified": true
+    }
+  ],
+  "runs": [
+    {
+      "run": "calibration-clean-r1",
+      "mode": "calibrate_clean",
+      "variants": 80,
+      "clean_samples": 7680,
+      "verified_trajectories": 480
+    },
+    {
+      "run": "calibration-r1",
+      "mode": "calibrate",
+      "variants": 80,
+      "clean_samples": 7680,
+      "verified_trajectories": 480
+    },
+    {
+      "run": "refinement-r1",
+      "mode": "refine",
+      "variants": 20,
+      "clean_samples": 1920,
+      "verified_trajectories": 120
+    },
+    {
+      "run": "smoke-r1",
+      "mode": "smoke",
+      "variants": 12,
+      "clean_samples": 24,
+      "verified_trajectories": 12
+    },
+    {
+      "run": "validation-r1",
+      "mode": "validate",
+      "variants": 72,
+      "clean_samples": 13824,
+      "verified_trajectories": 432
+    }
+  ],
+  "prefixes": [
+    {
+      "path": "artifacts/hold24k-prefix.pt",
+      "bytes": 291927137,
+      "sha256": "0fc783d38a4237a92b7297fc18c9125f25f029ae20d16acb8223b9ea0aab8393"
+    },
+    {
+      "path": "artifacts/hold96k-prefix.pt",
+      "bytes": 1035695265,
+      "sha256": "2c8ce906b2dc16b33eff13703d3ba0c068ae52d25310a79c654fd3dc5f3bef6c"
+    },
+    {
+      "path": "artifacts/train128k-prefix.pt",
+      "bytes": 1366226615,
+      "sha256": "e1f28b068e146eda771d6078303818e0746a869725e112f03aa5e033a0099e79"
+    },
+    {
+      "path": "artifacts/train16k-prefix.pt",
+      "bytes": 209253932,
+      "sha256": "e883cdd32474ca28688286274655cf1370ee3ccb49b87d9a27e57d9a1dd37f12"
+    },
+    {
+      "path": "artifacts/train32k-prefix.pt",
+      "bytes": 374535724,
+      "sha256": "96710010e22b7f7c01377e8284b1a7ded7e8464c247d296eef84c0c48d9fcae1"
+    },
+    {
+      "path": "artifacts/train4k-prefix.pt",
+      "bytes": 85292513,
+      "sha256": "d5c9b9f573bac6005969886a2f63fefe78ecea4b7f67400809892d1021d889e3"
+    }
+  ],
+  "serial_concurrent_logit_pairs": 142,
+  "within_process_repeat_comparisons": 1524,
+  "diagnostic_selection_query_output_route_pairs": 142,
+  "cross_process_matching_diagnostic_pairs": 88,
+  "profiler_residue_controls": [
+    {
+      "process": "profiler",
+      "trajectories": 54,
+      "clean_samples": 864,
+      "saved_logits_verified": true
+    },
+    {
+      "process": "sham",
+      "trajectories": 54,
+      "clean_samples": 864,
+      "saved_logits_verified": true
+    }
+  ],
+  "overlap": [
+    {
+      "run": "calibration-r1",
+      "workload": "train4k",
+      "fraction": 0.1,
+      "execution": "serial",
+      "layers": 7,
+      "overlapping_layers": 0,
+      "gpu_kernel_overlap_us": 0
+    },
+    {
+      "run": "calibration-r1",
+      "workload": "train4k",
+      "fraction": 0.1,
+      "execution": "concurrent",
+      "layers": 7,
+      "overlapping_layers": 7,
+      "gpu_kernel_overlap_us": 700.517578125
+    },
+    {
+      "run": "calibration-r1",
+      "workload": "train4k",
+      "fraction": 1.0,
+      "execution": "serial",
+      "layers": 7,
+      "overlapping_layers": 0,
+      "gpu_kernel_overlap_us": 0
+    },
+    {
+      "run": "calibration-r1",
+      "workload": "train4k",
+      "fraction": 1.0,
+      "execution": "concurrent",
+      "layers": 7,
+      "overlapping_layers": 7,
+      "gpu_kernel_overlap_us": 767.04345703125
+    },
+    {
+      "run": "calibration-r1",
+      "workload": "train16k",
+      "fraction": 0.1,
+      "execution": "serial",
+      "layers": 7,
+      "overlapping_layers": 0,
+      "gpu_kernel_overlap_us": 0
+    },
+    {
+      "run": "calibration-r1",
+      "workload": "train16k",
+      "fraction": 0.1,
+      "execution": "concurrent",
+      "layers": 7,
+      "overlapping_layers": 7,
+      "gpu_kernel_overlap_us": 1431.4677734375
+    },
+    {
+      "run": "calibration-r1",
+      "workload": "train16k",
+      "fraction": 1.0,
+      "execution": "serial",
+      "layers": 7,
+      "overlapping_layers": 0,
+      "gpu_kernel_overlap_us": 0
+    },
+    {
+      "run": "calibration-r1",
+      "workload": "train16k",
+      "fraction": 1.0,
+      "execution": "concurrent",
+      "layers": 7,
+      "overlapping_layers": 7,
+      "gpu_kernel_overlap_us": 2306.23681640625
+    },
+    {
+      "run": "calibration-r1",
+      "workload": "train32k",
+      "fraction": 0.1,
+      "execution": "serial",
+      "layers": 7,
+      "overlapping_layers": 0,
+      "gpu_kernel_overlap_us": 0
+    },
+    {
+      "run": "calibration-r1",
+      "workload": "train32k",
+      "fraction": 0.1,
+      "execution": "concurrent",
+      "layers": 7,
+      "overlapping_layers": 7,
+      "gpu_kernel_overlap_us": 2815.2509765625
+    },
+    {
+      "run": "calibration-r1",
+      "workload": "train32k",
+      "fraction": 1.0,
+      "execution": "serial",
+      "layers": 7,
+      "overlapping_layers": 0,
+      "gpu_kernel_overlap_us": 0
+    },
+    {
+      "run": "calibration-r1",
+      "workload": "train32k",
+      "fraction": 1.0,
+      "execution": "concurrent",
+      "layers": 7,
+      "overlapping_layers": 7,
+      "gpu_kernel_overlap_us": 4024.78466796875
+    },
+    {
+      "run": "calibration-r1",
+      "workload": "train128k",
+      "fraction": 0.1,
+      "execution": "serial",
+      "layers": 7,
+      "overlapping_layers": 0,
+      "gpu_kernel_overlap_us": 0
+    },
+    {
+      "run": "calibration-r1",
+      "workload": "train128k",
+      "fraction": 0.1,
+      "execution": "concurrent",
+      "layers": 7,
+      "overlapping_layers": 7,
+      "gpu_kernel_overlap_us": 9091.58642578125
+    },
+    {
+      "run": "calibration-r1",
+      "workload": "train128k",
+      "fraction": 1.0,
+      "execution": "serial",
+      "layers": 7,
+      "overlapping_layers": 0,
+      "gpu_kernel_overlap_us": 0
+    },
+    {
+      "run": "calibration-r1",
+      "workload": "train128k",
+      "fraction": 1.0,
+      "execution": "concurrent",
+      "layers": 7,
+      "overlapping_layers": 7,
+      "gpu_kernel_overlap_us": 14338.681640625
+    },
+    {
+      "run": "smoke-r1",
+      "workload": "train4k",
+      "fraction": 0.1,
+      "execution": "serial",
+      "layers": 7,
+      "overlapping_layers": 0,
+      "gpu_kernel_overlap_us": 0
+    },
+    {
+      "run": "smoke-r1",
+      "workload": "train4k",
+      "fraction": 0.1,
+      "execution": "concurrent",
+      "layers": 7,
+      "overlapping_layers": 7,
+      "gpu_kernel_overlap_us": 689.8623046875
+    },
+    {
+      "run": "smoke-r1",
+      "workload": "train4k",
+      "fraction": 1.0,
+      "execution": "serial",
+      "layers": 7,
+      "overlapping_layers": 0,
+      "gpu_kernel_overlap_us": 0
+    },
+    {
+      "run": "smoke-r1",
+      "workload": "train4k",
+      "fraction": 1.0,
+      "execution": "concurrent",
+      "layers": 7,
+      "overlapping_layers": 7,
+      "gpu_kernel_overlap_us": 768.25537109375
+    }
+  ],
+  "status": "evidence_integrity_passed_prediction_gate_separate"
+}

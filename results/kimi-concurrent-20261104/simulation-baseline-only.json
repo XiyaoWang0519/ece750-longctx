@@ -1,0 +1,769 @@
+{
+  "predictor_sha256": "35e25ccddd7ed8b3c652e5d228a3d9cbe5ee15d31d94f96b742a865e89101dd9",
+  "recommendations_enabled": true,
+  "predictions": [
+    {
+      "workload": "hold24k",
+      "fraction": 0.1,
+      "share": 0,
+      "execution": "serial",
+      "p50_ms": 66.79674272343756,
+      "p95_ms": 70.53526264555022,
+      "trajectory_ms": 2141.989883597213,
+      "steps": 32
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 0.1,
+      "share": 0.125,
+      "execution": "serial",
+      "p50_ms": 70.4173236490337,
+      "p95_ms": 74.57593003583082,
+      "trajectory_ms": 2253.7435921793244,
+      "steps": 32
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 0.1,
+      "share": 0.25,
+      "execution": "serial",
+      "p50_ms": 69.53185471121148,
+      "p95_ms": 73.02555066200536,
+      "trajectory_ms": 2225.0398753805384,
+      "steps": 32
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 0.1,
+      "share": 0.375,
+      "execution": "serial",
+      "p50_ms": 67.48728434738842,
+      "p95_ms": 70.66775859417768,
+      "trajectory_ms": 2157.7780193558383,
+      "steps": 32
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 0.1,
+      "share": 0.5,
+      "execution": "serial",
+      "p50_ms": 65.82261556502095,
+      "p95_ms": 68.70884086660251,
+      "trajectory_ms": 2109.9398043146234,
+      "steps": 32
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 0.1,
+      "share": 0.625,
+      "execution": "serial",
+      "p50_ms": 64.06465499041065,
+      "p95_ms": 66.68608218801305,
+      "trajectory_ms": 2053.0972644187877,
+      "steps": 32
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 0.1,
+      "share": 0.75,
+      "execution": "serial",
+      "p50_ms": 61.70480040291659,
+      "p95_ms": 63.71448766393439,
+      "trajectory_ms": 1977.3267745390208,
+      "steps": 32
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 0.1,
+      "share": 0.875,
+      "execution": "serial",
+      "p50_ms": 59.860129350110284,
+      "p95_ms": 62.23103168963194,
+      "trajectory_ms": 1917.3677716657317,
+      "steps": 32
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 0.1,
+      "share": 1.0,
+      "execution": "serial",
+      "p50_ms": 57.547796345897545,
+      "p95_ms": 60.9357644170034,
+      "trajectory_ms": 1843.3983270544604,
+      "steps": 32
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 0.1,
+      "share": 0,
+      "execution": "concurrent",
+      "p50_ms": 66.7281784179907,
+      "p95_ms": 70.23881359746834,
+      "trajectory_ms": 2139.8208359729574,
+      "steps": 32
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 0.1,
+      "share": 0.125,
+      "execution": "concurrent",
+      "p50_ms": 71.0020149679641,
+      "p95_ms": 74.19433106121286,
+      "trajectory_ms": 2271.6332105415445,
+      "steps": 32
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 0.1,
+      "share": 0.25,
+      "execution": "concurrent",
+      "p50_ms": 69.83857054296817,
+      "p95_ms": 72.84584960805239,
+      "trajectory_ms": 2234.0837494883735,
+      "steps": 32
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 0.1,
+      "share": 0.375,
+      "execution": "concurrent",
+      "p50_ms": 67.52542946263857,
+      "p95_ms": 70.38099209057617,
+      "trajectory_ms": 2158.5361067939016,
+      "steps": 32
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 0.1,
+      "share": 0.5,
+      "execution": "concurrent",
+      "p50_ms": 65.53875728911133,
+      "p95_ms": 68.19676162926645,
+      "trajectory_ms": 2099.548298621624,
+      "steps": 32
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 0.1,
+      "share": 0.625,
+      "execution": "concurrent",
+      "p50_ms": 64.37365498289594,
+      "p95_ms": 67.26277175762182,
+      "trajectory_ms": 2064.317022563388,
+      "steps": 32
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 0.1,
+      "share": 0.75,
+      "execution": "concurrent",
+      "p50_ms": 62.84828467017844,
+      "p95_ms": 66.02394970695752,
+      "trajectory_ms": 2014.1320016088773,
+      "steps": 32
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 0.1,
+      "share": 0.875,
+      "execution": "concurrent",
+      "p50_ms": 61.934486901457575,
+      "p95_ms": 65.5432079123454,
+      "trajectory_ms": 1984.1336770260953,
+      "steps": 32
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 0.1,
+      "share": 1.0,
+      "execution": "concurrent",
+      "p50_ms": 62.073080947777385,
+      "p95_ms": 66.1514318075094,
+      "trajectory_ms": 1988.5988645654631,
+      "steps": 32
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 1.0,
+      "share": 0,
+      "execution": "serial",
+      "p50_ms": 68.4012345,
+      "p95_ms": 71.90387977500001,
+      "trajectory_ms": 2188.8395040000014,
+      "steps": 32
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 1.0,
+      "share": 0.125,
+      "execution": "serial",
+      "p50_ms": 77.500629875,
+      "p95_ms": 80.59057776249999,
+      "trajectory_ms": 2480.020155999999,
+      "steps": 32
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 1.0,
+      "share": 0.25,
+      "execution": "serial",
+      "p50_ms": 86.60002525,
+      "p95_ms": 89.27727575,
+      "trajectory_ms": 2771.200807999999,
+      "steps": 32
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 1.0,
+      "share": 0.375,
+      "execution": "serial",
+      "p50_ms": 90.60909975000001,
+      "p95_ms": 93.124146625,
+      "trajectory_ms": 2899.491192000001,
+      "steps": 32
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 1.0,
+      "share": 0.5,
+      "execution": "serial",
+      "p50_ms": 94.61817425000001,
+      "p95_ms": 96.9710175,
+      "trajectory_ms": 3027.7815759999985,
+      "steps": 32
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 1.0,
+      "share": 0.625,
+      "execution": "serial",
+      "p50_ms": 99.43967975,
+      "p95_ms": 101.64799025,
+      "trajectory_ms": 3182.0697519999994,
+      "steps": 32
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 1.0,
+      "share": 0.75,
+      "execution": "serial",
+      "p50_ms": 104.26118525,
+      "p95_ms": 106.32496300000001,
+      "trajectory_ms": 3336.3579279999985,
+      "steps": 32
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 1.0,
+      "share": 0.875,
+      "execution": "serial",
+      "p50_ms": 107.08379824999999,
+      "p95_ms": 109.6918081875,
+      "trajectory_ms": 3426.6815440000023,
+      "steps": 32
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 1.0,
+      "share": 1.0,
+      "execution": "serial",
+      "p50_ms": 109.90641124999999,
+      "p95_ms": 113.058653375,
+      "trajectory_ms": 3517.00516,
+      "steps": 32
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 1.0,
+      "share": 0,
+      "execution": "concurrent",
+      "p50_ms": 67.59005498645999,
+      "p95_ms": 68.37325642181429,
+      "trajectory_ms": 2162.8817595667197,
+      "steps": 32
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 1.0,
+      "share": 0.125,
+      "execution": "concurrent",
+      "p50_ms": 69.9123590040034,
+      "p95_ms": 71.5161547655993,
+      "trajectory_ms": 2237.1940187171317,
+      "steps": 32
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 1.0,
+      "share": 0.25,
+      "execution": "concurrent",
+      "p50_ms": 69.20367014508166,
+      "p95_ms": 70.72533351363667,
+      "trajectory_ms": 2214.5164650352954,
+      "steps": 32
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 1.0,
+      "share": 0.375,
+      "execution": "concurrent",
+      "p50_ms": 76.01217625011915,
+      "p95_ms": 77.75662694997334,
+      "trajectory_ms": 2432.3694579680687,
+      "steps": 32
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 1.0,
+      "share": 0.5,
+      "execution": "concurrent",
+      "p50_ms": 84.91071702393626,
+      "p95_ms": 86.26387225575148,
+      "trajectory_ms": 2716.1383413627705,
+      "steps": 32
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 1.0,
+      "share": 0.625,
+      "execution": "concurrent",
+      "p50_ms": 90.14502168063669,
+      "p95_ms": 92.53598104030023,
+      "trajectory_ms": 2884.631163572596,
+      "steps": 32
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 1.0,
+      "share": 0.75,
+      "execution": "concurrent",
+      "p50_ms": 96.38388338712912,
+      "p95_ms": 99.27550917192539,
+      "trajectory_ms": 3084.284268388131,
+      "steps": 32
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 1.0,
+      "share": 0.875,
+      "execution": "concurrent",
+      "p50_ms": 101.77352812704646,
+      "p95_ms": 103.86516488555594,
+      "trajectory_ms": 3256.7529000654868,
+      "steps": 32
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 1.0,
+      "share": 1.0,
+      "execution": "concurrent",
+      "p50_ms": 111.18914637907754,
+      "p95_ms": 112.62345837032736,
+      "trajectory_ms": 3558.052684130482,
+      "steps": 32
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 0.1,
+      "share": 0,
+      "execution": "serial",
+      "p50_ms": 165.97951992348385,
+      "p95_ms": 176.00738594110908,
+      "trajectory_ms": 5331.257202018376,
+      "steps": 32
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 0.1,
+      "share": 0.125,
+      "execution": "serial",
+      "p50_ms": 163.09707454762844,
+      "p95_ms": 173.09332496920987,
+      "trajectory_ms": 5236.134711711522,
+      "steps": 32
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 0.1,
+      "share": 0.25,
+      "execution": "serial",
+      "p50_ms": 153.8455252586583,
+      "p95_ms": 163.7967034748803,
+      "trajectory_ms": 4950.001843049426,
+      "steps": 32
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 0.1,
+      "share": 0.375,
+      "execution": "serial",
+      "p50_ms": 146.6250990788315,
+      "p95_ms": 155.60299147136203,
+      "trajectory_ms": 4709.355608346235,
+      "steps": 32
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 0.1,
+      "share": 0.5,
+      "execution": "serial",
+      "p50_ms": 138.92173765586583,
+      "p95_ms": 146.92634422470493,
+      "trajectory_ms": 4459.854196382928,
+      "steps": 32
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 0.1,
+      "share": 0.625,
+      "execution": "serial",
+      "p50_ms": 132.35856114475496,
+      "p95_ms": 139.00251589931293,
+      "trajectory_ms": 4256.337848324057,
+      "steps": 32
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 0.1,
+      "share": 0.75,
+      "execution": "serial",
+      "p50_ms": 125.95217046730309,
+      "p95_ms": 131.23547340757995,
+      "trajectory_ms": 4056.092190636543,
+      "steps": 32
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 0.1,
+      "share": 0.875,
+      "execution": "serial",
+      "p50_ms": 120.42117767156952,
+      "p95_ms": 124.93923995490846,
+      "trajectory_ms": 3873.4027169016554,
+      "steps": 32
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 0.1,
+      "share": 1.0,
+      "execution": "serial",
+      "p50_ms": 114.17698623163724,
+      "p95_ms": 117.92980785803823,
+      "trajectory_ms": 3661.456078041329,
+      "steps": 32
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 0.1,
+      "share": 0,
+      "execution": "concurrent",
+      "p50_ms": 165.8773387450945,
+      "p95_ms": 176.3076965858325,
+      "trajectory_ms": 5327.905348996305,
+      "steps": 32
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 0.1,
+      "share": 0.125,
+      "execution": "concurrent",
+      "p50_ms": 163.48004118761898,
+      "p95_ms": 173.63340780030097,
+      "trajectory_ms": 5248.765598126192,
+      "steps": 32
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 0.1,
+      "share": 0.25,
+      "execution": "concurrent",
+      "p50_ms": 154.10234185576422,
+      "p95_ms": 163.97871724039018,
+      "trajectory_ms": 4956.5678958950475,
+      "steps": 32
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 0.1,
+      "share": 0.375,
+      "execution": "concurrent",
+      "p50_ms": 146.71425734417383,
+      "p95_ms": 156.24072484339612,
+      "trajectory_ms": 4714.684260650227,
+      "steps": 32
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 0.1,
+      "share": 0.5,
+      "execution": "concurrent",
+      "p50_ms": 138.98055599235073,
+      "p95_ms": 148.15711560616938,
+      "trajectory_ms": 4464.391356477842,
+      "steps": 32
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 0.1,
+      "share": 0.625,
+      "execution": "concurrent",
+      "p50_ms": 134.50981632554763,
+      "p95_ms": 141.92061662833856,
+      "trajectory_ms": 4331.1735481431,
+      "steps": 32
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 0.1,
+      "share": 0.75,
+      "execution": "concurrent",
+      "p50_ms": 130.44278248507422,
+      "p95_ms": 136.21080692526803,
+      "trajectory_ms": 4200.364136430146,
+      "steps": 32
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 0.1,
+      "share": 0.875,
+      "execution": "concurrent",
+      "p50_ms": 126.11128814515146,
+      "p95_ms": 131.41614911922358,
+      "trajectory_ms": 4056.8247880277127,
+      "steps": 32
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 0.1,
+      "share": 1.0,
+      "execution": "concurrent",
+      "p50_ms": 122.65960334389268,
+      "p95_ms": 127.61694632111283,
+      "trajectory_ms": 3934.6115362177093,
+      "steps": 32
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 1.0,
+      "share": 0,
+      "execution": "serial",
+      "p50_ms": 149.988069,
+      "p95_ms": 153.47754561666665,
+      "trajectory_ms": 4799.618208,
+      "steps": 32
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 1.0,
+      "share": 0.125,
+      "execution": "serial",
+      "p50_ms": 175.88488508333333,
+      "p95_ms": 179.28526159999998,
+      "trajectory_ms": 5628.31632266667,
+      "steps": 32
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 1.0,
+      "share": 0.25,
+      "execution": "serial",
+      "p50_ms": 201.78170116666666,
+      "p95_ms": 205.09297758333332,
+      "trajectory_ms": 6457.014437333332,
+      "steps": 32
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 1.0,
+      "share": 0.375,
+      "execution": "serial",
+      "p50_ms": 216.26599133333335,
+      "p95_ms": 219.66528675,
+      "trajectory_ms": 6920.511722666671,
+      "steps": 32
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 1.0,
+      "share": 0.5,
+      "execution": "serial",
+      "p50_ms": 230.7502815,
+      "p95_ms": 234.23759591666666,
+      "trajectory_ms": 7384.009007999995,
+      "steps": 32
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 1.0,
+      "share": 0.625,
+      "execution": "serial",
+      "p50_ms": 247.088416,
+      "p95_ms": 250.95991466666663,
+      "trajectory_ms": 7906.829311999994,
+      "steps": 32
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 1.0,
+      "share": 0.75,
+      "execution": "serial",
+      "p50_ms": 263.42655049999996,
+      "p95_ms": 267.68223341666663,
+      "trajectory_ms": 8429.649616000002,
+      "steps": 32
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 1.0,
+      "share": 0.875,
+      "execution": "serial",
+      "p50_ms": 276.635002,
+      "p95_ms": 280.394569125,
+      "trajectory_ms": 8852.320064,
+      "steps": 32
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 1.0,
+      "share": 1.0,
+      "execution": "serial",
+      "p50_ms": 289.8434535,
+      "p95_ms": 293.1069048333333,
+      "trajectory_ms": 9274.990511999997,
+      "steps": 32
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 1.0,
+      "share": 0,
+      "execution": "concurrent",
+      "p50_ms": 149.447164812508,
+      "p95_ms": 151.1020645098052,
+      "trajectory_ms": 4782.309274000256,
+      "steps": 32
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 1.0,
+      "share": 0.125,
+      "execution": "concurrent",
+      "p50_ms": 151.73237392171382,
+      "p95_ms": 153.34770860518466,
+      "trajectory_ms": 4848.402272261531,
+      "steps": 32
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 1.0,
+      "share": 0.25,
+      "execution": "concurrent",
+      "p50_ms": 149.98198675126378,
+      "p95_ms": 151.19219000339774,
+      "trajectory_ms": 4796.408786223551,
+      "steps": 32
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 1.0,
+      "share": 0.375,
+      "execution": "concurrent",
+      "p50_ms": 178.28665732519073,
+      "p95_ms": 180.31081617160385,
+      "trajectory_ms": 5703.143645563979,
+      "steps": 32
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 1.0,
+      "share": 0.5,
+      "execution": "concurrent",
+      "p50_ms": 206.59165619398144,
+      "p95_ms": 209.4297604283256,
+      "trajectory_ms": 6609.928394804216,
+      "steps": 32
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 1.0,
+      "share": 0.625,
+      "execution": "concurrent",
+      "p50_ms": 232.61795703240836,
+      "p95_ms": 237.3809649706969,
+      "trajectory_ms": 7442.760491426101,
+      "steps": 32
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 1.0,
+      "share": 0.75,
+      "execution": "concurrent",
+      "p50_ms": 258.6442115174366,
+      "p95_ms": 265.3321457587259,
+      "trajectory_ms": 8275.61016515478,
+      "steps": 32
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 1.0,
+      "share": 0.875,
+      "execution": "concurrent",
+      "p50_ms": 281.2749450580278,
+      "p95_ms": 284.68724673383133,
+      "trajectory_ms": 8999.793638453699,
+      "steps": 32
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 1.0,
+      "share": 1.0,
+      "execution": "concurrent",
+      "p50_ms": 305.8419457368169,
+      "p95_ms": 306.7353516991517,
+      "trajectory_ms": 9786.942263578141,
+      "steps": 32
+    }
+  ],
+  "chosen": [
+    {
+      "workload": "hold24k",
+      "fraction": 0.1,
+      "share": 1.0,
+      "execution": "serial",
+      "p50_ms": 57.547796345897545,
+      "p95_ms": 60.9357644170034,
+      "trajectory_ms": 1843.3983270544604,
+      "steps": 32
+    },
+    {
+      "workload": "hold24k",
+      "fraction": 1.0,
+      "share": 0,
+      "execution": "concurrent",
+      "p50_ms": 67.59005498645999,
+      "p95_ms": 68.37325642181429,
+      "trajectory_ms": 2162.8817595667197,
+      "steps": 32
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 0.1,
+      "share": 1.0,
+      "execution": "serial",
+      "p50_ms": 114.17698623163724,
+      "p95_ms": 117.92980785803823,
+      "trajectory_ms": 3661.456078041329,
+      "steps": 32
+    },
+    {
+      "workload": "hold96k",
+      "fraction": 1.0,
+      "share": 0,
+      "execution": "concurrent",
+      "p50_ms": 149.447164812508,
+      "p95_ms": 151.1020645098052,
+      "trajectory_ms": 4782.309274000256,
+      "steps": 32
+    }
+  ],
+  "input_scope": "only share0 serial baseline block trace; all candidate latency rows ignored"
+}

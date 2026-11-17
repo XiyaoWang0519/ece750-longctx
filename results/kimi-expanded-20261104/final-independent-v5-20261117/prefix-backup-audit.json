@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "time": "2026-11-17T10:13:59.308169+00:00",
+  "files": [
+    {
+      "path": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/hold-artifacts/hold-1048064.pt",
+      "bytes": 10617841959,
+      "sha256": "2d3c0724d8bd424d640e5bba2f3ca9c71b0f7d2c390da8588bd28b5051b11b76",
+      "passed": true
+    },
+    {
+      "path": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/hold-artifacts/hold-1048544.pt",
+      "bytes": 10621716519,
+      "sha256": "20835816ed1552e0c79e907c1f0fe78fa1d503d067486fd8c49c2478bdbbcb1a",
+      "passed": true
+    },
+    {
+      "path": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/hold-artifacts/hold-393216.pt",
+      "bytes": 5331908648,
+      "sha256": "1e5dd4e36d674035b1b4ec91ecdbe3c67b2c527655c98f035bb4c221131e2501",
+      "passed": true
+    },
+    {
+      "path": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/hold-artifacts/hold-49152.pt",
+      "bytes": 2554623861,
+      "sha256": "34891493cc2eac7a4fba16d4dbcc63eddaca4a48bd695c46c4a7a7b9a73fa4b9",
+      "passed": true
+    },
+    {
+      "path": "/Users/xiyaowang/Developer/Projects/ece750-longctx/results/kimi-expanded-20261104/hold-artifacts/hold-786432.pt",
+      "bytes": 8505948356,
+      "sha256": "c53ee4b6456af6f89d80142f8a62f3370b953dae55b1f5dc1a335c2498e040a3",
+      "passed": true
+    }
+  ]
+}

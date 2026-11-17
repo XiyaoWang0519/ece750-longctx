@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "scheduler": "fifo",
+  "requests": [
+    {
+      "id": "request-1",
+      "arrival_ms": 0,
+      "decode": {
+        "trace": "results/kimi-expanded-20261104/calibration-short-t4-r2/measure.jsonl",
+        "workload": "train-4096",
+        "config_name": "absorbed-full",
+        "steps": 16
+      },
+      "initialization": {
+        "mode": "prefill",
+        "backend": "flash_tiled",
+        "capacity": 4608,
+        "upload": {
+          "trace": "results/kimi-expanded-20261104/prefill-short-r2/prefill.jsonl",
+          "workload": "train-4096"
+        }
+      }
+    },
+    {
+      "id": "request-2",
+      "arrival_ms": 100,
+      "decode": {
+        "trace": "results/kimi-expanded-20261104/calibration-short-t4-r2/measure.jsonl",
+        "workload": "train-4096",
+        "config_name": "split-f1.0-s0.5-concurrent-p1",
+        "steps": 16
+      },
+      "initialization": {
+        "mode": "prefill",
+        "backend": "flash_tiled",
+        "capacity": 4608,
+        "upload": {
+          "trace": "results/kimi-expanded-20261104/prefill-short-r2/prefill.jsonl",
+          "workload": "train-4096"
+        }
+      }
+    },
+    {
+      "id": "request-3",
+      "arrival_ms": 200,
+      "decode": {
+        "trace": "results/kimi-expanded-20261104/calibration-short-t4-r2/measure.jsonl",
+        "workload": "train-4096",
+        "config_name": "selected-fine10",
+        "steps": 16
+      },
+      "initialization": {
+        "mode": "prefill",
+        "backend": "flash_tiled",
+        "capacity": 4608,
+        "upload": {
+          "trace": "results/kimi-expanded-20261104/prefill-short-r2/prefill.jsonl",
+          "workload": "train-4096"
+        }
+      }
+    }
+  ]
+}
