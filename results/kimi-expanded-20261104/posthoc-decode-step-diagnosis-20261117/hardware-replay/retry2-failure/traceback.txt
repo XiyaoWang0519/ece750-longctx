@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/dev/shm/group1-kimi-step23-retry2.bgQBUgEH/diagnose.py", line 133, in <module>
+    main()
+  File "/dev/shm/group1-kimi-step23-retry2.bgQBUgEH/diagnose.py", line 129, in main
+    namespace['measure'](args, emit, model, p/'hold-1048544.pt', configs)
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<diagnostic trajectory>", line 46, in measure
+  File "<diagnostic trajectory>", line 35, in trajectory
+  File "/dev/shm/group1-kimi-step23-retry2.bgQBUgEH/diagnose.py", line 94, in step_sample
+    print(json.dumps(dict(event="target", rep=rep, step=step, **result)), flush=True)
+                                                                ^^^^^^
+UnboundLocalError: cannot access local variable 'result' where it is not associated with a value

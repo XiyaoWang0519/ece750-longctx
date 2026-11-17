@@ -76,7 +76,6 @@ def instrumentation():
                     return orig_unique(tensor, *args, **kwargs)
             return orig_unique(tensor, *args, **kwargs)
         ctx.enter_context(patch.object(torch.Tensor, "unique", unique))
-        ctx.enter_context(patch.object(torch.Tensor, "unique", unique))
         ctx.enter_context(patch.object(split, "_runs", runs))
         yield ns, calls
 
@@ -91,6 +90,8 @@ def step_sample(forward, rep, step):
         segments = {k: v / 1e6 for k, v in ns.items()}
         segments['remaining_forward_and_sync'] = result['ms'] - sum(segments.values())
         result.update(segments=segments, calls=dict(calls))
+    else:
+        result = frozen.sample(forward)
     print(json.dumps(dict(event="target", rep=rep, step=step, **result)), flush=True)
     return result
 

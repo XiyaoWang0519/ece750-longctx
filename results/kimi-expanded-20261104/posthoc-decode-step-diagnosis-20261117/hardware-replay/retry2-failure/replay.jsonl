@@ -1,0 +1,3 @@
+{"event": "kernel_preflight", "kda_output_max_abs": 0.0001220703125, "kda_state_max_abs": 0.000846274197101593}
+{"event": "model_loaded", "revision": "e1df551a447157d4658b573f9a695d57658590e9", "allocated": 98270739968, "reserved": 98301902848}
+{"event": "case_started", "workload": "hold-1048544", "n": 1048544, "config": {"name": "split-f1.0-s0.0-serial-p0", "backend": "split", "fraction": 1.0, "share": 0.0, "execution": "serial", "prefetch": false, "key_tile": 4096}, "repeat": -1, "index_format": "bf16_exact"}
