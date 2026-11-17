@@ -1,0 +1,29 @@
+ECE750 Stage 2 Acceptance Report
+Completed October 18, 2026 at 16:58 (America/Toronto)
+Scope includes Qwen3.5-2B, 32K context, RTX 2080 Ti, batch 1, FP16, and 10 CPU threads.
+
+Acceptance passed. The evaluation included 27 performance runs (9 configurations × 3 runs) and 18 accuracy results (9 configurations × 2 tasks). Scores were recomputed for all 450 predictions, and sample IDs and answers were checked for alignment. No formal evaluation ran out of memory or reported an error. The SHA-256 hashes for all 28 source files matched the local source at the time.
+The preflight checks passed. They covered CPU regressions, fused GDN, CUDA retrieval from pinned memory, CUDA output agreement at full budget, and 6 single-sample accuracy preflight checks. The earlier failed GDN preflight remains in the logs and results and was excluded from the formal performance and accuracy figures.
+
+Method | Budget | Mean ms/token (3 runs) | Needle % | QA % | Peak decode GiB
+--- | --- | --- | --- | --- | ---
+b1 | Full | 39.99 | 100.0 | 72.0 | 3.939
+b2 | Full | 94.09 | 100.0 | 72.0 | 3.595
+b3 | Full | 87.13 | 100.0 | 72.0 | 3.533
+cluster | 1% | 64.18 | 96.0 | 72.0 | 3.580
+cluster_centroid | 1% | 70.03 | 100.0 | 72.0 | 3.584
+cluster | 5% | 95.46 | 96.0 | 72.0 | 3.584
+cluster_centroid | 5% | 98.22 | 100.0 | 72.0 | 3.589
+cluster | 10% | 97.69 | 96.0 | 72.0 | 3.591
+cluster_centroid | 10% | 104.89 | 100.0 | 72.0 | 3.594
+
+Findings and limitations
+
+1. Retrieval at 1% with centroid compensation was the strongest offload configuration in this test, with 70.03 ms/token, 100% needle accuracy, and 72% QA accuracy. Steady-state latency was about 25.6% lower than B2 (94.09 ms/token) and 19.6% lower than B3 (87.13 ms/token). Fully GPU-resident B1 was faster at 39.99 ms/token.
+2. Retrieval at 1% without compensation was faster at 64.18 ms/token and scored 96% on needle. Compensation recovered one of the 25 needle examples. Quality preservation across other tasks, lengths, and models remains untested. All configurations scored 72% on the 25 QA examples.
+3. The 5% and 10% budgets did not improve accuracy in this evaluation. Retrieval cost about 45 ms/token at those budgets, compared with about 19 ms/token at 1%. The next round should examine CPU assignment scanning, cluster selection, and synchronization before deciding whether to implement a GPU cluster cache.
+4. The ms/token figures exclude the first 2 decode steps and index construction. Setup took about 1.47 seconds for retrieval at 1% with compensation and 0.55 seconds for B2. Including setup reduces the gain for short generations. The 25.6% figure applies to steady-state decode. Time to first token and total time for 32 tokens require separate measurements. Using the measured means, about 39 decode tokens would amortize the extra setup cost relative to B2. This estimate still needs end-to-end timing.
+5. Retrieval at 1% with compensation actually selected about 1.036% of the keys. Each token required about 4.17 MB of KV payload and 0.94 ms of host-to-device transfer time. The byte count excludes control and index metadata. Peak GPU memory fell by about 0.355 GiB relative to B1, a limited saving at 32K.
+6. Performance was measured on greedy decoding of War and Peace. Accuracy was measured separately on RULER-lite QA and needle tasks. The reported speed does not measure QA generation throughput, and the accuracy scores cover only the RULER-lite subset. The shared server, sequential runs, 3 runs per configuration, and 25 examples per task limit the conclusions.
+
+Raw results are in results/results.jsonl, per-sample predictions in results/preds/, the full log in results/background.log, the machine-readable acceptance record in acceptance.json, and the source manifest in source-manifest.json.

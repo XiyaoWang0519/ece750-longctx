@@ -1,178 +1,179 @@
-# ECE 750 Group 1：Kimi Linear full-attention KV 卸载
+# ECE 750 Group 1 | Full-attention KV offload for Kimi Linear
 
-[2026-11-17 实验报告与第 23、30 步诊断进度](docs/kimi-simulator-experiment-20261117.md)。冻结独立验收已完成。Decode 有 784/792 个配置通过，prefill 与上传全部通过。
+The [November 17, 2026 experiment report and diagnosis of steps 23 and 30](docs/kimi-simulator-experiment-20261117.md) records the completed frozen independent validation. Of the 792 decode configurations, 784 passed. All prefill and upload configurations passed.
 
-本地开发入口（2026-11-15）：[workload simulator使用说明](docs/kimi-workload-simulator.md)。已接入冻结训练成本模型，支持FIFO请求排队及prefill/upload/decode时间线；仅使用训练轨迹，开发测试通过。冻结成本模型的验收结果及适用范围见上方报告。
+The [workload simulator guide](docs/kimi-workload-simulator.md) describes the local development entry point as of November 15, 2026. The simulator uses the frozen training cost model and supports FIFO request queueing and prefill, upload, and decode timelines. Development tests passed using training traces only. The experiment report gives the validation results and scope for the frozen model.
 
-训练改进实验（2026-11-15）：[相对耗时候选与2%–3%分辨边界](docs/kimi-delta-simulator.md)。只用训练数据完成分组嵌套验证；尚未证明小幅收益分辨能力，未替换冻结模型或服务器验收。
+The November 15, 2026 [relative latency predictor experiment](docs/kimi-delta-simulator.md) examined whether predictions could distinguish gains of 2%–3%. Grouped nested validation used only training data. The candidate did not establish that it could resolve gains of this size. The frozen model remained in use for server validation.
 
-最新 [真实整模型并发与独立分工验收](docs/kimi-concurrent-20261104.md)（11月4日）：持久CPU worker已接入真实48B模型。冻结预测器在24K/96K、72条未参与拟合的路径上全部通过，最大p50误差7.20%、p95误差6.54%、32步总耗时误差6.93%；12组决策最大损失1.54%，串并行联合选择最大损失0.0501%。36组独立串并行logits逐bit一致。修复了profiler对后续计时的持续污染，最终校准/验证完全隔离profiler。入口[`simulator-inputs.json`](results/kimi-concurrent-20261104/simulator-inputs.json)，限当前4K–128K、full/fine10、BF16 batch1、固定全局share及实测split执行路径；不外推1M或任意调度。默认不变。以下保留历史阶段记录。
+The November 4 [whole-model concurrency and independent partitioning validation](docs/kimi-concurrent-20261104.md) integrated a persistent CPU worker into the real 48B model. The frozen predictor passed all 72 held-out paths at 24K and 96K, with maximum errors of 7.20% for p50, 6.54% for p95, and 6.93% for total time over 32 steps. Maximum regret across 12 decision groups was 1.54%. Joint serial/concurrent selection incurred at most 0.0501% regret. Logits matched bit for bit in 36 independent serial/concurrent comparisons. A fix prevented the profiler from affecting later timings, and final calibration and validation ran separately from profiling. The [simulator inputs](results/kimi-concurrent-20261104/simulator-inputs.json) cover 4K–128K, full/fine10, BF16 batch 1, fixed global CPU shares, and the measured split paths. The scope and existing defaults apply to the historical result.
 
-最新 [profiling充分性与独立验收](docs/kimi-simulator-proof-20261103.md)（11月4日）：冻结真实Q/KV/完整decode状态，完成真实4K–128K校准和64K独立盲测；联合模型p50最大误差5.51%、p95最大4.87%，分工排序正确。42组跨进程诊断一致；并发波动经等待策略、执行顺序及内部线程绑核对照归因。115,416个正式样本与约6GB张量已归档，入口为[`simulator-inputs.json`](results/kimi-simulator-proof-20261103/simulator-inputs.json)。两个单层变体仍未过门槛，不宣称任意并发与硬件等价。默认不变、未跑1M。以下保留历次记录。
+The November 4 [profiling sufficiency and independent validation](docs/kimi-simulator-proof-20261103.md) froze real Q, KV, and full decode state, calibrated over 4K–128K, and blind-tested at 64K. The joint model had maximum errors of 5.51% for p50 and 4.87% for p95 and ranked the partitions correctly. All 42 cross-process diagnostics agreed. Controls for wait policy, execution order, and internal thread pinning helped explain variation in concurrency. The archive contains 115,416 formal samples and about 6 GB of tensors. Start with the [simulator inputs](results/kimi-simulator-proof-20261103/simulator-inputs.json). Two single-layer variants still failed the gate. Hardware equivalence for arbitrary concurrent paths remains unverified. The defaults stayed in use, and this validation excluded 1M.
 
-最新 [simulator profiling完整数据](docs/kimi-simulator-profile-20261103.md)：已完成≤128K组件/8K真实模型范围的61,950个计时样本、90组阶段时间线、10个trace，含独立进程复测、权重常驻、实际selector布局和原始logits。覆盖/数据校验完成，但部分组件和并发的跨运行稳定性不足，不能宣称硬件等价simulator已具备；默认和kernel保持不变，未跑1M。
+The [simulator profiling dataset](docs/kimi-simulator-profile-20261103.md) covers components up to 128K and the real model at 8K. It contains 61,950 timing samples, 90 stage timelines, and 10 traces, including independent process reruns, resident weights, actual selector layouts, and raw logits. Coverage and data validation completed. Some components and concurrent paths had insufficient run-to-run stability to establish hardware equivalence. This work used the existing defaults and kernels and excluded 1M.
 
-最新 [CPU MLA / split 与隔离 profiling](docs/kimi-cpu-split-20261103.md)：已实现显式 CPU/GPU 分区和 LSE 合并；86 项服务器测试、12 个 CUDA oracle 组件检查、真实 48B 的 512+4 teacher-forced 检查完成。实际串行 adapter 的 held-out 最大预测误差 8.49%，packed 并发不稳定使全局成本门槛失败，未自动选择分工或更换默认。无整模型提速/答案质量结论，未重启 1M。
+The [CPU MLA split and isolated profiling study](docs/kimi-cpu-split-20261103.md) implemented explicit CPU/GPU partitioning and LSE merging. It completed 86 server tests, 12 CUDA component-oracle checks, and a 512+4 teacher-forced check on the real 48B model. The maximum held-out prediction error for the actual serial adapter was 8.49%. Instability in packed concurrency caused the overall cost model to fail its gate, leaving automatic partition selection and the defaults as they were. This study did not measure whole-model speedup or answer quality and did not restart 1M.
 
-最新[128K组合验证](docs/kimi-prefill-fine10-combo-20261103.md)通过：reference/full与Flash/fine10均12/12正确且正常停止，512输出上限；配对总耗时中位加速2.260×（含prefill、索引上传与生成），全程峰值allocated约92.50/92.49GiB。限本批合成题，未重启1M、未更换默认。
+The [128K combined validation](docs/kimi-prefill-fine10-combo-20261103.md) passed. Reference/full and Flash/fine10 both answered 12/12 correctly and stopped normally with a 512-token output cap. The median paired total-time speedup was 2.260×, including prefill, index upload, and generation. Peak allocated memory was about 92.50 and 92.49 GiB, respectively. The result covers this set of synthetic questions. The 1M job remained stopped and the existing defaults stayed in use.
 
+In the [512-token single-question recheck](docs/kimi-prefill-stop512-20261103.md), the reference answered the original 128K question in 367 tokens, and Flash again answered in 245. Both were correct, ended with EOS, and matched the previous logits and generation prefixes. The original 256-token cap caused the truncation. The earlier matrix retains its STOPPED_GATE record, and 1M remained stopped.
 
-最新[512-token单题复查](docs/kimi-prefill-stop512-20261103.md)：原128K截断题reference在367 token正常答完，Flash仍245 token，均正确且EOS正常；与上轮logits/生成前缀一致，确认原题是256-token上限导致截断。原矩阵STOPPED_GATE记录保留，1M未重启。
+In the [32K/128K multi-question quality evaluation](docs/kimi-prefill-quality-20261103.md), both backends scored 12/12 at each length. The 32K configuration passed. At 128K, one reference run hit the 256-token cap and triggered STOPPED_GATE, while all Flash runs stopped normally. Flash answer scores showed no regression. Median paired prefill speedups were about 1.415× at 32K and 2.366× at 128K. Reference stayed the default and 1M remained stopped.
 
+The course requires private code hosting. Keep this repository **private**, on GitHub or git.uwaterloo.ca.
 
-最新[32K/128K多题质量结果](docs/kimi-prefill-quality-20261103.md)：双方每档答案评分均12/12；32K通过，128K因reference一题达到256-token上限而STOPPED_GATE，Flash全部正常停止。未观察到Flash答案评分回退；prefill配对中位加速约1.415×/2.366×。默认reference不变，1M未重启。下文保留历史阶段记录。
+## Execution plan as of November 3, 2026
 
+The main experiment moved to **Kimi Linear 48B-A3B, BF16, batch 1, on one RTX PRO 6000 96 GB**. See the [execution plan](PLAN.md) for scope, completed evidence, and follow-up. Qwen remains a historical baseline.
 
-课程要求代码不要放公开仓库，这个仓库请建成 **private**（GitHub 私有或 git.uwaterloo.ca）。
+In the latest paired real 1M comparison, the full absorbed baseline ran at 4.32 tokens/s and fine10 ran at 7.89 tokens/s, a decode speedup of about 1.83×. Application-layer KV transfer volume fell by about 90%. Both methods answered 3/4 on four synthetic questions at nearly 1M context. **The quality gate failed.** The answer comparison covers those four questions. The decode speedup excludes about 110 minutes of shared prefill, reset, and index-upload work.
 
-## 当前执行计划（2026-11-03）
+CPU KV transfers and compressed-latent CPU attention are implemented in Kimi. Set `decode_backend="split"` and a fixed `split_cpu_share` to partition the full or fine10 selected set while keeping weights and KDA on the GPU. Short-context partitioning and merging were verified at this stage, when whole-model execution was still serial and automatic load-time calibration and whole-model concurrency gains were pending. The design calls for load-time calibration. Fine10 still selects blocks based on the query at a fixed budget of about 10%.
 
-主实验已切换到 **Kimi Linear 48B-A3B，BF16，单张 RTX PRO 6000 96 GB，batch 1**。完整范围、已完成证据和下一步见 [执行计划](PLAN.md)。Qwen 保留为历史 baseline。
+On November 3, 2026, the [input reconstruction and short-context diagnosis](docs/kimi-twohop-diagnostic-20261103.md) matched all four original 1M prompt hashes. The two two-hop questions each appeared in both fact orders. The real checkpoint scored 4/4 on the resulting four short prompts with both native and absorbed backends. Long-range retrieval, composition, and the shared inference path were still possible causes of the 1M failure. The next proposed experiment paired the original passage’s two-hop cases with single-hop controls. The original 1M quality gate remained failed.
 
-最新真实 1M 同轮对比：完整 absorbed 基线 4.32 token/s，fine10 7.89 token/s，decode 约提速 1.83 倍，应用层 KV 搬运量减少约 90%。四道近 1M 合成题两种方法均为 3/4，**质量门槛未通过**；不能宣称普遍无损。约 110 分钟的共同 prefill、重置和索引上传未包含在 decode 提速中。
+Later that day the user authorized cancellation of the [single-hop control on the original 1M passage](docs/kimi-singlehop-1m-20261103.md). It last reported prefill at 307200 tokens and produced 0 quality results, leaving attribution open. The [Flash prefill candidate](docs/kimi-prefill-flash-20261103.md) passed an on-GPU component probe with median paired MLA speedups of 1.30× at 8K and 2.74× at 32K history. Whole-model and real 1M prefill speed, model quality, and peak memory still needed verification. The reference path stayed the default.
 
-CPU 搬运和 Kimi compressed-latent CPU attention 均已实现；可显式启用 `decode_backend="split"` 和固定 `split_cpu_share`，支持 full/fine10 的选中集合，权重/KDA 保持 GPU。短上下文分区/合并正确性已验证，整模型执行仍为串行；自动模型加载校准、并发整模型收益未完成。原设计要求加载时校准，不要求每 token 在线调度；fine10 仍是 query-dependent 选块、固定约 10% 预算。
+The [initial whole-model validation](docs/kimi-prefill-model-20261103.md) used a 16K-budget question with 15011 prompt tokens. Both prefill backends answered correctly and ran without OOM. Prefill took 5.212 seconds for reference and 3.877 seconds for the candidate. Maximum per-position logits error reached 5.612%, triggering the predefined 5% gate before the 32K and 128K runs. Reference stayed the default.
 
-2026-11-03 已完成[失败题输入重建与短文本诊断](docs/kimi-twohop-diagnostic-20261103.md)：四个原 1M prompt 哈希全部匹配；两道 two-hop 题、两种事实顺序的四个短 prompt，在真实 checkpoint 的 native/absorbed 后端各为 4/4。短文本可以答对，尚不能判定原 1M 失败属于远距检索、组合还是共同推理路径；下一项是原 passage 的 two-hop 复现与单跳对照。原 1M 质量门槛仍未通过。
+The subsequent [same-input drift study](docs/kimi-prefill-drift-20261103.md) completed six matched GPU configurations. Repeated reference logits were identical. The candidate FP32 blockwise/merge path without Flash still reached 5.455% difference, and retaining the original short-prefix path reached 5.129%. All six answers and top-1 predictions at all nine sampled positions agreed, while the probability distributions differed. The 5% gate and reference default were retained, and the 1M run remained stopped.
 
-同日后续：[原 1M passage 单跳对照](docs/kimi-singlehop-1m-20261103.md)在用户允许下先取消，最后记录 prefill 307200 token、0 条质量结果，归因仍待完成。[Flash prefill 候选](docs/kimi-prefill-flash-20261103.md)已实现并通过同卡组件探针：8K/32K 历史的 MLA 组件配对中位提速 1.30×/2.74×，不是整模型或真实 1M prefill 提速。默认参考路径保持不变，整模型质量和显存验证尚未完成。
+The [boundary and merge ablation](docs/kimi-prefill-factorial-20261103.md) tested 35 fixed Q/K/V probes and six whole-model runs. Boundary normalization and merging each independently changed BF16 rounding and final logits. Short-prefix substitution also contributed. Answers and top-1 predictions agreed across all six runs. Some alternatives with lower raw L2 had larger probability differences. Reference stayed the default.
 
-最新[整模型验证](docs/kimi-prefill-model-20261103.md)：16K 预算首题（实际 15011 token）两种 prefill 均答对且无 OOM，单次耗时 5.212→3.877 秒；逐位置 logits 差异最高 5.612%，触发预设 5% 门槛。已停止扩大实验，32K/128K 尚未运行，默认仍为 reference。
+Follow-up at this stage called for freezing supplementary paired evaluations and archiving reproducible versions and results. Team responsibilities and experiment size were pending. Source, tests, and auditable experiment records have since been archived in batches. The submitted proposal records the original scope. The sections below document the historical implementation and environment. See the [archive notes](docs/repository-archive.md).
 
-后续[同输入数值归因](docs/kimi-prefill-drift-20261103.md)已完成六组实卡对照：旧版重复 logits 完全一致；不使用 Flash 的候选 FP32 分块/合并路径也达到 5.455% 差异，保留短前缀原路径仍有 5.129%。六组答案和九个采样位置 top-1 均一致；概率分布差异真实存在，不能据此宣称无损。原 5% 门槛和默认 reference 保留，未重启 1M。
+## Historical model selection and implementation
 
-进一步的[边界/合并拆分](docs/kimi-prefill-factorial-20261103.md)已完成：35 个固定 Q/K/V 探针及六组整模型运行表明，边界归一化与合并都能独立改变 BF16 舍入和最终 logits；短前缀替换也有独立贡献。六组答案/top-1 一致，但 raw L2 更低的替代方案反而可能有更大的概率差异，未据此更换默认实现。
+## Main experiment model selected October 20, 2026
 
-之后冻结补充配对评测、归档可复现版本与结果；团队分工和实验规模待确定。源码、测试与可审计实验记录现已分批归档；提交范围与复现方法见 [归档说明](docs/repository-archive.md)。已提交 proposal 保留原样。下述旧实现说明按其历史环境阅读，不作为当前 Kimi 待办或当前实验状态。
+**moonshotai/Kimi-Linear-48B-A3B-Instruct, BF16, batch 1, on a single RTX PRO 6000 96 GB.** The fixed revision is `e1df551a447157d4658b573f9a695d57658590e9`. Matrix weights and compressed MLA KV use BF16. The original decay parameters and KDA state use FP32. The experiment studies offloading full-attention KV in the hybrid KDA and global MLA model, with weights resident on the GPU.
 
-## 历史选型与实现记录
+The real model completed capacity and numerical stability checks at 1,048,576 total tokens. Separate generation tests measured 16.95 tokens/s at 32K, 6.90 at 128K, 2.00 at 512K, and 1.03 at 1M. Peak PyTorch allocated memory was 92.50 GiB. The figures come from the exact, full-history CPU KV offload reference. Native serving throughput, long-context task accuracy, and optimization gains require separate tests. See `results/kimi-capacity-preparation-20261019/decode-tps/summary.json`.
 
-## 主实验模型（2026-10-20）
+The next step at this stage was to measure 1M prefill and decode costs for KV transfers, MLA latent expansion, attention, KDA, MLP/MoE, and host scheduling before choosing an optimization. Kimi MLA requires its own implementation because Qwen clustering and retrieval were built for GQA. The selection and preparation notes below are historical.
 
-**已确定：moonshotai/Kimi-Linear-48B-A3B-Instruct，BF16，单张 RTX PRO 6000 96 GB，batch 1。** 固定 revision `e1df551a447157d4658b573f9a695d57658590e9`；矩阵和压缩 MLA KV 保持 BF16，原有 FP32 decay 参数和 KDA 状态保持 FP32。主实验研究 KDA + 全局 MLA 混合模型的 full-attention KV 卸载，不卸载模型权重。
+## Historical model screening and capacity probe preparation on October 19, 2026
 
-真实模型已完成 1,048,576 总 token 的容量/数值稳定性验证；独立生成测量为 32K 16.95、128K 6.90、512K 2.00、1M 1.03 token/s。PyTorch 峰值 allocated 为 92.50 GiB。数据见 `results/kimi-capacity-preparation-20261019/decode-tps/summary.json`。这些结果来自精确全历史 CPU KV 卸载参考实现，不能作为原生 serving 性能、长上下文任务准确率或优化加速收益证据。
+**The authorized next step at this stage was a single-GPU Kimi Linear BF16 capacity check.** The main model had yet to be selected. The probe fixed official revision `e1df551a447157d4658b573f9a695d57658590e9`. Matrix weights and MLA cache used BF16, with checkpoint decay parameters and KDA state preserved in FP32. The GPU held all weights and KDA state. The CPU held the compressed MLA cache, which the probe expanded in chunks for exact attention over all causally visible tokens. The plan called for SM120/FLA kernel preflight and a comparison with short-context dense outputs, followed by a growing-cache run to 1,048,576 total tokens, including generated tokens. The probe measures capacity and numerical stability. Long-context accuracy and speedup require separate evaluation.
 
-下一步先对 1M prefill/decode 的 KV 搬运、MLA latent 展开、attention、KDA、MLP/MoE 与主机调度开销做实测归因，再决定优化方法。原 Qwen GQA 聚类/检索实现不能直接当作 Kimi MLA 实现使用。下述旧选型及准备状态仅保留为历史记录。
+The entry points were `kvoffload/kimi_capacity.py`, `bench/kimi_capacity_probe.py`, and `scripts/kimi_capacity_job.sh`. CUDA jobs use the course `gpu-submit` queue. Check the shared directory and quota before downloading about 98 GB of weights. `scripts/prepare_kimi_checkpoint.py` checks available quota and disk space first and saves weights directly to the destination to avoid a duplicate cache. `tests/test_kimi_capacity.py` and `--cpu-smoke` exercise a scaled-down random CPU model. The runner writes separate JSONL records and emits `real_checkpoint_1M_pass=true` only if the actual CUDA checkpoint completes 1M. `scripts/kimi_capacity_sequence.py` orchestrates the runs once the download finishes. It submits the 4K job first and advances to long context only on success. A failure stops the sequence. Preparation status and hardware preflight evidence are under `results/kimi-capacity-preparation-20261019/`. The real BF16 4K run with 32 decode steps had already passed. The long-run log was the source for the 1M outcome.
 
-## 历史选型与容量探针准备（2026-10-19，已由上述主实验决定替代）
+The numerical comparison uses `--sdpa-math` to compare native and offloaded whole-model outputs with identical chunking and separately force cross-KV-tile checks on all 7 real MLA layers. A single bounded KV tile reuses native SDPA. The native BF16 model itself differs between unchunked and chunked execution. Match prefill chunking to isolate offload error.
 
-**当前已授权的下一步：Kimi Linear BF16 单卡容量验证，尚未定为主实验。** 固定官方 revision `e1df551a447157d4658b573f9a695d57658590e9`，矩阵权重与 MLA 缓存均为 BF16，保留 checkpoint 的 FP32 decay 参数和 FP32 KDA 状态；所有权重、KDA 状态驻留 GPU，压缩 MLA 缓存放 CPU，分块展开并对全部因果可见 token 做精确 attention。先做 SM120/FLA kernel 预检查和短上下文 dense 输出对照，再沿同一条持续增长的缓存逐级测到 1,048,576 个总 token（含生成 token）。这是容量与数值稳定性探针，不能当作长上下文准确率或速度收益证据。
+Measure generation separately with `--measure-decode --decode-steps 80 --decode-warmup 16`. This excludes prefill, warm-up, logging, and per-token memory queries. CUDA-synchronized wall time includes sampling, the forward pass, and CPU KV transfers. The runner reports TPS, raw latencies, and p50/p95 for 64 decode steps. At a total length of 1M, it times the final 64 positions within the official window. Timing was left out of the already-running process. A separate frozen copy of `scripts/kimi_decode_tps_job.sh` was queued to follow it and would exit before loading the model if the 1M probe failed. See `results/kimi-capacity-preparation-20261019/decode-tps/plan.json` for the plan and queue IDs.
 
-实现与入口：`kvoffload/kimi_capacity.py`、`bench/kimi_capacity_probe.py`、`scripts/kimi_capacity_job.sh`。CUDA 任务必须经课程 `gpu-submit` 提交；共享目录和 quota 核实前不下载约 98 GB 的权重。`scripts/prepare_kimi_checkpoint.py` 会在下载前检查实际剩余 quota 和磁盘，并将权重直接保存到目标目录以避免双份缓存。`tests/test_kimi_capacity.py` 与 `--cpu-smoke` 仅验证缩小随机 CPU 模型，不能证明真实 checkpoint 在 96 GB 上通过。结果写独立 JSONL；只有真实 CUDA checkpoint 完成 1M 才能输出 `real_checkpoint_1M_pass=true`。一次性编排入口为 `scripts/kimi_capacity_sequence.py`：完整下载后经队列先跑 4K，通过后才跑长上下文，失败即停、不自动重投。当前准备状态及实卡预检查证据位于 `results/kimi-capacity-preparation-20261019/`。 真实 BF16 4K + 32 步生成已通过；1M 结果仍需查看长实验日志。数值基准使用 `--sdpa-math`：同一分块方式下比较原生与卸载整模型，并对 7 个真实 MLA 层单独强制跨 KV tile 验证；单个有界 KV tile 复用原生 SDPA。原生模型自身的整段/分块 BF16 输出存在差异，正式对照必须匹配 prefill 分块，不能将其归为卸载误差。 生成 TPS 可使用 `--measure-decode --decode-steps 80 --decode-warmup 16` 单独测量：排除 prefill/预热/日志和逐 token 显存查询，CUDA 同步墙钟包含采样、forward 与 CPU KV 搬运，报告 64 个 decode step 的 TPS、原始延迟、P50/P95。在总长度 1M 时计时覆盖最后 64 个位置，保持在官方窗口内。当前运行进程未增加计时；`scripts/kimi_decode_tps_job.sh` 的独立冻结副本已排在其后，当前 1M 未通过时该后续任务会停止而不加载模型。计划与队列 ID 见 `results/kimi-capacity-preparation-20261019/decode-tps/plan.json`。
+The integration candidate at that stage was **Qwen/Qwen3.8-27B, BF16, text only, single GPU, batch 1**, targeting the course’s RTX PRO 6000 Blackwell 96 GB. Model and workload screening covered GLM, DeepSeek, Llama, and Mistral as well as Qwen. Qwen3.5-2B remained useful for debugging, and Qwen3.5-9B for key controls and historical results. Qwen3.5-27B was outside the required matrix.
 
-已选的集成候选为 **Qwen/Qwen3.8-27B，BF16，纯文本、单 GPU、batch 1**，目标机器为课程分配的 RTX PRO 6000 Blackwell 96 GB。主实验模型与工作负载正在重新筛选，范围包括 GLM、DeepSeek、Llama、Mistral，不受现有 Qwen 实现限制。保留 Qwen3.5-2B 做调试、Qwen3.5-9B 的关键对照与已有结果。Qwen3.5-27B 不列入必做矩阵。
+**Capacity rationale.** The main workload was still open. For one 256K request on the 27B BF16 model, the resident footprint is about 66.24 GiB and would likely fit on the 96 GB card. A larger MoE may have a smaller KV cache. At 256K, Qwen3.5-35B-A3B requires 5 GiB of KV and 122B-A10B requires 6 GiB. The 122B model’s BF16 weights alone use about 227.45 GiB, beyond what KV-only offload can address. Candidate workloads were longer contexts for the 27B model, which require positional encoding and accuracy validation beyond native 256K, or several native 256K sessions, which require extending the batch-one implementation. Both were exploratory, with formal experiments pending.
 
-**容量动机复审：** 上述是已选的集成模型，主实验工作负载尚未最终确定。27B BF16、单请求、256K 的常驻部分约 66.24 GiB，很可能完整驻留 96 GB 卡，不能仅凭这一配置声称卸载是运行所必需。更大 MoE 的 KV 未必更大：Qwen3.5-35B-A3B 在 256K 仅需 5 GiB KV，122B-A10B 仅需 6 GiB；122B 的 BF16 权重本身约 227.45 GiB，仅卸载 KV 无法使其装入。候选容量工作负载为 27B 的更长上下文（需要验证原生 256K 之外的位置编码与准确率），或多个原生 256K 会话（需要扩展现有 batch-one 实现）。尚未承诺实施其中任何一条，也未启动正式实验。
+**Screening criteria.** Candidates needed DeltaNet, global attention without native sparsity, and KV capacity pressure on one 96 GB card within the officially supported context window. The Qwen 1M extension was outside the default assumptions. DeepSeek-R1-Distill-Llama-70B fell out of the main candidate set because it lacks DeltaNet. The earlier calculations remain in `results/open-model-screen-20261019/screen.json`.
 
-**本轮筛选约束：** 保留 DeltaNet、没有原生稀疏 attention，并在官方支持的上下文内形成 96 GB 单卡的 KV 容量压力。不将 Qwen 的 1M 扩展作为默认实验前提。此前筛选的 DeepSeek-R1-Distill-Llama-70B 不含 DeltaNet，不再是满足本轮条件的主实验候选；历史计算保留在 `results/open-model-screen-20261019/screen.json`。
+**DeltaNet-family candidates.** GLM-5.3-Flash combines 34 KDA layers with 11 native DSA layers, which failed the attention criterion. Kimi-Linear-48B-A3B-Instruct uses 20 KDA layers and 7 global, non-sparse MLA layers with official support for 1,048,576 tokens. KDA is a Gated DeltaNet variant that differs from Qwen GDN. The official BF16 tensor payload is about 91.50 GiB. Compressed MLA KV at 1M adds 7.875 GiB, bringing the total with fixed state to about 99.41 GiB before workspace. That made Kimi a probe candidate if KDA was allowed. At an estimated capacity of 96 GiB, offloading KV would leave only about 4.46 GiB of workspace, and the card reported only about 94.97 GiB. FP8 weights could remove the capacity pressure and needed to be considered as an alternative. Kimi requires adapting Qwen layer detection, cache, hooks, and latent-space retrieval. See `results/deltanet-model-screen-20261019/screen.json` for the metadata, constraints, and calculations, and run `python3 analysis/screen_deltanet_capacity.py` to recalculate them. That record covers metadata screening. The subsequent weight download and CUDA probe determine whether to switch models.
 
-**DeltaNet 家族候选：** GLM-5.3-Flash 的 34 个 KDA 层搭配 11 个原生 DSA 层，不满足无原生稀疏 attention 的条件。Kimi-Linear-48B-A3B-Instruct 使用 20 个 KDA 层和 7 个全局非稀疏 MLA 层，官方支持 1,048,576 tokens；KDA 是 Gated DeltaNet 的变体，并非原样保留 Qwen GDN。官方 BF16 checkpoint tensor payload 约 91.50 GiB，以压缩 MLA 缓存计算，1M KV 为 7.875 GiB，加固定状态约 99.41 GiB（未计工作区）。因此它是允许 KDA 时的容量探针候选，尚非已验证主实验：按 96 GiB 容量估算，卸载 KV 后只余约 4.46 GiB 运行空间；当前实卡可见约 94.97 GiB，实际余量更小。FP8 权重又可能消除容量压力，必须纳入实际替代方案比较。现有 Qwen 层识别、cache、hook 与 latent-space 检索均需适配，不能仅换模型名。元数据、限制和可复算结果见 `results/deltanet-model-screen-20261019/screen.json`，运行 `python3 analysis/screen_deltanet_capacity.py` 重算。该文件仅记录元数据筛选阶段，未包含后续权重下载及 CUDA 验证；是否迁移仍取决于上述实卡探针。
+Qwen3.8-27B retains 48 GDN layers and 16 full-attention layers. Flash-Next is the variant that uses native QSA. The research question for the updated checkpoint was to measure latency, accuracy, GPU memory, and PCIe traffic under full GPU residency and different KV residency or retrieval budgets, and to evaluate cluster layout, GPU caching, and CPU/GPU attention partitioning. The fully resident dense baseline was the primary control. The benchmark would determine whether offloading improved performance.
 
-Qwen3.8-27B 保留 48 个 GDN 层与 16 个 full-attention 层，不是原生使用 QSA 的 Flash-Next。选用更新权重不改变研究问题：测量完整 GPU 驻留与不同 KV 驻留/检索预算下的延迟、准确率、显存和 PCIe 流量，评估簇布局、GPU cache 及 CPU/GPU attention 分工。完整驻留的 dense baseline 是主要对照；不预设卸载更快。
+Configuration and source inspection and full-budget numerical checks on a scaled-down random CPU model passed. The real 27B weights, BF16 CUDA execution, and 256K remained untested. Two-byte text-only weights occupy about 50.10 GiB, and 256K KV adds 16 GiB. With fixed GDN state, the footprint is about 66.24 GiB before temporary workspace and allocator overhead. The native context supports up to 262,144 prompt and generated tokens combined.
 
-当前配置/源码核查与缩小随机 CPU 模型的全预算数值检查通过；真实 27B 权重、BF16 CUDA 和 256K 尚未实机验证。两字节纯文本权重约 50.10 GiB，256K KV 为 16 GiB，加固定 GDN 状态合计约 66.24 GiB，不含临时工作区和分配器开销。原生上下文范围内，prompt 加生成 token 总数不得超过 262,144。
+Work planned before the formal experiments:
 
-正式实验前待完成：
+- [ ] Support explicit BF16 in the loader and record the actual dtype and model revision.
+- [ ] Parameterize the runners and data paths fixed at 2B/32K and use the course `gpu-submit` queue.
+- [ ] Verify PyTorch, FLA, causal-conv1d, and the actual attention backend on SM120.
+- [ ] Validate dense, B2/B3, retrieval, and cache paths on real weights at short context before scaling up to 256K.
+- [ ] Measure peak memory and time for 256K prefill and cluster initialization before defining the full matrix.
 
-- [ ] 加载器支持显式 BF16，并记录实际 dtype 与模型 revision。
-- [ ] 将固定 2B/32K 的 runner 和数据路径参数化，使用课程 `gpu-submit` 队列。
-- [ ] 核实 SM120 的 PyTorch、FLA、causal-conv1d 和实际 attention backend。
-- [ ] 从短上下文验证真实权重的 dense、B2/B3、检索和 cache 路径，再逐步测到 256K。
-- [ ] 测量 256K prefill/聚类初始化峰值和耗时，再确定完整实验矩阵。
+The 2080 Ti environment, measurement protocol, and 2B/32K scripts below describe the historical implementation before that migration.
 
-下文的 2080 Ti 环境、测量口径和 2B/32K 脚本描述属于现有实现与历史实验，尚未完成上述迁移。
-
-## 目录
+## Directory layout
 
 ```
 bench/
-  common.py          统一结果格式：每次运行往 results/results.jsonl 追加一行 JSON（机器、版本、git commit 自动带上）
-  check_pcie.py      核实 PCIe 带宽（同时给 GB/s 和 GiB/s）和负载下协商的链路宽度
-  check_gdn.py       fused GDN kernel（flash-linear-attention / causal-conv1d）在这张卡上能不能跑
-  cpu_attn_micro.py  CPU decode attention 微基准（FP32 vs FP16 存储，1%/5% 预算或整段 context）
-  run_decode.py      端到端：chunked prefill + N 步 decode，--method b1/b2/b3，带分项计时
+  common.py          Appends one JSON line per run to results/results.jsonl with machine, version, and Git commit
+  check_pcie.py      Checks PCIe bandwidth (GB/s and GiB/s) and negotiated link width under load
+  check_gdn.py       Tests fused GDN kernels (flash-linear-attention / causal-conv1d) on the GPU
+  cpu_attn_micro.py  Benchmarks CPU decode attention with FP32 or FP16 storage, at 1%/5% budget or full context
+  run_decode.py      Runs chunked prefill and N decode steps with staged timings and --method b1/b2/b3
 kvoffload/
-  cpu_attention.py   CPU 上的单 query GQA attention，返回 LSE，带 merge_partial（Stage 3 合并用）
-  baselines.py       B2（每步整份拷回 GPU）和 B3（CPU 上 FP32 算 attention），挂在 transformers 的 cache 和 sdpa 上
-accuracy/ruler_lite.py   RULER 子集（multi-key needle、variable tracking、QA）：gen 生成样本，eval 跑 dense 精度
-analysis/kmeans_coverage.py  dump KV 和 decode query，离线 k-means，看 top cluster 覆盖多少 attention mass（对比 oracle）
-tests/test_baselines.py  小随机 Qwen3.5 上检查 B2/B3 的 decode 输出和 B1 一致（CPU 就能跑）
-scripts/round1.sh    服务器第一轮：环境、GDN、PCIe、CPU attention、B1/B2/B3，一条命令跑完
-scripts/round2.sh    服务器第二轮：9B NF4、RULER（1.7B 和 2B，8K–32K）、k-means 覆盖率
-scripts/round3.sh    服务器第三轮：9B 用 --offload-prefill（prefill 时 KV 就在 CPU 上）跑 B2/B3；重跑 variable tracking
-scripts/summarize.py 把 results.jsonl 打印成 markdown 表
-data/get_text.sh     下载 War and Peace
+  cpu_attention.py   Computes single-query GQA on CPU, returns LSE, and provides merge_partial for Stage 3
+  baselines.py       Hooks B2 (full copy to GPU each step) and B3 (FP32 CPU attention) into transformers cache and sdpa
+accuracy/ruler_lite.py   RULER subset (multi-key needle, variable tracking, QA). gen creates samples and eval measures dense accuracy.
+analysis/kmeans_coverage.py  Dumps KV and decode queries and compares offline top-cluster attention-mass coverage with an oracle
+tests/test_baselines.py  Checks whether B2/B3 decode outputs match B1 on a small random Qwen3.5 model using CPU
+scripts/round1.sh    Server round 1 sets up the environment and runs GDN, PCIe, CPU attention, and B1/B2/B3
+scripts/round2.sh    Server round 2 runs 9B NF4, RULER (1.7B and 2B, 8K–32K), and k-means coverage
+scripts/round3.sh    Server round 3 runs 9B B2/B3 with --offload-prefill (KV on CPU during prefill) and reruns variable tracking
+scripts/summarize.py Prints results.jsonl as a Markdown table
+data/get_text.sh     Downloads War and Peace
 ```
 
-## 环境
+## Environment
 
-transformers 正式版（5.19.0）已经支持 Qwen3.5，不用源码装。`scripts/round1.sh` 会在 `~/ece750-venv` 建 venv（torch cu126 wheel，支持 2080 Ti），已有能跑 2B 128K 的环境就设 `ECE750_ENV=那个路径`。
+The released transformers 5.19.0 supports Qwen3.5. `scripts/round1.sh` creates a virtual environment in `~/ece750-venv` with the torch cu126 wheel, which supports the 2080 Ti. If an existing environment can run 2B at 128K, set `ECE750_ENV` to its path.
 
-## 统一测量口径
+## Measurement protocol
 
-eceubuntu2（2080 Ti）为准，War and Peace，batch 1，FP16，2048 chunked prefill，seed 0，decode 32 步，去掉前 2 步取平均。
-服务器是共享的：脚本开头会打印 `nvidia-smi`，有人在用就先别跑；每一步都有 timeout。
+Use eceubuntu2 (2080 Ti), War and Peace, batch 1, FP16, 2048-token prefill chunks, seed 0, and 32 decode steps. Drop the first 2 steps when computing the mean. The script prints `nvidia-smi` at startup. Wait for the shared GPU to be free before running. Each step has a timeout.
 
 ```bash
-bash scripts/round1.sh                      # 全部
-STEPS="pcie cpu" bash scripts/round1.sh     # 只跑其中几步
-python accuracy/ruler_lite.py   RULER 子集（multi-key needle、variable tracking、QA）：gen 生成样本，eval 跑 dense 精度
-analysis/kmeans_coverage.py  dump KV 和 decode query，离线 k-means，看 top cluster 覆盖多少 attention mass（对比 oracle）
-tests/test_baselines.py              # 改了 kvoffload/ 之后先跑这个
+bash scripts/round1.sh                     # Run all steps
+STEPS="pcie cpu" bash scripts/round1.sh    # Run selected steps
+python accuracy/ruler_lite.py              # RULER subset. gen creates samples and eval measures dense accuracy.
+python analysis/kmeans_coverage.py         # Compare offline top-cluster attention-mass coverage with the oracle
+python tests/test_baselines.py              # Run after editing kvoffload/
 ```
 
-`results/results.jsonl` 不进 git，跑完把 `python scripts/summarize.py` 的输出贴出来。
+Git ignores `results/results.jsonl`. After the run, share the output of `python scripts/summarize.py`.
 
-## B2 / B3 怎么挂进模型
+## How B2 and B3 integrate with the model
 
-prefill 和 B1 完全一样（GPU 上），之后 `offload_full_attention(model, cache, mode)` 把 6 个 full-attention 层（2B 是 3, 7, 11, 15, 19, 23）的 KV 挪到 CPU，GDN 层不动：
-- cache 里这些层的 `DynamicLayer` 换成 `OffloadLayer`：B2 存 pinned FP16，每步整份拷回 GPU（计入 `transfer_ms`）；B3 存 FP32。
-- 全局 `sdpa` 换成一个包装：只有带 `_cpu_attn` 标记的层（B3）走 CPU attention（计入 `cpu_attn_ms`，含 q 和输出的来回），其他层照常。
-- 新 token 的 K/V 追加到 CPU 计入 `kv_append_ms`。B2 的显存数字不代表真实卸载后的显存（每步还要把整份拷回来）。
+Prefill runs on the GPU using the same path as B1. Then `offload_full_attention(model, cache, mode)` moves KV for the 6 full-attention layers to the CPU. In 2B those are layers 3, 7, 11, 15, 19, and 23. The GDN layers stay on the GPU.
 
-## Stage 2：在线 cluster 取回与 centroid 补偿
+- The cache uses `OffloadLayer` in place of `DynamicLayer` for those layers. B2 stores pinned FP16 KV and copies the entire cache to the GPU each step, timed in `transfer_ms`. B3 stores FP32 KV.
+- An `sdpa` wrapper dispatches B3 layers marked `_cpu_attn` to CPU attention. The `cpu_attn_ms` field includes transferring the query and returning the output. Other layers use their existing path.
+- Appending new token K/V to the CPU cache is timed in `kv_append_ms`. B2 GPU memory measurements include the full cache copied back during each step.
 
-`kvoffload/retrieval.py` 提供两个 decode 方法（batch 1、单 token，先用 2B / 32K）：
+## Stage 2 cluster retrieval and centroid compensation
 
-- `cluster`：prompt KV 存在 pinned CPU 内存；每个 full-attention 层、每个 KV head 建一次 L2 k-means 索引。GQA 组共享取回集合，在 GPU 上对取回 KV 做精确 attention。
-- `cluster_centroid`：额外用未取回簇的 mean K / mean V 估计 attention；簇 logit 加 `log(count)`。已取回簇完全排除于补偿，避免重复计数。这是近似，准确率需要实测。
+`kvoffload/retrieval.py` provides two single-token decode methods for batch 1, initially for 2B at 32K.
 
-排序按组内 query 对 centroid 的估计总 attention mass（包含簇大小）。默认 cluster size 16、10 次迭代、seed 0、sink 4、recent 64。固定 token 不参与聚类；prompt 的末 64 token 和所有新生成 token 始终精确保留。本轮不做索引重建，也不包含 GPU cluster cache 或自适应 CPU/GPU 切分。
+- `cluster` stores prompt KV in pinned CPU memory and builds an L2 k-means index for each full-attention layer and KV head. Each GQA group shares a retrieved set. The GPU computes exact attention over the retrieved KV.
+- `cluster_centroid` also estimates the remaining attention from mean K and mean V for each unretrieved cluster. It adds `log(count)` to the cluster logit and excludes retrieved clusters from compensation to avoid double-counting. Measure accuracy to evaluate the approximation.
 
-预算按每个 KV head 的**当前总 KV 数**计算，包含固定 token。完整簇取回可能超过预算，固定集合本身也可能超过小预算，因此以结果中的 `selected_keys_pct` 为准。共用 GQA 集合与早期离线脚本逐 query head 选簇不同，覆盖率不能直接对照。
+Clusters are ranked by estimated total attention mass from the group’s queries against each centroid, incorporating cluster size. Defaults are cluster size 16, 10 iterations, seed 0, 4 sink tokens, and 64 recent tokens. Fixed tokens are excluded from clustering. The final 64 prompt tokens and every generated token are retained exactly. This stage uses a fixed index and excludes GPU cluster caching and adaptive CPU/GPU partitioning.
+
+The budget is based on the **current total KV count** per KV head, including fixed tokens. Whole clusters can overshoot the budget, and fixed tokens alone can exceed a small budget. Use `selected_keys_pct` for the actual fraction. The early offline script selected clusters per query head. Coverage there is measured differently from the shared GQA selection.
 
 ```bash
 python tests/test_retrieval.py
 python bench/run_decode.py --model Qwen/Qwen3.5-2B --context 32768 --method cluster_centroid --budget 0.05
 python accuracy/ruler_lite.py eval --model Qwen/Qwen3.5-2B --lengths 32768 --tasks niah_multikey qa --method cluster_centroid --budget 0.05
 bash scripts/stage2.sh
-# 缩小首轮规模：一轮速度、每个任务前 5 条、只测 5% 预算
+# Smaller first run with one speed measurement, the first 5 examples of each task, and a 5% budget
 N=5 REPEATS=1 BUDGETS="0.05" bash scripts/stage2.sh
 ```
 
-完整脚本对 dense/B2/B3 和两个取回方法的 1%/5%/10% 预算测量，速度默认重复三次；QA/needle 数据只生成一次，已有文件复用。准确率预测文件名包含全部取回配置，防止不同预算互相覆盖。`N` 是最多评测条数；已有文件少于 N 时按实际条数报告，25 条仅用于首轮筛选。
+The full script measures dense, B2, B3, and both retrieval methods at 1%, 5%, and 10%, with three speed repeats by default. It generates QA and needle data once and reuses existing files. Prediction filenames encode the full retrieval configuration to avoid collisions. `N` caps the number of examples, and the report uses the actual count if fewer are available. The 25-example setting is for initial screening.
 
-速度记录：`ttft_ms` 仍为 prefill 时间；`decode_setup_ms` 单独记录卸载和索引构建，`prefill_plus_setup_ms` 包含两者。`ms_per_token` 去掉前两步；分项包括 retrieve、CPU gather、H2D transfer、attention、KV append；`transfer_bytes` 只统计取回 KV 的 H2D payload（不含索引/控制信息），key 数跨所有层和 KV head 累加。显存分别报告 prefill、setup 和 decode 峰值。
+`ttft_ms` records prefill time. `decode_setup_ms` records offload and index construction. `prefill_plus_setup_ms` includes both. `ms_per_token` excludes the first two decode steps. Timings break out retrieval, CPU gather, H2D transfer, attention, and KV append. `transfer_bytes` counts only H2D payload for retrieved KV, excluding index and control data. Key counts are summed over all layers and KV heads. Peak GPU memory is reported separately for prefill, setup, and decode.
 
-当前实现以正确性和可测量性为先，包含同步、Python head 循环和 CPU assignment 扫描；是否加速应由 CUDA 端到端结果判断，不能从减少传输字节直接推断。
+The implementation prioritizes correctness and measurement. It includes synchronization, Python loops over heads, and CPU assignment scans. Use end-to-end CUDA measurements to establish speedup. Lower transfer volume measures only one part of the cost.
 
-本地验证（2026-10-18，macOS CPU，torch 2.14.1 / transformers 5.19.0）：5 个 Stage 2 测试通过，覆盖全预算 GQA/增长、centroid multiplicity、已取回/剩余簇分区、固定集合边界、小模型 logits、连续精度评测与异常清理，以及速度结果字段接线；原 B2/B3 与 blockwise prefill 回归通过。CUDA accounting 在速度接线测试中被 mock；尚未验证 pinned H2D 路径，也尚未运行 2B/32K 的 CUDA 速度或 QA/needle 实验。
+On October 18, 2026, five Stage 2 tests passed locally on macOS CPU with torch 2.14.1 and transformers 5.19.0. They covered full-budget GQA and cache growth, centroid multiplicity, the retrieved/unretrieved partition, fixed-set boundaries, small-model logits, successive accuracy evaluations and exception cleanup, and performance result fields. B2/B3 and blockwise prefill regression checks also passed. The performance-field test mocked CUDA accounting. Pinned H2D retrieval and the 2B/32K CUDA speed and QA/needle runs remained pending at that stage. See the [later Stage 2 acceptance report](results/stage2-20261018-0950Z/acceptance-report.txt) for measured results.
 
-## Stage 2 补全：连续簇布局与 GPU cluster cache
+## Stage 2 addition for packed clusters and a GPU cluster cache
 
-`--storage packed` 将每个 layer / KV head 的 prompt KV 按簇排序，簇的 K/V 在 pinned CPU 内存中连续存储。只保存簇 offsets；decode 不再扫描全 prompt 的 assignment。固定 sink/recent 及生成 KV 使用独立的精确 buffer，原 token-order prompt 副本释放。
+`--storage packed` sorts prompt KV by cluster within each layer and KV head and stores each cluster’s K/V contiguously in pinned CPU memory. Decode reads cluster offsets without scanning assignments for the full prompt. Fixed sink and recent tokens and generated KV use a separate exact buffer. The original token-order prompt copy is freed.
 
-`--storage packed --cache-tokens 2048` 开启每个 layer / KV head 上限为 2048 token 的 GPU LRU cluster cache。缓存只包含不可变的 prompt 簇，命中无需 H2D；超出容量的簇绕过缓存，其他簇按 LRU 淘汰。每个缓存条目拥有独立 tensor，避免 slice 保留整个 miss batch。瞬时显存仍包含本步精确 attention、miss staging 和输出拼接，不能把缓存容量当作总显存上限。
+`--storage packed --cache-tokens 2048` enables a GPU LRU cluster cache with a limit of 2048 tokens per layer and KV head. The cache holds immutable prompt clusters. Hits skip H2D transfer. Oversized clusters bypass the cache, and other clusters are evicted in LRU order. Each entry owns its tensor so a slice does not keep an entire miss batch alive. Peak GPU memory also includes exact attention, miss staging, and output concatenation for the current step.
 
-两种布局与 cache 使用相同的簇打分、预算、固定 token 和 centroid 补偿。结果记录 cache request/hit tokens、cluster 数、淘汰数、驻留 bytes、实际 H2D bytes 和缓存更新时间；`cache_hit_tokens_pct` 是请求 prompt 簇的 token 命中率，不包含固定/生成 buffer。
+Both layouts and the cache use the same cluster scores, budget, fixed tokens, and centroid compensation. Results record requested and hit tokens, cluster count, evictions, resident bytes, actual H2D bytes, and time to update the cache. `cache_hit_tokens_pct` is the token hit rate for requested prompt clusters, excluding the fixed and generated buffers.
 
 ```bash
 python tests/test_packed_retrieval.py
-python tests/test_retrieval_cuda.py  # 空闲 CUDA GPU
+python tests/test_retrieval_cuda.py  # Run on an idle CUDA GPU
 python bench/run_decode.py --context 32768 --method cluster_centroid --budget .01 --storage packed --cache-tokens 2048
 ```
 
-完整对比入口为 `scripts/stage2_cache_background.sh`（由空闲 GPU admission check 启动 `stage2_cache_compare.py`）。矩阵：B1/B2/B3，加上 indexed / packed / packed+2048-token cache 的 centroid 补偿，预算各为 1%/5%/10%，合计 12 配置。速度各 3 次（36 条），QA/needle 各 25 条（24 项分数、600 条生成）。复用同一数据集。
+`scripts/stage2_cache_background.sh` is the full comparison entry point. It checks that the GPU is idle before launching `stage2_cache_compare.py`. The matrix includes B1/B2/B3 plus centroid compensation with indexed, packed, and packed plus a 2048-token cache, each at 1%, 5%, and 10%, for 12 configurations. Each speed test runs 3 times for 36 measurements. QA and needle use 25 examples each for 24 scores and 600 generations. All configurations reuse the same dataset.
 
-预检查覆盖 CPU 回归、fused GDN、真实 CUDA cache 命中/淘汰与取回对齐，以及三种布局实际 2B/32K 速度和 QA/needle 单样本路径。全部通过才写 `results/preflight.passed`。预检查记录单独保存；正式成功条目在 `results/completed/` 留下凭据，断点续跑跳过已成功的实验。最终验收读取 `results/accepted-results.jsonl`；`results/results.jsonl` 保留包括失败尝试的审计记录。不能将单样本通过解释为精度保持。
+Preflight covers CPU regressions, fused GDN, CUDA cache hits and evictions, retrieval alignment, and actual 2B/32K speed and single-sample QA/needle paths for all three layouts. It writes `results/preflight.passed` only when all checks pass and stores preflight records separately. Successful formal entries leave a marker in `results/completed/` so resumed runs skip them. Final acceptance reads `results/accepted-results.jsonl`. `results/results.jsonl` retains the audit log, including failed attempts. A passed single-sample check verifies the path. Accuracy preservation requires the full evaluation.
