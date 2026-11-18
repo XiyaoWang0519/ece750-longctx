@@ -7,7 +7,7 @@ The candidate predicts the cost of building and checking token positions at each
 | 1 | 1,742.0 / 1,742.0 | 1,767.9 / 2,182.0 | 414.2 |
 | 2 | 1,382.7 / 1,382.7 | 1,396.6 / 1,602.1 | 205.5 |
 
-The historical one-thread measurements motivated this study. The original step medians differed by 810.4 ms and a later clean replay had a mean paired difference of 652.8 ms. The candidate recovers the direction and part of the magnitude. Fresh whole-model data are required to quantify predictive accuracy. [Historical experiment](../../docs/kimi-simulator-experiment-20261117.md)
+The historical one-thread measurements motivated this study. The original step medians differed by 810.4 ms and a later clean replay had a mean paired difference of 652.8 ms. The candidate recovers the direction and part of the magnitude. The fresh whole-model evaluation below tests this forecast on a different text. [Historical experiment](../../docs/kimi-simulator-experiment-20261117.md)
 
 ## How the prediction is calculated
 
@@ -32,6 +32,13 @@ The original bundle continues to select frozen v5. The new bundle verifies the c
 
 ## Fresh evaluation
 
-The forecast was sealed before job `2f57c09c-406b-4aac-b5a9-2b6282127f19` was submitted. At submission the GPU queue accepted the job and measurement had yet to start. The job builds a new prefix from a separate English text, using the Linux v6.8 memory-management overview repeated to fill the context. The tokenizer produced 2,218 tokens before repetition. The job uses flash-tiled prefill to construct the state, followed by one warm-up and six clean whole-model repeats at each thread count. The benchmark verifies repeat logits and full-history baseline equivalence. A server-side collector retains the evidence after termination. The job timeout is 6,890 seconds with five additional seconds for forced termination. [Corpus source](https://raw.githubusercontent.com/torvalds/linux/v6.8/Documentation/admin-guide/mm/concepts.rst) · [Source and input hashes](source.sha256) · [Job script](run.sh)
+The forecast was sealed before job `2f57c09c-406b-4aac-b5a9-2b6282127f19` was submitted. The job completed successfully on November 18 at 02:45 Toronto time. It built a new prefix from a separate English text, using the Linux v6.8 memory-management overview repeated to fill the context. The tokenizer produced 2,218 tokens before repetition. The job used flash-tiled prefill to construct the state, followed by one warm-up and six clean whole-model repeats at each thread count. The benchmark verifies repeat logits and full-history baseline equivalence. A server-side collector retains the evidence after termination. The job timeout is 6,890 seconds with five additional seconds for forced termination. [Corpus source](https://raw.githubusercontent.com/torvalds/linux/v6.8/Documentation/admin-guide/mm/concepts.rst) · [Source and input hashes](source.sha256) · [Job script](run.sh)
 
 The original path criteria apply independently to each thread count. Median step latency and total decode time each allow 10% error, p95 allows 20%, and at least 29 of 32 step medians must fall within 15%. The diagnostic separately reports whether the predicted step-30 increase falls within 15% of the newly measured positive increase using six-repeat step medians. The same measurements also score v5. This targeted experiment covers two configurations on one new text. [Scoring implementation](score.py)
+
+| Threads | Steps within 15%, v5 → candidate | Measured step-30 increase | Candidate increase | Error on increase | Original path gates |
+|---|---:|---:|---:|---:|---|
+| 1 | 26/32 → 32/32 | 509.1 ms | 414.2 ms | 18.6% low | Passed |
+| 2 | 28/32 → 32/32 | 239.8 ms | 205.5 ms | 14.3% low | Passed |
+
+The candidate passed the original median, p95, total and per-step criteria for both configurations. The separate 15% criterion on the difference between steps 30 and 23 passed for two threads and failed for one thread. Each configuration completed six formal repeats. The scorer reproduced the archived results from the raw timings, the forecast matched the pre-submission file byte for byte, and all 14 archive checksums matched. The next eight-configuration calibration uses separate training measurements. [Full scores](score.json) · [Scheduler record](scheduler.json)
