@@ -1,0 +1,108 @@
+{
+  "scope": "Post-hoc diagnosis on one frozen configuration. No fitting.",
+  "units": "ms",
+  "aggregation": "mean within-run paired differences",
+  "original_logits_sha256": "968e29ef8a16138ac601177e0895fef632ff5cf22f23112a5fa352d82e4e7af0",
+  "summary": {
+    "clean": {
+      "step23_ms": 1700.037765,
+      "step30_ms": 2352.875044,
+      "delta_ms": 652.837279
+    },
+    "instrumented": {
+      "step23_ms": 1713.525999,
+      "step30_ms": 2447.3875236666668,
+      "delta_ms": 733.8615246666668,
+      "stage_delta_ms": {
+        "select_blocks": -0.023515000000000324,
+        "deduplicate_positions": 203.82929933333332,
+        "make_positions": 187.39978133333332,
+        "sort_partition_positions": 339.5443593333333,
+        "validate_within_partition": 0.051588999999999885,
+        "partition": -0.05582699999999955,
+        "validate_again": 0.048513333333333485,
+        "scan_positions": 1.696691666666671,
+        "stream_tiles_and_attention": 1.203392000000008,
+        "remaining_forward_and_sync": 0.1672406666667333
+      }
+    }
+  },
+  "individual_pairs": {
+    "clean": [
+      {
+        "rep": 0,
+        "step23_ms": 1707.891713,
+        "step30_ms": 2379.096228,
+        "delta_ms": 671.2045149999999
+      },
+      {
+        "rep": 3,
+        "step23_ms": 1684.513544,
+        "step30_ms": 2215.744479,
+        "delta_ms": 531.230935
+      },
+      {
+        "rep": 4,
+        "step23_ms": 1707.708038,
+        "step30_ms": 2463.784425,
+        "delta_ms": 756.0763869999998
+      }
+    ],
+    "instrumented": [
+      {
+        "rep": 1,
+        "step23_ms": 1710.591542,
+        "step30_ms": 2472.164912,
+        "delta_ms": 761.5733700000003,
+        "stage_delta_ms": {
+          "select_blocks": -0.05399200000000004,
+          "deduplicate_positions": 188.50838099999999,
+          "make_positions": 187.713312,
+          "sort_partition_positions": 379.57751899999994,
+          "validate_within_partition": 0.03111900000000034,
+          "partition": 0.029466000000001102,
+          "validate_again": 0.057926999999999396,
+          "scan_positions": 3.7617860000000007,
+          "stream_tiles_and_attention": 2.081105999999977,
+          "remaining_forward_and_sync": -0.13325399999962428
+        }
+      },
+      {
+        "rep": 2,
+        "step23_ms": 1714.119742,
+        "step30_ms": 2432.857133,
+        "delta_ms": 718.7373909999999,
+        "stage_delta_ms": {
+          "select_blocks": -0.02339400000000058,
+          "deduplicate_positions": 210.94854600000002,
+          "make_positions": 186.47599299999996,
+          "sort_partition_positions": 319.29089000000005,
+          "validate_within_partition": -0.03350999999999971,
+          "partition": -0.05079800000000034,
+          "validate_again": 0.20317900000000222,
+          "scan_positions": 0.7074020000000019,
+          "stream_tiles_and_attention": 0.9492690000000721,
+          "remaining_forward_and_sync": 0.2698139999995419
+        }
+      },
+      {
+        "rep": 5,
+        "step23_ms": 1715.866713,
+        "step30_ms": 2437.140526,
+        "delta_ms": 721.2738130000002,
+        "stage_delta_ms": {
+          "select_blocks": 0.006840999999999653,
+          "deduplicate_positions": 212.03097099999997,
+          "make_positions": 188.010039,
+          "sort_partition_positions": 319.764669,
+          "validate_within_partition": 0.15715799999999902,
+          "partition": -0.14614899999999942,
+          "validate_again": -0.11556600000000117,
+          "scan_positions": 0.6208870000000104,
+          "stream_tiles_and_attention": 0.5798009999999749,
+          "remaining_forward_and_sync": 0.3651620000002822
+        }
+      }
+    ]
+  }
+}
