@@ -1,0 +1,29 @@
+[
+  {
+    "name": "split-f1.0-s0.125-concurrent-p0",
+    "backend": "split",
+    "fraction": 1.0,
+    "share": 0.125,
+    "execution": "concurrent",
+    "prefetch": false,
+    "key_tile": 4096
+  },
+  {
+    "name": "split-f1.0-s0.125-serial-p0",
+    "backend": "split",
+    "fraction": 1.0,
+    "share": 0.125,
+    "execution": "serial",
+    "prefetch": false,
+    "key_tile": 4096
+  },
+  {
+    "name": "split-f1.0-s0.125-concurrent-p1",
+    "backend": "split",
+    "fraction": 1.0,
+    "share": 0.125,
+    "execution": "concurrent",
+    "prefetch": true,
+    "key_tile": 4096
+  }
+]

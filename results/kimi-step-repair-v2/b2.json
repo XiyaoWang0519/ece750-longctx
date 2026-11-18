@@ -1,0 +1,11 @@
+[
+  {
+    "name": "split-f1.0-s0.0-serial-p0",
+    "backend": "split",
+    "fraction": 1.0,
+    "share": 0.0,
+    "execution": "serial",
+    "prefetch": false,
+    "key_tile": 4096
+  }
+]

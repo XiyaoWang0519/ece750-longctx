@@ -80,7 +80,7 @@ class TrainingModels:
     """Read-only model bundle, with content seals and an explicit training allowlist."""
 
     def __init__(self, bundle: dict, root: Path = ROOT):
-        fields(bundle, {'schema_version', 'decode', 'prefill'}, {'position_calibration'})
+        fields(bundle, {'schema_version', 'decode', 'prefill'}, {'position_calibration', 'whole_step_profile'})
         if bundle['schema_version'] != 1:
             raise ValueError('Unsupported bundle schema')
         self.root = root.resolve()
@@ -122,6 +122,31 @@ class TrainingModels:
                 center = statistics.median(medians[:16])
                 self.position_ms[int(t)] = [len(LAYERS) * (v - center) for v in medians]
             self.seals['position_calibration'] = dict(entry)
+
+        self.whole_steps = {}
+        if 'whole_step_profile' in bundle:
+            entry = bundle['whole_step_profile']
+            fields(entry, {'path', 'sha256'})
+            raw = self._path(entry['path']).read_bytes()
+            if digest(raw) != entry['sha256'] or self.position_ms:
+                raise ValueError('Invalid or overlapping whole-step calibration')
+            profile = json.loads(raw)
+            if (profile['schema_version'] != 1 or profile['dataset'] != 'train' or
+                    profile['prefix'] != POSITION_PREFIX or profile['base_sha256'] != bundle['decode']['sha256']):
+                raise ValueError('Incompatible whole-step calibration')
+            for key, row in profile['paths'].items():
+                threads, name = key.split('/', 1)
+                c = row['config']
+                if (threads not in ('1', '2') or name != c['name'] or c['backend'] != 'split'
+                        or c['fraction'] != 1 or family(c, int(threads)) not in self.decode['models']):
+                    raise ValueError('Invalid whole-step configuration')
+                if len(row['p50_ms']) != 32 or len(row['p95_ms']) != 32:
+                    raise ValueError('Incomplete whole-step calibration')
+                for p50, p95 in zip(row['p50_ms'], row['p95_ms']):
+                    if not (math.isfinite(p95) and 0 < p50 <= p95):
+                        raise ValueError('Invalid whole-step quantiles')
+                self.whole_steps[int(threads), name] = row
+            self.seals['whole_step_profile'] = dict(entry)
 
     def _path(self, name: str) -> Path:
         path = (self.root / name).resolve()
@@ -171,6 +196,10 @@ class TrainingModels:
                      x=schedule_features(config, geometry, length, step))
         p50, p95 = prediction(self.decode['models'][key], point)
         details = dict(step=step, context_tokens=length)
+        row = self.whole_steps.get((threads, config['name']))
+        if n == POSITION_PREFIX and row and row['config'] == config:
+            return Operation('decode', row['p50_ms'][step], row['p95_ms'][step],
+                             dict(details, cost_source='whole_model_training_profile'))
         if n == POSITION_PREFIX and config == POSITION_CONFIG and threads in self.position_ms:
             delta = self.position_ms[threads][step]
             p50 += delta
@@ -184,18 +213,23 @@ class TrainingModels:
             n = integer(spec['full_history_tokens'], 'full history', 1)
             steps = integer(spec['steps'], 'steps', 1)
             threads = integer(spec['threads'], 'threads', 1)
-            if (n != POSITION_PREFIX or threads not in self.position_ms or steps > 32
-                    or spec['config_name'] != POSITION_CONFIG['name']):
+            row = self.whole_steps.get((threads, spec['config_name']))
+            if row:
+                config = row['config']
+            elif threads in self.position_ms and spec['config_name'] == POSITION_CONFIG['name']:
+                config = POSITION_CONFIG
+            else:
                 raise ValueError('Outside measured full-history position calibration')
-            key = family(POSITION_CONFIG, threads)
+            if n != POSITION_PREFIX or steps > 32:
+                raise ValueError('Outside measured full-history position calibration')
+            key = family(config, threads)
             ops = []
             for step in range(steps):
                 length = n + step + 1
-                # Full selection always spans [0, length), even on an unseen prompt.
                 blocks = range(math.ceil(length / 128))
-                g = block_geometry(blocks, length, 0., tile=POSITION_CONFIG['key_tile'])
-                ops.append(self._decode_step(POSITION_CONFIG, key, n, step, [g] * len(LAYERS), threads))
-            return ops, n, dict(geometry='all history blocks', threads=threads, config=POSITION_CONFIG)
+                g = block_geometry(blocks, length, config['share'], tile=config['key_tile'])
+                ops.append(self._decode_step(config, key, n, step, [g] * len(LAYERS), threads))
+            return ops, n, dict(geometry='all history blocks', threads=threads, config=config)
         fields(spec, {'trace', 'workload', 'config_name', 'steps'})
         steps = integer(spec['steps'], 'steps', 1)
         if steps > 32:

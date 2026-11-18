@@ -1,0 +1,38 @@
+[
+  {
+    "name": "split-f1.0-s0.0-serial-p0",
+    "backend": "split",
+    "fraction": 1.0,
+    "share": 0.0,
+    "execution": "serial",
+    "prefetch": false,
+    "key_tile": 4096
+  },
+  {
+    "name": "split-f1.0-s0.0-concurrent-p0",
+    "backend": "split",
+    "fraction": 1.0,
+    "share": 0.0,
+    "execution": "concurrent",
+    "prefetch": false,
+    "key_tile": 4096
+  },
+  {
+    "name": "split-f1.0-s0.0-serial-p1",
+    "backend": "split",
+    "fraction": 1.0,
+    "share": 0.0,
+    "execution": "serial",
+    "prefetch": true,
+    "key_tile": 4096
+  },
+  {
+    "name": "split-f1.0-s0.0-concurrent-p1",
+    "backend": "split",
+    "fraction": 1.0,
+    "share": 0.0,
+    "execution": "concurrent",
+    "prefetch": true,
+    "key_tile": 4096
+  }
+]

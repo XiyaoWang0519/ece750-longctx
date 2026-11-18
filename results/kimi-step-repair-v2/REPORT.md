@@ -1,0 +1,17 @@
+# Whole-model calibration for the eight long-context decode failures
+
+Frozen v5 missed at least one gate on eight of its 792 independent decode configurations. All eight used full-history split attention and a 1,048,544-token prefix. The first CPU-only correction covered two configurations. This follow-up measures all eight in the resident model on the original node and CPU affinity. A separately collected whole-model timing profile estimates the per-step median and p95 for each supported configuration. Its scope is restricted to the measured length, thread count, share, execution mode, tile size and prefetch setting. Other paths use v5.
+
+## Run and evaluation
+
+The jump-host coordinator waits for the existing two-configuration job before submitting the first training batch. The four batches run sequentially. For each dataset, batch A captures a fresh prefix and measures the four one-thread configurations with zero CPU attention share. Batch B reuses that prefix for three one-thread configurations with 12.5% CPU share and the two-thread serial configuration with zero CPU share. Each measurement uses a warm-up and six formal 32-step repeats. Prefetch and concurrent paths retain their serial arithmetic references. The shell timeout is 6,890 seconds with five seconds for forced termination. [Batch A](a1.json) · [Batch B, one thread](b1.json) · [Batch B, two threads](b2.json) · [Job script](run.sh)
+
+Training uses the course copy of *War and Peace*. The training program reads exclusively from the two named training batches. It calculates whole-step quantiles from six measurements at each context length and freezes the complete table before submitting a holdout job. The fresh holdout uses Tiny Shakespeare, with a distinct corpus, token stream and captured state. It also differs from the Linux documentation used by the preceding experiment. The collector checks the identities of all eight configurations, completeness of the six repeats, matching logits within each configuration, and the hash of the candidate scored. [Corpus source](https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt) · [Fit and evaluation code](step_costs.py) · [Input hashes](source.sha256)
+
+The per-path criteria remain 10% median error, 20% p95 error, 10% total-time error, and at least 29 of 32 step medians within 15%. The targeted verdict additionally requires at most 5% selection regret within each tested thread group and at most 15% relative error on the positive step-30 versus step-23 difference for the original one-thread serial case. Every result, including a failed gate, is retained. Untested ranking across all configurations and generalization to other prompts and hardware require separate evidence.
+
+## Evidence and availability
+
+The durable coordinator runs on eceterm2 under `~/ece750-diagnostics/step-repair-v2`. It checks terminal job records and archive checksums before advancing. After the final batch it writes the English verdict, detailed scores, frozen candidate and workload-simulator bundle to its `result/` directory. The bundle is portable when that directory is copied into this report's directory in the repository. [Coordinator](coordinate.sh) · [Result export](publish_result.py)
+
+At launch the coordinator was waiting for the preceding job. An evaluation verdict requires the actual measurements. The original v5 report remains available separately. [Independent evaluation](../kimi-expanded-20261104/final-independent-v5-20261117/REPORT.md)
