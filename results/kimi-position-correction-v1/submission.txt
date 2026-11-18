@@ -1,0 +1,3 @@
+Job queued successfully.
+Task ID : 2f57c09c-406b-4aac-b5a9-2b6282127f19
+Log file: /dev/shm/kimi-position-eval.kc5X4chb/gpu_job_3011475.log

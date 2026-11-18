@@ -69,3 +69,7 @@ PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 python3 scripts/compare_kimi_wo
 ```
 
 Use a new output directory. The JSON, CSV and Markdown results are in `results/kimi-workload-dev-20261115/compare-32k-t4/`. The simulator predicted that serial execution with 0% CPU attention share and prefetch off would be fastest (1261.8 ms). On the training traces, concurrent execution with 0% CPU share and prefetch on was fastest (1272.2 ms). The predicted choice took 0.66% longer in the measurements. The maximum total-time error across the 20 configurations was 1.84%. This comparison used training data only and did not change coefficients or enable automatic selection.
+
+## CPU position costs near the context limit
+
+An optional bundle adds length-specific CPU position costs to serial full-history split decode at zero CPU attention share, with prefetch disabled and one or two threads. It covers the 32 steps following a 1,048,544-token prefix. Its full-history input computes the exact selected geometry without a captured trace. The original bundle still reproduces frozen v5. [Forecast, training method and fresh evaluation](../results/kimi-position-correction-v1/REPORT.md)

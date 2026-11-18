@@ -10,6 +10,7 @@ from dataclasses import dataclass
 import hashlib
 import json
 import math
+import statistics
 from pathlib import Path
 from typing import Any
 
@@ -70,11 +71,16 @@ class RequestPlan:
     provenance: dict
 
 
+POSITION_CONFIG = dict(name='split-f1.0-s0.0-serial-p0', backend='split', fraction=1.0,
+                       share=0.0, execution='serial', prefetch=False, key_tile=4096)
+POSITION_PREFIX = 2**20 - 32
+
+
 class TrainingModels:
     """Read-only model bundle, with content seals and an explicit training allowlist."""
 
     def __init__(self, bundle: dict, root: Path = ROOT):
-        fields(bundle, {'schema_version', 'decode', 'prefill'})
+        fields(bundle, {'schema_version', 'decode', 'prefill'}, {'position_calibration'})
         if bundle['schema_version'] != 1:
             raise ValueError('Unsupported bundle schema')
         self.root = root.resolve()
@@ -87,6 +93,35 @@ class TrainingModels:
             raise ValueError('Decode/prefill kernel versions differ')
         self._rows = {}
         self.inputs = {}
+
+        self.position_ms = {}
+        if 'position_calibration' in bundle:
+            entry = bundle['position_calibration']
+            fields(entry, {'path', 'sha256'})
+            raw = self._path(entry['path']).read_bytes()
+            if digest(raw) != entry['sha256']:
+                raise ValueError('CPU position calibration SHA mismatch')
+            profile = json.loads(raw)
+            if (profile['dataset'] != 'train' or profile['prefix'] != POSITION_PREFIX
+                    or profile['cpu_model'] != self.decode['hardware']['Model name']
+                    or profile['kernel_sha256'] != self.decode['kernel_sha256']['kvoffload/kimi_cpu_attention.py']
+                    or set(profile['samples_ms']) != {'1', '2'}):
+                raise ValueError('Incompatible CPU position calibration')
+            lengths = range(POSITION_PREFIX + 1, POSITION_PREFIX + 33)
+            for t, samples in profile['samples_ms'].items():
+                if (profile['torch_version'] != self.decode['runtime_by_threads'][t]['torch_version']
+                        or set(samples) != {str(n) for n in lengths}):
+                    raise ValueError('Incomplete or incompatible CPU position calibration')
+                medians = []
+                for n in lengths:
+                    observations = samples[str(n)]
+                    if len(observations) != 7 or any(nonnegative(v, 'CPU sample') == 0 for v in observations):
+                        raise ValueError('Invalid CPU timing repeats')
+                    medians.append(statistics.median(observations))
+                # The frozen whole-step baseline already includes typical position processing.
+                center = statistics.median(medians[:16])
+                self.position_ms[int(t)] = [len(LAYERS) * (v - center) for v in medians]
+            self.seals['position_calibration'] = dict(entry)
 
     def _path(self, name: str) -> Path:
         path = (self.root / name).resolve()
@@ -130,7 +165,37 @@ class TrainingModels:
             self.inputs[str(path.relative_to(self.root))] = digest(data)
         return self._rows[kind, path]
 
+    def _decode_step(self, config, key, n, step, geometry, threads):
+        length = n + step + 1
+        point = dict(n=n, share=config['share'], fraction=config['fraction'],
+                     x=schedule_features(config, geometry, length, step))
+        p50, p95 = prediction(self.decode['models'][key], point)
+        details = dict(step=step, context_tokens=length)
+        if n == POSITION_PREFIX and config == POSITION_CONFIG and threads in self.position_ms:
+            delta = self.position_ms[threads][step]
+            p50 += delta
+            p95 += delta
+            details['cpu_position_adjustment_ms'] = delta
+        return Operation('decode', p50, p95, details)
+
     def decode_operations(self, spec: dict) -> tuple[list[Operation], int, dict]:
+        if 'full_history_tokens' in spec:
+            fields(spec, {'full_history_tokens', 'threads', 'config_name', 'steps'})
+            n = integer(spec['full_history_tokens'], 'full history', 1)
+            steps = integer(spec['steps'], 'steps', 1)
+            threads = integer(spec['threads'], 'threads', 1)
+            if (n != POSITION_PREFIX or threads not in self.position_ms or steps > 32
+                    or spec['config_name'] != POSITION_CONFIG['name']):
+                raise ValueError('Outside measured full-history position calibration')
+            key = family(POSITION_CONFIG, threads)
+            ops = []
+            for step in range(steps):
+                length = n + step + 1
+                # Full selection always spans [0, length), even on an unseen prompt.
+                blocks = range(math.ceil(length / 128))
+                g = block_geometry(blocks, length, 0., tile=POSITION_CONFIG['key_tile'])
+                ops.append(self._decode_step(POSITION_CONFIG, key, n, step, [g] * len(LAYERS), threads))
+            return ops, n, dict(geometry='all history blocks', threads=threads, config=POSITION_CONFIG)
         fields(spec, {'trace', 'workload', 'config_name', 'steps'})
         steps = integer(spec['steps'], 'steps', 1)
         if steps > 32:
@@ -172,10 +237,7 @@ class TrainingModels:
                     raise ValueError('Duplicate selected block')
             geometry = [block_geometry(r['blocks'], n + step + 1, config['share'],
                                        tile=config['key_tile']) for r in selected]
-            p = dict(n=n, share=config['share'], fraction=config['fraction'],
-                     x=schedule_features(config, geometry, n + step + 1, step))
-            p50, p95 = prediction(self.decode['models'][key], p)
-            ops.append(Operation('decode', p50, p95, dict(step=step, context_tokens=n + step + 1)))
+            ops.append(self._decode_step(config, key, n, step, geometry, threads))
         return ops, n, dict(trace=spec['trace'], workload=spec['workload'], threads=threads,
                             config=config, captured_steps=rows[0]['args']['steps'])
 
@@ -305,7 +367,7 @@ def simulate(bundle: dict, scenario: dict, root: Path = ROOT) -> dict:
                     'One resident model; batch one; no simultaneous request state or batching.',
                     'CPU/GPU split, internal concurrency and cross-layer prefetch are included in whole-step costs.',
                     'No cross-request overlap, model load, cache restore, admission or teardown cost is modeled.',
-                    'Decode follows captured teacher-forced TRAINING selections, not generated responses.',
+                    'Decode uses captured training selections or exact full-history geometry when specified.',
                     'prepared_prefix excludes prefill/upload/restore; prefill composes predicted chunks, not measured full-prompt latency.',
                     'Operation p95 values are annotations, not an end-to-end latency percentile or confidence bound.',
                     'First decode completion is NOT serving TTFT: prefill logits and sampling are not separately modeled.',

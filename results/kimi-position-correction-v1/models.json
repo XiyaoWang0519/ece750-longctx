@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "decode": {
+    "path": "results/kimi-expanded-20261104/training-refined-v5.json",
+    "sha256": "17c18a5ed94b0c913e17215e4b791720b38f75fed26c8801bae5c4e6fc33a0c4"
+  },
+  "prefill": {
+    "path": "results/kimi-expanded-20261104/prefill-training-refined-v5.json",
+    "sha256": "2f7e1e7c6fb8e8ed8ab418cd9277858a20876aa19ad5c276c5098347b6edc636"
+  },
+  "position_calibration": {
+    "path": "results/kimi-position-correction-v1/calibration.json",
+    "sha256": "173b881f26b325ace492181a0072e80e1315a387d27b0eea14ad9cfdd89fae7e"
+  }
+}

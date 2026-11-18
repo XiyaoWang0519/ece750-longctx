@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "scheduler": "fifo",
+  "requests": [
+    {
+      "id": "full-t1",
+      "arrival_ms": 0,
+      "initialization": {
+        "mode": "prepared_prefix"
+      },
+      "decode": {
+        "full_history_tokens": 1048544,
+        "threads": 1,
+        "config_name": "split-f1.0-s0.0-serial-p0",
+        "steps": 32
+      }
+    },
+    {
+      "id": "full-t2",
+      "arrival_ms": 0,
+      "initialization": {
+        "mode": "prepared_prefix"
+      },
+      "decode": {
+        "full_history_tokens": 1048544,
+        "threads": 2,
+        "config_name": "split-f1.0-s0.0-serial-p0",
+        "steps": 32
+      }
+    }
+  ]
+}

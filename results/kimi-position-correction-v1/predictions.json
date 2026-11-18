@@ -1,0 +1,1008 @@
+{
+  "schema_version": 1,
+  "status": "development_simulation_not_independently_validated",
+  "recommendations_enabled": false,
+  "scheduler": "fifo",
+  "cost_basis": "per-operation p50",
+  "models": {
+    "decode": {
+      "path": "results/kimi-expanded-20261104/training-refined-v5.json",
+      "sha256": "17c18a5ed94b0c913e17215e4b791720b38f75fed26c8801bae5c4e6fc33a0c4"
+    },
+    "prefill": {
+      "path": "results/kimi-expanded-20261104/prefill-training-refined-v5.json",
+      "sha256": "2f7e1e7c6fb8e8ed8ab418cd9277858a20876aa19ad5c276c5098347b6edc636"
+    },
+    "position_calibration": {
+      "path": "results/kimi-position-correction-v1/calibration.json",
+      "sha256": "173b881f26b325ace492181a0072e80e1315a387d27b0eea14ad9cfdd89fae7e"
+    }
+  },
+  "training_inputs": {},
+  "simulator_sha256": "d4e41f4fefca75e81e25e316889b67fbf900b1ea6416e75b98affd537275f283",
+  "scenario_sha256": "55794e24d6b4dbbab5735c9f9bdc8b3b24ab50f2c05a89f228c3865afa7dc2dd",
+  "assumptions": [
+    "One resident model; batch one; no simultaneous request state or batching.",
+    "CPU/GPU split, internal concurrency and cross-layer prefetch are included in whole-step costs.",
+    "No cross-request overlap, model load, cache restore, admission or teardown cost is modeled.",
+    "Decode uses captured training selections or exact full-history geometry when specified.",
+    "prepared_prefix excludes prefill/upload/restore; prefill composes predicted chunks, not measured full-prompt latency.",
+    "Operation p95 values are annotations, not an end-to-end latency percentile or confidence bound.",
+    "First decode completion is NOT serving TTFT: prefill logits and sampling are not separately modeled.",
+    "Hardware capacity and multi-request KV memory feasibility are not certified."
+  ],
+  "events": [
+    {
+      "request_id": "full-t1",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 0.0,
+      "end_ms": 1729.6760617825441,
+      "duration_ms": 1729.6760617825441,
+      "operation_p95_ms": 1921.5607347530258,
+      "details": {
+        "step": 0,
+        "context_tokens": 1048545,
+        "cpu_position_adjustment_ms": -15.15075450000002
+      }
+    },
+    {
+      "request_id": "full-t1",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 1729.6760617825441,
+      "end_ms": 3471.959489560798,
+      "duration_ms": 1742.283427778254,
+      "operation_p95_ms": 1933.9816152774138,
+      "details": {
+        "step": 1,
+        "context_tokens": 1048546,
+        "cpu_position_adjustment_ms": 0.35200549999999
+      }
+    },
+    {
+      "request_id": "full-t1",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 3471.959489560798,
+      "end_ms": 5213.540842501952,
+      "duration_ms": 1741.581352941154,
+      "operation_p95_ms": 1933.280109407092,
+      "details": {
+        "step": 2,
+        "context_tokens": 1048547,
+        "cpu_position_adjustment_ms": -0.35200549999999
+      }
+    },
+    {
+      "request_id": "full-t1",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 5213.540842501952,
+      "end_ms": 6952.449067606005,
+      "duration_ms": 1738.9082251040531,
+      "operation_p95_ms": 1930.6075505367703,
+      "details": {
+        "step": 3,
+        "context_tokens": 1048548,
+        "cpu_position_adjustment_ms": -3.0270695000000245
+      }
+    },
+    {
+      "request_id": "full-t1",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 6952.449067606005,
+      "end_ms": 8691.186489872958,
+      "duration_ms": 1738.7374222669523,
+      "operation_p95_ms": 1930.4373166664486,
+      "details": {
+        "step": 4,
+        "context_tokens": 1048549,
+        "cpu_position_adjustment_ms": -3.199808500000003
+      }
+    },
+    {
+      "request_id": "full-t1",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 8691.186489872958,
+      "end_ms": 10430.55954430281,
+      "duration_ms": 1739.373054429852,
+      "operation_p95_ms": 1931.0735177961265,
+      "details": {
+        "step": 5,
+        "context_tokens": 1048550,
+        "cpu_position_adjustment_ms": -2.5661125000000595
+      }
+    },
+    {
+      "request_id": "full-t1",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 10430.55954430281,
+      "end_ms": 12168.748958895561,
+      "duration_ms": 1738.1894145927513,
+      "operation_p95_ms": 1929.890446925805,
+      "details": {
+        "step": 6,
+        "context_tokens": 1048551,
+        "cpu_position_adjustment_ms": -3.7516885
+      }
+    },
+    {
+      "request_id": "full-t1",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 12168.748958895561,
+      "end_ms": 13902.198502651212,
+      "duration_ms": 1733.4495437556504,
+      "operation_p95_ms": 1925.1511450554829,
+      "details": {
+        "step": 7,
+        "context_tokens": 1048552,
+        "cpu_position_adjustment_ms": -8.493495500000023
+      }
+    },
+    {
+      "request_id": "full-t1",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 13902.198502651212,
+      "end_ms": 15634.480534569762,
+      "duration_ms": 1732.2820319185503,
+      "operation_p95_ms": 1923.9842021851614,
+      "details": {
+        "step": 8,
+        "context_tokens": 1048553,
+        "cpu_position_adjustment_ms": -9.662943499999997
+      }
+    },
+    {
+      "request_id": "full-t1",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 15634.480534569762,
+      "end_ms": 17384.93825965121,
+      "duration_ms": 1750.4577250814496,
+      "operation_p95_ms": 1942.1604643148398,
+      "details": {
+        "step": 9,
+        "context_tokens": 1048554,
+        "cpu_position_adjustment_ms": 8.51081349999997
+      }
+    },
+    {
+      "request_id": "full-t1",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 17384.93825965121,
+      "end_ms": 19131.262607895558,
+      "duration_ms": 1746.3243482443486,
+      "operation_p95_ms": 1938.0276564445176,
+      "details": {
+        "step": 10,
+        "context_tokens": 1048555,
+        "cpu_position_adjustment_ms": 4.37550049999993
+      }
+    },
+    {
+      "request_id": "full-t1",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 19131.262607895558,
+      "end_ms": 20876.879967302808,
+      "duration_ms": 1745.6173594072484,
+      "operation_p95_ms": 1937.321236574196,
+      "details": {
+        "step": 11,
+        "context_tokens": 1048556,
+        "cpu_position_adjustment_ms": 3.6665754999999223
+      }
+    },
+    {
+      "request_id": "full-t1",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 20876.879967302808,
+      "end_ms": 22624.059842872957,
+      "duration_ms": 1747.1798755701482,
+      "operation_p95_ms": 1938.8843217038745,
+      "details": {
+        "step": 12,
+        "context_tokens": 1048557,
+        "cpu_position_adjustment_ms": 5.227155499999981
+      }
+    },
+    {
+      "request_id": "full-t1",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 22624.059842872957,
+      "end_ms": 24369.212277606006,
+      "duration_ms": 1745.1524347330474,
+      "operation_p95_ms": 1936.8574498335524,
+      "details": {
+        "step": 13,
+        "context_tokens": 1048558,
+        "cpu_position_adjustment_ms": 3.1977784999999557
+      }
+    },
+    {
+      "request_id": "full-t1",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 24369.212277606006,
+      "end_ms": 26113.509799501953,
+      "duration_ms": 1744.2975218959466,
+      "operation_p95_ms": 1936.0031059632308,
+      "details": {
+        "step": 14,
+        "context_tokens": 1048559,
+        "cpu_position_adjustment_ms": 2.3409294999999872
+      }
+    },
+    {
+      "request_id": "full-t1",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 26113.509799501953,
+      "end_ms": 27856.7406935608,
+      "duration_ms": 1743.2308940588464,
+      "operation_p95_ms": 1934.9370470929089,
+      "details": {
+        "step": 15,
+        "context_tokens": 1048560,
+        "cpu_position_adjustment_ms": 1.2723654999999638
+      }
+    },
+    {
+      "request_id": "full-t1",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 27856.7406935608,
+      "end_ms": 29602.611984782547,
+      "duration_ms": 1745.8712912217457,
+      "operation_p95_ms": 1937.5780132225873,
+      "details": {
+        "step": 16,
+        "context_tokens": 1048561,
+        "cpu_position_adjustment_ms": 3.910826499999999
+      }
+    },
+    {
+      "request_id": "full-t1",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 29602.611984782547,
+      "end_ms": 31366.417175167193,
+      "duration_ms": 1763.8051903846454,
+      "operation_p95_ms": 1955.5124813522652,
+      "details": {
+        "step": 17,
+        "context_tokens": 1048562,
+        "cpu_position_adjustment_ms": 21.842789499999952
+      }
+    },
+    {
+      "request_id": "full-t1",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 31366.417175167193,
+      "end_ms": 33131.111642714735,
+      "duration_ms": 1764.6944675475445,
+      "operation_p95_ms": 1956.4023274819435,
+      "details": {
+        "step": 18,
+        "context_tokens": 1048563,
+        "cpu_position_adjustment_ms": 22.73013049999993
+      }
+    },
+    {
+      "request_id": "full-t1",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 33131.111642714735,
+      "end_ms": 34939.96501242518,
+      "duration_ms": 1808.8533697104438,
+      "operation_p95_ms": 2000.5617986116215,
+      "details": {
+        "step": 19,
+        "context_tokens": 1048564,
+        "cpu_position_adjustment_ms": 66.88709649999993
+      }
+    },
+    {
+      "request_id": "full-t1",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 34939.96501242518,
+      "end_ms": 36745.45386429852,
+      "duration_ms": 1805.4888518733435,
+      "operation_p95_ms": 1997.1978497413,
+      "details": {
+        "step": 20,
+        "context_tokens": 1048565,
+        "cpu_position_adjustment_ms": 63.52064249999998
+      }
+    },
+    {
+      "request_id": "full-t1",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 36745.45386429852,
+      "end_ms": 38513.01589433476,
+      "duration_ms": 1767.5620300362427,
+      "operation_p95_ms": 1959.2715968709779,
+      "details": {
+        "step": 21,
+        "context_tokens": 1048566,
+        "cpu_position_adjustment_ms": 25.591884499999935
+      }
+    },
+    {
+      "request_id": "full-t1",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 38513.01589433476,
+      "end_ms": 40280.880615533904,
+      "duration_ms": 1767.8647211991422,
+      "operation_p95_ms": 1959.5748570006565,
+      "details": {
+        "step": 22,
+        "context_tokens": 1048567,
+        "cpu_position_adjustment_ms": 25.8926395
+      }
+    },
+    {
+      "request_id": "full-t1",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 40280.880615533904,
+      "end_ms": 42184.24834489595,
+      "duration_ms": 1903.367729362042,
+      "operation_p95_ms": 2095.0784341303347,
+      "details": {
+        "step": 23,
+        "context_tokens": 1048568,
+        "cpu_position_adjustment_ms": 161.39371150000005
+      }
+    },
+    {
+      "request_id": "full-t1",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 42184.24834489595,
+      "end_ms": 44083.27061842089,
+      "duration_ms": 1899.022273524941,
+      "operation_p95_ms": 2090.7335472600125,
+      "details": {
+        "step": 24,
+        "context_tokens": 1048569,
+        "cpu_position_adjustment_ms": 157.04631949999998
+      }
+    },
+    {
+      "request_id": "full-t1",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 44083.27061842089,
+      "end_ms": 46093.55056010873,
+      "duration_ms": 2010.2799416878402,
+      "operation_p95_ms": 2201.991784389691,
+      "details": {
+        "step": 25,
+        "context_tokens": 1048570,
+        "cpu_position_adjustment_ms": 268.30205149999995
+      }
+    },
+    {
+      "request_id": "full-t1",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 46093.55056010873,
+      "end_ms": 48105.14231295947,
+      "duration_ms": 2011.59175285074,
+      "operation_p95_ms": 2203.3041645193694,
+      "details": {
+        "step": 26,
+        "context_tokens": 1048571,
+        "cpu_position_adjustment_ms": 269.61192650000004
+      }
+    },
+    {
+      "request_id": "full-t1",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 48105.14231295947,
+      "end_ms": 50152.88594797311,
+      "duration_ms": 2047.7436350136393,
+      "operation_p95_ms": 2239.4566156490473,
+      "details": {
+        "step": 27,
+        "context_tokens": 1048572,
+        "cpu_position_adjustment_ms": 305.7618725
+      }
+    },
+    {
+      "request_id": "full-t1",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 50152.88594797311,
+      "end_ms": 52199.44945014965,
+      "duration_ms": 2046.563502176539,
+      "operation_p95_ms": 2238.2770517787253,
+      "details": {
+        "step": 28,
+        "context_tokens": 1048573,
+        "cpu_position_adjustment_ms": 304.57980349999997
+      }
+    },
+    {
+      "request_id": "full-t1",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 52199.44945014965,
+      "end_ms": 54381.47718748909,
+      "duration_ms": 2182.0277373394383,
+      "operation_p95_ms": 2373.741855908404,
+      "details": {
+        "step": 29,
+        "context_tokens": 1048574,
+        "cpu_position_adjustment_ms": 440.0421024999999
+      }
+    },
+    {
+      "request_id": "full-t1",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 54381.47718748909,
+      "end_ms": 56562.69411899142,
+      "duration_ms": 2181.2169315023375,
+      "operation_p95_ms": 2372.9316190380823,
+      "details": {
+        "step": 30,
+        "context_tokens": 1048575,
+        "cpu_position_adjustment_ms": 439.22936049999987
+      }
+    },
+    {
+      "request_id": "full-t1",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 56562.69411899142,
+      "end_ms": 58584.54570165666,
+      "duration_ms": 2021.8515826652372,
+      "operation_p95_ms": 2213.56683916776,
+      "details": {
+        "step": 31,
+        "context_tokens": 1048576,
+        "cpu_position_adjustment_ms": 279.86207549999995
+      }
+    },
+    {
+      "request_id": "full-t2",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 58584.54570165666,
+      "end_ms": 59960.3214742342,
+      "duration_ms": 1375.7757725775446,
+      "operation_p95_ms": 1435.0806990206195,
+      "details": {
+        "step": 0,
+        "context_tokens": 1048545,
+        "cpu_position_adjustment_ms": -9.876702500000064
+      }
+    },
+    {
+      "request_id": "full-t2",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 59960.3214742342,
+      "end_ms": 61339.56239143698,
+      "duration_ms": 1379.2409172027753,
+      "operation_p95_ms": 1438.7265860642747,
+      "details": {
+        "step": 1,
+        "context_tokens": 1048546,
+        "cpu_position_adjustment_ms": -3.4842325000000187
+      }
+    },
+    {
+      "request_id": "full-t2",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 61339.56239143698,
+      "end_ms": 62718.66578683921,
+      "duration_ms": 1379.1033954022244,
+      "operation_p95_ms": 1438.589763317697,
+      "details": {
+        "step": 2,
+        "context_tokens": 1048547,
+        "cpu_position_adjustment_ms": -3.6207955000001135
+      }
+    },
+    {
+      "request_id": "full-t2",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 62718.66578683921,
+      "end_ms": 64100.96949844088,
+      "duration_ms": 1382.3037116016735,
+      "operation_p95_ms": 1441.7907785711197,
+      "details": {
+        "step": 3,
+        "context_tokens": 1048548,
+        "cpu_position_adjustment_ms": -0.4195205000000328
+      }
+    },
+    {
+      "request_id": "full-t2",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 64100.96949844088,
+      "end_ms": 65483.705866242,
+      "duration_ms": 1382.7363678011227,
+      "operation_p95_ms": 1442.2241338245422,
+      "details": {
+        "step": 4,
+        "context_tokens": 1048549,
+        "cpu_position_adjustment_ms": 0.014094499999927734
+      }
+    },
+    {
+      "request_id": "full-t2",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 65483.705866242,
+      "end_ms": 66856.60453224258,
+      "duration_ms": 1372.8986660005721,
+      "operation_p95_ms": 1432.3871310779648,
+      "details": {
+        "step": 5,
+        "context_tokens": 1048550,
+        "cpu_position_adjustment_ms": -9.822648500000057
+      }
+    },
+    {
+      "request_id": "full-t2",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 66856.60453224258,
+      "end_ms": 68239.6199694426,
+      "duration_ms": 1383.015437200021,
+      "operation_p95_ms": 1442.5046013313872,
+      "details": {
+        "step": 6,
+        "context_tokens": 1048551,
+        "cpu_position_adjustment_ms": 0.29508149999996647
+      }
+    },
+    {
+      "request_id": "full-t2",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 68239.6199694426,
+      "end_ms": 69622.47131284207,
+      "duration_ms": 1382.8513433994704,
+      "operation_p95_ms": 1442.34120658481,
+      "details": {
+        "step": 7,
+        "context_tokens": 1048552,
+        "cpu_position_adjustment_ms": 0.1319464999999127
+      }
+    },
+    {
+      "request_id": "full-t2",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 69622.47131284207,
+      "end_ms": 71001.979918441,
+      "duration_ms": 1379.5086055989195,
+      "operation_p95_ms": 1438.9991678382326,
+      "details": {
+        "step": 8,
+        "context_tokens": 1048553,
+        "cpu_position_adjustment_ms": -3.2098325000000614
+      }
+    },
+    {
+      "request_id": "full-t2",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 71001.979918441,
+      "end_ms": 72390.95617823936,
+      "duration_ms": 1388.9762597983688,
+      "operation_p95_ms": 1448.467521091655,
+      "details": {
+        "step": 9,
+        "context_tokens": 1048554,
+        "cpu_position_adjustment_ms": 6.258780499999958
+      }
+    },
+    {
+      "request_id": "full-t2",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 72390.95617823936,
+      "end_ms": 73777.07041823717,
+      "duration_ms": 1386.114239997818,
+      "operation_p95_ms": 1445.6062003450775,
+      "details": {
+        "step": 10,
+        "context_tokens": 1048555,
+        "cpu_position_adjustment_ms": 3.3977194999998943
+      }
+    },
+    {
+      "request_id": "full-t2",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 73777.07041823717,
+      "end_ms": 75167.62664843444,
+      "duration_ms": 1390.556230197267,
+      "operation_p95_ms": 1450.0488895985,
+      "details": {
+        "step": 11,
+        "context_tokens": 1048556,
+        "cpu_position_adjustment_ms": 7.840668499999936
+      }
+    },
+    {
+      "request_id": "full-t2",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 75167.62664843444,
+      "end_ms": 76551.31230183116,
+      "duration_ms": 1383.6856533967161,
+      "operation_p95_ms": 1443.1790118519225,
+      "details": {
+        "step": 12,
+        "context_tokens": 1048557,
+        "cpu_position_adjustment_ms": 0.9710504999999188
+      }
+    },
+    {
+      "request_id": "full-t2",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 76551.31230183116,
+      "end_ms": 77934.01185142732,
+      "duration_ms": 1382.6995495961655,
+      "operation_p95_ms": 1442.193607105345,
+      "details": {
+        "step": 13,
+        "context_tokens": 1048558,
+        "cpu_position_adjustment_ms": -0.01409450000002721
+      }
+    },
+    {
+      "request_id": "full-t2",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 77934.01185142732,
+      "end_ms": 79325.24783122294,
+      "duration_ms": 1391.2359797956144,
+      "operation_p95_ms": 1450.7307363587674,
+      "details": {
+        "step": 14,
+        "context_tokens": 1048559,
+        "cpu_position_adjustment_ms": 8.523294499999892
+      }
+    },
+    {
+      "request_id": "full-t2",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 79325.24783122294,
+      "end_ms": 80707.746089218,
+      "duration_ms": 1382.4982579950638,
+      "operation_p95_ms": 1441.99371361219,
+      "details": {
+        "step": 15,
+        "context_tokens": 1048560,
+        "cpu_position_adjustment_ms": -0.2134685000001042
+      }
+    },
+    {
+      "request_id": "full-t2",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 80707.746089218,
+      "end_ms": 82093.03433041251,
+      "duration_ms": 1385.2882411945131,
+      "operation_p95_ms": 1444.7843958656129,
+      "details": {
+        "step": 16,
+        "context_tokens": 1048561,
+        "cpu_position_adjustment_ms": 2.5774734999999254
+      }
+    },
+    {
+      "request_id": "full-t2",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 82093.03433041251,
+      "end_ms": 83479.10071280648,
+      "duration_ms": 1386.0663823939622,
+      "operation_p95_ms": 1445.5632361190353,
+      "details": {
+        "step": 17,
+        "context_tokens": 1048562,
+        "cpu_position_adjustment_ms": 3.356573499999925
+      }
+    },
+    {
+      "request_id": "full-t2",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 83479.10071280648,
+      "end_ms": 84867.1477663999,
+      "duration_ms": 1388.0470535934114,
+      "operation_p95_ms": 1447.5446063724578,
+      "details": {
+        "step": 18,
+        "context_tokens": 1048563,
+        "cpu_position_adjustment_ms": 5.338203499999935
+      }
+    },
+    {
+      "request_id": "full-t2",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 84867.1477663999,
+      "end_ms": 86281.29520919276,
+      "duration_ms": 1414.1474427928606,
+      "operation_p95_ms": 1473.6456946258802,
+      "details": {
+        "step": 19,
+        "context_tokens": 1048564,
+        "cpu_position_adjustment_ms": 31.439551499999922
+      }
+    },
+    {
+      "request_id": "full-t2",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 86281.29520919276,
+      "end_ms": 87691.20893318507,
+      "duration_ms": 1409.9137239923098,
+      "operation_p95_ms": 1469.412674879303,
+      "details": {
+        "step": 20,
+        "context_tokens": 1048565,
+        "cpu_position_adjustment_ms": 27.20679149999991
+      }
+    },
+    {
+      "request_id": "full-t2",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 87691.20893318507,
+      "end_ms": 89090.11334437683,
+      "duration_ms": 1398.904411191759,
+      "operation_p95_ms": 1458.4040611327255,
+      "details": {
+        "step": 21,
+        "context_tokens": 1048566,
+        "cpu_position_adjustment_ms": 16.19843749999994
+      }
+    },
+    {
+      "request_id": "full-t2",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 89090.11334437683,
+      "end_ms": 90486.74813876805,
+      "duration_ms": 1396.6347943912083,
+      "operation_p95_ms": 1456.135143386148,
+      "details": {
+        "step": 22,
+        "context_tokens": 1048567,
+        "cpu_position_adjustment_ms": 13.929779499999924
+      }
+    },
+    {
+      "request_id": "full-t2",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 90486.74813876805,
+      "end_ms": 91948.3703733587,
+      "duration_ms": 1461.6222345906572,
+      "operation_p95_ms": 1521.1232826395703,
+      "details": {
+        "step": 23,
+        "context_tokens": 1048568,
+        "cpu_position_adjustment_ms": 78.91817849999995
+      }
+    },
+    {
+      "request_id": "full-t2",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 91948.3703733587,
+      "end_ms": 93401.65344514881,
+      "duration_ms": 1453.2830717901065,
+      "operation_p95_ms": 1512.784818892993,
+      "details": {
+        "step": 24,
+        "context_tokens": 1048569,
+        "cpu_position_adjustment_ms": 70.57997449999989
+      }
+    },
+    {
+      "request_id": "full-t2",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 93401.65344514881,
+      "end_ms": 95051.24919313837,
+      "duration_ms": 1649.5957479895555,
+      "operation_p95_ms": 1709.0981941464156,
+      "details": {
+        "step": 25,
+        "context_tokens": 1048570,
+        "cpu_position_adjustment_ms": 266.89360949999997
+      }
+    },
+    {
+      "request_id": "full-t2",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 95051.24919313837,
+      "end_ms": 96568.05506032737,
+      "duration_ms": 1516.8058671890049,
+      "operation_p95_ms": 1576.3090123998381,
+      "details": {
+        "step": 26,
+        "context_tokens": 1048571,
+        "cpu_position_adjustment_ms": 134.10468749999995
+      }
+    },
+    {
+      "request_id": "full-t2",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 96568.05506032737,
+      "end_ms": 98096.83033271582,
+      "duration_ms": 1528.7752723884541,
+      "operation_p95_ms": 1588.2791166532606,
+      "details": {
+        "step": 27,
+        "context_tokens": 1048572,
+        "cpu_position_adjustment_ms": 146.07505149999997
+      }
+    },
+    {
+      "request_id": "full-t2",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 98096.83033271582,
+      "end_ms": 99634.05145530372,
+      "duration_ms": 1537.2211225879032,
+      "operation_p95_ms": 1596.725665906683,
+      "details": {
+        "step": 28,
+        "context_tokens": 1048573,
+        "cpu_position_adjustment_ms": 154.5218604999999
+      }
+    },
+    {
+      "request_id": "full-t2",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 99634.05145530372,
+      "end_ms": 101236.17946209108,
+      "duration_ms": 1602.1280067873524,
+      "operation_p95_ms": 1661.6332491601058,
+      "details": {
+        "step": 29,
+        "context_tokens": 1048574,
+        "cpu_position_adjustment_ms": 219.42970349999996
+      }
+    },
+    {
+      "request_id": "full-t2",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 101236.17946209108,
+      "end_ms": 102829.41796607788,
+      "duration_ms": 1593.2385039868016,
+      "operation_p95_ms": 1652.7444454135282,
+      "details": {
+        "step": 30,
+        "context_tokens": 1048575,
+        "cpu_position_adjustment_ms": 210.5411594999999
+      }
+    },
+    {
+      "request_id": "full-t2",
+      "phase": "decode",
+      "resource": "resident_node",
+      "start_ms": 102829.41796607788,
+      "end_ms": 104341.65628526412,
+      "duration_ms": 1512.2383191862507,
+      "operation_p95_ms": 1571.7449596669508,
+      "details": {
+        "step": 31,
+        "context_tokens": 1048576,
+        "cpu_position_adjustment_ms": 129.54193349999997
+      }
+    }
+  ],
+  "requests": [
+    {
+      "id": "full-t1",
+      "arrival_ms": 0.0,
+      "admitted_ms": 0.0,
+      "completed_ms": 58584.54570165666,
+      "queue_wait_ms": 0.0,
+      "service_ms": 58584.54570165666,
+      "response_ms": 58584.54570165666,
+      "first_decode_completion_ms": 1729.6760617825441,
+      "time_to_first_decode_completion_ms": 1729.6760617825441,
+      "decode_steps": 32,
+      "phase_ms": {
+        "decode": 58584.54570165666
+      },
+      "provenance": {
+        "geometry": "all history blocks",
+        "threads": 1,
+        "config": {
+          "name": "split-f1.0-s0.0-serial-p0",
+          "backend": "split",
+          "fraction": 1.0,
+          "share": 0.0,
+          "execution": "serial",
+          "prefetch": false,
+          "key_tile": 4096
+        },
+        "initialization": {
+          "mode": "prepared_prefix"
+        }
+      }
+    },
+    {
+      "id": "full-t2",
+      "arrival_ms": 0.0,
+      "admitted_ms": 58584.54570165666,
+      "completed_ms": 104341.65628526412,
+      "queue_wait_ms": 58584.54570165666,
+      "service_ms": 45757.110583607464,
+      "response_ms": 104341.65628526412,
+      "first_decode_completion_ms": 59960.3214742342,
+      "time_to_first_decode_completion_ms": 59960.3214742342,
+      "decode_steps": 32,
+      "phase_ms": {
+        "decode": 45757.11058360744
+      },
+      "provenance": {
+        "geometry": "all history blocks",
+        "threads": 2,
+        "config": {
+          "name": "split-f1.0-s0.0-serial-p0",
+          "backend": "split",
+          "fraction": 1.0,
+          "share": 0.0,
+          "execution": "serial",
+          "prefetch": false,
+          "key_tile": 4096
+        },
+        "initialization": {
+          "mode": "prepared_prefix"
+        }
+      }
+    }
+  ],
+  "summary": {
+    "request_count": 2,
+    "decode_steps": 64,
+    "start_ms": 0.0,
+    "end_ms": 104341.65628526412,
+    "elapsed_ms": 104341.65628526412,
+    "busy_ms": 104341.65628526411,
+    "idle_ms": 1.4551915228366852e-11,
+    "node_utilization": 0.9999999999999999,
+    "requests_per_second": 0.019167800006280468,
+    "decode_steps_per_second": 0.613369600200975
+  }
+}
