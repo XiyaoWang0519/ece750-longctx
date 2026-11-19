@@ -1,8 +1,6 @@
-# Local Kimi workload simulator (development version)
+# Local Kimi workload simulator
 
-This request-level simulator composes stage timelines using frozen cost models fitted on training data. Development proceeded independently of the server evaluation. Independent measurements were excluded from fitting, parameter selection and cost correction. Passing the development tests verifies the implementation; predictive accuracy requires independent measurements.
-
-Input: `analysis/kimi_workload_simulator.py`. The original module and coefficients of the frozen model remain unchanged.
+The default model combines the frozen decode and prefill predictors with whole-step timings fitted on training data for eight full-history split configurations near one million tokens. All eight passed the targeted independent evaluation. Use the simulator to estimate runtime and screen CPU/GPU partition and prefetch choices on the measured hardware. Confirm predicted gains of 2%–3% on hardware. [Independent results](../results/kimi-step-repair-v2/result/REPORT.md)
 
 ## Running the example
 
@@ -11,7 +9,6 @@ Run the example from the repository root with Python 3.10+ and NumPy. The Novemb
 ```sh
 mkdir -p /private/tmp/kimi-sim-demo
 PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 python3 -m analysis.kimi_workload_simulator \
-  --bundle examples/kimi-workload/models-v1.json \
   --scenario examples/kimi-workload/three-requests.json \
   --output /private/tmp/kimi-sim-demo/report.json \
   --trace /private/tmp/kimi-sim-demo/trace.json
@@ -19,6 +16,10 @@ PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 python3 -m analysis.kimi_worklo
 PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 python3 -m unittest discover \
   -s tests -p test_kimi_workload_simulator.py -v
 ```
+
+To exercise the repaired paths directly, use the same command with `--scenario results/kimi-position-correction-v1/scenario.json` and a fresh output path. It simulates 32 steps with one and two CPU threads. The one-thread prediction for step 30 exceeds step 23 by 579.2 ms. An explicit `--bundle examples/kimi-workload/models-v1.json` selects the historical v5 model.
+
+To build the portable distribution from a committed checkout, run `make simulator`. Extract `dist/kimi-simulator.tar.gz`, enter `kimi-simulator/`, and run the example above with Python 3.10+ and NumPy. The archive contains the runtime, both example workloads, their inputs, the validated bundle and its independent scores. The full test suite runs from the checkout.
 
 Output is generated exclusively, and existing files will not be overwritten. `trace.json` is in Chrome/Perfetto trace format, with all segments being predicted, not real-time profiler traces. The example uses three requests with different arrival times and a 4K training trajectory, with each executing 16 decode steps; the backends are absorbed/full, split/full/concurrent/prefetch, and selected/fine10. It is used to demonstrate configuration access and does not constitute a fair backend ranking of equal quality.
 
@@ -34,7 +35,7 @@ Output is generated exclusively, and existing files will not be overwritten. `tr
 
 ## Input requirements and data separation
 
-`models-v1.json`  Explicit fixed decode / prefill predictor path and SHA256. Program verification model content, frozen code SHA, hardware/numerical kernel identity of two models.
+The current manifest pins the decode predictor, prefill predictor and whole-step profile by SHA-256. Program verification model content, frozen code SHA, hardware/numerical kernel identity of two models.
 
 Each request must specify `id`, non-negative finite `arrival_ms`, `decode`, and `initialization`.
 

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "decode": {
+    "path": "results/kimi-expanded-20261104/training-refined-v5.json",
+    "sha256": "17c18a5ed94b0c913e17215e4b791720b38f75fed26c8801bae5c4e6fc33a0c4"
+  },
+  "prefill": {
+    "path": "results/kimi-expanded-20261104/prefill-training-refined-v5.json",
+    "sha256": "2f7e1e7c6fb8e8ed8ab418cd9277858a20876aa19ad5c276c5098347b6edc636"
+  },
+  "whole_step_profile": {
+    "path": "results/kimi-step-repair-v2/result/candidate.json",
+    "sha256": "b2c5e665dfbad97c32668530c5716e301a33d6032c62bfeb3b711db6f525083f"
+  }
+}

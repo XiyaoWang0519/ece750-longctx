@@ -13,7 +13,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from analysis.kimi_workload_simulator import TrainingModels, replay
+from analysis.kimi_workload_simulator import DEFAULT_BUNDLE, TrainingModels, replay
 
 
 def compare(bundle, trace, workload, steps):
@@ -101,7 +101,7 @@ def markdown(report):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--bundle', type=Path, required=True)
+    p.add_argument('--bundle', type=Path, default=DEFAULT_BUNDLE)
     p.add_argument('--trace', required=True)
     p.add_argument('--workload', required=True)
     p.add_argument('--steps', type=int, default=16)

@@ -23,6 +23,7 @@ from analysis.kimi_expanded_prefill_simulator import (
 from analysis.kimi_sim_predict import block_geometry
 
 ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_BUNDLE = ROOT / "results/kimi-step-repair-v2/result/models.json"
 LAYERS = {3, 7, 11, 15, 19, 23, 26}
 
 
@@ -418,7 +419,8 @@ def chrome_trace(result: dict) -> dict:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--bundle', type=Path, required=True)
+    parser.add_argument('--bundle', type=Path, default=DEFAULT_BUNDLE,
+                        help='Model manifest (default: the validated whole-step bundle)')
     parser.add_argument('--scenario', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--trace', type=Path, help='Optional Chrome/Perfetto predicted timeline')

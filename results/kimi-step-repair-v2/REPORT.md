@@ -12,6 +12,6 @@ The per-path criteria remain 10% median error, 20% p95 error, 10% total-time err
 
 ## Evidence and availability
 
-The durable coordinator runs on eceterm2 under `~/ece750-diagnostics/step-repair-v2`. It checks terminal job records and archive checksums before advancing. After the final batch it writes the English verdict, detailed scores, frozen candidate and workload-simulator bundle to its `result/` directory. The bundle is portable when that directory is copied into this report's directory in the repository. [Coordinator](coordinate.sh) · [Result export](publish_result.py)
+All four batches completed on November 18. The candidate was frozen from the two training batches before holdout scoring. Local replay of the archived inputs reproduced both the candidate and its independent evaluation byte for byte. The simulator now uses the exported model manifest by default.
 
-At launch the coordinator was waiting for the preceding job. An evaluation verdict requires the actual measurements. The original v5 report remains available separately. [Independent evaluation](../kimi-expanded-20261104/final-independent-v5-20261117/REPORT.md)
+All eight paths passed. The original one-thread serial case predicted a 579.2 ms increase from step 23 to step 30 against 520.2 ms measured. Its 11.3% relative error met the 15% target. This extra gate applied only to that configuration. Across the eight paths, 255 of 256 individual step medians were within 15%. The largest measured selection penalty within a tested thread group was 0.53%. [Independent scores](result/evaluation.json) · [Final server report](result/REPORT.md) · [Model manifest](result/models.json) · [Raw archive checksums](evidence.sha256)

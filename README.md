@@ -2,7 +2,7 @@
 
 The [November 17, 2026 experiment report and diagnosis of steps 23 and 30](docs/kimi-simulator-experiment-20261117.md) records the completed frozen independent validation. Of the 792 decode configurations, 784 passed. All prefill and upload configurations passed.
 
-The [workload simulator guide](docs/kimi-workload-simulator.md) describes the local development entry point as of November 15, 2026. The simulator uses the frozen training cost model and supports FIFO request queueing and prefill, upload, and decode timelines. Development tests passed using training traces only. The experiment report gives the validation results and scope for the frozen model.
+The local simulator now defaults to the November 18 model. On a fresh independent prompt, all eight previously failing decode configurations passed their path criteria. For the original single-thread serial case, the predicted step-30 increase was 579.2 ms and the measured increase was 520.2 ms. Run `make simulator` to build the portable distribution. [Simulator guide](docs/kimi-workload-simulator.md) · [Targeted evaluation](results/kimi-step-repair-v2/result/REPORT.md)
 
 The November 15, 2026 [relative latency predictor experiment](docs/kimi-delta-simulator.md) examined whether predictions could distinguish gains of 2%–3%. Grouped nested validation used only training data. The candidate did not establish that it could resolve gains of this size. The frozen model remained in use for server validation.
 

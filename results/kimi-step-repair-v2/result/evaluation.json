@@ -1,0 +1,116 @@
+{
+  "scoped_pass": true,
+  "capture": {
+    "corpus_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+    "token_sha256": "1ab65ff049c838ad30248d76ac10b987d66a6b752f20babfdfbf87c2dd654a47",
+    "prefix_sha256": "a62425bef7c6b6cf4e672d2be26abf24e2a889c11db992517c84b21b932fbf39"
+  },
+  "measurements": {
+    "holdout-a/a1.jsonl": "d62cfa94713c668a9b20462c61db654787f6eac65987af73fae45e6781f101aa",
+    "holdout-b/b1.jsonl": "97c7ddc09b7ff5aa35bb517f498672a77ea0e64bd61b15843bdf033db9401b88",
+    "holdout-b/b2.jsonl": "e8f8b6f45c7cd77bef30e60f1310a1da2b2685906ef1a39a3ecda526fd0cb5d0"
+  },
+  "candidate_sha256": "b2c5e665dfbad97c32668530c5716e301a33d6032c62bfeb3b711db6f525083f",
+  "within_targeted_set_regret": {
+    "1": 0.005243899796629314,
+    "2": 0.0
+  },
+  "results": {
+    "1/split-f1.0-s0.0-serial-p0": {
+      "p50_error": 0.00032013927222052097,
+      "p95_error": 0.19796966639240898,
+      "total_error": 0.012333566925839645,
+      "steps_passed": 32,
+      "passed": true,
+      "predicted_gap_ms": 579.1728749999997,
+      "measured_gap_ms": 520.1535864999996,
+      "gap_resolved": true,
+      "predicted_total": 58484.949313,
+      "measured_total": 59215.2849935
+    },
+    "1/split-f1.0-s0.0-concurrent-p0": {
+      "p50_error": 0.0016750651314603182,
+      "p95_error": 0.14609806880896847,
+      "total_error": 0.002913461317349597,
+      "steps_passed": 32,
+      "passed": true,
+      "predicted_gap_ms": 468.54584449999993,
+      "measured_gap_ms": 427.6663070000002,
+      "gap_resolved": true,
+      "predicted_total": 57765.630558,
+      "measured_total": 57597.821532999995
+    },
+    "1/split-f1.0-s0.0-serial-p1": {
+      "p50_error": 0.005377232206022375,
+      "p95_error": 0.1599979997289177,
+      "total_error": 0.01591795020110942,
+      "steps_passed": 32,
+      "passed": true,
+      "predicted_gap_ms": 562.2703494999996,
+      "measured_gap_ms": 524.3354014999998,
+      "gap_resolved": true,
+      "predicted_total": 58295.8546695,
+      "measured_total": 59238.8151795
+    },
+    "1/split-f1.0-s0.0-concurrent-p1": {
+      "p50_error": 0.00020191615885067904,
+      "p95_error": 0.09568774990444151,
+      "total_error": 0.007673220929855118,
+      "steps_passed": 31,
+      "passed": true,
+      "predicted_gap_ms": 288.56455600000004,
+      "measured_gap_ms": 227.365681,
+      "gap_resolved": false,
+      "predicted_total": 57697.550334499996,
+      "measured_total": 57258.195550000004
+    },
+    "1/split-f1.0-s0.125-concurrent-p0": {
+      "p50_error": 0.004682868337072543,
+      "p95_error": 0.1536122530653774,
+      "total_error": 0.008527197218415772,
+      "steps_passed": 32,
+      "passed": true,
+      "predicted_gap_ms": 420.503099,
+      "measured_gap_ms": 448.8563969999998,
+      "gap_resolved": true,
+      "predicted_total": 57067.63952,
+      "measured_total": 57558.45179000001
+    },
+    "1/split-f1.0-s0.125-serial-p0": {
+      "p50_error": 0.002557166062550187,
+      "p95_error": 0.13943899091342182,
+      "total_error": 0.01356122994820863,
+      "steps_passed": 32,
+      "passed": true,
+      "predicted_gap_ms": 854.5536904999999,
+      "measured_gap_ms": 677.9994300000003,
+      "gap_resolved": false,
+      "predicted_total": 76194.9279235,
+      "measured_total": 75175.4562745
+    },
+    "1/split-f1.0-s0.125-concurrent-p1": {
+      "p50_error": 0.004000854124971864,
+      "p95_error": 0.1565600322779489,
+      "total_error": 0.00822349561376745,
+      "steps_passed": 32,
+      "passed": true,
+      "predicted_gap_ms": 718.8051879999998,
+      "measured_gap_ms": 475.1297579999998,
+      "gap_resolved": false,
+      "predicted_total": 58666.6936755,
+      "measured_total": 58188.1834045
+    },
+    "2/split-f1.0-s0.0-serial-p0": {
+      "p50_error": 0.019185069575150426,
+      "p95_error": 0.09822196504173708,
+      "total_error": 0.031158998586769848,
+      "steps_passed": 32,
+      "passed": true,
+      "predicted_gap_ms": 247.8097859999998,
+      "measured_gap_ms": 279.01469899999984,
+      "gap_resolved": true,
+      "predicted_total": 47776.5236415,
+      "measured_total": 49313.0695045
+    }
+  }
+}

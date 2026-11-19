@@ -3,6 +3,10 @@
 Original handoff dated November 5, 2026 (America/Toronto)
 Project directory `/Users/xiyaowang/Developer/Projects/ece750-longctx`
 
+## November 18, 2026 | Simulator release
+
+Both training batches and both independent batches finished and passed archive verification. The validated whole-step profile is now the local simulator default. Build with `make simulator`. The targeted evaluation passed on all eight paths, including the original step-30 gap check. The periodic GPU check has ended. [Release guide](docs/kimi-workload-simulator.md) · [Independent evaluation](results/kimi-step-repair-v2/result/REPORT.md)
+
 ## 2026-11-17 18:18Z Hardware diagnosis of steps 23 and 30
 
 We reauthenticated the `group1` account through `eceterm2` with the course SSH key and verified access with connection multiplexing disabled on both hops. The isolated single-threaded CPU timing completed. Across 10 paired repetitions of two partition sorts over about one million positions, step 30 took a median of about 44 ms longer per layer than step 23. The full-model replay used the same verified prefix, frozen source, and arithmetic configuration. Job `1c6d61af-c399-4d16-a9dd-7d0ec8917b95` was confirmed PENDING at 18:18Z. The earlier validation had closed. This diagnostic used `/dev/shm/group1-kimi-step-23-30.c54Qq9Wc`, with `job.status` as the completion marker and `replay.jsonl` as the data file. The plan was to collect the results and verify SHA on completion, then summarize paired differences between the two steps within each repeat. The model, thresholds, and independent validation records were frozen. See the [experiment report](docs/kimi-simulator-experiment-20261117.md).

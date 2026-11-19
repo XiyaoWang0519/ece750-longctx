@@ -47,3 +47,7 @@ results/kimi-expanded-20261104/*
 results/**/preexisting-status.txt
 results/**/preexisting-capacity.diff
 results/**/work-state.json
+
+# Local simulator distribution and checksummed raw repair receipts
+/dist/
+/results/kimi-step-repair-v2/*/evidence.tgz

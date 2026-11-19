@@ -84,4 +84,4 @@ The private repository contains the experiment entry points, frozen predictors, 
 
 A clean checkout of the staged files ran 163 tests on a macOS CPU with Python 3.11 and Torch 2.15.0. Of these, 158 passed and five were skipped. The three-request CPU example reproduced a 48-step decode schedule with a simulated duration of 4,867.03 ms using the bundled training traces and frozen models.
 
-The next experiment extends whole-model calibration to all eight failed decode configurations. It uses 32-step training measurements and a new Shakespeare holdout, with the original path thresholds and a separate step-gap check. [Whole-model correction protocol and evidence location](../results/kimi-step-repair-v2/REPORT.md)
+On November 18 the whole-model correction passed the targeted evaluation on a fresh Shakespeare prefix. All eight previously failing configurations met their path criteria. The original one-thread serial configuration predicted a 579.2 ms step-30 increase against 520.2 ms measured. The original 792-configuration evaluation above documents frozen v5. [Repair protocol and independent results](../results/kimi-step-repair-v2/REPORT.md)
