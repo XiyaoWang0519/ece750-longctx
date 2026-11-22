@@ -21,16 +21,24 @@ from kvoffload.kimi_microbound_capacity import CapacityMicroBoundSelector
 from kvoffload.kimi_prefetch import FullHistoryPrefetch
 from kvoffload.kimi_compact_index import CompactCapacityMicroBoundSelector
 from kvoffload.kimi_cpu_attention import select_token_positions
+from kvoffload.kimi_split import resolve_balance
 
 
 def validate_config(c,threads):
     required={'name','backend','fraction','share','execution','prefetch','key_tile'}
-    if set(c)!=required:raise ValueError('unexpected configuration fields')
+    optional={'cpu_key_tile','schedule'}
+    if not required.issubset(c) or not set(c).issubset(required|optional):raise ValueError('unexpected configuration fields')
+    schedule=c.get('schedule','fixed')
+    if schedule not in ('fixed','two_ended'):raise ValueError('schedule')
+    if schedule=='two_ended' and (c['backend']!='split' or c['share']!=0 or c['execution']!='concurrent' or c['prefetch']):
+        raise ValueError('two-ended schedule requires concurrent split, share 0 and no prefetch')
     if c['backend'] not in ('expanded','absorbed','selected','split'):raise ValueError('backend')
     if c['fraction'] not in (.1,1.) or not 0<=c['share']<=1:raise ValueError('fraction/share')
     if c['execution'] not in ('serial','concurrent') or c['key_tile']<1:raise ValueError('execution/tile')
+    if c.get('cpu_key_tile') is not None and (isinstance(c['cpu_key_tile'],bool) or c['cpu_key_tile']<1):
+        raise ValueError('cpu_key_tile')
     if c['execution']=='concurrent' and threads>6:raise ValueError('overlapping physical CPU teams')
-    if c['backend']!='split' and (c['share'] or c['execution']!='serial' or c['prefetch']):
+    if c['backend']!='split' and (c['share'] or c['execution']!='serial' or c['prefetch'] or c.get('cpu_key_tile') is not None):
         raise ValueError('non-split configuration')
     if c['backend'] in ('expanded','absorbed') and c['fraction']!=1.:raise ValueError('absorbed full-history only')
     if c['prefetch'] and c['fraction']!=1.:raise ValueError('no query-oracle prefetch')
@@ -59,7 +67,9 @@ def measure(a,emit,model,path,configs):
         nonlocal prefetch
         cache=restore_prefix(snapshot,model,adapter,selector)
         selector.fraction=c['fraction'];adapter.decode_backend=c['backend']
-        adapter.split_cpu_share=c['share'];adapter.split_execution=c['execution'];adapter.decode_key_tile=c['key_tile']
+        adapter.split_cpu_share=c['share'];adapter.split_execution=c['execution']
+        adapter.decode_key_tile=c['key_tile'];adapter.split_cpu_key_tile=c.get('cpu_key_tile')
+        adapter.split_schedule=c.get('schedule','fixed')
         torch.cuda.reset_peak_memory_stats()
         if c['prefetch']:prefetch=FullHistoryPrefetch(adapter)
         timings=[];logits=[]
@@ -72,7 +82,20 @@ def measure(a,emit,model,path,configs):
                         attention_mask={'full_attention':None,'linear_attention':None}).logits)
                 timings.append(sample(forward));logits.append(value[0].detach())
             metrics=[dict(x.stats) for x in prefetch.caches.values()] if prefetch else []
-            return torch.cat(logits,1).cpu(),timings,metrics
+            if c['backend']=='split':
+                payload=sum(row['kv_h2d_bytes'] for row in adapter.split_stats)
+            elif c['backend']=='selected':
+                payload=selector.metrics['kv_h2d_bytes']
+            elif c['backend']=='absorbed':
+                token_bytes=sum((store.latent.shape[-1]+store.shared.shape[-1])*store.latent.element_size()
+                                for store in adapter.stores.values())
+                payload=token_bytes*sum(range(n+1,n+a.steps+1))
+            else:
+                payload=None
+            balance=[{k:row[k] for k in ('layer','cpu_tokens','gpu_tokens','balance_share','cpu_partition_ms',
+                                         'gpu_partition_ms','balance_gap_ms')}
+                     for row in map(resolve_balance,adapter.split_stats)] if c.get('schedule')=='two_ended' else None
+            return torch.cat(logits,1).cpu(),timings,metrics,payload,balance
         finally:
             if prefetch is not None:prefetch.close();prefetch=None
     try:
@@ -81,12 +104,14 @@ def measure(a,emit,model,path,configs):
             order=list(configs);rng.shuffle(order)
             for c in order:
                 emit('case_started',n=n,config=c,repeat=rep,index_format=a.index_format)
-                value,timings,metrics=trajectory(c)
+                value,timings,metrics,payload,balance=trajectory(c)
                 assert torch.isfinite(value).all()
-                if c['name'] in outputs:assert torch.equal(outputs[c['name']],value),('repeat drift',c)
-                else:outputs[c['name']]=value
+                # A run-time split changes BF16/FP32 rounding between repeats.
+                if c['name'] not in outputs:outputs[c['name']]=value
+                elif c.get('schedule')!='two_ended':assert torch.equal(outputs[c['name']],value),('repeat drift',c)
                 if rep>=0:emit('trajectory',n=n,config=c,repeat=rep,samples=timings,
                     total_ms=sum(s['ms'] for s in timings),logits_sha256=tensor_hash(value),prefetch=metrics,
+                    logical_kv_h2d_bytes=payload,balance=balance,
                     allocated=torch.cuda.memory_allocated(),peak_allocated=torch.cuda.max_memory_allocated())
             masks=affinity_snapshot();allowed={tuple(range(a.threads)),tuple(range(6,6+a.threads))}
             assert all(tuple(v) in allowed for v in masks.values()),masks
@@ -94,9 +119,15 @@ def measure(a,emit,model,path,configs):
         # Untimed matched arithmetic reference; never compare different kernels
         # as though BF16 reordering must be bit-identical.
         for c in configs:
-            if c['prefetch'] or c['execution']=='concurrent':
+            if c.get('schedule')=='two_ended':
+                ref=dict(name='two-ended-reference',backend='absorbed' if c['fraction']==1. else 'selected',
+                         fraction=c['fraction'],share=0.,execution='serial',prefetch=False,key_tile=c['key_tile'])
+                actual,_,_,_,_=trajectory(ref);candidate=outputs[c['name']]
+                emit('numeric_reference',n=n,config=c,comparison=compare(actual,candidate),
+                     argmax_matches=(actual.argmax(-1)==candidate.argmax(-1)).sum().item(),steps=a.steps)
+            elif c['prefetch'] or c['execution']=='concurrent':
                 ref=dict(c,prefetch=False,execution='serial')
-                actual,_,_=trajectory(ref);result=compare(actual,outputs[c['name']])
+                actual,_,_,_,_=trajectory(ref);result=compare(actual,outputs[c['name']])
                 emit('numeric_reference',n=n,config=c,comparison=result)
                 assert result['bit_equal'],c
         # Baseline-only geometry is the simulator input, never candidate timing
@@ -116,7 +147,7 @@ def measure(a,emit,model,path,configs):
             baseline=dict(name=f'baseline-{fraction}',backend='split',fraction=fraction,share=0.,
                           execution='serial',prefetch=False,key_tile=4096)
             split.split_decode=captured
-            try:value,_,_=trajectory(baseline)
+            try:value,_,_,_,_=trajectory(baseline)
             finally:split.split_decode=original
             matches=[c for c in configs if all(c[k]==baseline[k] for k in baseline if k!='name')]
             for c in matches:assert torch.equal(outputs[c['name']],value),('diagnostic drift',c)

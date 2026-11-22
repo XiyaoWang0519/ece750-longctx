@@ -114,7 +114,11 @@ class KimiCapacityOffload:
     def __init__(self, model, capacity, query_tile=64, key_tile=8192,
                  decode_backend="expanded", history_fraction=1.0, decode_key_tile=32768, selector=None,
                  prefill_backend="reference", split_cpu_share=0.,
-                 split_execution="serial", split_worker_cpus=None):
+                 split_execution="serial", split_worker_cpus=None, split_cpu_key_tile=None,
+                 split_schedule="fixed"):
+        if split_schedule not in ("fixed", "two_ended"):
+            raise ValueError("Unknown split schedule")
+        self.split_schedule = split_schedule
         if decode_backend not in ("expanded", "absorbed", "selected", "split") or not 0 < history_fraction <= 1:
             raise ValueError("Unknown decode backend or invalid history fraction")
         if history_fraction != 1 and decode_backend != "absorbed":
@@ -129,7 +133,10 @@ class KimiCapacityOffload:
         self.key_tile = key_tile
         if decode_key_tile < 1:
             raise ValueError("Decode key tile must be positive")
+        if split_cpu_key_tile is not None and (isinstance(split_cpu_key_tile, bool) or split_cpu_key_tile < 1):
+            raise ValueError("Split CPU key tile must be positive")
         self.decode_key_tile = decode_key_tile
+        self.split_cpu_key_tile = split_cpu_key_tile
         self.diagnostics = None
         self.decode_backend = decode_backend
         self.history_fraction = history_fraction
@@ -199,10 +206,12 @@ class KimiCapacityOffload:
                 if owner.split_execution == 'concurrent' and owner.split_worker is None:
                     owner.split_worker = SplitCPUWorker(owner.split_worker_cpus,
                                                         torch.get_num_threads())
+                schedule = {} if owner.split_schedule == 'fixed' else {'schedule': owner.split_schedule}
                 output = split_decode(module, query, store, owner.decode_key_tile,
                                       owner.split_cpu_share, owner.selector, owner.split_stats,
                                       cpu_worker=owner.split_worker if owner.split_execution == 'concurrent' else None,
-                                      observer=owner.split_observer)
+                                      observer=owner.split_observer,
+                                      cpu_key_tile=owner.split_cpu_key_tile, **schedule)
             elif count == 1 and owner.decode_backend == "selected":
                 output = owner.selector.decode(module, query, store, owner.decode_key_tile)
             elif count == 1 and owner.decode_backend == "absorbed":

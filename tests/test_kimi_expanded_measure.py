@@ -9,3 +9,6 @@ class ExpandedConfigurationTests(unittest.TestCase):
         for change,threads in [({'fraction':.1},4),({},8),({'backend':'selected'},4),({'share':1.1},4)]:
             with self.assertRaises(ValueError):validate_config(dict(c,**change),threads)
         validate_config(dict(c,execution='serial'),12)
+        validate_config(dict(c,cpu_key_tile=2048),4)
+        with self.assertRaises(ValueError):validate_config(dict(c,cpu_key_tile=0),4)
+        with self.assertRaises(ValueError):validate_config(dict(c,backend='absorbed',share=0.,execution='serial',prefetch=False,cpu_key_tile=2048),4)

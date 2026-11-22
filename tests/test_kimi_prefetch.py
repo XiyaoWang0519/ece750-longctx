@@ -67,6 +67,8 @@ class PrefetchTests(unittest.TestCase):
                         actual=torch.cat(values,1)
                         if expected is None:expected=actual.clone()
                         else:self.assertTrue(torch.equal(actual,expected))
+                        if prefetch and share==0.:
+                            self.assertGreater(sum(c.stats['hits'] for c in prefetch.caches.values()),0)
                     finally:
                         if prefetch:prefetch.close()
         finally:adapter.close()
