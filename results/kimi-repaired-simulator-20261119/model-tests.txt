@@ -1,0 +1,7 @@
+test_uses_fastest_gpu_baseline_and_requires_every_repeat_for_win (tests.test_kimi_repaired_decode_simulator.RepairedDecodeSimulatorTests.test_uses_fastest_gpu_baseline_and_requires_every_repeat_for_win) ... ok
+test_uses_only_bracketing_anchors_for_each_configuration (tests.test_kimi_repaired_decode_simulator.RepairedDecodeSimulatorTests.test_uses_only_bracketing_anchors_for_each_configuration) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK

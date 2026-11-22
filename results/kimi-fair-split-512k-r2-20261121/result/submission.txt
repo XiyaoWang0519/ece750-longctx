@@ -1,0 +1,3 @@
+Job queued successfully.
+Task ID : 3dfd5679-6a5b-4006-9f10-5e86b8332183
+Log file: /dev/shm/group1-kimi-fair-split-512k-r2.OVqdKRzD/gpu_job_3777422.log

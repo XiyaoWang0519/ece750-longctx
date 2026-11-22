@@ -1,0 +1,67 @@
+{
+  "version": "two-ended-prediction-v1",
+  "status": "prediction_only_not_measured_on_two_ended_runtime",
+  "scope": {
+    "steps": 16,
+    "mla_layers": 7,
+    "threads": 6,
+    "fraction": 1.0,
+    "gpu_key_tile": 32768
+  },
+  "rest_ms": 563.524566513154,
+  "gpu_only_ms": [
+    [
+      32768,
+      657.4929685
+    ],
+    [
+      65536,
+      769.8640455
+    ],
+    [
+      131072,
+      964.4277265000001
+    ],
+    [
+      262144,
+      1367.198721
+    ],
+    [
+      524288,
+      2159.7606294999996
+    ],
+    [
+      1048544,
+      3767.768621
+    ]
+  ],
+  "cpu_tokens_per_ms": [
+    [
+      32768,
+      4862.900045260034
+    ],
+    [
+      262144,
+      5845.757669820923
+    ],
+    [
+      524288,
+      5576.19998493409
+    ],
+    [
+      1048544,
+      5885.154714141846
+    ]
+  ],
+  "overhead_ms": 0.5187999999999999,
+  "share_curve_backtest": {
+    "held_out_points": 214,
+    "median_pct": 0.9928014723768697,
+    "p95_pct": 4.2448861537278,
+    "max_pct": 29.347300941578336
+  },
+  "evidence": {
+    "results/kimi-config-sweep-20261118/run/paths.csv": "290b69350e8457062a63929ae9b1f5473eddd0740dee6dc37a6ca881041bc96a",
+    "results/kimi-concurrent-20261104/calibration-r1/calibrate.jsonl": "1bb45fcc059a2c8abe93a9a8fe1bbd65b896122e7c81959d7acdfcdbd5bc28cd"
+  }
+}

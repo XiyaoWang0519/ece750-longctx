@@ -1,0 +1,9 @@
+[
+  {"name": "absorbed-f1-t32768", "backend": "absorbed", "fraction": 1.0, "share": 0.0, "execution": "serial", "prefetch": false, "key_tile": 32768},
+  {"name": "two-ended-f1-t32768-c1024", "backend": "split", "fraction": 1.0, "share": 0.0, "execution": "concurrent", "prefetch": false, "key_tile": 32768, "cpu_key_tile": 1024, "schedule": "two_ended"},
+  {"name": "two-ended-f1-t32768-c2048", "backend": "split", "fraction": 1.0, "share": 0.0, "execution": "concurrent", "prefetch": false, "key_tile": 32768, "cpu_key_tile": 2048, "schedule": "two_ended"},
+  {"name": "two-ended-f1-t32768-c4096", "backend": "split", "fraction": 1.0, "share": 0.0, "execution": "concurrent", "prefetch": false, "key_tile": 32768, "cpu_key_tile": 4096, "schedule": "two_ended"},
+  {"name": "selected-f0.1-t32768", "backend": "selected", "fraction": 0.1, "share": 0.0, "execution": "serial", "prefetch": false, "key_tile": 32768},
+  {"name": "two-ended-f0.1-t32768-c1024", "backend": "split", "fraction": 0.1, "share": 0.0, "execution": "concurrent", "prefetch": false, "key_tile": 32768, "cpu_key_tile": 1024, "schedule": "two_ended"},
+  {"name": "two-ended-f0.1-t32768-c4096", "backend": "split", "fraction": 0.1, "share": 0.0, "execution": "concurrent", "prefetch": false, "key_tile": 32768, "cpu_key_tile": 4096, "schedule": "two_ended"}
+]

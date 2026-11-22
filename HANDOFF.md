@@ -3,6 +3,16 @@
 Original handoff dated November 5, 2026 (America/Toronto)
 Project directory `/Users/xiyaowang/Developer/Projects/ece750-longctx`
 
+## November 18, 2026 | Full-history CPU/GPU preparation repair
+
+Full-history decode now passes ranges to the CPU/GPU calculation. A 0% CPU share uses the existing GPU attention implementation with the configured block size. The full local suite passed 163 tests and skipped five CUDA-only checks. The local CPU preparation timings, exact 512K prefix hash, paired GPU protocol and course submission receipt are preserved with the experiment. [Repair evidence](results/kimi-full-history-range-20261118/README.md)
+
+The single submitted comparison `90cfcbd7-17f0-4b5a-9e68-9e092a70ac8f` completed at 23:59 Toronto time. It passed 25 CUDA tests and produced 864 formal timed steps. On the original 512K prefix at a fixed 4,096-token block size, the 0% CPU path improved from 10.03 seconds to 6.22 seconds using ranges, and to 3.23 seconds after returning to the existing GPU calculation. The repaired 25% path took 5.59 seconds at that block size and reduced logical KV transfers by 25%. With 32,768-token blocks, the GPU-only and 25% CPU paths took 2.13 and 8.15 seconds, respectively. Raw records, paired contrasts and the figure are archived. [Final GPU results](results/kimi-full-history-range-20261118/README.md#measured-time)
+
+## November 18, 2026 | Offline split configuration sweep
+
+The released simulator replayed 52 registered training traces and produced 1,602 path predictions. The 84-cell primary grid showed limited mixed-share gains within `split`. The corresponding `absorbed` or `selected` reference was faster in all 84 archived comparisons. The archive contains the full per-step predictions and repeats, frozen input hashes, independent score records, test logs, figures, and reproduction commands. [Sweep evidence](results/kimi-config-sweep-20261118/README.md)
+
 ## November 18, 2026 | Simulator release
 
 Both training batches and both independent batches finished and passed archive verification. The validated whole-step profile is now the local simulator default. Build with `make simulator`. The targeted evaluation passed on all eight paths, including the original step-30 gap check. The periodic GPU check has ended. [Release guide](docs/kimi-workload-simulator.md) · [Independent evaluation](results/kimi-step-repair-v2/result/REPORT.md)

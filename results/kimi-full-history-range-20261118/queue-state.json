@@ -1,0 +1,14 @@
+{
+  "checked_at_utc": "2026-11-19T03:51:31.029830+00:00",
+  "submitted_at_toronto": "2026-11-18T20:49:15-05:00",
+  "task_id": "90cfcbd7-17f0-4b5a-9e68-9e092a70ac8f",
+  "scheduler_state": "PENDING",
+  "job_status_present": false,
+  "measurements_present": false,
+  "active_worker_python_processes": 6,
+  "oldest_worker_python_elapsed_seconds": 7518,
+  "prefix_sha256_verified_on_course_server": "295c6e396c7faccc833b74f439f304aa1e4ceb3665bf3bd16b58631e80cf21bd",
+  "source_manifest_verified_on_course_server": true,
+  "submissions": 1,
+  "terminal_evidence_collector_running": true
+}

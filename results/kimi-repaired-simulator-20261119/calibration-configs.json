@@ -1,0 +1,308 @@
+[
+  {
+    "name": "absorbed-f1-s0-t4096-serial-p0",
+    "backend": "absorbed",
+    "fraction": 1.0,
+    "share": 0.0,
+    "execution": "serial",
+    "prefetch": false,
+    "key_tile": 4096
+  },
+  {
+    "name": "split-f1-s0-t4096-serial-p0",
+    "backend": "split",
+    "fraction": 1.0,
+    "share": 0.0,
+    "execution": "serial",
+    "prefetch": false,
+    "key_tile": 4096
+  },
+  {
+    "name": "split-f1-s0.125-t4096-concurrent-p0",
+    "backend": "split",
+    "fraction": 1.0,
+    "share": 0.125,
+    "execution": "concurrent",
+    "prefetch": false,
+    "key_tile": 4096
+  },
+  {
+    "name": "split-f1-s0.25-t4096-concurrent-p0",
+    "backend": "split",
+    "fraction": 1.0,
+    "share": 0.25,
+    "execution": "concurrent",
+    "prefetch": false,
+    "key_tile": 4096
+  },
+  {
+    "name": "split-f1-s0.5-t4096-concurrent-p0",
+    "backend": "split",
+    "fraction": 1.0,
+    "share": 0.5,
+    "execution": "concurrent",
+    "prefetch": false,
+    "key_tile": 4096
+  },
+  {
+    "name": "split-f1-s0.75-t4096-concurrent-p0",
+    "backend": "split",
+    "fraction": 1.0,
+    "share": 0.75,
+    "execution": "concurrent",
+    "prefetch": false,
+    "key_tile": 4096
+  },
+  {
+    "name": "split-f1-s1-t4096-serial-p0",
+    "backend": "split",
+    "fraction": 1.0,
+    "share": 1.0,
+    "execution": "serial",
+    "prefetch": false,
+    "key_tile": 4096
+  },
+  {
+    "name": "split-f1-s0-t4096-serial-p1",
+    "backend": "split",
+    "fraction": 1.0,
+    "share": 0.0,
+    "execution": "serial",
+    "prefetch": true,
+    "key_tile": 4096
+  },
+  {
+    "name": "split-f1-s0.25-t4096-concurrent-p1",
+    "backend": "split",
+    "fraction": 1.0,
+    "share": 0.25,
+    "execution": "concurrent",
+    "prefetch": true,
+    "key_tile": 4096
+  },
+  {
+    "name": "split-f1-s0.5-t4096-concurrent-p1",
+    "backend": "split",
+    "fraction": 1.0,
+    "share": 0.5,
+    "execution": "concurrent",
+    "prefetch": true,
+    "key_tile": 4096
+  },
+  {
+    "name": "absorbed-f1-s0-t32768-serial-p0",
+    "backend": "absorbed",
+    "fraction": 1.0,
+    "share": 0.0,
+    "execution": "serial",
+    "prefetch": false,
+    "key_tile": 32768
+  },
+  {
+    "name": "split-f1-s0-t32768-serial-p0",
+    "backend": "split",
+    "fraction": 1.0,
+    "share": 0.0,
+    "execution": "serial",
+    "prefetch": false,
+    "key_tile": 32768
+  },
+  {
+    "name": "split-f1-s0.125-t32768-concurrent-p0",
+    "backend": "split",
+    "fraction": 1.0,
+    "share": 0.125,
+    "execution": "concurrent",
+    "prefetch": false,
+    "key_tile": 32768
+  },
+  {
+    "name": "split-f1-s0.25-t32768-concurrent-p0",
+    "backend": "split",
+    "fraction": 1.0,
+    "share": 0.25,
+    "execution": "concurrent",
+    "prefetch": false,
+    "key_tile": 32768
+  },
+  {
+    "name": "split-f1-s0.5-t32768-concurrent-p0",
+    "backend": "split",
+    "fraction": 1.0,
+    "share": 0.5,
+    "execution": "concurrent",
+    "prefetch": false,
+    "key_tile": 32768
+  },
+  {
+    "name": "split-f1-s0.75-t32768-concurrent-p0",
+    "backend": "split",
+    "fraction": 1.0,
+    "share": 0.75,
+    "execution": "concurrent",
+    "prefetch": false,
+    "key_tile": 32768
+  },
+  {
+    "name": "split-f1-s1-t32768-serial-p0",
+    "backend": "split",
+    "fraction": 1.0,
+    "share": 1.0,
+    "execution": "serial",
+    "prefetch": false,
+    "key_tile": 32768
+  },
+  {
+    "name": "split-f1-s0-t32768-serial-p1",
+    "backend": "split",
+    "fraction": 1.0,
+    "share": 0.0,
+    "execution": "serial",
+    "prefetch": true,
+    "key_tile": 32768
+  },
+  {
+    "name": "split-f1-s0.25-t32768-concurrent-p1",
+    "backend": "split",
+    "fraction": 1.0,
+    "share": 0.25,
+    "execution": "concurrent",
+    "prefetch": true,
+    "key_tile": 32768
+  },
+  {
+    "name": "split-f1-s0.5-t32768-concurrent-p1",
+    "backend": "split",
+    "fraction": 1.0,
+    "share": 0.5,
+    "execution": "concurrent",
+    "prefetch": true,
+    "key_tile": 32768
+  },
+  {
+    "name": "selected-f0.1-s0-t4096-serial-p0",
+    "backend": "selected",
+    "fraction": 0.1,
+    "share": 0.0,
+    "execution": "serial",
+    "prefetch": false,
+    "key_tile": 4096
+  },
+  {
+    "name": "split-f0.1-s0-t4096-serial-p0",
+    "backend": "split",
+    "fraction": 0.1,
+    "share": 0.0,
+    "execution": "serial",
+    "prefetch": false,
+    "key_tile": 4096
+  },
+  {
+    "name": "split-f0.1-s0.125-t4096-concurrent-p0",
+    "backend": "split",
+    "fraction": 0.1,
+    "share": 0.125,
+    "execution": "concurrent",
+    "prefetch": false,
+    "key_tile": 4096
+  },
+  {
+    "name": "split-f0.1-s0.25-t4096-concurrent-p0",
+    "backend": "split",
+    "fraction": 0.1,
+    "share": 0.25,
+    "execution": "concurrent",
+    "prefetch": false,
+    "key_tile": 4096
+  },
+  {
+    "name": "split-f0.1-s0.5-t4096-concurrent-p0",
+    "backend": "split",
+    "fraction": 0.1,
+    "share": 0.5,
+    "execution": "concurrent",
+    "prefetch": false,
+    "key_tile": 4096
+  },
+  {
+    "name": "split-f0.1-s0.75-t4096-concurrent-p0",
+    "backend": "split",
+    "fraction": 0.1,
+    "share": 0.75,
+    "execution": "concurrent",
+    "prefetch": false,
+    "key_tile": 4096
+  },
+  {
+    "name": "split-f0.1-s1-t4096-serial-p0",
+    "backend": "split",
+    "fraction": 0.1,
+    "share": 1.0,
+    "execution": "serial",
+    "prefetch": false,
+    "key_tile": 4096
+  },
+  {
+    "name": "selected-f0.1-s0-t32768-serial-p0",
+    "backend": "selected",
+    "fraction": 0.1,
+    "share": 0.0,
+    "execution": "serial",
+    "prefetch": false,
+    "key_tile": 32768
+  },
+  {
+    "name": "split-f0.1-s0-t32768-serial-p0",
+    "backend": "split",
+    "fraction": 0.1,
+    "share": 0.0,
+    "execution": "serial",
+    "prefetch": false,
+    "key_tile": 32768
+  },
+  {
+    "name": "split-f0.1-s0.125-t32768-concurrent-p0",
+    "backend": "split",
+    "fraction": 0.1,
+    "share": 0.125,
+    "execution": "concurrent",
+    "prefetch": false,
+    "key_tile": 32768
+  },
+  {
+    "name": "split-f0.1-s0.25-t32768-concurrent-p0",
+    "backend": "split",
+    "fraction": 0.1,
+    "share": 0.25,
+    "execution": "concurrent",
+    "prefetch": false,
+    "key_tile": 32768
+  },
+  {
+    "name": "split-f0.1-s0.5-t32768-concurrent-p0",
+    "backend": "split",
+    "fraction": 0.1,
+    "share": 0.5,
+    "execution": "concurrent",
+    "prefetch": false,
+    "key_tile": 32768
+  },
+  {
+    "name": "split-f0.1-s0.75-t32768-concurrent-p0",
+    "backend": "split",
+    "fraction": 0.1,
+    "share": 0.75,
+    "execution": "concurrent",
+    "prefetch": false,
+    "key_tile": 32768
+  },
+  {
+    "name": "split-f0.1-s1-t32768-serial-p0",
+    "backend": "split",
+    "fraction": 0.1,
+    "share": 1.0,
+    "execution": "serial",
+    "prefetch": false,
+    "key_tile": 32768
+  }
+]
