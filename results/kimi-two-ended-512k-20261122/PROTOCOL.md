@@ -24,6 +24,8 @@ The [two-ended simulator](../kimi-two-ended-sim-20261122/README.md) uses archive
 
 Update, November 22: the [measured fixed-share run](../kimi-two-ended-sim-20261122/README.md#update-from-the-measured-fixed-share-run) implies about 4.9 CPU tokens/us and 3.7 to 4.6 ms of fixed overhead per layer. With those inputs the expected 512K result is 17% to 22% slower than GPU-only unless the overhead is reduced below about 1 ms per layer.
 
+Correction, November 23: **that 17% to 22% expectation was wrong.** It applied the intercept of the CPU-limited branch to the GPU-limited side. The [overhead probe](../kimi-overhead-probe-20261122/README.md#result) measured two-ended decode at +0.04% and +0.72% against GPU-only, and a fixed penalty of 0.71 ms per layer.
+
 - **Faster:** faster in all six paired rounds, with a median paired reduction above 3%. This is the project's existing practical gate.
 - **Small gain:** faster in all six paired rounds, with a median reduction of 3% or less.
 - **Tie:** median paired change within ±1%, without being faster in all six rounds.

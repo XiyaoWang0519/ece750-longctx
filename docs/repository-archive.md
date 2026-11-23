@@ -2,6 +2,10 @@
 
 Write all project reports in English, including generated Markdown reports, interim comparisons and final evaluations.
 
+## November 23, 2026 archive update
+
+The repository now holds the [two-ended CPU/GPU phase](kimi-two-ended-cpu-gpu-20261123.md): source, tests, READMEs, job scripts, receipts, frozen `benchmark-source.tgz` files, raw `measure*.jsonl` logs, summaries and hardware records. Per-job source copies, compiled kernels and console logs under each `result/` folder stay local through `.gitignore`, and each job's source remains in its `benchmark-source.tgz`. Their entries in `result.sha256` therefore need the filter shown in the record when checking a fresh clone.
+
 ## November 17, 2026 archive update
 
 The private repository contains the November 3–17 experiment entry points, candidate models, frozen predictors, example traces and audited summaries. Per-allocation source copies, large raw archives, model weights and prefix tensors are stored locally. Verify the original archive SHA before reproducing an evaluation. For the latest findings and the submitted diagnostic, see the [experiment report](kimi-simulator-experiment-20261117.md).

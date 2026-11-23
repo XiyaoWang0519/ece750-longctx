@@ -1,0 +1,3 @@
+Job queued successfully.
+Task ID : 064068c6-0d18-4506-9eda-bd468fc4d51c
+Log file: /dev/shm/group1-kimi-native-cpu-r3.i5Vhkb0R/gpu_job_78838.log

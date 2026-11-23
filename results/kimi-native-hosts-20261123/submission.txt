@@ -1,0 +1,4 @@
+Job queued successfully.
+Task ID : de45a166-a84a-498a-a7b0-370ce46ddcd3
+Log file: /dev/shm/group1-kimi-native-hosts.DTUlVDtF/gpu_job_102637.log
+QUEUE waiting=0 running=1

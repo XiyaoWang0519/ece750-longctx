@@ -1,0 +1,324 @@
+# Two-ended CPU/GPU decode for Kimi Linear
+
+Record of the experiment phase from November 22 to 23, 2026. All measurements ran on the course server `nebula20` through the `gpu-submit` queue.
+
+## Summary
+
+**Splitting MLA attention between the CPU and GPU made decode faster than the fastest GPU-only configuration we measured: 7.00% at 512K and 12.71% at 1M.** The split won all 12 paired rounds at both lengths.
+
+| Context | Fastest GPU-only (16K GPU tile) | CPU + GPU | Median paired change | Faster rounds |
+|---|---:|---:|---:|---:|
+| 512K | 1,941.1 ms | **1,810.2 ms** | **-7.00%** | 12 of 12 |
+| 1M | 3,190.6 ms | **2,791.0 ms** | **-12.71%** | 12 of 12 |
+
+Times are the median total of 16 decode steps (112 MLA layer decodes). They come from [job `56ee7390`](../results/kimi-rounding-control-20261123/README.md).
+
+Three changes produced the result:
+
+1. **Two-ended claiming.** The CPU claims history from the front and the GPU claims from the back until they meet. No CPU share is configured, so the balance point is found at run time in every layer.
+2. **An asynchronous merge.** The CPU partial reaches the GPU through a non-blocking copy, so the host does not wait for queued GPU work.
+3. **A native CPU kernel.** A C and AVX-512 kernel runs the CPU side 2.85 times as fast as PyTorch at six threads in the same run. The CPU's share of the history rose from about 8% to about 19%.
+
+The best configuration of the server's 12 cores is **six cores for the CPU attention team and six for the host threads that drive the GPU**.
+
+What this phase does not establish:
+
+- **Numerical equivalence.** Split logits differ from GPU-only by about 2.0% in relative L2. Regrouping the same GPU-only sum moves them by 1.3% to 1.7%. All paths chose the same top-1 token on 16 of 16 teacher-forced steps. No high-precision reference has been computed.
+- **A held-out configuration.** The project owner waived the fresh-prefix rule for this phase, so the final configuration was chosen and reported on the same 512K and 1M prefixes.
+- **Answer quality.** This phase measures decode time and logit agreement. It does not evaluate answers.
+
+## Question
+
+Kimi Linear 48B runs seven MLA layers per decode step. Each one attends over the full history. With the compressed KV stored on the CPU, the GPU path must move that history over PCIe before it can compute. The CPU can compute on the same history in place.
+
+The goal is the balance point where
+
+`CPU compute time = KV transfer time + GPU compute time`.
+
+For one layer, with CPU share `s`:
+
+`T(s) = A + max(Bg(1 - s), Bc * s)`
+
+`A` is the fixed cost of a layer, `Bg` is the GPU path's time for the whole history, including transfer, and `Bc` is the CPU's time for the whole history. The ideal share is `Bg / (Bg + Bc)`, and the ideal partition time is `Bg * Bc / (Bg + Bc)`. Guessing `s` in advance is fragile because `Bg` and `Bc` change with context length, thread count and machine state.
+
+## Method
+
+### Scheduling
+
+| Schedule | Behavior |
+|---|---|
+| `fixed` | The CPU takes a configured share of the history. |
+| `two_ended` | The CPU claims 2,048-token tiles from the front and the GPU claims tiles from the back until they meet. |
+| `two_ended_paced` | Same claims, but each GPU claim is sized from the rates measured in the current layer so both sides are predicted to finish together. |
+
+Both sides compute attention in FP32 over BF16 history. Their partial results are merged with an LSE merge, and the result is rounded back to BF16.
+
+### Asynchronous merge
+
+A blocking `.to(device)` of the CPU partial makes the host wait for all queued GPU work. With `split_async_merge`, the partial moves through reusable pinned buffers with a non-blocking copy, and the merge is queued behind running GPU work.
+
+### Native CPU kernel
+
+[`kvoffload/kimi_cpu_kernel.c`](../kvoffload/kimi_cpu_kernel.c) changes the unit of parallel work:
+
+- Each thread claims a small chunk of history and computes it from start to finish. The PyTorch path runs about a dozen separate parallel operations per CPU tile.
+- BF16 values are widened to FP32 sixteen at a time.
+- Scores and numerators use a 12-by-2-vector register-blocked kernel with fused multiply-add.
+- Chunk results fold in chunk order, in parallel across columns, so **the output does not depend on the thread count or claim timing**.
+- The claim counter and barrier sit on separate cache lines from the read-only job description.
+
+[`kvoffload/kimi_native.py`](../kvoffload/kimi_native.py) builds the kernel for the running machine and calls it through `ctypes`. An explicitly requested native kernel never falls back to PyTorch, so a failed build cannot silently change what an experiment measures.
+
+## Setup
+
+| Item | Value |
+|---|---|
+| Model | `moonshotai/Kimi-Linear-48B-A3B-Instruct`, revision `e1df551a447157d4658b573f9a695d57658590e9`, BF16, batch 1 |
+| MLA shape | 32 heads, latent rank 512, shared rank 64 |
+| CPU | AMD Threadripper PRO 9945WX, 12 cores, 24 threads, two L3 domains, AVX-512 with BF16 |
+| GPU | NVIDIA RTX PRO 6000, 96 GB, driver 595.45.04 |
+| Software | PyTorch 2.14.0 (CUDA 13.2), GCC 13.3 |
+| 512K prefix | SHA-256 `337617b5c185e9de8ac993c840a6cfc9a512d9d62fb7618695921ac5f7ebb785` |
+| 1M prefix | 1,048,544 tokens, SHA-256 `e984b6b7abd0ae341dd3b7cf962378d48a056f80c33f7fa777828706f44cdafe` |
+| Decode | 16 teacher-forced steps, 7 MLA layers per step |
+| CPU claim | 2,048 tokens |
+
+Each path ran one warm-up, then randomized timed rounds, then instrumented rounds that do not enter any timing comparison. The overhead probe used 6 timed rounds. All later runs used 12.
+
+### Project gates
+
+A candidate is compared with its control round by round.
+
+| Gate | Condition |
+|---|---|
+| Faster | Faster in every round, with a median reduction above 3% |
+| Small gain | Faster in every round, with a median reduction of 3% or less |
+| Tie | Median change within ±1%, without being faster in every round |
+| Slower | Median change above +1% |
+| Unclassified | Anything else |
+
+## Runs
+
+| # | Run | Job | Question | Outcome |
+|---:|---|---|---|---|
+| 1 | [Overhead probe](../results/kimi-overhead-probe-20261122/README.md) | `0c44579a` | What is the fixed cost of splitting? | 0.71 ms per layer. Two-ended tied GPU-only at 512K. |
+| 2 | [Async merge, 512K](../results/kimi-async-merge-20261123/README.md) | `763ae041` | Does a non-blocking merge remove that cost? | Bit-identical and slightly faster than blocking, still a tie. |
+| 3 | [Async merge, 1M](../results/kimi-async-merge-1m-20261123/README.md) | `f602e80b` | Does the CPU's saving grow with context? | -3.52%, 12/12, Faster. Matched the written prediction. |
+| 4 | [Native kernel, first package](../results/kimi-native-cpu-20261123/README.md) | `a3f7afab` | | Cancelled in the queue. No measurements. |
+| 5 | [Native kernel r2](../results/kimi-native-cpu-r2-20261123/README.md) | `e9539010` | Is a coarse-grained kernel faster? | Not yet: 7.6% slower than PyTorch at six threads. |
+| 6 | [Native kernel r3](../results/kimi-native-cpu-r3-20261123/README.md) | `064068c6` | Does rewriting the hot paths help? | 2.85x on the CPU. -5.75% at 512K, -10.18% at 1M. |
+| 7 | [Thread teams](../results/kimi-native-teams-20261123/README.md) | `02c59489` | Do more threads or smaller chunks help? | Six threads and chunk 64 are best. More threads hurt. |
+| 8 | [Host and team placement](../results/kimi-native-hosts-20261123/README.md) | `de45a166` | Was the slowdown core contention? | Yes for the partition time. Six and six is the best split. |
+| 9 | [Rounding control](../results/kimi-rounding-control-20261123/README.md) | `56ee7390` | Is the baseline fair, and how large is rounding drift? | -7.00% and -12.71% against the fastest GPU-only tile. |
+
+## Results
+
+### 1. The fixed cost of splitting
+
+The [overhead probe](../results/kimi-overhead-probe-20261122/README.md#result) measured a fixed penalty of **0.71 ms per MLA layer** (95% bootstrap interval 0.55 to 0.98). Moving and merging the CPU partial accounts for 0.29 ms, lost asynchronous overlap for about 0.19 ms and the query transfer for 0.04 ms. About 0.19 ms is unlocated. These parts assume no overlap between them.
+
+This corrected an earlier written expectation that two-ended decode would be 17% to 22% slower at 512K. That estimate applied the intercept of the CPU-limited branch to the GPU-limited side. The measured two-ended change was +0.04%.
+
+### 2. Asynchronous merge at 512K
+
+| Path | Blocking vs GPU-only | Async vs GPU-only | Async gate |
+|---|---:|---:|---|
+| Fixed 1/128 | +6.08% | +1.80% | Slower |
+| Fixed 3/32 | +3.57% | +4.99% | Slower |
+| Two-ended | +0.39% | -0.26% | Tie |
+| Paced two-ended | +0.73% | +0.01% | Tie |
+
+Both asynchronous fixed-share paths were bit-identical to their blocking versions. No path beat GPU-only at 512K with the PyTorch CPU kernel.
+
+### 3. Longer context at 1M
+
+The CPU's saving grows with context length while the fixed cost does not. Before the run we predicted a 3.5% reduction (range 3.3% to 4.5%) and an 8.0% CPU share.
+
+| Quantity | Predicted | Measured |
+|---|---:|---:|
+| Median reduction | 3.5% | 3.52% |
+| CPU token share | 8.0% | 8.2% |
+
+Two-ended decode with the async merge took 3,084 ms against 3,183 ms for GPU-only, **-3.52%** (95% interval -3.98% to -3.05%), faster in all 12 rounds. At this point the CPU was the limiting resource.
+
+### 4. Native CPU kernel
+
+The first working version (r2) was **not** faster. At its default 256-token chunk it took 28.98 ms against 26.94 ms for six-thread PyTorch, and one thread took 110 ms against 88 ms. r3 rewrote the hot paths.
+
+**CPU only, 131,072 tokens, median of 15 rounds (r3).**
+
+| Threads | PyTorch | Native, chunk 128 | Speedup |
+|---:|---:|---:|---:|
+| 1 | 94.96 ms | 45.69 ms | 2.08x |
+| 2 | 61.66 ms | 24.28 ms | 2.54x |
+| 4 | 42.38 ms | 14.60 ms | 2.90x |
+| 6 | 33.20 ms | 11.65 ms | 2.85x |
+| 8 | not run | 10.57 ms | |
+| 11 | not run | 8.97 ms | |
+
+At six threads, chunks of 32, 64, 256 and 512 tokens took 12.21, **11.13**, 13.32 and 15.18 ms. Native output was identical across thread counts and within 7.1e-7 relative L2 of PyTorch at chunk 128.
+
+**The 2.85x figure is a within-run ratio.** Six-thread PyTorch took 26.94 ms in r2 and 33.20 ms in r3. Against the faster r2 value, r3's 11.65 ms is 2.31 times as fast.
+
+**End to end (r3), 12 paired rounds.**
+
+| Context | GPU-only | PyTorch two-ended | Native two-ended | Native vs GPU-only |
+|---|---:|---:|---:|---:|
+| 512K | 1,954.5 ms | 1,933.4 ms | 1,843.1 ms | -5.75%, 12/12, Faster |
+| 1M | 3,205.9 ms | 3,094.7 ms | 2,884.7 ms | -10.18%, 12/12, Faster |
+
+The CPU's median token share rose from about 8% to 16.4%.
+
+### 5. Thread count and chunk size
+
+| Case | 512K | vs GPU-only | 1M | vs GPU-only |
+|---|---:|---:|---:|---:|
+| GPU-only | 1,976.4 ms | | 3,199.2 ms | |
+| 6 threads, chunk 128 | 1,852.2 ms | -6.22%, 12/12 | 2,860.9 ms | -10.65%, 12/12 |
+| **6 threads, chunk 64** | **1,824.5 ms** | **-8.08%, 12/12** | **2,783.6 ms** | **-13.05%, 12/12** |
+| 8 threads, chunk 64 | 1,940.5 ms | -1.90%, 10/12 | 2,968.2 ms | -7.09%, 12/12 |
+| 11 threads, chunk 64 | 2,437.7 ms | +22.81%, 0/12 | 3,798.6 ms | +17.95%, 2/12 |
+| 11 threads, chunk 128 | 2,482.9 ms | +25.69%, 0/12 | 3,946.8 ms | +22.63%, 0/12 |
+
+More threads were faster on the CPU alone and slower in the full decode.
+
+### 6. Host and team placement
+
+Teams above six threads shared CPUs 1 to 5 with the host threads that drive the GPU. This run placed each side on its own cores.
+
+| Case | Team CPUs | Host CPUs | 512K | vs GPU-only | 1M | vs GPU-only |
+|---|---|---|---:|---:|---:|---:|
+| GPU-only | none | 0-5 | 1,966.9 ms | | 3,211.4 ms | |
+| GPU-only | none | 0-1 | 2,303.8 ms | +15.79%, 5/12 | 3,714.6 ms | +15.28%, 2/12 |
+| **6 threads** | **6-11** | **0-5** | **1,828.0 ms** | **-8.07%, 11/12** | **2,778.3 ms** | **-13.33%, 12/12** |
+| 6 threads | 6-11 | 0-1 | 2,058.7 ms | +4.13%, 5/12 | 3,374.5 ms | +4.94%, 2/12 |
+| 8 threads | 6-11, 4-5 | 0-3 | 1,891.2 ms | -4.69%, 8/12 | 3,061.9 ms | -5.15%, 10/12 |
+| 10 threads | 6-11, 2-5 | 0-1 | 2,197.8 ms | +11.41%, 2/12 | 3,319.4 ms | +2.61%, 4/12 |
+| 11 threads | 6-11, 1-5 | 0 | 2,195.7 ms | +10.90%, 3/12 | 3,332.9 ms | +3.56%, 3/12 |
+
+- **Contention explained the slow partitions.** With separate cores, the 11-thread 1M CPU partition fell from 27.5 ms to 16.9 ms.
+- **The host needs its cores.** GPU-only became about 15% slower on two host CPUs, so larger CPU teams lose more outside attention than they gain inside it.
+- **Six and six repeated across runs.** It measured -8.08% then -8.07% at 512K, and -13.05% then -13.33% at 1M. The 512K result in this run is Unclassified under the gates because 1 of 12 rounds was slower.
+
+### 7. Fair baseline and rounding control
+
+The earlier control used a 32K GPU tile. This run tested whether another tile is faster, and how far logits move when only the grouping of the same sum changes.
+
+| Baseline | 512K baseline | Split change | 1M baseline | Split change |
+|---|---:|---:|---:|---:|
+| **GPU tile 16,384 (fastest)** | **1,941.1 ms** | **-7.00%, 12/12, Faster** | **3,190.6 ms** | **-12.71%, 12/12, Faster** |
+| GPU tile 32,768 | 1,967.0 ms | -7.69%, 12/12, Faster | 3,208.9 ms | -13.10%, 12/12, Faster |
+| GPU tile 65,536 | 2,002.9 ms | -9.53%, 12/12, Faster | 3,216.9 ms | -13.44%, 12/12, Faster |
+
+**Use -7.00% and -12.71% as the headline figures**, because they are the comparison most favorable to GPU-only.
+
+This job pinned the CPU team to CPUs 6 to 11 and left the host threads unpinned. The placement job pinned the host to CPUs 0 to 5 and measured the same configuration at 1,828.0 ms and 2,778.3 ms, against 1,810.2 ms and 2,791.0 ms here.
+
+## Balance point
+
+The scheduler reached close to the ideal split at 1M. In the [placement run](../results/kimi-native-hosts-20261123/README.md):
+
+| Quantity | Value |
+|---|---:|
+| GPU-only MLA time per layer, `Bg` | 22.0 ms |
+| CPU time for the whole history, `Bc`, from 16.99 ms at an 18.75% share | 90.6 ms |
+| Ideal balanced partition, `Bg * Bc / (Bg + Bc)` | 17.7 ms |
+| Measured GPU partition | 18.0 ms |
+| Measured CPU partition | 17.0 ms |
+| Ideal CPU share, `Bg / (Bg + Bc)` | 19.6% |
+| Measured median CPU share | 18.75% |
+
+The remaining gap inside attention is small. Further gains need a faster CPU or GPU path, or less time outside attention.
+
+## Numerical behavior
+
+Relative L2 distance of logits from the 32K-tile GPU-only path:
+
+| Case | 512K | 1M | Top-1 agreement |
+|---|---:|---:|---:|
+| GPU tile 16,384 | 1.64% | 1.68% | 16 of 16 |
+| GPU tile 65,536 | 1.34% | 1.65% | 16 of 16 |
+| Native split | 1.95% | 2.02% | 16 of 16 |
+
+The likely mechanism is BF16 rounding, and this has not been proven. Both paths compute in FP32 and then store a BF16 result. BF16 values near 1 are spaced 1/128 apart, so FP32 values of 1.003905 and 1.003907 round to 1.0000 and 1.0078. A 0.0002% difference becomes 0.78%, and it then passes through later layers and steps.
+
+The evidence supports this reading in two ways. Changing only the GPU tile size, with no CPU involved, produces most of the same distance. And the CPU kernel on its own agrees with PyTorch's CPU path to about 1e-6.
+
+The split distance is still 1.2 to 1.5 times the two tiling controls, and two controls cannot show whether that excess is noise. An FP64 reference would settle it. We chose not to run one for this phase because the top-1 results and the size of the drift do not affect the speed conclusion.
+
+Two limits apply to the top-1 result. Steps are teacher-forced, so a different token cannot change later inputs. And 16 steps on one prefix per length is a small sample.
+
+**Safe wording:** "Logit differences are the same order as the rounding drift from regrouping the GPU-only sum, with top-1 agreement on all 16 steps." Do not say the outputs are identical.
+
+## Limits
+
+- **Same prefixes for selection and reporting.** Each length used one prefix, and the owner waived the held-out requirement.
+- **The 1M prefix repeats text.** The corpus has 786,425 tokens, so the last quarter of the 1M context repeats its start. That is acceptable for full-history timing and says nothing about retrieval quality.
+- **Decode only.** Prefill, index upload and reset are not included.
+- **Compare within a run.** GPU-only at 1M measured between 3,040.7 ms and 3,216.9 ms across jobs. Six-thread PyTorch on the CPU alone measured 26.94 ms and 33.20 ms. The paired changes are valid within each job.
+- **One machine.** Results apply to this CPU, GPU and software stack.
+- **The split uses more of the machine.** It keeps six more CPU cores busy than GPU-only. Power and energy were not measured.
+- **Defaults are unchanged.** The new paths are opt-in. The default schedule is `fixed` and the default CPU kernel is `torch`.
+- **Thread scaling is below linear.** The cause (clock speed, memory or cache) was not measured.
+
+## Mistakes and corrections
+
+| What happened | Effect | Resolution |
+|---|---|---|
+| The first native package disabled fused multiply-add, because GCC's `-std=c11` turns contraction off. | The package was not representative. | Cancelled in the queue. r2 builds with `-ffp-contract=fast`. |
+| A worker's first PyTorch use adopted the latest process-wide thread count. | The first CPU probe would have compared against single-threaded PyTorch. | Fixed before r2. The probe now fails on a wrong count. |
+| `gpu-submit --help` was run to read the help text. The tool queued `--help` as a command (`5feecbfd`). | One unintended queue entry. It never started. | Cancelled immediately. `gpu-submit` has no help flag, so do not pass exploratory arguments to it. |
+| An earlier note expected two-ended decode to be 17% to 22% slower at 512K. | The expectation was wrong. | Corrected in the [two-ended protocol](../results/kimi-two-ended-512k-20261122/PROTOCOL.md). |
+| Early progress reports quoted -8.07% and -13.33%. | These used the 32K-tile control, which is not the fastest GPU-only baseline. | The headline now uses the 16K tile: -7.00% and -12.71%. |
+
+## Using the new paths
+
+```python
+adapter.decode_backend = "split"
+adapter.split_schedule = "two_ended"
+adapter.split_execution = "concurrent"
+adapter.split_async_merge = True
+adapter.split_cpu_kernel = "native"
+adapter.split_native_cpus = (6, 7, 8, 9, 10, 11)
+adapter.split_native_chunk = 64
+adapter.split_cpu_key_tile = 2048
+```
+
+Keep other work off CPUs 6 to 11, and leave the host at least six cores. The probe's exact setup is in [`bench/kimi_overhead_probe.py`](../bench/kimi_overhead_probe.py), under the `rounding` and `native_hosts` case sets.
+
+| File | Role |
+|---|---|
+| `kvoffload/kimi_two_ended.py` | Two-ended and paced claim logic |
+| `kvoffload/kimi_split.py` | Split decode, async merge and CPU worker |
+| `kvoffload/kimi_cpu_kernel.c` | Native CPU kernel |
+| `kvoffload/kimi_native.py` | Kernel build and Python binding |
+| `bench/kimi_overhead_probe.py` | End-to-end paired probe and all case sets |
+| `bench/kimi_cpu_kernel_probe.py` | CPU-only kernel comparison |
+| `analysis/kimi_merge_probe.py` | Paired gates and run summaries |
+
+## Evidence and verification
+
+Each run directory holds its README, job script, submission receipt, source hashes, frozen `benchmark-source.tgz` and a `result/` folder with raw `measure*.jsonl`, summaries, hardware records and CUDA test output.
+
+Per-job source copies, compiled kernels and duplicate console logs inside `result/` stay local and are ignored by Git, following the [archive rules](repository-archive.md). The frozen source for every job is in its `benchmark-source.tgz`.
+
+Before this record was written:
+
+- All 413 files listed in the eight `result.sha256` manifests passed SHA-256 verification.
+- All 267 per-job source copies matched their job's `benchmark-source.tgz`.
+- Every median, paired change, win count and gate for the seven merge-probe jobs was recomputed from the raw logs and matched the stored summaries.
+
+To check a run from a fresh clone:
+
+```bash
+cd results/kimi-rounding-control-20261123/result
+grep -vE '\./((analysis|bench|kvoffload|tests|native)/|gpu_job_)' result.sha256 | shasum -a 256 -c -
+```
+
+To recompute a summary from the raw log, run this from the repository root:
+
+```bash
+python -m analysis.kimi_merge_probe results/kimi-rounding-control-20261123/result/measure-1m.jsonl --output /tmp/summary-1m.json
+```
+
+Model weights, prefix tensors and logits are not in the repository.

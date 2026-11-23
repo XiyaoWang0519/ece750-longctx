@@ -1,0 +1,4 @@
+Job queued successfully.
+Task ID : 56ee7390-23a8-4ddd-bbdd-5121f850bc70
+Log file: /dev/shm/group1-kimi-rounding.V9yLQbtV/gpu_job_104445.log
+QUEUE waiting=0 running=1

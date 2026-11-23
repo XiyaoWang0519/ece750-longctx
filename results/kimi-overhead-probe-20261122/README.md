@@ -37,3 +37,23 @@ CPU thread wake-ups are unlikely to be the main fixed cost. The 25% path made ab
 3. The measured two-ended change against GPU-only, using the gates in the [two-ended protocol](../kimi-two-ended-512k-20261122/PROTOCOL.md).
 
 Report every path, including slower ones.
+
+## Result
+
+The probe ran on November 22 (job `0c44579a`, exit 0, 56 CUDA tests passed, [raw record](result/measure.jsonl)). GPU-only took a median of 1,797 ms.
+
+| Frozen quantity | Measured | Reading |
+|---|---:|---|
+| Hidden host work | 0.19 ms per layer | Below 2 ms, so not the main cause |
+| Fixed penalty | 0.71 ms per layer | At or below 1 ms, so a balanced split can beat GPU-only |
+| Fitted balance share | 9.34% | Best fitted time 1,774 ms (-1.27%) |
+
+| Path | Median paired change | Faster rounds | Gate |
+|---|---:|---:|---|
+| Two-ended, 2,048-token CPU tile | +0.04% | 3 of 6 | Tie |
+| Two-ended, 1,024-token CPU tile | +0.72% | 1 of 6 | Tie |
+| Fixed 3/32 share | -1.37% | 5 of 6 | Unclassified |
+
+The 95% bootstrap interval of the fixed penalty is 0.55 to 0.98 ms per layer. Stage timelines attribute 0.29 ms to moving and merging the CPU partial, about 0.19 ms to lost asynchronous overlap (interval -0.02 to 0.39), 0.04 ms to the query transfer, and leave 0.19 ms unlocated. These parts are estimates that assume no overlap between them.
+
+Split paths differ from GPU-only logits by 1.6% to 1.9% in relative L2, with top-1 agreement on all 16 steps. This has not been shown to be rounding alone.
