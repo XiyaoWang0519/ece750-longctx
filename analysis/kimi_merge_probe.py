@@ -35,18 +35,26 @@ def blocking_name(case):
 
 def summarize(rows):
     start = rows[0]
-    times, balance, profiles = {}, {}, {}
+    times, balance, profiles, retrieval = {}, {}, {}, {}
     for row in rows:
         if row['event'] == 'measurement' and row['repeat'] >= 0:
             times.setdefault(row['case'], {})[row['repeat']] = row['total_ms']
             if row.get('balance'):
                 balance.setdefault(row['case'], []).extend(row['balance'])
+            if 'selected_tokens' in row:
+                retrieval.setdefault(row['case'], []).append(row)
         elif row['event'] == 'stage_profile':
             profiles.setdefault(row['case'], []).append(row)
     names = [case['name'] for case in start['cases']]
     expected = list(range(start['repeats']))
     if set(times) != set(names) or any(sorted(v) != expected for v in times.values()):
         raise ValueError('Probe does not contain every case and repeat')
+    retrieval_gpu = [case['name'] for case in start['cases'] if case.get('backend') == 'selected']
+    fastest = {}
+    if start.get('case_set') == 'host_baseline':
+        for label, backend in (('full', 'absorbed'), ('fine10', 'selected')):
+            names = [case['name'] for case in start['cases'] if case['backend'] == backend]
+            fastest[label] = min(names, key=lambda name: statistics.median(times[name].values()))
     cases = {}
     for case in start['cases']:
         name = case['name']
@@ -65,8 +73,20 @@ def summarize(rows):
             cases[name]['balance'] = {key: statistics.median(row[key] for row in balance[name])
                                       for key in ('balance_share', 'cpu_partition_ms',
                                                   'gpu_partition_ms', 'balance_gap_ms')}
+        if name in retrieval:
+            cases[name]['retrieval'] = {key: statistics.median(row[key] for row in retrieval[name])
+                                        for key in ('selected_tokens', 'kv_h2d_bytes')}
+        if case.get('backend') == 'split' and case.get('fraction', 1) < 1:
+            cases[name]['versus_retrieval_gpu'] = {reference: paired(times, name, reference)
+                                                   for reference in retrieval_gpu}
+        if case.get('backend') == 'split' and fastest:
+            cases[name]['versus_fastest_gpu'] = {label: dict(reference=reference,
+                                                             **paired(times, name, reference))
+                                                 for label, reference in fastest.items()}
+    compared = {row['candidate']: {key: row[key] for key in ('bit_equal', 'relative_l2', 'argmax_matches')}
+                for row in rows if row['event'] == 'retrieval_comparison'}
     return dict(control_ms=statistics.median(times[CONTROL].values()), rounds=start['repeats'],
-                cases=cases,
+                cases=cases, **(dict(retrieval_numerics=compared) if compared else {}),
                 paired_bit_checks={row['candidate']: row['bit_equal'] for row in rows
                                    if row['event'] == 'paired_comparison'},
                 numerics={row['candidate']: {key: row[key] for key in

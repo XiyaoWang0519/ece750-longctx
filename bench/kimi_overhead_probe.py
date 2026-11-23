@@ -5,7 +5,7 @@ spans and GPU event times, both relative to a synchronized step start.
 """
 import argparse
 from contextlib import contextmanager
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 import json
 import math
 import os
@@ -43,6 +43,7 @@ class Case:
     cpu_chunk: int | None = None
     host_cpus: int | None = None  # When set, host threads are confined to this many CPUs.
     gpu_tile: int | None = None  # Overrides GPU_TILE, to regroup the same FP32 sums.
+    fraction: float = 1.  # Share of history blocks kept by retrieval. 0.1 is fine10.
 
 
 CASES = (
@@ -103,8 +104,32 @@ ROUNDING_CASES = (
     Case('native-t6-c64-async', cpu_tile=2048, schedule='two_ended', async_merge=True,
          cpu_kernel='native', cpu_threads=6, cpu_chunk=64),
 )
+# Fine10 keeps about 10% of history, so GPU tiles must shrink or the GPU claims it all at once.
+RETRIEVAL_CASES = (
+    Case(CONTROL, 'absorbed'),
+    Case('gpu-only-tile16k', 'absorbed', gpu_tile=16384),
+    Case('native-full-c2048', cpu_tile=2048, schedule='two_ended', async_merge=True,
+         cpu_kernel='native', cpu_threads=6, cpu_chunk=64),
+    Case('fine10-gpu', 'selected', fraction=.1),
+    Case('fine10-gpu-tile16k', 'selected', fraction=.1, gpu_tile=16384),
+    Case('fine10-gpu-tile4k', 'selected', fraction=.1, gpu_tile=4096),
+    Case('fine10-native-t4k-c1024', cpu_tile=1024, schedule='two_ended', async_merge=True,
+         cpu_kernel='native', cpu_threads=6, cpu_chunk=64, gpu_tile=4096, fraction=.1),
+    Case('fine10-native-paced-t16k-c1024', cpu_tile=1024, schedule='two_ended_paced', async_merge=True,
+         cpu_kernel='native', cpu_threads=6, cpu_chunk=64, gpu_tile=16384, fraction=.1),
+)
+# A GPU-only path has no CPU team, so its fair baseline may give the host every core.
+HOST_BASELINE_CASES = (
+    Case(CONTROL, 'absorbed', host_cpus=6),
+    *(Case(f'gpu-only{"-tile16k" if tile else ""}-h{host}', 'absorbed', gpu_tile=tile, host_cpus=host)
+      for host in (6, 12, 24) for tile in (None, 16384) if tile or host != 6),
+    *(Case(f'fine10-gpu{"-tile16k" if tile else ""}-h{host}', 'selected', fraction=.1, gpu_tile=tile,
+           host_cpus=host) for host in (6, 12, 24) for tile in (None, 16384)),
+    *(replace(case, host_cpus=6) for case in RETRIEVAL_CASES if case.schedule != 'fixed'),
+)
 CASE_SETS = dict(overhead=CASES, merge=MERGE_CASES, merge_long=LONG_MERGE_CASES, native=NATIVE_CASES,
-                 native_teams=NATIVE_TEAM_CASES, native_hosts=NATIVE_HOST_CASES, rounding=ROUNDING_CASES)
+                 native_teams=NATIVE_TEAM_CASES, native_hosts=NATIVE_HOST_CASES, rounding=ROUNDING_CASES,
+                 retrieval=RETRIEVAL_CASES, host_baseline=HOST_BASELINE_CASES)
 
 
 def team_cpus(case):
@@ -185,6 +210,10 @@ def trajectory(model, adapter, restore, ids, n, case, steps, profile=None):
     if case.host_cpus:
         pin_host(case.host_cpus)
     cache = restore()
+    selector = adapter.selector
+    if selector is not None:
+        selector.fraction = case.fraction
+    before = dict(selector.metrics) if selector is not None and case.fraction < 1 else None
     adapter.decode_backend = case.backend
     adapter.split_cpu_share = case.share
     adapter.split_schedule = case.schedule
@@ -217,11 +246,16 @@ def trajectory(model, adapter, restore, ids, n, case, steps, profile=None):
         if case.schedule != 'fixed':
             balance = [{key: row[key] for key in BALANCE_FIELDS}
                        for row in map(resolve_balance, adapter.split_stats)]
+        retrieval = {} if before is None else {key: selector.metrics[key] - before[key]
+                                               for key in ('selected_tokens', 'kv_h2d_bytes')}
         return torch.cat(logits, dim=1).cpu(), dict(
-            samples=timings, total_ms=sum(sample['ms'] for sample in timings), balance=balance)
+            samples=timings, total_ms=sum(sample['ms'] for sample in timings), balance=balance,
+            **retrieval)
     finally:
         for handle in handles:
             handle.remove()
+        if selector is not None:
+            selector.fraction = 1.
         adapter.split_observer = None
         adapter.split_schedule = 'fixed'
         adapter.split_async_merge = False
@@ -250,6 +284,7 @@ def measure(model, path, args, emit):
     rng = random.Random(args.seed + n)
     outputs, digests = {}, {}
     cases = CASE_SETS[args.case_set]
+    retrieval = next((case.name for case in cases if case.backend == 'selected'), None)
     try:
         for repeat in range(-1, args.repeats):
             order = list(cases)
@@ -281,6 +316,10 @@ def measure(model, path, args, emit):
                      candidate=case.name, **paired)
                 if not paired['bit_equal']:
                     raise ValueError(f'{case.name} changed the logits of {case.matches}')
+            if retrieval is not None and case.fraction < 1:
+                agree = (outputs[retrieval].argmax(-1) == outputs[case.name].argmax(-1)).sum().item()
+                emit('retrieval_comparison', context_tokens=n, reference=retrieval, candidate=case.name,
+                     argmax_matches=agree, steps=args.steps, **compare(outputs[retrieval], outputs[case.name]))
         for profile_round in range(args.profile_rounds):
             order = list(cases)
             rng.shuffle(order)

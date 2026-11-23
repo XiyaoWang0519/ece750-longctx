@@ -1,4 +1,5 @@
 import copy
+from dataclasses import replace
 import unittest
 from unittest.mock import patch
 
@@ -7,8 +8,9 @@ from transformers.cache_utils import DynamicCache
 
 from analysis.kimi_overhead_probe import summarize, timeline
 from bench.kimi_capacity_probe import tiny_model
-from bench.kimi_overhead_probe import CASES, Profile, trajectory
+from bench.kimi_overhead_probe import CASES, Profile, RETRIEVAL_CASES, trajectory
 from kvoffload.kimi_capacity import KimiCapacityOffload, install_reference_kda
+from kvoffload.kimi_microbound import MicroBoundSelector
 
 
 class FakeEvent:
@@ -71,6 +73,53 @@ class ProbeTrajectoryTests(unittest.TestCase):
                 synchronize.reset_mock()
                 trajectory(model, adapter, restore, ids, 28, forced, 3)
                 self.assertEqual(synchronize.call_count, plain + 3*len(adapter.originals))
+        finally:
+            adapter.close()
+
+
+class RetrievalTrajectoryTests(unittest.TestCase):
+    @torch.inference_mode()
+    def test_retrieval_cases_run_on_the_real_selector(self):
+        torch.set_num_threads(1)
+        torch.manual_seed(223)
+        install_reference_kda()
+        model = tiny_model()
+        ids = torch.randint(3, model.config.vocab_size, (1, 83))
+        selector = MicroBoundSelector(83, block_size=4, micro_size=2, fraction=1.,
+                                      sink_blocks=1, recent_blocks=1)
+        adapter = KimiCapacityOffload(model, 83, query_tile=5, key_tile=7, selector=selector,
+                                      decode_backend='split')
+        try:
+            cache = DynamicCache(config=model.config)
+            model(ids[:, :80], past_key_values=cache, use_cache=True, position_ids=torch.arange(80)[None],
+                  attention_mask={'full_attention': None, 'linear_attention': None})
+            saved, indexed = copy.deepcopy(cache), selector.snapshot()
+
+            def restore():
+                adapter.split_stats.clear()
+                selector.restore(indexed)
+                for store in adapter.stores.values():
+                    store.length = 80
+                return copy.deepcopy(saved)
+
+            results = {}
+            for case in RETRIEVAL_CASES:
+                # This tiny model is FP32 and the test machine lacks the server's CPU numbering,
+                # so it uses the PyTorch kernel on an unpinned team.
+                unpinned = replace(case, cpu_kernel='torch', cpu_threads=None, cpu_chunk=None,
+                                   gpu_tile=case.gpu_tile and 8, cpu_tile=case.cpu_tile and 4)
+                with patch('torch.cuda.synchronize'):
+                    results[case.name] = trajectory(model, adapter, restore, ids, 80, unpinned, 3)
+                self.assertEqual(selector.fraction, 1.)
+            for name, (logits, measured) in results.items():
+                if name.startswith('fine10'):
+                    self.assertLess(measured['selected_tokens'], 3*len(adapter.originals)*81)
+                    if '-gpu' in name:  # Split decode counts only CUDA transfers.
+                        self.assertGreater(measured['kv_h2d_bytes'], 0)
+                    torch.testing.assert_close(logits, results['fine10-gpu'][0], atol=2e-4, rtol=2e-3)
+                else:
+                    self.assertNotIn('selected_tokens', measured)
+                    torch.testing.assert_close(logits, results['gpu-only'][0], atol=2e-4, rtol=2e-3)
         finally:
             adapter.close()
 

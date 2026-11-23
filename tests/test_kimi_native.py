@@ -5,6 +5,7 @@ import torch
 from bench.kimi_cpu_kernel_probe import check_round
 from kvoffload.kimi_cpu_attention import prepare_absorbed_query
 from kvoffload.kimi_latent import absorbed_decode
+from kvoffload.kimi_microbound import MicroBoundSelector
 from kvoffload.kimi_native import NativeCpuKernel
 from kvoffload.kimi_split import SplitCPUWorker, _OnlineSoftmax, split_decode
 from tests import test_kimi_split
@@ -236,6 +237,26 @@ class NativeDecodeTests(unittest.TestCase):
                                       stats=stats, **arguments)
                 torch.testing.assert_close(actual.float(), expected, atol=2e-3, rtol=2e-3)
                 self.assertEqual(stats[0]['cpu_tokens'] + stats[0]['gpu_tokens'], 29)
+        finally:
+            worker.close()
+
+    @torch.inference_mode()
+    def test_two_ended_schedules_match_selected_decode(self):
+        module, store, query = self.bf16_fixture()
+        selector = MicroBoundSelector(29, block_size=4, micro_size=2, fraction=.3,
+                                      sink_blocks=1, recent_blocks=1)
+        selector.observe(module, store, store.latent[None, None], store.shared[None, None], 0)
+        expected = selector.decode(module, query, store, key_tile=3).float()
+        selected = selector.metrics['selected_tokens']
+        self.assertLess(selected, 29)
+        worker = SplitCPUWorker(threads=2, native=True)
+        try:
+            for schedule in ('two_ended', 'two_ended_paced'):
+                stats = []
+                actual = split_decode(module, query, store, 3, selector=selector, cpu_worker=worker,
+                                      cpu_key_tile=2, stats=stats, schedule=schedule, async_merge=True)
+                torch.testing.assert_close(actual.float(), expected, atol=2e-3, rtol=2e-3)
+                self.assertEqual(stats[0]['cpu_tokens'] + stats[0]['gpu_tokens'], selected)
         finally:
             worker.close()
 

@@ -1,8 +1,9 @@
 import unittest
 
 from analysis.kimi_merge_probe import paired, summarize, verdict
-from bench.kimi_overhead_probe import (LONG_MERGE_CASES, MERGE_CASES, NATIVE_CASES, NATIVE_CPUS,
-                                       NATIVE_HOST_CASES, NATIVE_TEAM_CASES, ROUNDING_CASES, team_cpus)
+from bench.kimi_overhead_probe import (HOST_BASELINE_CASES, LONG_MERGE_CASES, MERGE_CASES,
+                                       NATIVE_CASES, NATIVE_CPUS, NATIVE_HOST_CASES,
+                                       NATIVE_TEAM_CASES, RETRIEVAL_CASES, ROUNDING_CASES, team_cpus)
 from dataclasses import asdict
 
 
@@ -120,6 +121,67 @@ class MergeProbeTests(unittest.TestCase):
         self.assertEqual([case.gpu_tile for case in tiled], [16384, 65536])
         self.assertTrue(all(case.backend == 'absorbed' for case in tiled))
         self.assertEqual((split.cpu_kernel, split.cpu_threads, split.cpu_chunk), ('native', 6, 64))
+
+    def test_retrieval_cases_compare_the_same_selected_budget(self):
+        selected = [case for case in RETRIEVAL_CASES if case.backend == 'selected']
+        split = [case for case in RETRIEVAL_CASES if case.backend == 'split' and case.fraction < 1]
+        self.assertEqual([case.gpu_tile for case in selected], [None, 16384, 4096])
+        self.assertEqual(len(split), 2)
+        for case in selected + split:
+            self.assertEqual(case.fraction, .1)
+        for case in split:
+            self.assertEqual((case.cpu_kernel, case.cpu_threads, case.cpu_chunk), ('native', 6, 64))
+            self.assertTrue(case.async_merge)
+            self.assertLessEqual(case.gpu_tile, 16384)
+
+    def test_retrieval_split_is_paired_with_each_gpu_tile(self):
+        times = {case.name: 1000. for case in RETRIEVAL_CASES}
+        times['fine10-gpu-tile4k'] = 800.
+        times['fine10-native-t4k-c1024'] = 780.
+        data = [dict(event='started', repeats=2, cases=[asdict(case) for case in RETRIEVAL_CASES])]
+        for case in RETRIEVAL_CASES:
+            extra = dict(selected_tokens=100, kv_h2d_bytes=1000) if case.fraction < 1 else {}
+            data += [dict(event='measurement', repeat=repeat, case=case.name, total_ms=times[case.name], **extra)
+                     for repeat in (0, 1)]
+        data.append(dict(event='retrieval_comparison', candidate='fine10-native-t4k-c1024',
+                         bit_equal=False, relative_l2=.01, argmax_matches=16))
+        result = summarize(data)
+        split = result['cases']['fine10-native-t4k-c1024']
+        self.assertAlmostEqual(split['versus_retrieval_gpu']['fine10-gpu-tile4k']['median_change_pct'], -2.5)
+        self.assertAlmostEqual(split['versus_retrieval_gpu']['fine10-gpu']['median_change_pct'], -22)
+        self.assertEqual(split['retrieval'], dict(selected_tokens=100, kv_h2d_bytes=1000))
+        self.assertEqual(result['retrieval_numerics']['fine10-native-t4k-c1024']['argmax_matches'], 16)
+        self.assertNotIn('versus_retrieval_gpu', result['cases']['fine10-gpu'])
+        self.assertNotIn('versus_retrieval_gpu', result['cases']['native-full-c2048'])
+
+    def test_host_baseline_gives_gpu_paths_every_host_size(self):
+        names = [case.name for case in HOST_BASELINE_CASES]
+        self.assertEqual(len(names), len(set(names)))
+        self.assertEqual(len(names), 15)
+        self.assertTrue(all(case.host_cpus for case in HOST_BASELINE_CASES))
+        for backend in ('absorbed', 'selected'):
+            grid = {(case.host_cpus, case.gpu_tile) for case in HOST_BASELINE_CASES if case.backend == backend}
+            self.assertEqual(grid, {(host, tile) for host in (6, 12, 24) for tile in (None, 16384)})
+        for case in HOST_BASELINE_CASES:
+            if case.cpu_threads:
+                self.assertEqual(case.host_cpus, 6)
+                self.assertFalse(set(team_cpus(case)) & set(range(case.host_cpus)))
+
+    def test_host_baseline_compares_with_the_fastest_gpu_path(self):
+        times = {case.name: 1000. for case in HOST_BASELINE_CASES}
+        times['gpu-only-h12'] = 900.
+        times['fine10-gpu-tile16k-h24'] = 800.
+        times['native-full-c2048'] = 810.
+        data = [dict(event='started', case_set='host_baseline', repeats=2,
+                     cases=[asdict(case) for case in HOST_BASELINE_CASES])]
+        for case in HOST_BASELINE_CASES:
+            data += [dict(event='measurement', repeat=repeat, case=case.name, total_ms=times[case.name])
+                     for repeat in (0, 1)]
+        versus = summarize(data)['cases']['native-full-c2048']['versus_fastest_gpu']
+        self.assertEqual(versus['full']['reference'], 'gpu-only-h12')
+        self.assertAlmostEqual(versus['full']['median_change_pct'], -10)
+        self.assertEqual(versus['fine10']['reference'], 'fine10-gpu-tile16k-h24')
+        self.assertAlmostEqual(versus['fine10']['median_change_pct'], 1.25)
 
     def test_rejects_missing_rounds(self):
         data = [row for row in rows({case.name: 1000. for case in MERGE_CASES})
