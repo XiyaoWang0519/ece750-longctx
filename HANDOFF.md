@@ -5,15 +5,18 @@ Project directory `/Users/xiyaowang/Developer/Projects/ece750-longctx`
 
 ## November 23, 2026 | Two-ended CPU/GPU phase complete
 
-Two-ended decode with a native CPU kernel beat the fastest GPU-only configuration by 7.00% at 512K and 12.71% at 1M, faster in all 12 paired rounds at both lengths. The best setup uses six CPU attention threads on CPUs 6 to 11, host threads on CPUs 0 to 5, 2,048-token claims, 64-token chunks and the asynchronous merge. [Full record](docs/kimi-two-ended-cpu-gpu-20261123.md)
+Against the fastest GPU-only baseline, including hosts of up to 24 CPU threads, two-ended decode with a native CPU kernel was 4.89% faster at 512K and 11.83% faster at 1M on the full history. With fine10 retrieval it was 12.56% and 23.35% faster. All four results won 12 of 12 paired rounds. The best full-history setup uses six CPU attention threads on CPUs 6 to 11, host threads on CPUs 0 to 5, 2,048-token claims, 64-token chunks and the asynchronous merge. [Full record](docs/kimi-two-ended-cpu-gpu-20261123.md)
 
-Nine jobs are recorded, from `0c44579a` to `56ee7390`. Eight completed and one (`a3f7afab`) was cancelled in the queue. The final server check on November 23 showed no queued or running jobs for `group1`.
+Eleven jobs are recorded, from `0c44579a` to `e3fdeb35`. Ten completed and one (`a3f7afab`) was cancelled in the queue. Earlier figures of 7.00% and 12.71% used a six-CPU GPU-only baseline and are superseded.
 
 Open items:
 
-- **Logit equivalence is unproven.** Split logits are about 2.0% from GPU-only, against 1.3% to 1.7% for GPU tile controls. An FP64 reference was deliberately not run.
-- **The configuration is not held out.** The owner waived the fresh-prefix rule for this phase.
-- **Server scratch expires.** About 15.5 GB of prefixes and run directories remain in `/dev/shm/group1-kimi-*`. Keeper PID 3777288 expires at 2026-11-25T00:02:16Z, after which they may be removed. Results are fetched and verified locally. A later rerun may need to rebuild the 512K and 1M prefixes.
+- **Logit equivalence is unproven.** Full-history split logits are about 2% from GPU-only, against 1.3% to 1.7% for GPU tile controls. An FP64 reference was deliberately not run.
+- **Fine10 is an approximation.** Its logits are 4.2% to 8.1% from GPU-only, and answer quality was not evaluated in this phase.
+- **The fine10 baseline may not be at its best host size.** It was fastest at six host CPUs, the smallest size tested, and much slower at 12 and 24.
+- **The configurations are not held out.** The owner waived the fresh-prefix rule for this phase.
+- **The proposal's sparsity comparison is future work.** The hybrid-versus-standard-attention experiment was not run.
+- **Server scratch expires.** About 16 GB of prefixes and run directories remain in `/dev/shm/group1-kimi-*`. Keeper PID 3777288 expires at 2026-11-25T00:02:16Z, after which they may be removed. Results are fetched and verified locally. A later rerun may need to rebuild the 512K and 1M prefixes.
 - **The presentation is on December 1.** Use the wording in the record's [numerical section](docs/kimi-two-ended-cpu-gpu-20261123.md#numerical-behavior).
 
 ## November 18, 2026 | Full-history CPU/GPU preparation repair
