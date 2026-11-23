@@ -36,6 +36,13 @@ class Case:
     cpu_tile: int | None = None
     schedule: str = 'fixed'
     sync_after_mla: bool = False
+    async_merge: bool = False
+    matches: str | None = None  # A case whose logits this one must equal bit for bit.
+    cpu_kernel: str = 'torch'
+    cpu_threads: int | None = None  # Native team size; None keeps the six-thread default.
+    cpu_chunk: int | None = None
+    host_cpus: int | None = None  # When set, host threads are confined to this many CPUs.
+    gpu_tile: int | None = None  # Overrides GPU_TILE, to regroup the same FP32 sums.
 
 
 CASES = (
@@ -46,6 +53,74 @@ CASES = (
     Case('two-ended-c1024', cpu_tile=1024, schedule='two_ended'),
     Case('two-ended-c2048', cpu_tile=2048, schedule='two_ended'),
 )
+# Each asynchronous merge is paired with the blocking path it replaces.
+MERGE_CASES = (
+    Case(CONTROL, 'absorbed'),
+    Case('fixed-1/128', share=1/128, cpu_tile=4096),
+    Case('fixed-1/128-async', share=1/128, cpu_tile=4096, async_merge=True, matches='fixed-1/128'),
+    Case('fixed-3/32', share=3/32, cpu_tile=4096),
+    Case('fixed-3/32-async', share=3/32, cpu_tile=4096, async_merge=True, matches='fixed-3/32'),
+    Case('two-ended-c2048', cpu_tile=2048, schedule='two_ended'),
+    Case('two-ended-c2048-async', cpu_tile=2048, schedule='two_ended', async_merge=True),
+    Case('paced-c2048', cpu_tile=2048, schedule='two_ended_paced'),
+    Case('paced-c2048-async', cpu_tile=2048, schedule='two_ended_paced', async_merge=True),
+)
+# At 1M, the near-zero share is dropped: it only isolated the fixed cost at 512K.
+LONG_MERGE_CASES = tuple(case for case in MERGE_CASES if '1/128' not in case.name)
+# Each native path is paired with the PyTorch CPU kernel on the same schedule.
+NATIVE_CASES = (
+    Case(CONTROL, 'absorbed'),
+    Case('two-ended-c2048-async', cpu_tile=2048, schedule='two_ended', async_merge=True),
+    Case('paced-c2048-async', cpu_tile=2048, schedule='two_ended_paced', async_merge=True),
+    Case('native-two-ended-c2048-async', cpu_tile=2048, schedule='two_ended', async_merge=True,
+         cpu_kernel='native'),
+    Case('native-paced-c2048-async', cpu_tile=2048, schedule='two_ended_paced', async_merge=True,
+         cpu_kernel='native'),
+)
+# Larger teams take the second CCD first, then every core except the host thread's CPU 0.
+NATIVE_CPUS = (6, 7, 8, 9, 10, 11, 1, 2, 3, 4, 5)
+NATIVE_TEAM_CASES = (
+    Case(CONTROL, 'absorbed'),
+    *(Case(f'native-t{threads}-c{chunk}-async', cpu_tile=2048, schedule='two_ended', async_merge=True,
+           cpu_kernel='native', cpu_threads=threads, cpu_chunk=chunk)
+      for threads, chunk in ((6, 128), (6, 64), (8, 64), (11, 64), (11, 128))),
+)
+# Teams grow downward from CPU 5, so the host's low CPUs are never shared with them.
+DISJOINT_CPUS = (6, 7, 8, 9, 10, 11, 5, 4, 3, 2, 1)
+NATIVE_HOST_CASES = (
+    Case(CONTROL, 'absorbed', host_cpus=6),
+    Case('gpu-only-h2', 'absorbed', host_cpus=2),
+    *(Case(f'native-t{threads}-c64-h{host}-async', cpu_tile=2048, schedule='two_ended', async_merge=True,
+           cpu_kernel='native', cpu_threads=threads, cpu_chunk=64, host_cpus=host)
+      for threads, host in ((6, 6), (6, 2), (8, 4), (10, 2), (11, 1))),
+)
+# GPU-only paths that differ only in how the same sum is tiled. Their distance from the control
+# shows how far rounding alone moves the logits, next to the split path's distance.
+ROUNDING_CASES = (
+    Case(CONTROL, 'absorbed'),
+    Case('gpu-only-tile16k', 'absorbed', gpu_tile=16384),
+    Case('gpu-only-tile64k', 'absorbed', gpu_tile=65536),
+    Case('native-t6-c64-async', cpu_tile=2048, schedule='two_ended', async_merge=True,
+         cpu_kernel='native', cpu_threads=6, cpu_chunk=64),
+)
+CASE_SETS = dict(overhead=CASES, merge=MERGE_CASES, merge_long=LONG_MERGE_CASES, native=NATIVE_CASES,
+                 native_teams=NATIVE_TEAM_CASES, native_hosts=NATIVE_HOST_CASES, rounding=ROUNDING_CASES)
+
+
+def team_cpus(case):
+    return (DISJOINT_CPUS if case.host_cpus else NATIVE_CPUS)[:case.cpu_threads]
+
+
+def pin_host(count):
+    """Confine every thread outside a pinned native team to the first `count` CPUs."""
+    for tid, cpus in affinity_snapshot().items():
+        if len(cpus) == 1 and cpus[0] in NATIVE_CPUS:
+            continue
+        try:
+            os.sched_setaffinity(int(tid), set(range(count)))
+        except ProcessLookupError:
+            pass
+    torch.set_num_threads(count)
 
 
 class Profile:
@@ -107,12 +182,18 @@ def install_hooks(model, adapter, case, profile):
 
 
 def trajectory(model, adapter, restore, ids, n, case, steps, profile=None):
+    if case.host_cpus:
+        pin_host(case.host_cpus)
     cache = restore()
     adapter.decode_backend = case.backend
     adapter.split_cpu_share = case.share
     adapter.split_schedule = case.schedule
-    adapter.split_execution = 'concurrent' if case.share or case.schedule == 'two_ended' else 'serial'
-    adapter.decode_key_tile = GPU_TILE
+    adapter.split_async_merge = case.async_merge
+    adapter.split_cpu_kernel = case.cpu_kernel
+    adapter.split_native_cpus = team_cpus(case) if case.cpu_threads else None
+    adapter.split_native_chunk = case.cpu_chunk
+    adapter.split_execution = 'concurrent' if case.share or case.schedule != 'fixed' else 'serial'
+    adapter.decode_key_tile = case.gpu_tile or GPU_TILE
     adapter.split_cpu_key_tile = case.cpu_tile
     adapter.split_observer = profile.stage if profile is not None else None
     handles = install_hooks(model, adapter, case, profile)
@@ -133,7 +214,7 @@ def trajectory(model, adapter, restore, ids, n, case, steps, profile=None):
             if profile is not None:
                 profile.finish_step()
         balance = None
-        if case.schedule == 'two_ended':
+        if case.schedule != 'fixed':
             balance = [{key: row[key] for key in BALANCE_FIELDS}
                        for row in map(resolve_balance, adapter.split_stats)]
         return torch.cat(logits, dim=1).cpu(), dict(
@@ -143,6 +224,8 @@ def trajectory(model, adapter, restore, ids, n, case, steps, profile=None):
             handle.remove()
         adapter.split_observer = None
         adapter.split_schedule = 'fixed'
+        adapter.split_async_merge = False
+        adapter.split_cpu_kernel = 'torch'
 
 
 def measure(model, path, args, emit):
@@ -165,10 +248,11 @@ def measure(model, path, args, emit):
     ids = snapshot['ids'].cuda()
     restore = lambda: restore_prefix(snapshot, model, adapter, selector)
     rng = random.Random(args.seed + n)
-    outputs = {}
+    outputs, digests = {}, {}
+    cases = CASE_SETS[args.case_set]
     try:
         for repeat in range(-1, args.repeats):
-            order = list(CASES)
+            order = list(cases)
             rng.shuffle(order)
             emit('round_started', context_tokens=n, repeat=repeat, order=[c.name for c in order])
             for case in order:
@@ -176,17 +260,29 @@ def measure(model, path, args, emit):
                 if not torch.isfinite(logits).all():
                     raise ValueError(f'Non-finite logits for {case.name}')
                 outputs.setdefault(case.name, logits)
+                digest = tensor_hash(logits)
                 emit('measurement', context_tokens=n, repeat=repeat, case=case.name,
-                     logits_sha256=tensor_hash(logits), **measured)
-        for case in CASES:
+                     logits_sha256=digest, **measured)
+                # Two-ended partitions depend on timing. Every other path must repeat exactly.
+                if case.schedule == 'fixed' and digest != digests.setdefault(case.name, digest):
+                    raise ValueError(f'{case.name} changed its logits in round {repeat}')
+        for case in cases:
             result = compare(outputs[CONTROL], outputs[case.name])
             agree = (outputs[CONTROL].argmax(-1) == outputs[case.name].argmax(-1)).sum().item()
             emit('numerical_comparison', context_tokens=n, reference=CONTROL, candidate=case.name,
                  argmax_matches=agree, steps=args.steps, **result)
-            if case.backend == 'absorbed' and not result['bit_equal']:
+            # A narrower host or another tiling is recorded, but only the control path must be exact.
+            if case.backend == 'absorbed' and case.host_cpus in (None, args.threads) \
+                    and case.gpu_tile is None and not result['bit_equal']:
                 raise ValueError(f'{case.name} changed GPU-only logits')
+            if case.matches is not None:
+                paired = compare(outputs[case.matches], outputs[case.name])
+                emit('paired_comparison', context_tokens=n, reference=case.matches,
+                     candidate=case.name, **paired)
+                if not paired['bit_equal']:
+                    raise ValueError(f'{case.name} changed the logits of {case.matches}')
         for profile_round in range(args.profile_rounds):
-            order = list(CASES)
+            order = list(cases)
             rng.shuffle(order)
             for case in order:
                 profile = Profile()
@@ -209,6 +305,7 @@ def main():
     parser.add_argument('--profile-rounds', type=int, default=2)
     parser.add_argument('--threads', type=int, default=6)
     parser.add_argument('--seed', type=int, default=45122)
+    parser.add_argument('--case-set', choices=tuple(CASE_SETS), default='overhead')
     args = parser.parse_args()
     if args.steps < 1 or args.repeats < 1 or args.profile_rounds < 1 or args.threads != 6:
         parser.error('Expected positive counts and the six-thread team')
@@ -224,7 +321,8 @@ def main():
             log.write(json.dumps(dict(event=event, time=time.time(), **fields), allow_nan=False) + '\n')
             log.flush()
 
-        emit('started', cases=[asdict(case) for case in CASES], steps=args.steps, repeats=args.repeats,
+        emit('started', case_set=args.case_set, cases=[asdict(case) for case in CASE_SETS[args.case_set]],
+             steps=args.steps, repeats=args.repeats,
              profile_rounds=args.profile_rounds, threads=args.threads, seed=args.seed,
              torch=torch.__version__, cuda=torch.version.cuda, device=torch.cuda.get_device_name())
         try:

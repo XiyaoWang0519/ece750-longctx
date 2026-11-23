@@ -22,13 +22,45 @@ from kvoffload.kimi_cpu_attention import (
 )
 from kvoffload.kimi_latent import absorbed_decode, iter_gpu_batches, iter_gpu_claims
 from kvoffload.kimi_selective import SharedBlockSelector
-from kvoffload.kimi_two_ended import TwoEndedClaims
+from kvoffload.kimi_two_ended import PacedGpuClaims, TwoEndedClaims
 
 
 DEFAULT_CPU_KEY_TILE = 4096
 # The GPU can wait for at most one in-flight CPU tile when the two ends meet.
 TWO_ENDED_CPU_KEY_TILE = 1024
-SCHEDULES = ('fixed', 'two_ended')
+TWO_ENDED_SCHEDULES = ('two_ended', 'two_ended_paced')
+SCHEDULES = ('fixed', *TWO_ENDED_SCHEDULES)
+
+
+class _PinnedPartial:
+    """Reusable pinned buffers that move a CPU partial to the GPU without a stream sync.
+
+    ``non_blocking`` only takes effect from pinned memory. Each reuse first waits
+    for the copy queued by the previous layer, so a buffer is never overwritten
+    or freed while the GPU may still read it.
+    """
+    def __init__(self):
+        self.output = self.lse = self.copied = None
+
+    def to_device(self, output, lse, device):
+        if self.copied is None:
+            self.copied = torch.cuda.Event()
+        else:
+            self.copied.synchronize()
+        if self.output is None or self.output.shape != output.shape:
+            self.output = torch.empty(output.shape, dtype=output.dtype, pin_memory=True)
+            self.lse = torch.empty(lse.shape, dtype=lse.dtype, pin_memory=True)
+        self.output.copy_(output)
+        self.lse.copy_(lse)
+        moved = self.output.to(device, non_blocking=True), self.lse.to(device, non_blocking=True)
+        self.copied.record()
+        return moved
+
+
+def _partial_to_device(cpu_worker, output, lse, device, async_merge):
+    if async_merge and device.type == 'cuda':
+        return cpu_worker.partial.to_device(output, lse, device)
+    return output.to(device), lse.to(device)
 
 
 class SplitCPUWorker:
@@ -38,15 +70,37 @@ class SplitCPUWorker:
     submitting, and joins before consuming the partial or mutating the cache.
     Affinity is an explicit experiment setting, not a production default.
     """
-    def __init__(self, cpus=None, threads=None):
+    def __init__(self, cpus=None, threads=None, native=False, chunk=None):
+        if native and threads is None:
+            raise ValueError('The native CPU kernel needs an explicit thread count')
+        self.partial = _PinnedPartial()
+        self.host_tail = 0.
+        self.native = native
+        self.kernel = None
+        cpu_list = None if cpus is None else tuple(cpus)
+        if native:
+            from kvoffload.kimi_native import DEFAULT_CHUNK, NativeCpuKernel
+            self.kernel = NativeCpuKernel(threads, cpu_list, chunk=chunk or DEFAULT_CHUNK)
+
         def initialize():
-            if cpus is not None:
-                os.sched_setaffinity(0, set(cpus))
+            if cpu_list is not None:
+                # The native pool pins its helpers; this thread is its first worker.
+                os.sched_setaffinity(0, {cpu_list[0]} if native else set(cpu_list))
             if threads is not None:
-                torch.set_num_threads(threads)
+                count = 1 if native else threads
+                # A thread's first PyTorch use adopts the latest process-wide count, which a
+                # later worker may have changed. Use it now so this thread keeps its own.
+                torch.set_num_threads(count)
+                torch.get_num_threads()
+                torch.set_num_threads(count)
         self.pool = ThreadPoolExecutor(max_workers=1, initializer=initialize,
                                        thread_name_prefix='kimi-mla-cpu')
         self.thread_id = self.pool.submit(threading.get_native_id).result()
+
+    def softmax(self, q_latent, q_shared, scale):
+        if self.kernel is not None:
+            return self.kernel.softmax(q_latent, q_shared, scale)
+        return _OnlineSoftmax(q_latent, q_shared, scale)
 
     def submit(self, operation):
         @torch.inference_mode()
@@ -54,8 +108,13 @@ class SplitCPUWorker:
             return operation()
         return self.pool.submit(run)
 
+    def observe_host_tail(self, seconds):
+        self.host_tail = seconds if not self.host_tail else (self.host_tail + seconds)/2
+
     def close(self):
         self.pool.shutdown(wait=True)
+        if self.kernel is not None:
+            self.kernel.close()
 
 
 def _block_runs(history_length, block_ids, block_size):
@@ -184,7 +243,7 @@ class _OnlineSoftmax:
 
 
 def _partition_partial(q_latent, q_shared, storage, positions, query_positions,
-                       scale, key_tile):
+                       scale, key_tile, softmax=None):
     """FP32 online-softmax partial attention over sorted valid decode positions.
 
     During single-token decode every position in ``storage`` is strictly
@@ -200,7 +259,7 @@ def _partition_partial(q_latent, q_shared, storage, positions, query_positions,
             torch.zeros((heads, 1, rank), dtype=torch.float32, device=device),
             torch.full((heads, 1), -torch.inf, dtype=torch.float32, device=device),
         )
-    state = _OnlineSoftmax(q_latent, q_shared, scale)
+    state = (softmax or _OnlineSoftmax)(q_latent, q_shared, scale)
     if device.type == 'cuda':
         tile_iter = iter_gpu_batches(storage, _batch_spans(runs, key_tile), device)
     else:
@@ -212,7 +271,7 @@ def _partition_partial(q_latent, q_shared, storage, positions, query_positions,
 
 
 def _two_ended_attention(module, query, storage, runs, key_tile, cpu_key_tile,
-                         cpu_worker, stage):
+                         cpu_worker, stage, paced=False, async_merge=False):
     """Let the CPU and GPU consume the history from opposite ends until they meet."""
     with stage('query_absorption'):
         q_latent, q_shared = prepare_absorbed_query(module, query)
@@ -224,7 +283,7 @@ def _two_ended_attention(module, query, storage, runs, key_tile, cpu_key_tile,
 
     def cpu():
         with stage('cpu_partition'):
-            state = _OnlineSoftmax(*cpu_query, module.scaling)
+            state = cpu_worker.softmax(*cpu_query, module.scaling)
             tokens = 0
             while (spans := claims.claim_front(cpu_key_tile)) is not None:
                 for begin, end in spans:
@@ -234,16 +293,19 @@ def _two_ended_attention(module, query, storage, runs, key_tile, cpu_key_tile,
         return output, lse, tokens, time.perf_counter() - started
 
     gpu_tokens = 0
+    on_cuda = query.device.type == 'cuda'
+    # On CUDA the tile after the last synchronized one is still running at each claim.
+    pacer = PacedGpuClaims(claims, key_tile, cpu_key_tile, int(on_cuda),
+                           cpu_worker.host_tail if async_merge else 0.) if paced else None
 
     def claim_gpu():
         nonlocal gpu_tokens
-        spans = claims.claim_back(key_tile)
+        spans = pacer.claim(time.perf_counter()) if paced else claims.claim_back(key_tile)
         if spans is not None:
             gpu_tokens += sum(end - begin for begin, end in spans)
         return spans
 
     # GPU time comes from events so that timing never blocks the host on queued work.
-    on_cuda = query.device.type == 'cuda'
     gpu_begin = torch.cuda.Event(enable_timing=True) if on_cuda else None
     if on_cuda:
         gpu_begin.record()
@@ -267,11 +329,14 @@ def _two_ended_attention(module, query, storage, runs, key_tile, cpu_key_tile,
         raise
     if cpu_tokens + gpu_tokens != total:
         raise RuntimeError('Two-ended schedule lost or repeated history tokens')
+    tail_began = time.perf_counter()
     with stage('partial_h2d_merge'):
-        output, _ = merge_partials(gpu_out, gpu_lse, cpu_out.to(query.device),
-                                   cpu_lse.to(query.device))
+        cpu_out, cpu_lse = _partial_to_device(cpu_worker, cpu_out, cpu_lse, query.device, async_merge)
+        output, _ = merge_partials(gpu_out, gpu_lse, cpu_out, cpu_lse)
     with stage('value_projection'):
         result = project_latent_output(module, output, query.dtype)
+    if async_merge:
+        cpu_worker.observe_host_tail(time.perf_counter() - tail_began)
     query_bytes = (q_latent.numel() + q_shared.numel()) * 4
     partial_bytes = (output.numel() + gpu_lse.numel()) * 4
     balance = dict(cpu_tokens=cpu_tokens, gpu_tokens=gpu_tokens,
@@ -294,7 +359,8 @@ def resolve_balance(row):
 
 
 def _split_attention(module, query, storage, cpu_positions, gpu_positions,
-                     cpu_tokens, key_tile, cpu_worker, stage, cpu_key_tile=None):
+                     cpu_tokens, key_tile, cpu_worker, stage, cpu_key_tile=None,
+                     async_merge=False):
     effective_cpu_tile = key_tile if cpu_key_tile is None else cpu_key_tile
     with stage('query_absorption'):
         q_latent, q_shared = prepare_absorbed_query(module, query)
@@ -302,8 +368,9 @@ def _split_attention(module, query, storage, cpu_positions, gpu_positions,
 
     def cpu():
         with stage('cpu_partition'):
+            native = {'softmax': cpu_worker.softmax} if cpu_worker and cpu_worker.native else {}
             return _partition_partial(*cpu_inputs, storage, cpu_positions,
-                                      None, module.scaling, effective_cpu_tile)
+                                      None, module.scaling, effective_cpu_tile, **native)
 
     future = None
     if cpu_worker is not None and cpu_tokens:
@@ -325,8 +392,9 @@ def _split_attention(module, query, storage, cpu_positions, gpu_positions,
                 with stage('wait_cpu'):
                     cpu_out, cpu_lse = future.result()
             with stage('partial_h2d_merge'):
-                output, _ = merge_partials(gpu_out, gpu_lse, cpu_out.to(query.device),
-                                           cpu_lse.to(query.device))
+                cpu_out, cpu_lse = _partial_to_device(cpu_worker, cpu_out, cpu_lse,
+                                                      query.device, async_merge)
+                output, _ = merge_partials(gpu_out, gpu_lse, cpu_out, cpu_lse)
         else:
             output = gpu_out
     finally:
@@ -341,14 +409,19 @@ def _split_attention(module, query, storage, cpu_positions, gpu_positions,
 
 def split_decode(module, query, storage, key_tile=4096, cpu_share=0.,
                  selector=None, stats=None, selected_positions=None,
-                 cpu_worker=None, observer=None, cpu_key_tile=None, schedule='fixed'):
+                 cpu_worker=None, observer=None, cpu_key_tile=None, schedule='fixed',
+                 async_merge=False):
     """Decode one token over full history or a selector's shared block union.
 
 With ``schedule='fixed'``, ``cpu_share`` is a load-time setting and a
 deterministic prefix of the sorted selected positions is assigned to CPU.
 With ``schedule='two_ended'``, ``cpu_share`` must be 0: the CPU claims tiles
 from the front and the GPU from the back until they meet, so the split is
-found at run time and can differ between runs.
+found at run time and can differ between runs. ``schedule='two_ended_paced'``
+also sizes GPU claims from rates measured in the layer, so the CPU is not left
+idle while the GPU finishes tiles it claimed early.
+``async_merge`` moves the CPU partial through pinned buffers, so the host queues
+the merge behind running GPU work instead of waiting for it. It needs a worker.
 ``key_tile`` controls GPU streaming/compute tiles, while ``cpu_key_tile``
 independently bounds CPU tile working sets (defaulting to ``min(key_tile, 4096)``,
 or ``min(key_tile, 1024)`` for two-ended scheduling, so large GPU tiles do not
@@ -372,10 +445,13 @@ per-token position tensors.
         raise ValueError("Use either selector or explicit selected positions")
     if schedule not in SCHEDULES:
         raise ValueError("Unknown split schedule")
-    if schedule == 'two_ended' and (cpu_worker is None or cpu_share != 0):
+    two_ended = schedule in TWO_ENDED_SCHEDULES
+    if two_ended and (cpu_worker is None or cpu_share != 0):
         raise ValueError("Two-ended scheduling requires a CPU worker and CPU share 0")
+    if async_merge and cpu_worker is None:
+        raise ValueError("Asynchronous merge requires a CPU worker")
 
-    default_cpu_tile = TWO_ENDED_CPU_KEY_TILE if schedule == 'two_ended' else DEFAULT_CPU_KEY_TILE
+    default_cpu_tile = TWO_ENDED_CPU_KEY_TILE if two_ended else DEFAULT_CPU_KEY_TILE
     effective_cpu_tile = min(key_tile, default_cpu_tile) if cpu_key_tile is None else cpu_key_tile
     full_history = selected_positions is None and (
         selector is None or isinstance(selector, SharedBlockSelector) and selector.fraction == 1.)
@@ -410,10 +486,11 @@ per-token position tensors.
         return observer(name, module.layer_idx) if observer else nullcontext()
 
     balance = None
-    if schedule == 'two_ended':
+    if two_ended:
         result, query_bytes, partial_bytes, balance = _two_ended_attention(
             module, query, storage, list(_runs(gpu_positions)), key_tile,
-            effective_cpu_tile, cpu_worker, stage)
+            effective_cpu_tile, cpu_worker, stage, paced=schedule == 'two_ended_paced',
+            async_merge=async_merge)
         cpu_tokens, gpu_tokens = balance['cpu_tokens'], balance['gpu_tokens']
     elif selected_tokens == storage.length and not cpu_tokens:
         with stage('gpu_partition'), _gpu_storage(storage, query) as gpu_storage:
@@ -422,7 +499,8 @@ per-token position tensors.
     else:
         result, query_bytes, partial_bytes = _split_attention(
             module, query, storage, cpu_positions, gpu_positions, cpu_tokens,
-            key_tile, cpu_worker, stage, cpu_key_tile=effective_cpu_tile)
+            key_tile, cpu_worker, stage, cpu_key_tile=effective_cpu_tile,
+            async_merge=async_merge)
     payload = (storage.latent.shape[-1] + storage.shared.shape[-1]) * storage.latent.element_size()
     on_cuda = query.device.type == 'cuda'
     metrics = {

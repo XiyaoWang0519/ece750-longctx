@@ -1,0 +1,132 @@
+import unittest
+
+from analysis.kimi_merge_probe import paired, summarize, verdict
+from bench.kimi_overhead_probe import (LONG_MERGE_CASES, MERGE_CASES, NATIVE_CASES, NATIVE_CPUS,
+                                       NATIVE_HOST_CASES, NATIVE_TEAM_CASES, ROUNDING_CASES, team_cpus)
+from dataclasses import asdict
+
+
+def rows(ms):
+    out = [dict(event='started', repeats=2, cases=[asdict(case) for case in MERGE_CASES])]
+    for case in MERGE_CASES:
+        for repeat in (-1, 0, 1):
+            row = dict(event='measurement', repeat=repeat, case=case.name, total_ms=ms[case.name] + repeat)
+            if case.schedule != 'fixed':
+                row['balance'] = [dict(balance_share=.09, cpu_partition_ms=9., gpu_partition_ms=9.5,
+                                       balance_gap_ms=-.5)]
+            out.append(row)
+        if case.matches:
+            out.append(dict(event='paired_comparison', candidate=case.name, bit_equal=True))
+        out.append(dict(event='numerical_comparison', candidate=case.name, bit_equal=False,
+                        relative_l2=.01, argmax_matches=16))
+    return out + [dict(event='complete')]
+
+
+class MergeProbeTests(unittest.TestCase):
+    def test_verdict_applies_project_gates(self):
+        self.assertEqual(verdict([-4, -5, -3.5]), 'faster')
+        self.assertEqual(verdict([-1, -2, -.5]), 'small_gain')
+        self.assertEqual(verdict([-1, .2, .4]), 'tie')
+        self.assertEqual(verdict([2, 3, -1]), 'slower')
+        self.assertEqual(verdict([-2, -3, 1]), 'unclassified')
+
+    def test_paired_gates_are_exact_at_their_boundaries(self):
+        def judged(*candidate):
+            reference = {r: 100. for r in range(len(candidate))}
+            return paired({'a': dict(enumerate(candidate)), 'b': reference}, 'a', 'b')['verdict']
+        self.assertEqual(judged(97., 97., 97.), 'small_gain')
+        self.assertEqual(judged(101., 101., 101.), 'tie')
+        self.assertEqual(judged(98., 99., 101.), 'tie')
+
+    def test_summarizes_async_against_its_blocking_path(self):
+        times = {case.name: 1000. for case in MERGE_CASES}
+        times['paced-c2048'] = 990.
+        times['paced-c2048-async'] = 950.
+        result = summarize(rows(times))
+        case = result['cases']['paced-c2048-async']
+        self.assertEqual(case['versus_gpu_only']['verdict'], 'faster')
+        self.assertEqual(case['versus_blocking']['faster_rounds'], 2)
+        self.assertAlmostEqual(case['versus_blocking']['median_change_pct'], -4.04, places=2)
+        self.assertEqual(case['balance']['balance_gap_ms'], -.5)
+        self.assertEqual(result['paired_bit_checks'], {'fixed-1/128-async': True, 'fixed-3/32-async': True})
+        self.assertNotIn('versus_blocking', result['cases']['paced-c2048'])
+
+    def test_long_case_set_keeps_every_blocking_pair(self):
+        names = {case.name for case in LONG_MERGE_CASES}
+        self.assertEqual(len(names), 7)
+        self.assertIn('gpu-only', names)
+        for case in LONG_MERGE_CASES:
+            if case.async_merge:
+                self.assertIn(case.name.removesuffix('-async'), names)
+            if case.matches:
+                self.assertIn(case.matches, names)
+
+    def test_native_paths_are_paired_with_the_torch_kernel(self):
+        times = {case.name: 1000. for case in NATIVE_CASES}
+        times['native-two-ended-c2048-async'] = 900.
+        data = [dict(event='started', repeats=2, cases=[asdict(case) for case in NATIVE_CASES])]
+        for case in NATIVE_CASES:
+            data += [dict(event='measurement', repeat=repeat, case=case.name, total_ms=times[case.name])
+                     for repeat in (0, 1)]
+        result = summarize(data)['cases']
+        native = result['native-two-ended-c2048-async']
+        self.assertAlmostEqual(native['versus_torch_kernel']['median_change_pct'], -10)
+        self.assertEqual(native['versus_gpu_only']['verdict'], 'faster')
+        self.assertNotIn('versus_blocking', native)
+        self.assertNotIn('versus_torch_kernel', result['two-ended-c2048-async'])
+
+    def test_native_teams_are_paired_with_six_threads(self):
+        times = {case.name: 1000. for case in NATIVE_TEAM_CASES}
+        times['native-t11-c64-async'] = 950.
+        data = [dict(event='started', repeats=2, cases=[asdict(case) for case in NATIVE_TEAM_CASES])]
+        for case in NATIVE_TEAM_CASES:
+            data += [dict(event='measurement', repeat=repeat, case=case.name, total_ms=times[case.name])
+                     for repeat in (0, 1)]
+        result = summarize(data)['cases']
+        self.assertAlmostEqual(result['native-t11-c64-async']['versus_six_threads']['median_change_pct'], -5)
+        self.assertNotIn('versus_six_threads', result['native-t6-c128-async'])
+        self.assertNotIn('versus_blocking', result['native-t11-c64-async'])
+        self.assertNotIn('versus_torch_kernel', result['native-t11-c64-async'])
+
+    def test_native_teams_never_use_the_host_cpu(self):
+        for case in NATIVE_TEAM_CASES[1:]:
+            team = NATIVE_CPUS[:case.cpu_threads]
+            self.assertEqual(len(set(team)), case.cpu_threads)
+            self.assertNotIn(0, team)
+
+    def test_host_cases_keep_host_and_team_on_separate_cpus(self):
+        for case in NATIVE_HOST_CASES:
+            self.assertIsNotNone(case.host_cpus)
+            if case.cpu_threads:
+                team = team_cpus(case)
+                self.assertEqual(len(set(team)), case.cpu_threads)
+                self.assertFalse(set(team) & set(range(case.host_cpus)))
+
+    def test_host_cases_are_paired_with_six_threads(self):
+        times = {case.name: 1000. for case in NATIVE_HOST_CASES}
+        times['native-t10-c64-h2-async'] = 900.
+        data = [dict(event='started', repeats=2, cases=[asdict(case) for case in NATIVE_HOST_CASES])]
+        for case in NATIVE_HOST_CASES:
+            data += [dict(event='measurement', repeat=repeat, case=case.name, total_ms=times[case.name])
+                     for repeat in (0, 1)]
+        result = summarize(data)['cases']
+        self.assertAlmostEqual(result['native-t10-c64-h2-async']['versus_six_threads']['median_change_pct'], -10)
+        self.assertNotIn('versus_six_threads', result['native-t6-c64-h6-async'])
+        self.assertNotIn('versus_six_threads', result['gpu-only-h2'])
+
+    def test_rounding_controls_only_change_the_gpu_tiling(self):
+        control, *tiled, split = ROUNDING_CASES
+        self.assertIsNone(control.gpu_tile)
+        self.assertEqual([case.gpu_tile for case in tiled], [16384, 65536])
+        self.assertTrue(all(case.backend == 'absorbed' for case in tiled))
+        self.assertEqual((split.cpu_kernel, split.cpu_threads, split.cpu_chunk), ('native', 6, 64))
+
+    def test_rejects_missing_rounds(self):
+        data = [row for row in rows({case.name: 1000. for case in MERGE_CASES})
+                if not (row.get('case') == 'fixed-3/32' and row.get('repeat') == 1)]
+        with self.assertRaises(ValueError):
+            summarize(data)
+
+
+if __name__ == '__main__':
+    unittest.main()

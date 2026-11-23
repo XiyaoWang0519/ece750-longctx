@@ -51,6 +51,15 @@ class LayerTests(unittest.TestCase):
         self.assertAlmostEqual(layer['cpu_tokens']/1_000_000, 1/8, delta=.001)
         self.assertAlmostEqual(layer['cpu_ms'], layer['gpu_ms'], delta=.1)
 
+    def test_paced_claims_remove_the_cpu_idle_tail(self):
+        args = 524288, 32768, 1024, 5540., 53800.
+        fixed = simulate_layer(*args)
+        paced = simulate_layer(*args, paced=True)
+        self.assertGreater(fixed['gpu_ms'] - fixed['cpu_ms'], .5)
+        self.assertLess(abs(paced['gpu_ms'] - paced['cpu_ms']), .2)
+        self.assertLess(max(paced['cpu_ms'], paced['gpu_ms']), max(fixed['cpu_ms'], fixed['gpu_ms']))
+        self.assertEqual(paced['cpu_tokens'] + paced['gpu_tokens'], args[0])
+
     def test_invalid_layers(self):
         for args in ((0, 8, 1, 1., 1.), (8, 0, 1, 1., 1.), (8, 8, 1, 0., 1.)):
             with self.assertRaises(ValueError):

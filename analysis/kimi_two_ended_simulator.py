@@ -15,7 +15,7 @@ import statistics
 
 import numpy as np
 
-from kvoffload.kimi_two_ended import TwoEndedClaims
+from kvoffload.kimi_two_ended import PacedGpuClaims, TwoEndedClaims
 
 
 STEPS = 16
@@ -129,11 +129,12 @@ def calibrate(paths_csv, trace_jsonl):
         evidence={str(paths_csv): sha256(paths_csv), str(trace_jsonl): sha256(trace_jsonl)})
 
 
-def simulate_layer(tokens, gpu_tile, cpu_tile, cpu_rate, gpu_rate):
+def simulate_layer(tokens, gpu_tile, cpu_tile, cpu_rate, gpu_rate, paced=False):
     """Replay one layer. GPU tile i is claimed when tile i-2 has completed."""
     if min(tokens, gpu_tile, cpu_tile) < 1 or cpu_rate <= 0 or gpu_rate <= 0:
         raise ValueError('Layer simulation needs positive sizes and rates')
     claims = TwoEndedClaims([(0, tokens)])
+    pacer = PacedGpuClaims(claims, gpu_tile, cpu_tile, 1) if paced else None
     cpu_ms = 0.
     cpu_tokens = 0
     gpu_finish = []
@@ -142,7 +143,7 @@ def simulate_layer(tokens, gpu_tile, cpu_tile, cpu_rate, gpu_rate):
     while cpu_active or gpu_active:
         gpu_claim_at = 0. if len(gpu_finish) < 2 else gpu_finish[-2]
         if gpu_active and (not cpu_active or gpu_claim_at <= cpu_ms):
-            spans = claims.claim_back(gpu_tile)
+            spans = pacer.claim(gpu_claim_at) if paced else claims.claim_back(gpu_tile)
             if spans is None:
                 gpu_active = False
                 continue

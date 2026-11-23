@@ -14,7 +14,10 @@ from kvoffload.kimi_capacity import CpuLatents, KimiCapacityOffload
 from kvoffload.kimi_latent import absorbed_decode, iter_gpu_claims
 from kvoffload.kimi_microbound import MicroBoundSelector
 from kvoffload.kimi_prefetch import FullHistoryPrefetch
-from kvoffload.kimi_split import SplitCPUWorker, TwoEndedClaims, resolve_balance, split_decode
+from kvoffload.kimi_split import (
+    SplitCPUWorker, TwoEndedClaims, _PinnedPartial, resolve_balance, split_decode,
+)
+from kvoffload.kimi_two_ended import PacedGpuClaims
 from tests.test_kimi_split import SplitTests
 
 
@@ -59,6 +62,87 @@ class ClaimTests(unittest.TestCase):
         for thread in threads:
             thread.join()
         self.assertEqual(sorted(seen[0] + seen[1]), tokens(runs))
+
+
+class PacedClaimTests(unittest.TestCase):
+    def test_claim_solves_the_balance_equation(self):
+        claims = TwoEndedClaims([(0, 2000)])
+        pacer = PacedGpuClaims(claims, max_tile=500, cpu_tile=10, unfinished_tiles=1)
+        self.assertEqual(pacer.claim(0.), [(1500, 2000)])
+        self.assertEqual(pacer.claim(0.), [(1000, 1500)])
+        claims.claim_front(100)
+        self.assertEqual(pacer.claim(1.), [(500, 1000)])
+        claims.claim_front(100)
+        # g=500, c=100, R=300, I=5, U=500: (500+x)/500 = (305-x)/100 gives x=170.83.
+        self.assertEqual(pacer.claim(2.), [(329, 500)])
+
+    def test_host_tail_makes_the_cpu_finish_early(self):
+        claims = TwoEndedClaims([(0, 2000)])
+        pacer = PacedGpuClaims(claims, 500, 10, 1, host_tail=.1)
+        pacer.claim(0.)
+        pacer.claim(0.)
+        claims.claim_front(100)
+        pacer.claim(1.)
+        claims.claim_front(100)
+        # (500+x)/500 = (305-x)/100 + 0.1 gives x=179.17.
+        self.assertEqual(pacer.claim(2.), [(320, 500)])
+
+    def test_claim_keeps_a_minimum_when_the_cpu_will_finish_first(self):
+        claims = TwoEndedClaims([(0, 1400)])
+        pacer = PacedGpuClaims(claims, max_tile=400, cpu_tile=10, unfinished_tiles=1)
+        pacer.claim(0.)
+        pacer.claim(0.)
+        claims.claim_front(100)
+        pacer.claim(1.)
+        claims.claim_front(60)
+        # g=400, c=60, R=40, I=5, U=400: the balance equation has a negative answer.
+        self.assertEqual(pacer.claim(2.), [(190, 200)])
+
+    def test_stalled_cpu_leaves_full_tiles_to_the_gpu(self):
+        claims = TwoEndedClaims([(0, 1000)])
+        pacer = PacedGpuClaims(claims, max_tile=200, cpu_tile=10, unfinished_tiles=0)
+        seen = []
+        now = 0.
+        while (spans := pacer.claim(now)) is not None:
+            seen.extend(tokens(spans))
+            now += 1.
+        self.assertEqual(sorted(seen), list(range(1000)))
+        self.assertEqual(pacer.sizes, [200]*5)
+
+    def test_rejects_invalid_tiles(self):
+        for max_tile, cpu_tile, unfinished in ((0, 1, 0), (4, 0, 0), (4, 1, -1)):
+            with self.assertRaises(ValueError):
+                PacedGpuClaims(TwoEndedClaims([(0, 8)]), max_tile, cpu_tile, unfinished)
+
+
+class PinnedPartialTests(unittest.TestCase):
+    def test_waits_for_the_previous_copy_before_reusing_buffers(self):
+        log = []
+
+        class Event:
+            def record(self):
+                log.append('record')
+
+            def synchronize(self):
+                log.append('synchronize')
+
+        real_empty = torch.empty
+
+        def empty(shape, dtype, pin_memory):
+            self.assertTrue(pin_memory)
+            return real_empty(shape, dtype=dtype)
+
+        device = torch.device('cpu')
+        with patch('torch.cuda.Event', Event), patch('torch.empty', empty):
+            stage = _PinnedPartial()
+            output, lse = stage.to_device(torch.ones(2, 3), torch.full((2,), 4.), device)
+            self.assertEqual(log, ['record'])
+            torch.testing.assert_close(output, torch.ones(2, 3))
+            torch.testing.assert_close(lse, torch.full((2,), 4.))
+            output, lse = stage.to_device(torch.full((2, 3), 2.), torch.full((2,), 5.), device)
+            self.assertEqual(log, ['record', 'synchronize', 'record'])
+            torch.testing.assert_close(output, torch.full((2, 3), 2.))
+            torch.testing.assert_close(lse, torch.full((2,), 5.))
 
 
 class FakeEvent:
@@ -170,6 +254,80 @@ class TwoEndedDecodeTests(unittest.TestCase):
                              cpu_worker=worker, schedule='two_ended'),
                 split_decode(module, query, store, 2, selected_positions=positions),
                 atol=2e-6, rtol=3e-5)
+        finally:
+            worker.close()
+
+    @torch.inference_mode()
+    def test_paced_schedule_matches_absorbed(self):
+        module, store, query = self.fixture()
+        worker = SplitCPUWorker(threads=1)
+        try:
+            expected = absorbed_decode(module, query, store, key_tile=7)
+            for key_tile, cpu_tile in ((5, 3), (32768, 1), (1, 29)):
+                stats = []
+                actual = split_decode(module, query, store, key_tile, cpu_worker=worker,
+                                      cpu_key_tile=cpu_tile, schedule='two_ended_paced', stats=stats)
+                torch.testing.assert_close(actual, expected, atol=2e-6, rtol=3e-5)
+                self.assertEqual(stats[0]['cpu_tokens'] + stats[0]['gpu_tokens'], 29)
+                self.assertEqual(stats[0]['schedule'], 'two_ended_paced')
+            positions = torch.tensor([0, 1, 6, 8, 9, 28])
+            torch.testing.assert_close(
+                split_decode(module, query, store, 2, selected_positions=positions,
+                             cpu_worker=worker, schedule='two_ended_paced'),
+                split_decode(module, query, store, 2, selected_positions=positions),
+                atol=2e-6, rtol=3e-5)
+            with self.assertRaises(ValueError):
+                split_decode(module, query, store, schedule='two_ended_paced')
+            with self.assertRaises(ValueError):
+                split_decode(module, query, store, cpu_share=.25, cpu_worker=worker,
+                             schedule='two_ended_paced')
+        finally:
+            worker.close()
+
+    @torch.inference_mode()
+    def test_async_merge_keeps_the_decode_result(self):
+        module, store, query = self.fixture()
+        worker = SplitCPUWorker(threads=1)
+        try:
+            blocking = split_decode(module, query, store, 5, cpu_share=.25, cpu_worker=worker,
+                                    cpu_key_tile=3)
+            actual = split_decode(module, query, store, 5, cpu_share=.25, cpu_worker=worker,
+                                  cpu_key_tile=3, async_merge=True)
+            torch.testing.assert_close(actual, blocking, atol=0, rtol=0)
+            expected = absorbed_decode(module, query, store, key_tile=7)
+            for schedule in ('two_ended', 'two_ended_paced'):
+                actual = split_decode(module, query, store, 5, cpu_worker=worker, cpu_key_tile=3,
+                                      schedule=schedule, async_merge=True)
+                torch.testing.assert_close(actual, expected, atol=2e-6, rtol=3e-5)
+            self.assertGreater(worker.host_tail, 0)
+            with self.assertRaises(ValueError):
+                split_decode(module, query, store, 5, async_merge=True)
+        finally:
+            worker.close()
+
+    @unittest.skipUnless(os.environ.get('KIMI_TEST_CUDA') == '1', 'GPU allocation required')
+    @torch.inference_mode()
+    def test_cuda_async_merge_is_bit_equal_to_blocking(self):
+        module, store, query = self.fixture()
+        pinned = CpuLatents(29, module.kv_lora_rank, module.qk_rope_head_dim,
+                            torch.float32, pin_memory=True)
+        pinned.append(store.latent[None, None], store.shared[None, None])
+        module_gpu = copy.deepcopy(module).cuda()
+        query_gpu = query.cuda()
+        worker = SplitCPUWorker(threads=1)
+        try:
+            for share in (.1, .25, .5):
+                blocking = split_decode(module_gpu, query_gpu, pinned, 3, cpu_share=share,
+                                        cpu_worker=worker, cpu_key_tile=2)
+                for _ in range(20):
+                    actual = split_decode(module_gpu, query_gpu, pinned, 3, cpu_share=share,
+                                          cpu_worker=worker, cpu_key_tile=2, async_merge=True)
+                    self.assertTrue(torch.equal(actual, blocking))
+            expected = absorbed_decode(module, query, store, key_tile=5)
+            for schedule in ('two_ended', 'two_ended_paced'):
+                actual = split_decode(module_gpu, query_gpu, pinned, 7, cpu_worker=worker,
+                                      cpu_key_tile=2, schedule=schedule, async_merge=True).cpu()
+                torch.testing.assert_close(actual, expected, atol=2e-5, rtol=2e-4)
         finally:
             worker.close()
 
@@ -306,16 +464,16 @@ class TwoEndedDecodeTests(unittest.TestCase):
         expected = absorbed_decode(module, query, store, key_tile=5)
         worker = SplitCPUWorker(threads=1)
         try:
-            for tile in (3, 7, 32):
-                for cpu_tile in (1, 4):
-                    stats = []
-                    actual = split_decode(module_gpu, query_gpu, pinned, tile, cpu_worker=worker,
-                                          cpu_key_tile=cpu_tile, schedule='two_ended', stats=stats).cpu()
-                    torch.testing.assert_close(actual, expected, atol=2e-5, rtol=2e-4)
-                    self.assertEqual(stats[0]['cpu_tokens'] + stats[0]['gpu_tokens'], 29)
-                    row = resolve_balance(stats[0])
-                    self.assertNotIn('gpu_timing', row)
-                    self.assertGreaterEqual(row['gpu_partition_ms'], 0)
+            for schedule, tile, cpu_tile in ((s, t, c) for s in ('two_ended', 'two_ended_paced')
+                                             for t in (3, 7, 32) for c in (1, 4)):
+                stats = []
+                actual = split_decode(module_gpu, query_gpu, pinned, tile, cpu_worker=worker,
+                                      cpu_key_tile=cpu_tile, schedule=schedule, stats=stats).cpu()
+                torch.testing.assert_close(actual, expected, atol=2e-5, rtol=2e-4)
+                self.assertEqual(stats[0]['cpu_tokens'] + stats[0]['gpu_tokens'], 29)
+                row = resolve_balance(stats[0])
+                self.assertNotIn('gpu_timing', row)
+                self.assertGreaterEqual(row['gpu_partition_ms'], 0)
             positions = torch.tensor([0, 1, 6, 8, 9, 13, 14, 15, 22, 28])
             reference = split_decode(module, query, store, 3, selected_positions=positions)
             actual = split_decode(module_gpu, query_gpu, pinned, 3, selected_positions=positions,
