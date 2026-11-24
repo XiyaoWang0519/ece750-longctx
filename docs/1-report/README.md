@@ -11,6 +11,7 @@ The report covers decode acceleration for context that accumulates incrementally
 | 3. [Quality status](quality-status.md) | Answer-quality tables at 512K and 1M, with their limits |
 | 4. [Glossary](glossary.md) | Define terms the report uses |
 | 5. [simulator/](simulator/) | Methodology: the simulator, what it found and how it shaped the final method |
+| 6. [1m-quality-diagnosis/](1m-quality-diagnosis/) | Limitations: the 1M two-hop misses, and why the faster paths do not cause them |
 | [figures/](figures/) | `final-matrix.png` and `decode-methods.png` (English, plus `-zh` versions), drawn by `make_figures.py` |
 
 Anything not in this folder is Context, Out of scope or Archive. See the [documentation map](../README.md).

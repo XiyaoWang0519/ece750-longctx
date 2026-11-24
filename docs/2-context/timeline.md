@@ -11,7 +11,7 @@ How the project moved from the submitted proposal to the final result. Each phas
 | [3](#phase-3-moving-from-qwen-to-kimi-october-19-to-20) | Oct 19 to 20 | Model selection | **Moved to Kimi Linear on a 96 GB GPU** | Context |
 | [4](#phase-4-kimi-capacity-and-bottlenecks-october-19-to-20) | Oct 19 to 20 | Capacity and profiling | 1M runs, and MLA dominates decode | Context |
 | [5](#phase-5-absorbed-baseline-and-fine10-october-21-to-23) | Oct 21 to 23 | Exact baseline and retrieval | Fine10 is about 1.83× at 1M, and the **quality gate failed** | **In report** (GPU-only control, fine10) |
-| [6](#phase-6-diagnosing-the-1m-failure-november-2-to-3) | Nov 2 to 3 | 1M failure diagnosis | Cause left open, control **cancelled** | Context |
+| [6](#phase-6-diagnosing-the-1m-failure-november-2-to-3) | Nov 2 to 3 | 1M failure diagnosis | Cause left open, control **cancelled** | **In report** (limitations) |
 | [7](#phase-7-flash-prefill-november-3) | Nov 3 | Flash prefill | Promising, later **out of scope** | Out of scope |
 | [8](#phase-8-first-cpu-attention-and-split-november-3) | Nov 3 | CPU attention | Correct, but the **cost model failed** its gate | Context |
 | [9](#phase-9-profiling-and-the-simulator-november-3-to-18) | Nov 3 to 18 | Profiling and simulator | v5 **failed** on 8 of 792, then repaired | **In report** (methodology) |
@@ -64,9 +64,9 @@ How the project moved from the submitted proposal to the final result. Each phas
 
 **The failure.** On one two-hop question, both paths gave the right person, then stopped before giving the access code.
 
-- The [offline audit](1m-quality-diagnosis/kimi-1m-two-hop-audit-20261102.md) ruled out scoring and output-length errors.
-- The [short-context test](1m-quality-diagnosis/kimi-twohop-diagnostic-20261103.md) reconstructed the inputs exactly, and the model answered 4/4 short versions correctly.
-- The [single-hop control](1m-quality-diagnosis/kimi-singlehop-1m-20261103.md) was **cancelled** at 307,200 prefill tokens with 0 quality results, because 1M prefill takes about 110 minutes and work moved to speeding it up.
+- The [offline audit](../1-report/1m-quality-diagnosis/kimi-1m-two-hop-audit-20261102.md) ruled out scoring and output-length errors.
+- The [short-context test](../1-report/1m-quality-diagnosis/kimi-twohop-diagnostic-20261103.md) reconstructed the inputs exactly, and the model answered 4/4 short versions correctly.
+- The [single-hop control](../1-report/1m-quality-diagnosis/kimi-singlehop-1m-20261103.md) was **cancelled** at 307,200 prefill tokens with 0 quality results, because 1M prefill takes about 110 minutes and work moved to speeding it up.
 
 **Outcome.** The cause of the original failure was not identified.
 

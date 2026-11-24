@@ -26,7 +26,7 @@ Paired against `full-gpu`: questions the reference answered and the path missed 
 
 - **512K.** No path lost a question. All four paths missed the same two-hop question with the same wrong code.
 - **Exact split.** `full-split` gave the same correct and incorrect answers as `full-gpu` on every question at both lengths.
-- **1M two-hop.** `full-gpu` itself answered 3 of 12. These misses come from the model at this length, not from the faster paths.
+- **1M two-hop.** `full-gpu` itself answered 3 of 12. These misses come from the model or the inference path that every decode path shares at this length, not from the faster paths. The earlier [1M two-hop diagnosis](1m-quality-diagnosis/README.md) could not separate those two causes.
 - **Fine10 at 1M.** `fine10-gpu` lost one two-hop question and gained two. `fine10-paced` lost none and gained one. With this few disagreements, the gains are not evidence that fine10 is better.
 - **Needle recall.** Every path answered all 12 needle questions at both lengths.
 

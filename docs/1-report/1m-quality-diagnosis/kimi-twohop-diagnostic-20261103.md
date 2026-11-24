@@ -1,6 +1,6 @@
 # Reconstructing the two-hop input and testing a short hardware control
 
-> **Label: CONTEXT.** Background or project history. Use it for motivation, related work or limitations, not as a reported result. See the [documentation map](../../README.md) for labels.
+> **Label: IN REPORT (limitations).** Diagnosis of the failed 1M two-hop question (phase 6). Use it in the answer-quality limits, not as a speed result. Quote only the numbers in the [evidence map](../evidence-map.md#1m-two-hop-diagnosis). See the [documentation map](../../README.md) for labels.
 
 Completed 2026-11-03, following the [offline 1M audit](kimi-1m-two-hop-audit-20261102.md). The original input was audited and the short-input control was run. The 1M inference run and original quality threshold were left unchanged.
 

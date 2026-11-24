@@ -1,6 +1,6 @@
 # Offline audit of the failed 1M two-hop question
 
-> **Label: CONTEXT.** Background or project history. Use it for motivation, related work or limitations, not as a reported result. See the [documentation map](../../README.md) for labels.
+> **Label: IN REPORT (limitations).** Diagnosis of the failed 1M two-hop question (phase 6). Use it in the answer-quality limits, not as a speed result. Quote only the numbers in the [evidence map](../evidence-map.md#1m-two-hop-diagnosis). See the [documentation map](../../README.md) for labels.
 
 The 2026-11-02 audit examined `two_hop/sample=1` from the frozen 2026-10-23 experiment.
 

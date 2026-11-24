@@ -23,6 +23,7 @@ The experiment index also gives each run a **status** (current, superseded, fail
 | [Results-to-evidence map](1-report/evidence-map.md) | Copy a headline number with its source and safe wording |
 | [Quality status](1-report/quality-status.md) | Answer-quality tables at 512K and 1M |
 | [Glossary](1-report/glossary.md) | Define project terms and gate labels |
+| [1m-quality-diagnosis/](1-report/1m-quality-diagnosis/) | **Limitations.** Why the 1M two-hop misses are not caused by the faster paths, and what stayed unknown |
 | [simulator/](1-report/simulator/) | **Methodology.** The simulator built to save GPU time: what it found and how it shaped the method. Quote only the numbers in the evidence map |
 | [figures/](1-report/figures/) | README and report figures, with the script that draws them |
 
@@ -34,7 +35,6 @@ The experiment index also gives each run a **status** (current, superseded, fail
 | [Experiment index](2-context/experiments.md) | Find any run under `results/`, with its status and report use |
 | [related-papers/](2-context/related-papers/) | CS 854 reading review, for the related-work section |
 | [cpu-split-first-attempt/](2-context/cpu-split-first-attempt/) | First CPU attention and fixed split (phase 8), the precursor of the final method |
-| [1m-quality-diagnosis/](2-context/1m-quality-diagnosis/) | Diagnosis of the failed 1M two-hop question (phase 6), for the limitations section |
 
 ## 3-out-of-scope: OUT OF SCOPE
 

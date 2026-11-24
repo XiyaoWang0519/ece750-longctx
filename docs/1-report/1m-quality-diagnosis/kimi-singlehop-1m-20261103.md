@@ -1,6 +1,6 @@
 # Single-hop control on the original 1M passage
 
-> **Label: CONTEXT.** Background or project history. Use it for motivation, related work or limitations, not as a reported result. See the [documentation map](../../README.md) for labels.
+> **Label: IN REPORT (limitations).** Diagnosis of the failed 1M two-hop question (phase 6). Use it in the answer-quality limits, not as a speed result. Quote only the numbers in the [evidence map](../evidence-map.md#1m-two-hop-diagnosis). See the [documentation map](../../README.md) for labels.
 
 On 2026-11-03, a control on the original passage was started to distinguish access-code retrieval failure from failure to compose two hops. It was cancelled to prioritize prefill optimization. The last recorded prefill position was 307200 tokens, with 0 quality records. The frozen protocol and original run plan follow. The [Flash prefill component study](../../3-out-of-scope/flash-prefill/kimi-prefill-flash-20261103.md) reports a separate experiment. This incomplete diagnostic provides no new attribution.
 

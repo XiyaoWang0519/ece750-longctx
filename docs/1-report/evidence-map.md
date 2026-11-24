@@ -71,7 +71,7 @@ Full tables for 512K and 1M are on the [quality status page](quality-status.md).
 | 15/24 (`full-gpu`, `full-split`), 16/24 (`fine10-gpu`, `fine10-paced`) | 1M answer quality, job `7cb908b3` | [Run README](../../results/kimi-quality-512k-1m-20261123/README.md), Result section | No faster path answered fewer questions than `full-gpu` at 1M. |
 | 0 / 0 at both lengths | `full-split` lost / gained against `full-gpu` | [Run README](../../results/kimi-quality-512k-1m-20261123/README.md), Result section | The exact split matched GPU-only on every question. |
 | 1 / 2 and 0 / 1 | 1M lost / gained for `fine10-gpu` and `fine10-paced` | [Run README](../../results/kimi-quality-512k-1m-20261123/README.md), Result section | Too few disagreements to call fine10 better. |
-| 3/12 | 1M two-hop for `full-gpu` | [Run README](../../results/kimi-quality-512k-1m-20261123/README.md), Result section | The low 1M two-hop score comes from the model at that length. |
+| 3/12 | 1M two-hop for `full-gpu` | [Run README](../../results/kimi-quality-512k-1m-20261123/README.md), Result section | The low 1M two-hop score comes from the model or the shared inference path at that length, not from the faster paths. Do not say "the model" alone; see the [two-hop diagnosis](#1m-two-hop-diagnosis). |
 
 Limits to quote with these numbers: one passage per length, the 1M passage repeats part of the corpus, and 24 questions cannot rule out a small loss.
 <!-- QUALITY-512K-1M-EVIDENCE:END -->
@@ -91,6 +91,17 @@ Limits to quote with these numbers: one passage per length, the 1M passage repea
 | 44.9% / 36.6% / 17.3% | 1M decode GPU activity: attention and casts, MLA expansion, KV transfer | [Bottleneck state](../../results/kimi-bottleneck-20261020/state.json) | Current, for the original reference path |
 | 4.32 → 7.89 tokens/s, about 1.83× | Full vs fine10 at 1M, greedy decode, October 23 | [1M summary](../../results/kimi-microbound-1m-20261023/summary.json) | Current for that run. Not the final headline |
 | 3/4 | Both paths on four 1M questions | Same | **Failed gate** |
+
+## 1M two-hop diagnosis
+
+Use these in the answer-quality limits. They support "the faster paths do not cause the 1M two-hop misses", not a single cause. See the [diagnosis folder](1m-quality-diagnosis/README.md).
+
+| Number | Meaning | Source | Supported wording |
+|---|---|---|---|
+| 3/4 | Both exact full-history and fine10 decode on four 1M questions, October 23. Both missed the same two-hop question | [1M summary](../../results/kimi-microbound-1m-20261023/summary.json) | "Exact and retrieval decode failed the same 1M two-hop question in the same way." |
+| Audit passed | Scoring, the output length limit and the generated facts were correct. The model gave the right person, then stopped before the access code | [Offline audit](1m-quality-diagnosis/kimi-1m-two-hop-audit-20261102.md) | "The miss was not a scoring error. The model stopped after the first hop." |
+| 4/4 | The exactly rebuilt question, asked with a short context, on both attention backends | [Short-context control](1m-quality-diagnosis/kimi-twohop-diagnostic-20261103.md) | "The same question is answered correctly with a short context." |
+| 0 results | Single-hop control at 1M, cancelled at 307,200 prefill tokens | [Single-hop record](1m-quality-diagnosis/kimi-singlehop-1m-20261103.md) | "The cause, model or shared inference path, was not identified." |
 
 ## Simulator methodology
 
@@ -117,6 +128,7 @@ All from the [final record's limits section](kimi-two-ended-cpu-gpu-20261123.md#
 - **Not held out.** The configuration was chosen and reported on the same 512K and 1M prefixes, under the owner's waiver.
 - **Fastest-case selection.** Each headline row is the fastest of up to eight configurations, chosen on the same rounds it is reported on.
 - **The 1M prefix repeats text.** The corpus has 786,425 tokens, so the last quarter of the 1M context repeats its start.
+- **The 1M two-hop cause is unknown.** The model's long-context weakness and the inference path that every decode path shares were not separated.
 - **Fine10 timing is unstable.** Identical work took 2,372 to 2,960 ms at 1M across three jobs, and the cause was not identified.
 - **The CPU was not isolated.** Another user's CPU job used about 3.3 cores on the same server.
 - **The split uses more of the machine.** It keeps six more CPU cores busy than GPU-only. Power and energy were not measured.

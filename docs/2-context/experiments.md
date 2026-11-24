@@ -53,13 +53,13 @@ One row per experiment, oldest first within each phase. Every entry under `resul
 
 ## 1M failure diagnosis (phase 6)
 
-**Report use: Context.**
+**Report use: In report (limitations).**
 
 | Date | Experiment | Question | Outcome | Status |
 |---|---|---|---|---|
-| Nov 2 | [Offline audit](1m-quality-diagnosis/kimi-1m-two-hop-audit-20261102.md) | Was the failed question scored correctly? | Scoring and limits were correct. Model stopped after the first hop. | current |
-| Nov 3 | [kimi-twohop-diagnostic-20261103](1m-quality-diagnosis/kimi-twohop-diagnostic-20261103.md) ([data](../../results/kimi-twohop-diagnostic-20261103/summary.json)) | Does the question work in a short context? | 4/4 on both backends. | current |
-| Nov 3 | [kimi-singlehop-1m-20261103](1m-quality-diagnosis/kimi-singlehop-1m-20261103.md) ([data](../../results/kimi-singlehop-1m-20261103/state.json)) | Is it retrieval or composition? | Stopped at 307,200 prefill tokens with 0 quality results. | cancelled |
+| Nov 2 | [Offline audit](../1-report/1m-quality-diagnosis/kimi-1m-two-hop-audit-20261102.md) | Was the failed question scored correctly? | Scoring and limits were correct. Model stopped after the first hop. | current |
+| Nov 3 | [kimi-twohop-diagnostic-20261103](../1-report/1m-quality-diagnosis/kimi-twohop-diagnostic-20261103.md) ([data](../../results/kimi-twohop-diagnostic-20261103/summary.json)) | Does the question work in a short context? | 4/4 on both backends. | current |
+| Nov 3 | [kimi-singlehop-1m-20261103](../1-report/1m-quality-diagnosis/kimi-singlehop-1m-20261103.md) ([data](../../results/kimi-singlehop-1m-20261103/state.json)) | Is it retrieval or composition? | Stopped at 307,200 prefill tokens with 0 quality results. | cancelled |
 
 ## Flash prefill (phase 7, outside the report's scope)
 

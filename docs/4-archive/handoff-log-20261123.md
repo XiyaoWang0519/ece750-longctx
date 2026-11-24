@@ -1104,7 +1104,7 @@ The fixed model is Kimi Linear 48B-A3B-Instruct at revision `e1df551a447157d4658
    - Fine10 application-layer KV payload was 10.0008% of the estimated full payload for its history. PCIe bus traffic would require hardware counters.
    - Total timing includes prefill, CPU index construction, GPU upload, greedy generation, and diagnostics. It excludes model loading, tokenization, and adapter allocation. Both paths retain the index. Output lengths differ, limiting a decode-time ratio to these runs rather than fixed-token throughput.
 
-Report `docs/3-out-of-scope/flash-prefill/kimi-prefill-fine10-combo-20261103.md`, evidence `results/kimi-prefill-fine10-combo-20261103/`, and recalculation script `analysis/summarize_kimi_prefill_fine10_combo.py`. Additional reports are under `docs/3-out-of-scope/flash-prefill/kimi-prefill-*.md` and `docs/2-context/1m-quality-diagnosis/kimi-1m-two-hop-audit-20261102.md`.
+Report `docs/3-out-of-scope/flash-prefill/kimi-prefill-fine10-combo-20261103.md`, evidence `results/kimi-prefill-fine10-combo-20261103/`, and recalculation script `analysis/summarize_kimi_prefill_fine10_combo.py`. Additional reports are under `docs/3-out-of-scope/flash-prefill/kimi-prefill-*.md` and `docs/1-report/1m-quality-diagnosis/kimi-1m-two-hop-audit-20261102.md`.
 
 Flash at 1M had yet to run. The earlier 45–65 minute figure was a budget estimate. All known experiments from this round had exited and automatic follow-up was removed. Recheck active jobs before starting new work. Reference remains the default.
 
