@@ -213,6 +213,7 @@ class KimiCapacityOffload:
                 worker = None
                 if owner.split_execution == 'concurrent' and owner.split_cpu_kernel == 'native':
                     cpus = owner.split_native_cpus or owner.split_worker_cpus
+                    cpus = None if cpus is None else tuple(cpus)  # Part of the cache key.
                     key = (cpus, owner.split_native_chunk)
                     if key not in owner.split_native_workers:
                         threads = len(cpus) if owner.split_native_cpus else torch.get_num_threads()

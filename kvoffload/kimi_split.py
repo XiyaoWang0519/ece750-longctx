@@ -53,8 +53,15 @@ class _PinnedPartial:
         self.output.copy_(output)
         self.lse.copy_(lse)
         moved = self.output.to(device, non_blocking=True), self.lse.to(device, non_blocking=True)
-        self.copied.record()
+        # The copy runs on the target device, which may not be the current CUDA device.
+        self.copied.record(torch.cuda.current_stream(device))
         return moved
+
+
+def _timing_event(device):
+    event = torch.cuda.Event(enable_timing=True)
+    event.record(torch.cuda.current_stream(device))
+    return event
 
 
 def _partial_to_device(cpu_worker, output, lse, device, async_merge):
@@ -306,9 +313,7 @@ def _two_ended_attention(module, query, storage, runs, key_tile, cpu_key_tile,
         return spans
 
     # GPU time comes from events so that timing never blocks the host on queued work.
-    gpu_begin = torch.cuda.Event(enable_timing=True) if on_cuda else None
-    if on_cuda:
-        gpu_begin.record()
+    gpu_begin = _timing_event(query.device) if on_cuda else None
     future = cpu_worker.submit(cpu)
     try:
         with stage('gpu_partition'):
@@ -317,9 +322,7 @@ def _two_ended_attention(module, query, storage, runs, key_tile, cpu_key_tile,
                                                             min(key_tile, total), query.device):
                 state.update(latent_tile, shared_tile)
             gpu_out, gpu_lse = state.finish()
-            gpu_end = torch.cuda.Event(enable_timing=True) if on_cuda else None
-            if on_cuda:
-                gpu_end.record()
+            gpu_end = _timing_event(query.device) if on_cuda else None
         gpu_seconds = None if on_cuda else time.perf_counter() - started
         with stage('wait_cpu'):
             cpu_out, cpu_lse, cpu_tokens, cpu_seconds = future.result()

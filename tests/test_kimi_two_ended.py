@@ -3,7 +3,7 @@ import os
 import threading
 from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 import torch
 from transformers.cache_utils import DynamicCache
@@ -15,7 +15,7 @@ from kvoffload.kimi_latent import absorbed_decode, iter_gpu_claims
 from kvoffload.kimi_microbound import MicroBoundSelector
 from kvoffload.kimi_prefetch import FullHistoryPrefetch
 from kvoffload.kimi_split import (
-    SplitCPUWorker, TwoEndedClaims, _PinnedPartial, resolve_balance, split_decode,
+    SplitCPUWorker, TwoEndedClaims, _PinnedPartial, _timing_event, resolve_balance, split_decode,
 )
 from kvoffload.kimi_two_ended import PacedGpuClaims
 from tests.test_kimi_split import SplitTests
@@ -119,8 +119,11 @@ class PinnedPartialTests(unittest.TestCase):
     def test_waits_for_the_previous_copy_before_reusing_buffers(self):
         log = []
 
+        target_stream = object()
+
         class Event:
-            def record(self):
+            def record(event, stream):
+                self.assertIs(stream, target_stream)
                 log.append('record')
 
             def synchronize(self):
@@ -133,7 +136,8 @@ class PinnedPartialTests(unittest.TestCase):
             return real_empty(shape, dtype=dtype)
 
         device = torch.device('cpu')
-        with patch('torch.cuda.Event', Event), patch('torch.empty', empty):
+        with patch('torch.cuda.Event', Event), patch('torch.empty', empty), \
+             patch('torch.cuda.current_stream', return_value=target_stream) as current_stream:
             stage = _PinnedPartial()
             output, lse = stage.to_device(torch.ones(2, 3), torch.full((2,), 4.), device)
             self.assertEqual(log, ['record'])
@@ -143,6 +147,50 @@ class PinnedPartialTests(unittest.TestCase):
             self.assertEqual(log, ['record', 'synchronize', 'record'])
             torch.testing.assert_close(output, torch.full((2, 3), 2.))
             torch.testing.assert_close(lse, torch.full((2,), 5.))
+        current_stream.assert_called_with(device)
+
+    def test_timing_events_use_the_target_device_stream(self):
+        stream = object()
+        event = MagicMock()
+        device = torch.device('cuda:1')
+        with patch('torch.cuda.Event', return_value=event) as make_event, \
+             patch('torch.cuda.current_stream', return_value=stream) as current_stream:
+            self.assertIs(_timing_event(device), event)
+        make_event.assert_called_once_with(enable_timing=True)
+        current_stream.assert_called_once_with(device)
+        event.record.assert_called_once_with(stream)
+
+
+class NativeWorkerCacheTests(unittest.TestCase):
+    setUp = SplitTests.setUp
+
+    @torch.inference_mode()
+    def test_cpu_collections_reuse_one_native_worker(self):
+        ids = torch.randint(3, self.model.config.vocab_size, (1, 30))
+
+        def decode(module, query, store, key_tile, *args, **kwargs):
+            return absorbed_decode(module, query, store, key_tile=key_tile)
+
+        for cpus in ([1, 2], {1, 2}):
+            adapter = KimiCapacityOffload(self.model, 30, query_tile=5, key_tile=7,
+                                          decode_backend='split', decode_key_tile=3,
+                                          split_execution='concurrent', split_worker_cpus=cpus)
+            adapter.split_cpu_kernel = 'native'
+            try:
+                with patch('kvoffload.kimi_split.SplitCPUWorker') as worker, \
+                     patch('kvoffload.kimi_split.split_decode', side_effect=decode):
+                    cache = DynamicCache(config=self.model.config)
+                    mask = {'full_attention': None, 'linear_attention': None}
+                    self.model(ids[:, :28], past_key_values=cache, use_cache=True,
+                               position_ids=torch.arange(28)[None], attention_mask=mask)
+                    for position in (28, 29):
+                        self.model(ids[:, position:position+1], past_key_values=cache, use_cache=True,
+                                   position_ids=torch.tensor([[position]]), attention_mask=mask)
+                    worker.assert_called_once()
+                    self.assertEqual(sorted(worker.call_args.args[0]), [1, 2])
+                    self.assertIsInstance(worker.call_args.args[0], tuple)
+            finally:
+                adapter.close()
 
 
 class FakeEvent:

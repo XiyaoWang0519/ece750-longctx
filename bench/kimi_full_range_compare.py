@@ -1,6 +1,5 @@
 """Compare archived and contiguous-range Kimi decode in randomized paired rounds."""
 import argparse
-from contextlib import nullcontext
 from dataclasses import asdict, dataclass
 import hashlib
 import importlib.util
@@ -18,6 +17,9 @@ from bench.kimi_sim_profile import affinity_snapshot, load_model, sample
 from kvoffload import kimi_split as split
 from kvoffload.kimi_capacity import KimiCapacityOffload
 from kvoffload.kimi_compact_index import CompactCapacityMicroBoundSelector
+from kvoffload.kimi_cpu_attention import (
+    absorbed_partial, merge_partials, prepare_absorbed_query, project_latent_output,
+)
 
 
 @dataclass(frozen=True)
@@ -42,11 +44,12 @@ CASES = (
 )
 EXACT_PAIRS = (
     ('old-0pct', 'range-only-0pct'),
-    ('old-25pct', 'new-25pct-4096'),
     ('existing-gpu-4096', 'new-0pct-4096'),
     ('existing-gpu-32768', 'new-0pct-32768'),
 )
+# The current mixed path uses online softmax, so it is not bit-equal to the original loop.
 NUMERIC_PAIRS = EXACT_PAIRS + (
+    ('old-25pct', 'new-25pct-4096'),
     ('new-0pct-4096', 'new-25pct-4096'),
     ('new-0pct-32768', 'new-25pct-32768'),
 )
@@ -60,11 +63,20 @@ def load_legacy(path):
 
 
 def keep_original_math(module, query, storage, key_tile):
-    """Use ranges with the original GPU partial-attention loop."""
-    result, _, _ = split._split_attention(
-        module, query, storage, range(0), range(storage.length), 0, key_tile,
-        None, lambda stage: nullcontext())
-    return result
+    """Use ranges with the original per-tile partial attention and LSE merge."""
+    q_latent, q_shared = prepare_absorbed_query(module, query)
+    device = q_latent.device
+    q_position = torch.tensor([storage.length - 1], device=device)
+    output = torch.zeros_like(q_latent, dtype=torch.float32)
+    lse = torch.full(q_latent.shape[:-1], -torch.inf, dtype=torch.float32, device=device)
+    for start in range(0, storage.length, key_tile):
+        stop = min(storage.length, start + key_tile)
+        part, part_lse = absorbed_partial(
+            q_latent, q_shared, storage.latent[start:stop].to(device),
+            storage.shared[start:stop].to(device), torch.arange(start, stop, device=device),
+            q_position, module.scaling, key_tile=key_tile)
+        output, lse = merge_partials(output, lse, part, part_lse)
+    return project_latent_output(module, output, query.dtype)
 
 
 def trajectory(model, adapter, selector, snapshot, ids, case, old_split, steps):
