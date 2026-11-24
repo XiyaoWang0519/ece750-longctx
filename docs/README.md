@@ -19,7 +19,7 @@ The experiment index also gives each run a **status** (current, superseded, fail
 
 | Page | Use it to |
 |---|---|
-| [Two-ended CPU/GPU decode](1-report/kimi-two-ended-cpu-gpu-20261123.md) | **Authoritative final record**: method, all 14 runs, configuration |
+| [Two-ended CPU/GPU decode](1-report/kimi-two-ended-cpu-gpu-20261123.md) | **Authoritative final record**: method, all 17 runs, configuration |
 | [Results-to-evidence map](1-report/evidence-map.md) | Copy a headline number with its source and safe wording |
 | [Quality status](1-report/quality-status.md) | Answer-quality tables at 512K and 1M |
 | [Glossary](1-report/glossary.md) | Define project terms and gate labels |

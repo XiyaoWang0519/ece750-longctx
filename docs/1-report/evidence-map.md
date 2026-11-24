@@ -12,34 +12,60 @@ Use this page when writing a number into the final report. Each row gives the nu
 
 ## Headline speed
 
-Source: [final same-job matrix, job `a71d3a4a`](../../results/kimi-final-matrix-20261123/README.md). Raw data: [`measure-512k.jsonl`](../../results/kimi-final-matrix-20261123/result/measure-512k.jsonl), [`measure-1m.jsonl`](../../results/kimi-final-matrix-20261123/result/measure-1m.jsonl). Median times are in `cases.<name>.median_ms` of [`summary-512k.json`](../../results/kimi-final-matrix-20261123/result/summary-512k.json) and [`summary-1m.json`](../../results/kimi-final-matrix-20261123/result/summary-1m.json).
+Source: [final matrix repeated on an idle server, job `82f62bc9`](../../results/kimi-final-matrix-r2-20261124/README.md). Raw data: [`measure-512k.jsonl`](../../results/kimi-final-matrix-r2-20261124/result/measure-512k.jsonl), [`measure-1m.jsonl`](../../results/kimi-final-matrix-r2-20261124/result/measure-1m.jsonl). Median times are in `cases.<name>.median_ms` of [`summary-512k.json`](../../results/kimi-final-matrix-r2-20261124/result/summary-512k.json) and [`summary-1m.json`](../../results/kimi-final-matrix-r2-20261124/result/summary-1m.json).
 
 | Claim | Case name | 512K | 1M |
 |---|---|---:|---:|
-| Fastest GPU-only (control) | 512K `gpu-only-tile16k-h24`, 1M `gpu-only-h24` | 1,927.7 ms | 3,155.6 ms |
-| Full-history split | `native-full-h6` | 1,847.1 ms | 2,795.4 ms |
-| Fine10 GPU-only | 512K `fine10-gpu-tile16k-h4`, 1M `fine10-gpu-h4` | 1,825.6 ms | 2,816.9 ms |
-| Fine10 two-ended split | 512K `fine10-native-t4k-c1024-h6`, 1M `fine10-native-t4k-c1024-h4` | 1,671.3 ms | 2,472.1 ms |
-| Fine10 paced split | `fine10-native-paced-t16k-c1024-h4` | 1,666.0 ms | 2,419.2 ms |
+| Fastest GPU-only (control) | 512K `gpu-only-tile16k-h6`, 1M `gpu-only` | 1,737.1 ms | 2,910.0 ms |
+| Full-history split | `native-full-h4` | 1,559.8 ms | 2,503.6 ms |
+| Fine10 GPU-only | `fine10-gpu-tile16k-h1` | 1,169.5 ms | 1,783.7 ms |
+| Fine10 two-ended split | `fine10-native-t4k-c1024-h1` | 1,136.3 ms | 1,649.9 ms |
+| Fine10 paced split | `fine10-native-paced-t16k-c1024-h1` | 1,075.4 ms | 1,582.6 ms |
 
 | Comparison | 512K | 1M | Supported wording |
 |---|---|---|---|
-| Full-history split vs fastest GPU-only | -4.33%, 11/12, Unclassified | **-11.46%, 12/12, Faster** | "The exact CPU/GPU split was 4.33% faster at 512K (11 of 12 rounds) and 11.46% faster at 1M (12 of 12)." |
-| Fine10 alone vs fastest GPU-only | -5.77%, 9/12, Unclassified | **-10.37%, 12/12, Faster** | "Fine10 retrieval alone was 5.77% and 10.37% faster." |
-| Fine10 paced split vs fine10 alone | -8.31%, 11/12, Unclassified | **-16.51%, 12/12, Faster** | "The split adds speed on top of retrieval." |
-| Fine10 paced split vs fastest GPU-only | **-13.63%, 12/12, Faster** | **-23.08%, 12/12, Faster** | "Fine10 with the paced split was 13.63% and 23.08% faster, in 12 of 12 rounds." |
-| Fine10 two-ended split vs fastest GPU-only | -12.42%, 12/12 | -22.07%, 12/12 | Use as the more cautious combined figure. |
-| Fine10 alone vs full-history split | -1.38%, 7/12, Unclassified | +0.78%, 5/12, Tie | "The exact split and fine10 alone are about equally fast." |
+| Full-history split vs fastest GPU-only | **-10.33%, 12/12, Faster** | **-14.00%, 12/12, Faster** | "The exact CPU/GPU split was 10.33% faster at 512K and 14.00% faster at 1M, in 12 of 12 rounds." |
+| Fine10 alone vs fastest GPU-only | **-32.67%, 12/12, Faster** | **-38.71%, 12/12, Faster** | "Fine10 retrieval alone was 32.67% and 38.71% faster." |
+| Fine10 paced split vs fine10 alone | **-7.98%, 12/12, Faster** | -11.29%, 11/12, Unclassified | "The split adds 8% to 11% on top of retrieval." |
+| Fine10 paced split vs fastest GPU-only | **-38.07%, 12/12, Faster** | **-45.64%, 12/12, Faster** | "Fine10 with the paced split was 38.07% and 45.64% faster, in 12 of 12 rounds." |
+| Fine10 two-ended split vs fastest GPU-only | **-34.63%, 12/12, Faster** | **-43.31%, 12/12, Faster** | Use as the more cautious combined figure. |
+| Fine10 alone vs full-history split | **-24.98%, 12/12, Faster** | **-28.74%, 12/12, Faster** | "Fine10 alone is faster than the exact split. The exact split's value is that it uses no approximation." |
 
-**Do not say** that the split wins at 512K under the project gate. The 512K full-history result is Unclassified because one round was slower.
+| Time saved against fastest GPU-only | 512K | 1M |
+|---|---:|---:|
+| Fine10 alone | 568 ms | 1,126 ms |
+| Full-history split | 177 ms | 406 ms |
+| Fine10 paced split | 662 ms | 1,328 ms |
 
-## Numerical behavior
+**Do not say** that the split and fine10 gains add up, or that the combination gains more than the two parts. That appeared only in the November 23 matrix.
 
-Source: [final record, numerical section](kimi-two-ended-cpu-gpu-20261123.md#numerical-behavior) and [final matrix](../../results/kimi-final-matrix-20261123/README.md).
+**Do not say** that the paced split beats fine10 alone under the project gate at 1M. It lost one of 12 rounds.
+
+**Do not say** that host contention was proven to cause the November 23 timing. The evidence is the preemption counts and the stage profile, and no run injected a controlled load.
+
+## Fine10 stage profile
+
+Source: [stage run, job `b82e21e2`](../../results/kimi-fine10-stages-20261124/README.md), repeated by [job `81ff0768`](../../results/kimi-fine10-stages-r2-20261124/README.md). Stage medians are in `synced_profiles.<case>.stages_ms` of each `summary-*.json`.
 
 | Number | Meaning | Supported wording |
 |---|---|---|
-| 2.00% / 1.56% | Full-history split logit distance at 512K / 1M, final job | "Logit differences are the same order as the rounding drift from regrouping the GPU-only sum, with top-1 agreement on all 16 steps." |
+| 11.04 / 21.64 ms | Full-history GPU-only attention with transfer, per MLA layer, 512K / 1M | Control for the rows below. |
+| 4.41 / 9.16 ms | Fine10 staging copy per layer | "Most of fine10's GPU-only time is a single-thread host copy of the selected blocks." |
+| 1.35 / 2.48 ms | Fine10 attention with transfer per layer | "Attention on the selected tokens costs 11% to 12% of the full-history time." |
+| 0.43 / 0.95 ms | Fine10 block scoring per layer | "Selection costs under 1 ms per layer." |
+| 71% to 73% | Staging copy as a share of fine10's four stages | Use as written. |
+| -3.72% to -6.77%, 12/12 | Streamed GPU-only fine10 against the staged path, six pairings | "A GPU-only path that avoids the one-shot copy is 4% to 7% faster." |
+| -4.53% / -7.47%, 12/12 | Paced split against the fastest streamed fine10 | "About half of the split's gain over staged fine10 comes from avoiding the copy." |
+| within 1% | Every case in the repeat against the first stage run | "The stage run repeated." |
+| 921 to 9,390 against 23 to 75 | Involuntary context switches per trajectory, fine10 GPU-only on four and six host CPUs, November 23 matrix against the idle-server repeat | "The November 23 fine10 paths were heavily preempted." |
+
+## Numerical behavior
+
+Source: [final record, numerical section](kimi-two-ended-cpu-gpu-20261123.md#numerical-behavior) and [final matrix on an idle server](../../results/kimi-final-matrix-r2-20261124/README.md).
+
+| Number | Meaning | Supported wording |
+|---|---|---|
+| 1.73% / 1.92% | Full-history split logit distance at 512K / 1M, final job | "Logit differences are the same order as the rounding drift from regrouping the GPU-only sum, with top-1 agreement on all 16 steps." |
 | 1.6% to 2.0% | Full-history split logit distance across runs | Same wording. |
 | 1.3% to 1.7% | Drift from regrouping the same GPU-only sum | Control for the row above. |
 | 16 of 16 | Full-history top-1 agreement on teacher-forced steps | Say "teacher-forced" and "one prefix per length". |
@@ -129,8 +155,9 @@ All from the [final record's limits section](kimi-two-ended-cpu-gpu-20261123.md#
 - **Fastest-case selection.** Each headline row is the fastest of up to eight configurations, chosen on the same rounds it is reported on.
 - **The 1M prefix repeats text.** The corpus has 786,425 tokens, so the last quarter of the 1M context repeats its start.
 - **The 1M two-hop cause is unknown.** The model's long-context weakness and the inference path that every decode path shares were not separated.
-- **Fine10 timing is unstable.** Identical work took 2,372 to 2,960 ms at 1M across three jobs, and the cause was not identified.
-- **The CPU was not isolated.** Another user's CPU job used about 3.3 cores on the same server.
+- **Fine10 timing depends on host contention.** Identical work took 2,372 to 2,960 ms at 1M across three November 23 jobs and 1,993 to 2,007 ms across three idle-server jobs. No run injected a controlled load to prove the cause.
+- **The fine10 GPU-only baseline is not tuned.** Its staging copy runs on one host thread.
+- **The CPU was not isolated.** The headline job ran while no other user's process used more than 1.1% of a CPU at the recorded times, but the server is shared.
 - **The split uses more of the machine.** It keeps six more CPU cores busy than GPU-only. Power and energy were not measured.
 - **Defaults are unchanged.** The new paths are opt-in.
 - **The sparsity comparison was not run.** It is a scope change and future work.
@@ -139,9 +166,14 @@ All from the [final record's limits section](kimi-two-ended-cpu-gpu-20261123.md#
 
 | Old figure | Why it was replaced | Use instead |
 |---|---|---|
-| -8.07% / -13.33% | Used the 32K-tile control, which is not the fastest GPU-only baseline | -4.33% / -11.46% |
-| -7.00% / -12.71% | Every GPU-only baseline used six host CPUs | -4.33% / -11.46% |
-| -4.89% / -11.83% | Headline after job `e3fdeb35`, replaced by the same-job matrix | -4.33% / -11.46% |
-| -12.56% / -23.35% | Same job, without fine10's smaller host sizes | -13.63% / -23.08% |
+| -8.07% / -13.33% | Used the 32K-tile control, which is not the fastest GPU-only baseline | -10.33% / -14.00% |
+| -7.00% / -12.71% | Every GPU-only baseline used six host CPUs | -10.33% / -14.00% |
+| -4.89% / -11.83% | Headline after job `e3fdeb35`, replaced by the same-job matrix | -10.33% / -14.00% |
+| -12.56% / -23.35% | Same job, without fine10's smaller host sizes | -38.07% / -45.64% |
+| -4.33% / -11.46% | Full-history split in the November 23 matrix, measured while another user's CPU job was visible | -10.33% / -14.00% |
+| -5.77% / -10.37% | Fine10 alone in the same matrix. Its paths were heavily preempted | -32.67% / -38.71% |
+| -13.63% / -23.08% | Fine10 with the paced split in the same matrix | -38.07% / -45.64% |
+| -8.31% / -16.51% | Paced split over fine10 alone in the same matrix | -7.98% / -11.29% |
+| "The exact split and fine10 alone are about equally fast" | True only in the November 23 matrix | Fine10 alone is 24.98% and 28.74% faster |
 | 17% to 22% slower at 512K | A written expectation that applied the wrong intercept | Measured +0.04% in the overhead probe |
 | Simulator's -6.5% at 512K and -9.6% at 1M | Predictions, made before the runtime existed | Measured results above |

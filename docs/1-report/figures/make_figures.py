@@ -7,8 +7,8 @@ Run from the repository root (matplotlib is not in requirements.txt):
 Writes decode-methods.png and final-matrix.png (English) and the same two
 files with a -zh suffix (Chinese) next to this script.
 
-The timings are the medians from the final same-job matrix, job a71d3a4a
-(results/kimi-final-matrix-20261123). The method figure is a schematic: the
+The timings are the medians from the final matrix repeated on an idle server, job 82f62bc9
+(results/kimi-final-matrix-r2-20261124). The method figure is a schematic: the
 CPU segment is drawn at about its measured share of the full history, and
 the fine10 block positions are illustrative.
 """
@@ -47,8 +47,8 @@ TEXT = {
 
 # Median total of 16 decode steps in ms, and the median paired change against GPU-only.
 TIMINGS = {
-    "512K": [(1927.7, None), (1825.6, "-5.8%"), (1847.1, "-4.3%"), (1666.0, "-13.6%")],
-    "1M": [(3155.6, None), (2816.9, "-10.4%"), (2795.4, "-11.5%"), (2419.2, "-23.1%")],
+    "512K": [(1737.1, None), (1169.5, "-32.7%"), (1559.8, "-10.3%"), (1075.4, "-38.1%")],
+    "1M": [(2910.0, None), (1783.7, "-38.7%"), (2503.6, "-14.0%"), (1582.6, "-45.6%")],
 }
 
 

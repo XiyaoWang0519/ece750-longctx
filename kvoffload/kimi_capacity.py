@@ -158,6 +158,7 @@ class KimiCapacityOffload:
         self.split_worker_cpus = split_worker_cpus
         self.split_worker = None
         self.split_observer = None
+        self.decode_observer = None  # stage(name, layer) around GPU-only attention in profile rounds.
         self.selector = selector
         if decode_backend == "selected" and selector is None:
             raise ValueError("Selected decode requires a block selector")
@@ -239,8 +240,10 @@ class KimiCapacityOffload:
                 output = owner.selector.decode(module, query, store, owner.decode_key_tile)
             elif count == 1 and owner.decode_backend == "absorbed":
                 from kvoffload.kimi_latent import absorbed_decode
-                output = absorbed_decode(module, query, store, owner.decode_key_tile,
-                                         owner.history_fraction, owner.selection_stats)
+                observer = owner.decode_observer
+                with observer('attention', idx) if observer else nullcontext():
+                    output = absorbed_decode(module, query, store, owner.decode_key_tile,
+                                             owner.history_fraction, owner.selection_stats)
             elif count > 1 and owner.prefill_backend == "flash_tiled":
                 from kvoffload.kimi_prefill import flash_mla_prefill
                 output = flash_mla_prefill(module, query, store, start, owner.query_tile, owner.key_tile,

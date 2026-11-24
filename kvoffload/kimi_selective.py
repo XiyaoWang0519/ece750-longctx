@@ -5,6 +5,7 @@ The index is built causally at append; decode does not scan CPU historical KV.
 Bounds operate in Kimi NoPE latent space, with no expanded historical K/V.
 This simple bounding-box selector is a feasibility baseline, not a novelty claim.
 """
+from contextlib import nullcontext
 import math
 from types import SimpleNamespace
 import torch
@@ -19,7 +20,11 @@ class SharedBlockSelector:
         self.sink_blocks, self.recent_blocks = sink_blocks, recent_blocks
         self.track = True
         self.states, self.staging = {}, {}
+        self.observer = None  # Optional stage(name, layer) context manager for profile rounds.
         self.reset_metrics()
+
+    def stage(self, name, module):
+        return self.observer(name, module.layer_idx) if self.observer else nullcontext()
 
     def reset_metrics(self):
         self.metrics = {'layer_decodes': 0, 'full_history_tokens': 0,
@@ -77,19 +82,22 @@ class SharedBlockSelector:
                              weight[:, :module.qk_nope_head_dim].float()).squeeze(1)
         query_index = torch.cat((latent_q, q[:, module.qk_nope_head_dim:]), -1)
         blocks = math.ceil(storage.length/self.block_size)
-        # For each head, this bounds every score in each block. Normalize the
-        # bound per head before sharing a single fixed block budget across heads.
-        score = (query_index.clamp_min(0) @ st['hi'][:blocks].T +
-                 query_index.clamp_max(0) @ st['lo'][:blocks].T) * module.scaling
-        priority = (score-score.amax(-1, keepdim=True)).amax(0)
-        mandatory = sorted(set(range(min(self.sink_blocks, blocks))) |
-                           set(range(max(0, blocks-self.recent_blocks), blocks)))
-        k = min(blocks, max(len(mandatory), math.ceil(blocks*self.fraction)))
-        if mandatory:
-            priority[mandatory] = torch.inf
+        with self.stage('select_score', module):
+            # For each head, this bounds every score in each block. Normalize the
+            # bound per head before sharing a single fixed block budget across heads.
+            score = (query_index.clamp_min(0) @ st['hi'][:blocks].T +
+                     query_index.clamp_max(0) @ st['lo'][:blocks].T) * module.scaling
+            priority = (score-score.amax(-1, keepdim=True)).amax(0)
+            mandatory = sorted(set(range(min(self.sink_blocks, blocks))) |
+                               set(range(max(0, blocks-self.recent_blocks), blocks)))
+            k = min(blocks, max(len(mandatory), math.ceil(blocks*self.fraction)))
+            if mandatory:
+                priority[mandatory] = torch.inf
+            ranked = priority.topk(k).indices.sort().values
         # This small GPU->CPU index read and Python/CPU packing are deliberately
         # in the measured forward path. No ground-truth answer enters selection.
-        ids = priority.topk(k).indices.sort().values.cpu().tolist()
+        with self.stage('select_d2h', module):
+            ids = ranked.cpu().tolist()
         self.metrics['index_d2h_bytes'] += k*8
         return ids
 
@@ -119,8 +127,10 @@ class SharedBlockSelector:
 
     def decode(self, module, query, storage, key_tile=32768):
         ids = self.select_blocks(module, query, storage)
-        selected = self.gather(module, storage, ids)
-        output = absorbed_decode(module, query, selected, key_tile=key_tile)
+        with self.stage('gather', module):
+            selected = self.gather(module, storage, ids)
+        with self.stage('attention', module):
+            output = absorbed_decode(module, query, selected, key_tile=key_tile)
         payload = (module.kv_lora_rank+module.qk_rope_head_dim)*storage.latent.element_size()
         self.metrics['layer_decodes'] += 1
         self.metrics['full_history_tokens'] += storage.length

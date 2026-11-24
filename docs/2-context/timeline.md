@@ -119,7 +119,7 @@ How the project moved from the submitted proposal to the final result. Each phas
 
 ## Phase 11: Two-ended CPU/GPU decode (November 22 to 23)
 
-Fourteen jobs, recorded in full in the [final record](../1-report/kimi-two-ended-cpu-gpu-20261123.md#runs).
+Seventeen jobs, recorded in full in the [final record](../1-report/kimi-two-ended-cpu-gpu-20261123.md#runs).
 
 1. **Fixed cost.** The penalty of splitting was only 0.71 ms per layer, which corrected a written expectation of a 17% to 22% slowdown at 512K.
 2. **Asynchronous merge.** It removed host waiting. Two-ended decode tied GPU-only at 512K and won by 3.52% at 1M.
@@ -128,7 +128,9 @@ Fourteen jobs, recorded in full in the [final record](../1-report/kimi-two-ended
 5. **Fairer baselines.** Giving GPU-only its fastest tile and up to 24 host CPUs cut the claimed gains. Early figures of 7.00% and 12.71% were replaced.
 6. **Retrieval plus split.** We predicted a tie or loss on fine10. **The prediction was wrong**, and the combination was fastest.
 7. **Unstable fine10 timing.** Identical fine10 work took 2,372 to 2,960 ms at 1M across jobs, and the cause was not identified. This is why the last run timed every path in one job.
-8. **Final matrix (`a71d3a4a`).** The [headline result](../1-report/evidence-map.md#headline-speed): 4.33% and 11.46% for the full-history split, 13.63% and 23.08% for fine10 plus the paced split.
+8. **Final matrix (`a71d3a4a`).** It reported 4.33% and 11.46% for the full-history split, and 13.63% and 23.08% for fine10 plus the paced split. Superseded by step 10.
+9. **Fine10 stage profile (`b82e21e2`, `81ff0768`).** Asked why the combination gained more than its two parts. 71% to 73% of fine10's GPU-only time is a single-thread host copy, and on an idle server fine10 was about 30% faster than in step 8.
+10. **Final matrix on an idle server (`82f62bc9`).** The [headline result](../1-report/evidence-map.md#headline-speed): 10.33% and 14.00% for the full-history split, 32.67% and 38.71% for fine10 alone, and 38.07% and 45.64% for fine10 plus the paced split. The gains are less than additive.
 
 ## Phase 12: Scope decisions and remaining work
 

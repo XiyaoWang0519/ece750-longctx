@@ -8,7 +8,7 @@ from transformers.cache_utils import DynamicCache
 
 from analysis.kimi_overhead_probe import summarize, timeline
 from bench.kimi_capacity_probe import tiny_model
-from bench.kimi_overhead_probe import CASES, Profile, RETRIEVAL_CASES, trajectory
+from bench.kimi_overhead_probe import CASES, Profile, RETRIEVAL_CASES, STAGE_CASES, trajectory
 from kvoffload.kimi_capacity import KimiCapacityOffload, install_reference_kda
 from kvoffload.kimi_microbound import MicroBoundSelector
 
@@ -120,6 +120,34 @@ class RetrievalTrajectoryTests(unittest.TestCase):
                 else:
                     self.assertNotIn('selected_tokens', measured)
                     torch.testing.assert_close(logits, results['gpu-only'][0], atol=2e-4, rtol=2e-3)
+            # Stage rounds: the staged gather and the streamed runs are both GPU-only fine10.
+            stages = {}
+            for case in STAGE_CASES:
+                unpinned = replace(case, cpu_kernel='torch', cpu_threads=None, cpu_chunk=None, host_cpus=None,
+                                   gpu_tile=case.gpu_tile and 8, cpu_tile=case.cpu_tile and 4)
+                for synced in (False, True):
+                    profile = Profile()
+                    with patch('torch.cuda.synchronize') as synchronize, patch('torch.cuda.Event', FakeEvent):
+                        logits, _ = trajectory(model, adapter, restore, ids, 80, unpinned, 3, profile, synced)
+                    stages[case.name, synced] = [stage['name'] for stage in profile.stages]
+                    reference = results['fine10-gpu' if case.fraction < 1 else 'gpu-only'][0]
+                    torch.testing.assert_close(logits, reference, atol=2e-4, rtol=2e-3)
+                    # Selection is always serial. The concurrent split's own stages stay unsynchronized.
+                    bounded = [name for name in stages[case.name, synced]
+                               if case.schedule == 'fixed' or name.startswith('select')]
+                    if not synced:
+                        plain = synchronize.call_count
+                    self.assertEqual(synchronize.call_count, plain + 2*len(bounded)*synced)
+                self.assertIsNone(selector.observer)
+                self.assertIsNone(adapter.decode_observer)
+            layers = 3*len(adapter.originals)
+            for synced in (False, True):
+                self.assertEqual(stages['gpu-only', synced], ['attention']*layers)
+                self.assertEqual(stages['fine10-gpu-h4', synced],
+                                 ['select_score', 'select_d2h', 'gather', 'attention']*layers)
+                self.assertEqual(stages['fine10-runs-gpu-h4', synced],
+                                 ['select_score', 'select_d2h', 'query_absorption', 'gpu_partition',
+                                  'value_projection']*layers)
         finally:
             adapter.close()
 

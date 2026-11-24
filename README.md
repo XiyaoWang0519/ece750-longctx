@@ -14,19 +14,20 @@ The report covers **decode acceleration for context that accumulates incremental
 
 ![Decode time of the four paths at 512K and 1M context](docs/1-report/figures/final-matrix.png)
 
-Median time for 16 decode steps, from one job (`a71d3a4a`) that timed every path in the same 12 shuffled rounds on one RTX PRO 6000 96 GB:
+Median time for 16 decode steps, from one job (`82f62bc9`) on an idle server that timed every path in the same 12 shuffled rounds on one RTX PRO 6000 96 GB:
 
 | Path | 512K | vs fastest GPU-only | 1M | vs fastest GPU-only |
 |---|---:|---:|---:|---:|
-| Fastest GPU-only | 1,927.7 ms | | 3,155.6 ms | |
-| Fine10 retrieval alone | 1,825.6 ms | -5.77%, 9/12 | 2,816.9 ms | -10.37%, 12/12 |
-| **CPU/GPU split, full history** | **1,847.1 ms** | **-4.33%, 11/12** | **2,795.4 ms** | **-11.46%, 12/12** |
-| **Fine10 + paced split** | **1,666.0 ms** | **-13.63%, 12/12** | **2,419.2 ms** | **-23.08%, 12/12** |
+| Fastest GPU-only | 1,737.1 ms | | 2,910.0 ms | |
+| Fine10 retrieval alone | 1,169.5 ms | -32.67%, 12/12 | 1,783.7 ms | -38.71%, 12/12 |
+| **CPU/GPU split, full history** | **1,559.8 ms** | **-10.33%, 12/12** | **2,503.6 ms** | **-14.00%, 12/12** |
+| **Fine10 + paced split** | **1,075.4 ms** | **-38.07%, 12/12** | **1,582.6 ms** | **-45.64%, 12/12** |
 
-`9/12` means the path was faster in 9 of 12 paired rounds. Each percentage is the median of the per-round changes, so it differs slightly from the ratio of the two medians shown. Before quoting a number, check the [results-to-evidence map](docs/1-report/evidence-map.md).
+`12/12` means the path was faster in 12 of 12 paired rounds. Each percentage is the median of the per-round changes, so it differs slightly from the ratio of the two medians shown. Before quoting a number, check the [results-to-evidence map](docs/1-report/evidence-map.md).
 
 - **Full-history split.** Uses no retrieval approximation. Its logits differ from GPU-only by 1.6% to 2.0%, against 1.3% to 1.7% from regrouping the same GPU-only sum.
-- **Fine10 + paced split.** The fastest path. It attends to about 10% of the history, and its logits differ from GPU-only by 4.2% to 8.3%.
+- **Fine10 + paced split.** The fastest path. It attends to about 10% of the history, and its logits differ from GPU-only by 4.2% to 8.3%. Most of its gain is retrieval: over fine10 alone, the split adds 7.98% at 512K and 11.29% at 1M, where it won 11 of 12 rounds.
+- **Earlier figures.** A November 23 run of the same matrix reported 4.33% and 11.46% for the split, 5.77% and 10.37% for fine10 and 13.63% and 23.08% for the combination. It ran while another user's CPU job was visible on the server, and fine10 spends most of its time in a host copy. Those figures are superseded.
 - **Answer quality.** All four tested paths answered 24 of 24 synthetic questions correctly at 128K. At 512K and 1M, none of the faster paths answered fewer questions than GPU-only decode on 24 synthetic questions per length, and the exact split matched GPU-only on every question. At 512K every path scored 23/24. At 1M, GPU-only and the exact split scored 15/24 and both fine10 paths 16/24. The low 1M score comes from two-hop questions, where GPU-only itself answered 3 of 12.
 - **Quality limits.** Each length uses one passage, the 1M passage repeats part of the corpus, and 24 questions cannot rule out a small loss. Full tables are on the [quality status page](docs/1-report/quality-status.md).
 
@@ -72,11 +73,11 @@ Run these from the repository root. The first two need Python with NumPy and no 
 Recompute the final summaries from the raw logs:
 
 ```bash
-python -m analysis.kimi_merge_probe results/kimi-final-matrix-20261123/result/measure-512k.jsonl --output /tmp/summary-512k.json
+python -m analysis.kimi_merge_probe results/kimi-final-matrix-r2-20261124/result/measure-512k.jsonl --output /tmp/summary-512k.json
 ```
 
 ```bash
-python -m analysis.kimi_merge_probe results/kimi-final-matrix-20261123/result/measure-1m.jsonl --output /tmp/summary-1m.json
+python -m analysis.kimi_merge_probe results/kimi-final-matrix-r2-20261124/result/measure-1m.jsonl --output /tmp/summary-1m.json
 ```
 
 Build the portable workload simulator from a committed checkout ([guide](docs/1-report/simulator/kimi-workload-simulator.md)):

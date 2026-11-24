@@ -99,7 +99,7 @@ A candidate is compared with its control over all rounds. The final runs use 12 
 | **Slower** | Median change above +1% |
 | **Unclassified** | Anything else |
 
-A path can have a large median gain and still be Unclassified. For example, the full-history split at 512K is -4.33% but won 11 of 12 rounds.
+A path can have a large median gain and still be Unclassified. For example, the paced split against fine10 alone at 1M is -11.29% but won 11 of 12 rounds.
 
 **STOPPED_GATE** is a different label from the prefill runs. It means a run stopped itself because a pre-set check failed. It is not a crash.
 

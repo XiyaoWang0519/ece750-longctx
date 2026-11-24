@@ -49,9 +49,11 @@ def summarize(rows):
     expected = list(range(start['repeats']))
     if set(times) != set(names) or any(sorted(v) != expected for v in times.values()):
         raise ValueError('Probe does not contain every case and repeat')
-    retrieval_gpu = [case['name'] for case in start['cases'] if case.get('backend') == 'selected']
+    # GPU-only fine10 paths: the staged gather, and the split path with no CPU share.
+    retrieval_gpu = [case['name'] for case in start['cases'] if case.get('backend') == 'selected'
+                     or case.get('fraction', 1) < 1 and case.get('schedule') == 'fixed' and not case.get('share')]
     fastest = {}
-    if start.get('case_set') in ('host_baseline', 'fine10_hosts', 'final_matrix'):
+    if start.get('case_set') in ('host_baseline', 'fine10_hosts', 'final_matrix', 'fine10_stages'):
         for label, backend in (('full', 'absorbed'), ('fine10', 'selected')):
             names = [case['name'] for case in start['cases'] if case['backend'] == backend]
             fastest[label] = min(names, key=lambda name: statistics.median(times[name].values()))
@@ -78,7 +80,7 @@ def summarize(rows):
                                         for key in ('selected_tokens', 'kv_h2d_bytes')}
         if case.get('backend') == 'split' and case.get('fraction', 1) < 1:
             cases[name]['versus_retrieval_gpu'] = {reference: paired(times, name, reference)
-                                                   for reference in retrieval_gpu}
+                                                   for reference in retrieval_gpu if reference != name}
         if case.get('backend') == 'split' and fastest:
             cases[name]['versus_fastest_gpu'] = {label: dict(reference=reference,
                                                              **paired(times, name, reference))
@@ -92,7 +94,11 @@ def summarize(rows):
                 numerics={row['candidate']: {key: row[key] for key in
                                              ('bit_equal', 'relative_l2', 'argmax_matches')}
                           for row in rows if row['event'] == 'numerical_comparison'},
-                profiles={name: profile_summary(records) for name, records in profiles.items()})
+                profiles={name: profile_summary([r for r in records if not r.get('synced')])
+                          for name, records in profiles.items()},
+                **(dict(synced_profiles=synced) if (synced := {
+                    name: profile_summary(kept) for name, records in profiles.items()
+                    if (kept := [r for r in records if r.get('synced')])}) else {}))
 
 
 def main():

@@ -1,0 +1,14 @@
+2026-11-24T20:16:36Z
+ 20:16:36 up 48 days,  4:09,  8 users,  load average: 2.73, 2.61, 2.60
+USER         %CPU ELAPSED COMMAND
+group7        0.2    2125 node
+group7        0.1    2134 node
+group7        0.1    2125 node
+root          0.0 4162197 kswapd0
+redis         0.0  999715 redis-server
+group7        0.0    2133 node
+group7        0.0    2134 code-c9d7799091
+root          0.0 4162197 kcompactd0
+gpu-worker    0.0  482311 celery
+root          0.0 4162197 rcu_preempt
+group7        0.0    2134 sshd

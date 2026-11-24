@@ -146,10 +146,26 @@ FINAL_CASES = (
     *(replace(case, name=f'{case.name}-h{host}', host_cpus=host) for case in RETRIEVAL_CASES
       if case.fraction < 1 and case.schedule != 'fixed' for host in (1, 2, 4, 6)),
 )
+# Where fine10 GPU-only time goes. `fine10-runs-gpu` is GPU-only fine10 without the one-shot
+# staging gather: it streams the selected runs tile by tile, as the split's GPU side does.
+STAGE_CASES = (
+    Case(CONTROL, 'absorbed', host_cpus=6),
+    Case('gpu-only-h24', 'absorbed', host_cpus=24),
+    Case('gpu-only-tile16k-h24', 'absorbed', gpu_tile=16384, host_cpus=24),
+    Case('native-full-h6', cpu_tile=2048, schedule='two_ended', async_merge=True,
+         cpu_kernel='native', cpu_threads=6, cpu_chunk=64, host_cpus=6),
+    *(Case(f'fine10-gpu{"-tile16k" if tile else ""}-h{host}', 'selected', fraction=.1, gpu_tile=tile,
+           host_cpus=host) for host, tile in ((4, None), (4, 16384), (6, 16384))),
+    *(Case(f'fine10-runs-gpu{"-tile16k" if tile else ""}-h{host}', fraction=.1, gpu_tile=tile,
+           host_cpus=host) for host, tile in ((4, None), (4, 16384), (6, 16384))),
+    *(replace(case, name=f'{case.name}-h{host}', host_cpus=host) for case in RETRIEVAL_CASES
+      if case.schedule == 'two_ended_paced' for host in (4, 6)),
+)
 CASE_SETS = dict(overhead=CASES, merge=MERGE_CASES, merge_long=LONG_MERGE_CASES, native=NATIVE_CASES,
                  native_teams=NATIVE_TEAM_CASES, native_hosts=NATIVE_HOST_CASES, rounding=ROUNDING_CASES,
                  retrieval=RETRIEVAL_CASES, host_baseline=HOST_BASELINE_CASES,
-                 fine10_hosts=FINE10_HOST_CASES, final_matrix=FINAL_CASES)
+                 fine10_hosts=FINE10_HOST_CASES, final_matrix=FINAL_CASES,
+                 fine10_stages=STAGE_CASES)
 
 
 def team_cpus(case):
@@ -200,6 +216,18 @@ class Profile:
             self.stages.append(dict(step=self.step, layer=layer, name=name, start_ms=start,
                                     end_ms=self.host_ms()))
 
+    @contextmanager
+    def synced_stage(self, name, layer):
+        """A stage bounded by synchronizations, so its span is its own host and GPU time."""
+        torch.cuda.synchronize()
+        start = self.host_ms()
+        try:
+            yield
+            torch.cuda.synchronize()
+        finally:
+            self.stages.append(dict(step=self.step, layer=layer, name=name, start_ms=start,
+                                    end_ms=self.host_ms()))
+
     def finish_step(self):
         torch.cuda.synchronize()
         for step, layer, point, host_ms, event in self.pending:
@@ -239,7 +267,7 @@ def configure(adapter, case):
     adapter.split_cpu_key_tile = case.cpu_tile
 
 
-def trajectory(model, adapter, restore, ids, n, case, steps, profile=None):
+def trajectory(model, adapter, restore, ids, n, case, steps, profile=None, synced=False):
     if case.host_cpus:
         pin_host(case.host_cpus)
     cache = restore()
@@ -249,6 +277,13 @@ def trajectory(model, adapter, restore, ids, n, case, steps, profile=None):
     before = dict(selector.metrics) if selector is not None and case.fraction < 1 else None
     configure(adapter, case)
     adapter.split_observer = profile.stage if profile is not None else None
+    # Synchronized stages cover the serial paths only. The concurrent split keeps host spans.
+    serial = (profile.synced_stage if synced else profile.stage) if profile is not None else None
+    adapter.decode_observer = serial
+    if selector is not None:
+        selector.observer = serial
+    if serial is not None and case.schedule == 'fixed' and not case.share:
+        adapter.split_observer = serial
     handles = install_hooks(model, adapter, case, profile)
     timings, logits = [], []
     try:
@@ -280,7 +315,8 @@ def trajectory(model, adapter, restore, ids, n, case, steps, profile=None):
             handle.remove()
         if selector is not None:
             selector.fraction = 1.
-        adapter.split_observer = None
+            selector.observer = None
+        adapter.split_observer = adapter.decode_observer = None
         adapter.split_schedule = 'fixed'
         adapter.split_async_merge = False
         adapter.split_cpu_kernel = 'torch'
@@ -349,8 +385,11 @@ def measure(model, path, args, emit):
             rng.shuffle(order)
             for case in order:
                 profile = Profile()
-                _, measured = trajectory(model, adapter, restore, ids, n, case, args.steps, profile)
-                emit('stage_profile', context_tokens=n, round=profile_round, case=case.name,
+                # Odd rounds synchronize around each serial stage; even rounds leave the queue alone.
+                synced = args.case_set == 'fine10_stages' and profile_round % 2 == 1
+                _, measured = trajectory(model, adapter, restore, ids, n, case, args.steps, profile,
+                                         synced)
+                emit('stage_profile', context_tokens=n, round=profile_round, case=case.name, synced=synced,
                      total_ms=measured['total_ms'], layers=profile.layers, stages=profile.stages)
         emit('prefix_complete', context_tokens=n)
     finally:

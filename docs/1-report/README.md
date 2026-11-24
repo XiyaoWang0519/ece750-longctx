@@ -7,7 +7,7 @@ The report covers decode acceleration for context that accumulates incrementally
 | Read in this order | Use it to |
 |---|---|
 | 1. [Results-to-evidence map](evidence-map.md) | Copy every number from here, with its source and safe wording. It also lists superseded numbers not to cite. |
-| 2. [Two-ended CPU/GPU decode](kimi-two-ended-cpu-gpu-20261123.md) | Authoritative final record: method, the 14 runs and how to run the paths |
+| 2. [Two-ended CPU/GPU decode](kimi-two-ended-cpu-gpu-20261123.md) | Authoritative final record: method, the 17 runs and how to run the paths |
 | 3. [Quality status](quality-status.md) | Answer-quality tables at 512K and 1M, with their limits |
 | 4. [Glossary](glossary.md) | Define terms the report uses |
 | 5. [simulator/](simulator/) | Methodology: the simulator, what it found and how it shaped the final method |

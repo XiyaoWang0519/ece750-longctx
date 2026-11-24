@@ -49,11 +49,11 @@ results/**/preexisting-capacity.diff
 results/**/work-state.json
 
 # Per-job source copies and compiled kernels. Each job's benchmark-source.tgz keeps its source.
-results/kimi-*-2026112[23]/result/analysis/
-results/kimi-*-2026112[23]/result/bench/
-results/kimi-*-2026112[23]/result/kvoffload/
-results/kimi-*-2026112[23]/result/tests/
-results/kimi-*-2026112[23]/result/native/
+results/kimi-*-2026112[234]/result/analysis/
+results/kimi-*-2026112[234]/result/bench/
+results/kimi-*-2026112[234]/result/kvoffload/
+results/kimi-*-2026112[234]/result/tests/
+results/kimi-*-2026112[234]/result/native/
 
 # Local simulator distribution and checksummed raw repair receipts
 /dist/

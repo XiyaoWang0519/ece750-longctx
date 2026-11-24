@@ -126,7 +126,10 @@ Run numbers match the [final record](../1-report/kimi-two-ended-cpu-gpu-20261123
 | 11 | Nov 23 | [kimi-host-baseline-20261123](../../results/kimi-host-baseline-20261123/README.md) | `e3fdeb35` | Do gains survive a GPU-only baseline with every core? | Yes, smaller. Replaced by run 14. | superseded |
 | 12 | Nov 23 | [kimi-fine10-hosts-20261123](../../results/kimi-fine10-hosts-20261123/README.md) | `c3b72eff` | Is fine10 faster on fewer host CPUs? | In this job, yes. The result did not repeat. | superseded |
 | 13 | Nov 23 | [kimi-split-quality-20261123](../../results/kimi-split-quality-20261123/README.md) | `3f0ee291` | Do the paths change answers at 128K? | All four paths 24/24. | current |
-| 14 | Nov 23 | [kimi-final-matrix-20261123](../../results/kimi-final-matrix-20261123/README.md) | `a71d3a4a` | Which path wins in the same rounds? | **Headline figures.** | current |
+| 14 | Nov 23 | [kimi-final-matrix-20261123](../../results/kimi-final-matrix-20261123/README.md) | `a71d3a4a` | Which path wins in the same rounds? | Ran while another user's CPU job was visible. Replaced by run 17. | superseded |
+| 15 | Nov 24 | [kimi-fine10-stages-20261124](../../results/kimi-fine10-stages-20261124/README.md) | `b82e21e2` | Where does fine10 GPU-only time go? | 71% to 73% is a one-thread host copy. | current |
+| 16 | Nov 24 | [kimi-fine10-stages-r2-20261124](../../results/kimi-fine10-stages-r2-20261124/README.md) | `81ff0768` | Was run 15's timing a one-off? | No. Every case within 1%. | current |
+| 17 | Nov 24 | [kimi-final-matrix-r2-20261124](../../results/kimi-final-matrix-r2-20261124/README.md) | `82f62bc9` | What does the matrix measure on an idle server? | **Headline figures.** | current |
 
 ## Answer quality at 512K and 1M
 

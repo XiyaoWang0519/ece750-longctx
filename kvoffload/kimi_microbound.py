@@ -51,13 +51,15 @@ class MicroBoundSelector(SharedBlockSelector):
     def select_blocks(self,module,query,storage):
         if self.mode=='old':ids=super().select_blocks(module,query,storage)
         else:
-            score=self.fine_scores(module,query,storage)
-            priority=(score-score.amax(-1,keepdim=True)).amax(0)
-            blocks=score.shape[-1]
-            mandatory=sorted(set(range(min(self.sink_blocks,blocks)))|set(range(max(0,blocks-self.recent_blocks),blocks)))
-            k=min(blocks,max(len(mandatory),math.ceil(blocks*self.fraction)))
-            if mandatory:priority[mandatory]=torch.inf
-            ids=priority.topk(k).indices.sort().values.cpu().tolist()
+            with self.stage('select_score',module):
+                score=self.fine_scores(module,query,storage)
+                priority=(score-score.amax(-1,keepdim=True)).amax(0)
+                blocks=score.shape[-1]
+                mandatory=sorted(set(range(min(self.sink_blocks,blocks)))|set(range(max(0,blocks-self.recent_blocks),blocks)))
+                k=min(blocks,max(len(mandatory),math.ceil(blocks*self.fraction)))
+                if mandatory:priority[mandatory]=torch.inf
+                ranked=priority.topk(k).indices.sort().values
+            with self.stage('select_d2h',module):ids=ranked.cpu().tolist()
             self.metrics['index_d2h_bytes']+=k*8
         if self.trace_callback is not None:self.trace_callback(module,ids,storage.length)
         return ids
