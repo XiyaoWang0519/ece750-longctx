@@ -18,19 +18,17 @@ def archive(root,output,omit_known_training_prefixes=False):
         if not p.is_file() or p.is_symlink():continue
         rel=p.relative_to(root)
         if any(x in ('hf','triton','inductor','__pycache__') for x in rel.parts):continue
-        if p.name=='remote-evidence.sha256' or p.name.endswith('.tar.gz'):continue
-        if p.suffix not in ('.py','.sh','.md','.json','.jsonl','.txt','.csv','.sha256','.pt','.log') and p.name!='status' and not p.name.endswith('.json.gz'):continue
+        if p.name.endswith('.tar.gz'):continue
+        if p.suffix not in ('.py','.sh','.md','.json','.jsonl','.txt','.csv','.pt','.log') and p.name!='status' and not p.name.endswith('.json.gz'):continue
         paths.append(p)
-    manifest=root/'remote-evidence.sha256'
-    manifest.write_text(''.join(f'{sha(p)}  {p.relative_to(root)}\n' for p in paths))
     omitted=[p for p in paths if omit_known_training_prefixes and p.parent.name=='artifacts'
              and p.name in ('train4k-prefix.pt','train16k-prefix.pt','train32k-prefix.pt','train128k-prefix.pt')]
     with tarfile.open(output,'w:gz',compresslevel=1) as t:
-        for p in paths+[manifest]:
+        for p in paths:
             if p not in omitted:t.add(p,arcname=str(p.relative_to(root)),recursive=False)
     return dict(files=len(paths),uncompressed_bytes=sum(p.stat().st_size for p in paths),
                 omitted_known_files=[str(p.relative_to(root)) for p in omitted],
-                archive_bytes=output.stat().st_size,manifest_sha256=sha(manifest),archive_sha256=sha(output))
+                archive_bytes=output.stat().st_size,archive_sha256=sha(output))
 
 
 if __name__=='__main__':

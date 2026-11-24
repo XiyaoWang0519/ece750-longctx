@@ -31,9 +31,9 @@ The p50 relative difference between base-a and base-b with the same configuratio
 | Packed serial | 130 | 92 | 5.89% | 33.22% |
 | Packed concurrent | 130 | 72 | 9.20% | 494.46% |
 
-This is cross-process repeatability, not simulator prediction error. The 8.49% previously was interpolation holdout within the same sweep, which was much weaker in verification conditions. It cannot be used to guarantee that the accuracy remains after switching to the new runtime state. The outlier points and complete original samples were not deleted; there was no relaxation of the reproducibility observation threshold before the run by 10%.
+This is cross-process repeatability, not simulator prediction error. The 8.49% previously was interpolation holdout within the same sweep, which was much weaker in verification conditions. Accuracy under the new runtime state needs its own test. The outlier points and complete original samples were not deleted; there was no relaxation of the reproducibility observation threshold before the run by 10%.
 
-When the real weight is constant, the ratio of the actual adapter in the first round to the average of two standalone p50s is 0.906–1.268, the median is 1.054; the median in packed serial is 0.996, the median in packed concurrent is 0.997 but the range is 0.490–1.622. The unified "weight constant penalty coefficient" cannot be used to replace conditional data; these ratios also have running fluctuations, and are not pure causal effects of the actual consumption.
+When the real weight is constant, the ratio of the actual adapter in the first round to the average of two standalone p50s is 0.906–1.268, the median is 1.054; the median in packed serial is 0.996, the median in packed concurrent is 0.997 but the range is 0.490–1.622. Conditional data is required because a unified "weight constant penalty coefficient" does not fit these ranges; these ratios also have running fluctuations, and are not pure causal effects of the actual consumption.
 
 ## Measured data layout and fixed costs
 
@@ -98,4 +98,4 @@ The revoke request of original resident-repeat did not actually stop execution; 
 
 ## Implications for the simulator
 
-Now you can start building a layered simulator with uncertainty based on explicit host/shape/layout/software conditions; holdout retains the acceptance test. First constrain to the current measurement range, simulate the serial adapter, packed experiments and complete models separately, input the actual run structure, thread/cache status, partition and dependencies. Cannot claim from this round that 1M accuracy, other hardware can be migrated, rare tail latency has been depicted, concurrent performance can be accurately predicted, or hardware PCIe/DRAM counters have been measured. Coverage completion and the reliability of the performance model are two independent conclusions.
+Now you can start building a layered simulator with uncertainty based on explicit host/shape/layout/software conditions; holdout retains the acceptance test. First constrain to the current measurement range, simulate the serial adapter, packed experiments and complete models separately, input the actual run structure, thread/cache status, partition and dependencies. This round leaves 1M accuracy, portability to other hardware, rare tail latency, concurrent performance prediction, and hardware PCIe/DRAM counters open. Coverage completion and the reliability of the performance model are two independent conclusions.

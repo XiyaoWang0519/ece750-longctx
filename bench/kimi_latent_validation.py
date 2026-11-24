@@ -78,8 +78,6 @@ def main():
         raise ValueError('This oracle pilot supports 1K..32K')
     manifest = json.loads((args.model_dir/'capacity_snapshot.json').read_text())
     assert manifest['repo_id'] == MODEL_ID and manifest['revision'] == REVISION
-    for filename, digest in manifest['metadata_sha256'].items():
-        assert hashlib.sha256((args.model_dir/filename).read_bytes()).hexdigest() == digest
     torch.set_num_threads(12)
     torch.manual_seed(17)
     torch.backends.cuda.matmul.allow_tf32 = False

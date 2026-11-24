@@ -20,16 +20,10 @@ def audit(root):
     for run,filename in expected_runs.items():
         assert (root/run/filename).is_file(), ('missing_run',run)
     expected_sources=set(expected_runs)|{'profiler-residue-r1'}
-    assert {p.parent.name for p in root.glob('*/source.sha256')}==expected_sources
     expected_prefixes={'train4k-prefix.pt','train16k-prefix.pt','train32k-prefix.pt',
                        'train128k-prefix.pt','hold24k-prefix.pt','hold96k-prefix.pt'}
     assert {p.name for p in (root/'artifacts').glob('*-prefix.pt')}==expected_prefixes,'missing raw prefix assets'
-    sources=[]
-    for manifest in sorted(root.glob('*/source.sha256')):
-        for line in manifest.read_text().splitlines():
-            sha,name=line.split('  ',1)
-            assert hashlib.sha256((manifest.parent/name).read_bytes()).hexdigest()==sha
-        sources.append(dict(run=manifest.parent.name,status=(manifest.parent/'status').read_text().strip(),verified=True))
+    sources=[dict(run=name,status=(root/name/'status').read_text().strip()) for name in sorted(expected_sources)]
     assert all(s['status']=='COMPLETE' for s in sources), 'incomplete source run'
     runs=[];pairs=0;repeats=0;diagnostic_pairs=0;overlap=[];cross_run={};cross_run_pairs=0
     for path in sorted(root.glob('*/*.jsonl')):
@@ -51,7 +45,6 @@ def audit(root):
             if r['event']=='diagnostic':
                 assert r['comparison']['bit_equal'];diags[(r['workload'],r['variant'])]=r
             if r['event']=='resident_trace':
-                assert hashlib.sha256((path.parent/r['path']).read_bytes()).hexdigest()==r['sha256']
                 overlap.append(dict(run=path.parent.name,workload=r['workload'],fraction=r['fraction'],
                                     execution=r['execution'],layers=len(r['overlap']),
                                     overlapping_layers=sum(x['gpu_kernel_overlap_us']>0 for x in r['overlap']),

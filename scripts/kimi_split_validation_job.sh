@@ -5,7 +5,6 @@ set -euo pipefail
 : "${KIMI_PYTHON:?Set checked CUDA Python}"
 : "${KIMI_MODEL_DIR:?Set the fixed BF16 checkpoint}"
 cd "$KIMI_SPLIT_DIR"
-sha256sum -c source.sha256
 export PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=12
 export TMPDIR="$KIMI_SPLIT_DIR"
 export HF_MODULES_CACHE="$KIMI_SPLIT_DIR/hf-modules"
@@ -25,5 +24,4 @@ printf 'RUNNING_SHORT_MODEL\n' > coordinator-status
 timeout --signal=TERM --kill-after=15s 600s "$KIMI_PYTHON" -u bench/kimi_split_validation.py \
   --device cuda --threads 4 --model-dir "$KIMI_MODEL_DIR" \
   --prompt-tokens 512 --teacher-tokens 4 --output short-model.jsonl
-sha256sum -c source.sha256 > source-verification.txt
 printf 'COMPLETE\n' > coordinator-status

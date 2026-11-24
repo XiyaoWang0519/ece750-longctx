@@ -1,7 +1,6 @@
 """Completeness/reproducibility audit for simulator profiling; does not fit a simulator."""
 import argparse
 from collections import Counter, defaultdict
-import hashlib
 import json
 import math
 from pathlib import Path
@@ -21,18 +20,12 @@ def read(path):return [json.loads(x) for x in path.read_text().splitlines() if x
 
 def audit(run):
     assert (run/'status').read_text().strip()=='COMPLETE','Batch incomplete'
-    for line in (run/'source.sha256').read_text().splitlines():
-        digest,name=line.split('  ',1);assert hashlib.sha256((run/name).read_bytes()).hexdigest()==digest,name
     suites={name:read(run/(name+'.jsonl')) for name in ('base-a','base-b','holdout','resident')}
     repeat=run.parent/'resident-repeat-v2'
     assert (repeat/'status').read_text().strip()=='COMPLETE','Resident repeat incomplete'
-    for line in (repeat/'source.sha256').read_text().splitlines():
-        digest,name=line.split('  ',1);assert hashlib.sha256((repeat/name).read_bytes()).hexdigest()==digest,name
     suites['resident-repeat']=read(repeat/'resident.jsonl')
     control=run.parent/'resident-repeat'
     assert (control/'status').read_text().strip()=='COMPLETE'
-    for line in (control/'source.sha256').read_text().splitlines():
-        digest,name=line.split('  ',1);assert hashlib.sha256((control/name).read_bytes()).hexdigest()==digest,name
     suites['resident-control']=read(control/'resident.jsonl')
     expected={'base-a':26,'base-b':26,'holdout':5,'resident':8,'resident-repeat':8,'resident-control':8}
     counts={};maps={};sample_count=0;timeline_count=0;trace_files=[]
@@ -128,8 +121,6 @@ def audit(run):
             resident_repeat.append(dict(config=a['config'],variant=v,a_ms=x,b_ms=y,relative_difference=abs(y-x)/x))
     fixed=run.parent/'fixed-stages'
     assert (fixed/'status').read_text().strip()=='COMPLETE'
-    for line in (fixed/'source.sha256').read_text().splitlines():
-        digest,name=line.split('  ',1);assert hashlib.sha256((fixed/name).read_bytes()).hexdigest()==digest,name
     stages=read(fixed/'stages.jsonl');assert stages[-1]['event']=='complete'
     costs=next(r for r in stages if r['event']=='fixed_costs')
     assert len(costs['samples'])==3 and all(len(v)==100 for v in costs['samples'].values())

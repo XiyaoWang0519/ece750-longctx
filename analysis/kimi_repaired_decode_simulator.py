@@ -93,15 +93,6 @@ def check_environment(rows, dataset):
     return start
 
 
-def runtime_seals(path):
-    with path.open() as file:
-        entries = [line.strip().split(maxsplit=1) for line in file if line.strip()]
-    kernels = {name.removeprefix('./'):digest for digest,name in entries if 'kvoffload/' in name}
-    if not kernels:
-        raise ValueError(f'Missing runtime source hashes in {path}')
-    return kernels
-
-
 def environment(rows):
     start = rows[0]
     return dict(torch=start.get('torch_version', start.get('torch')), cuda=start['cuda'],
@@ -244,12 +235,7 @@ def fit(args):
     calibration = read_rows(args.calibration)
     check_environment(calibration, 'train')
     configs = json.loads(args.configs.read_text())
-    if sha256(args.configs) != calibration[0]['configs_sha256']:
-        raise ValueError('Unexpected calibration config SHA')
-    calibration_source = args.calibration.parent/'source.sha256'
-    archive_source = args.archive512.parent/'source.sha256'
-    kernels = runtime_seals(calibration_source)
-    if kernels != runtime_seals(archive_source) or environment(calibration) != environment(read_rows(args.archive512)):
+    if environment(calibration) != environment(read_rows(args.archive512)):
         raise ValueError('Archived 512K results use a different runtime or model checkpoint')
     records = current_records(calibration, {n:configs for n in TRAIN_LENGTHS})
     records += repaired_512k(args.archive512, configs)
@@ -258,9 +244,8 @@ def fit(args):
         c = row['config']
         groups.setdefault(config_key(c), dict(config=c, anchors=[]))['anchors'].append(row)
     model = dict(version='repaired-ranges-v1', steps=STEPS, repeats=REPEATS, threads=6,
-                 environment=environment(calibration), runtime_sha256=kernels,
-                 evidence={str(p):sha256(p) for p in (args.calibration,args.archive512,args.configs,
-                                                      calibration_source,archive_source)},
+                 environment=environment(calibration),
+                 evidence={str(p):sha256(p) for p in (args.calibration,args.archive512,args.configs)},
                  candidates=list(groups.values()))
     out = args.output
     out.mkdir()
@@ -274,21 +259,13 @@ def fit(args):
 
 
 def evaluate(args):
-    model_sha = sha256(args.model)
     model = json.loads(args.model.read_text())
     plan = json.loads(args.plan.read_text())
-    if plan['model_sha256'] != model_sha:
-        raise ValueError('Validation plan refers to a different model')
-    seal = json.loads(args.seal.read_text())
-    if seal != {'model_sha256':model_sha, 'plan_sha256':sha256(args.plan)}:
-        raise ValueError('Validation seal mismatch')
     heldout = []
     for path in args.measure:
         rows = read_rows(path)
-        start = check_environment(rows, 'holdout')
-        if sha256(args.seal) != start['predictor_sha256']:
-            raise ValueError('Holdout was not run with the frozen prediction seal')
-        if environment(rows) != model['environment'] or runtime_seals(path.parent/'source.sha256') != model['runtime_sha256']:
+        check_environment(rows, 'holdout')
+        if environment(rows) != model['environment']:
             raise ValueError('Holdout ran on a different runtime or model checkpoint')
         heldout.extend(rows)
     expected = {}

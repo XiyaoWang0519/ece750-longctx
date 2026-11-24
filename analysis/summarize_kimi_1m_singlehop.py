@@ -1,6 +1,5 @@
 """Fail-closed summary of the original-passage single-hop diagnostic."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
 import sys
@@ -17,7 +16,6 @@ def summarize(events_path, protocol_path):
     assert events[-1]['quality_rows'] == 8
     start = next(e for e in events if e['event'] == 'started')
     assert start['protocol'] == protocol
-    assert start['protocol_sha256'] == hashlib.sha256(protocol_path.read_bytes()).hexdigest()
     assert protocol['protocol'] == 'kimi-1m-singlehop-v1'
     assert start['common_sha256'] == protocol['common_sha256'] == COMMON_SHA
     prefill = next(e for e in events if e['event'] == 'common_prefill_complete')

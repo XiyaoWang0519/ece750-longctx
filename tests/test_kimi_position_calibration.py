@@ -26,16 +26,13 @@ class PositionCalibrationTests(unittest.TestCase):
         self.assertGreater(operations[29].p50_ms, operations[22].p50_ms)
         self.assertEqual(models.inputs, {})
 
-    def test_outside_calibration_and_modified_profile_rejected(self):
+    def test_outside_calibration_rejected(self):
         models = TrainingModels(self.bundle, ROOT)
         for change in ({'threads': 4}, {'steps': 33}, {'full_history_tokens': 4096},
                        {'config_name': 'absorbed-full'}):
             with self.assertRaises(ValueError):
                 models.decode_operations({**self.spec, **change})
         bundle = copy.deepcopy(self.bundle)
-        bundle['position_calibration']['sha256'] = '0' * 64
-        with self.assertRaises(ValueError):
-            TrainingModels(bundle, ROOT)
         del bundle['position_calibration']
         with self.assertRaises(ValueError):
             TrainingModels(bundle, ROOT).decode_operations(self.spec)

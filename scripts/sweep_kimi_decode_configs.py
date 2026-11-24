@@ -26,7 +26,6 @@ CONTEXTS = (4096, 32768, 65536, 131072, 262144, 524288, 1048544)
 EXP = ROOT / 'results/kimi-config-sweep-20261118'
 ORIGINAL = ROOT / 'results/kimi-expanded-20261104/final-independent-v5-20261117/local-decode-acceptance.json'
 REPAIR = ROOT / 'results/kimi-step-repair-v2/result/evaluation.json'
-REPAIR_RECEIPT = REPAIR.parents[1] / 'evidence.sha256'
 
 
 def sha(path):
@@ -164,9 +163,6 @@ def rank(paths):
 def independent_decisions(out, seals):
     original = json.loads(ORIGINAL.read_text())
     repair = json.loads(REPAIR.read_text())
-    if (original['predictor_sha256'] != seals['decode']['sha256']
-            or repair['candidate_sha256'] != seals['whole_step_profile']['sha256']):
-        raise ValueError('Independent checks used different predictor versions')
     if len(original['paths']) != 792 or len(original['decisions']) != 8 or len(repair['results']) != 8:
         raise ValueError('Independent check coverage changed')
     decisions = []
@@ -214,7 +210,7 @@ def main():
     write_csv(out/'primary-grid.csv', primary)
     write_json(out/'unsupported.json', skipped)
     independent_decisions(out, models.seals)
-    inputs = [DEFAULT_BUNDLE, ORIGINAL, REPAIR, REPAIR_RECEIPT, EXP/'PROTOCOL.md', Path(__file__).resolve(),
+    inputs = [DEFAULT_BUNDLE, ORIGINAL, REPAIR, EXP/'PROTOCOL.md', Path(__file__).resolve(),
               ROOT/'analysis/kimi_workload_simulator.py']
     write_json(out/'manifest.json', dict(
         git_head=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),

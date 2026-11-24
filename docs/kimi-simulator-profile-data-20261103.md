@@ -17,7 +17,7 @@ Read `run-r1/{base-a,base-b,holdout,resident}.jsonl`, do not mix the timing rang
 
 `packed_serial` / `packed_concurrent`: Absorbed Q has been generated; the GPU partition is first gathered into reuse pinned buffers, and the CPU partition is also gathered, then the existing partial kernel is called. Includes Q return, KV/position upload, CPU/GPU attention, partial upload and merge; does not include selector, Q absorption, value projection or cache allocation.
 
-`adapter`: Directly call the existing split_decode; CPU directly reads consecutive cache views, GPU sequentially runs/moves tiles within bounds. Includes partitioning, GPU projection, position creation/verification, transfer, attention, and merge; selector is provided outside the timing period. This does not mean packed concurrency has fully integrated the entire model.
+`adapter`: Directly call the existing split_decode; CPU directly reads consecutive cache views, GPU sequentially runs/moves tiles within bounds. Includes partitioning, GPU projection, position creation/verification, transfer, attention, and merge; selector is provided outside the timing period. Whole-model integration of packed concurrency was still pending.
 
 Actual model path: selector fraction0.1 or 1, not strictly selected_tokens/history==fraction, mandatory sink/recent and block tail will affect the actual quantity. It must be based on the dispatch field.
 

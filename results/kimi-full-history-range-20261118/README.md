@@ -34,6 +34,6 @@ The exact controls matched logits bit for bit in all six measured rounds. Across
 
 ### Archive and reproduction
 
-- [Original GPU step records, numeric checks and order](evidence/measure.jsonl) · [Checksummed GPU evidence archive](evidence.tgz) · [Exact benchmark source archive](benchmark-source.tgz) · [Local file checksums](SHA256SUMS)
+- [Original GPU step records, numeric checks and order](evidence/measure.jsonl) · [Checksummed GPU evidence archive](evidence.tgz) · [Exact benchmark source archive](benchmark-source.tgz)
 - The first collector's timeout and the later queue-to-start transition are recorded independently of decode time. [Earlier queue snapshot](queue-state.json) · [Monitor history](monitor.jsonl)
 - Regenerate the summary and chart with `python results/kimi-full-history-range-20261118/summarize.py results/kimi-full-history-range-20261118/evidence/measure.jsonl --output /tmp/kimi-range-review --plot`. Matplotlib and NumPy are required for the chart. Supply `--chart-font` with a Chinese-capable font to reproduce the Chinese labels.

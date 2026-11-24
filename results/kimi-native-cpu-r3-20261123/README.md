@@ -21,7 +21,7 @@ The [previous run](../kimi-native-cpu-r2-20261123/README.md) showed that the nat
 
 ## Result
 
-Job `064068c6` exited 0. All 57 fetched files passed SHA-256 verification, and 79 tests passed on CUDA.
+Job `064068c6` exited 0. All 79 tests passed on CUDA.
 
 **CPU kernel, 131,072 tokens, median of 15 rounds.**
 
@@ -47,6 +47,6 @@ The CPU took a median 16.4% of the tokens, up from about 8% with PyTorch.
 
 ## Limits
 
-- **The 1M baseline drifted.** GPU-only took 3,040.7 ms in r2 and 3,205.9 ms here, while native two-ended moved from 2,900.3 ms to 2,884.7 ms. The paired −10.18% is valid within this run, but it should not be read as a 10% drop from the r2 absolute time. The 512K baseline did not drift (1,961.0 ms to 1,954.5 ms).
+- **The 1M baseline drifted.** GPU-only took 3,040.7 ms in r2 and 3,205.9 ms here, while native two-ended moved from 2,900.3 ms to 2,884.7 ms. The paired −10.18% compares within this run, and the native absolute time moved only from 2,900.3 ms to 2,884.7 ms. The 512K baseline did not drift (1,961.0 ms to 1,954.5 ms).
 - **Split logits are not bit-equal to GPU-only.** Relative L2 was 1.6% at 512K and 1.9% at 1M, with top-1 agreement on 16 of 16 steps. The PyTorch split path differs by a similar amount. The source of this difference has not been isolated.
 - **Thread scaling is below linear.** The profile rounds show threads stay busy, so the loss is slower per-thread work rather than idle waiting. Each configuration has one profile round, and the cause (clock speed, memory or cache) was not measured.

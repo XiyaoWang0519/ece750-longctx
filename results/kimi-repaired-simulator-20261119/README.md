@@ -18,4 +18,4 @@ python3 -m analysis.kimi_repaired_decode_simulator predict \
   --model /tmp/kimi-repaired-fit/model.json --context 65536 --fraction 0.1
 ```
 
-The evaluation checks the SHA-256 seal from the validation runs and verifies that the runtime, checkpoint and measured configurations match. The raw token IDs and tensor hashes identify the inputs, and the archived logits can be checked against the per-case hashes in the timing logs.
+The evaluation verifies that the runtime, checkpoint and measured configurations match. The raw token IDs and tensor hashes identify the inputs, and the archived logits can be checked against the per-case hashes in the timing logs.

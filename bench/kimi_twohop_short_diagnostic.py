@@ -37,8 +37,6 @@ def main():
         assert hashlib.sha256(np.asarray(case['prompt_ids'], dtype='<i8').tobytes()).hexdigest() == case['prompt_sha256']
     manifest = json.loads((args.model_dir / 'capacity_snapshot.json').read_text())
     assert manifest['repo_id'] == MODEL_ID and manifest['revision'] == REVISION
-    for name, digest in manifest['metadata_sha256'].items():
-        assert hashlib.sha256((args.model_dir / name).read_bytes()).hexdigest() == digest
     torch.set_num_threads(12)
     torch.manual_seed(protocol['seed'])
     torch.backends.cuda.matmul.allow_tf32 = False

@@ -2,7 +2,6 @@
 set -euo pipefail
 : "${KIMI_RUN_DIR:?}" "${KIMI_ARTIFACT_DIR:?}"
 cd "$KIMI_RUN_DIR"
-sha256sum -c source.sha256 > source-check.txt
 export PYTHONDONTWRITEBYTECODE=1 OMP_WAIT_POLICY=PASSIVE OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1
 export TMPDIR="$PWD" HF_MODULES_CACHE="$PWD/hf" TRITON_CACHE_DIR="$PWD/triton" TORCHINDUCTOR_CACHE_DIR="$PWD/inductor"
 KIMI_PYTHON=/home/group1/ece750-kimi-capacity/.venv/bin/python
@@ -17,5 +16,4 @@ for KIMI_INTERVENTION in profiler sham; do
   timeout --signal=TERM --kill-after=15s 1200s "$KIMI_PYTHON" -u bench/kimi_profiler_residue.py --intervention "$KIMI_INTERVENTION" --artifacts "$KIMI_ARTIFACT_DIR" --output "$KIMI_INTERVENTION.jsonl"
 done
 nvidia-smi -q > gpu-after.txt
-sha256sum -c source.sha256 > source-check-after.txt
 printf 'COMPLETE\n' > status

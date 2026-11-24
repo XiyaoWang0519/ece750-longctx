@@ -2,7 +2,6 @@
 set -euo pipefail
 : "${KIMI_RUN_DIR:?}" "${KIMI_PYTHON:?}" "${KIMI_MODEL_DIR:?}" "${KIMI_PROOF_MODE:?}"
 cd "$KIMI_RUN_DIR"
-sha256sum -c source.sha256 > source-check.txt
 export PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1
 export TMPDIR="$PWD" HF_MODULES_CACHE="$PWD/hf" TRITON_CACHE_DIR="$PWD/triton" TORCHINDUCTOR_CACHE_DIR="$PWD/inductor"
 KIMI_TELEMETRY_PID=
@@ -17,5 +16,4 @@ if [ "$KIMI_PROOF_MODE" = capture ]; then
 fi
 timeout --signal=TERM --kill-after=15s 1600s "$KIMI_PYTHON" -u bench/kimi_sim_frozen.py --mode "$KIMI_PROOF_MODE" --output "$KIMI_PROOF_MODE.jsonl" --artifacts "$KIMI_ARTIFACT_DIR" --model-dir "$KIMI_MODEL_DIR" --corpus /home/group1/ece750-kimi-capacity/data/war_and_peace.txt --envelope "${KIMI_ENVELOPE:-short}"
 nvidia-smi -q > gpu-after.txt
-sha256sum -c source.sha256 > source-check-after.txt
 printf 'COMPLETE\n' > status

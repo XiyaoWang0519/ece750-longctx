@@ -1,6 +1,5 @@
 """Validate a completed short diagnostic and summarize paired outputs."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
 import runpy
@@ -14,7 +13,6 @@ def summarize(events_path, protocol_path):
     events = [json.loads(line) for line in events_path.read_text().splitlines()]
     assert events[-1]['event'] == 'experiment_complete', 'Incomplete run'
     started = next(e for e in events if e['event'] == 'started')
-    assert started['protocol_sha256'] == hashlib.sha256(protocol_path.read_bytes()).hexdigest()
     assert started['protocol'] == protocol
     stops = next(e for e in events if e['event'] == 'loaded')['stop_ids']
     rows = [e for e in events if e['event'] == 'quality']

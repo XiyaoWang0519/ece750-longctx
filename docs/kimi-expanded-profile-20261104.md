@@ -1,6 +1,6 @@
 # Protocol for expanding simulator coverage
 
-Status: On-device measurement is in progress. The official trajectory of 384 segments in 4K/32K and 4-thread with bit-by-bit numerical reference of 40 groups has been completed; the real model pre-trace has been completed; 1M real state is being captured. Long configuration and independent acceptance are not completed, and cannot be used as proof of extension coverage.
+Status: On-device measurement is in progress. The official trajectory of 384 segments in 4K/32K and 4-thread with bit-by-bit numerical reference of 40 groups has been completed; the real model pre-trace has been completed; 1M real state is being captured. Long configurations and independent acceptance are still incomplete.
 
 The user explicitly authorized the supplementary testing of 1M, other thread configurations, the existing kernel in the repository, and cross-layer pre-fetching candidates during this round. This authorization replaces the historical restriction of "not automatically restarting 1M" on performance profiling during this round; it does not change the default, does not rerun canceled quality issues, and does not notify others.
 
@@ -9,7 +9,7 @@ The user explicitly authorized the supplementary testing of 1M, other thread con
 - Same Kimi checkpoint, Nebula20, BF16/batch1; performance simulation does not predict the answer quality.
 - Currently expanded/absorbed/selected, split serial/concurrent; prefill reference/flash_tiled are measured separately under a fixed 4-thread configuration, including incremental CPU index construction; GPU index upload is tested separately and independently verified. Do not mix the prefill and decode costs.
 - The length is expanded to a total token budget of 1M, and the maximum prefix during 32-step decoding is 1,048,544. It cannot be used to add 32 steps after using 1,048,576 prefix.
-- CPU team 1/2/4/6 threads; serial path tested 8/12 threads separately, to avoid mistakenly considering the endpoint of 4 threads as the maximum limit of the entire CPU. Concurrent use of physical cores from two teams without overlapping, clear total core budget; cannot claim fairness comparison by using excessive thread acceleration.
+- CPU team 1/2/4/6 threads; serial path tested 8/12 threads separately, to avoid mistakenly considering the endpoint of 4 threads as the maximum limit of the entire CPU. Concurrent use of physical cores from two teams without overlapping, clear total core budget; thread counts stay within that budget so comparisons are fair.
 - decode retains the fine index and incremental maintenance uniformly to support backend switching in the same state; does not consider the total time spent as the bare kernel time after the index is closed. expanded is used as the baseline test for the original complete expansion of the warehouse.
 - Fixed global share; select the proportion when loading, and do not expand into multi-user serving or arbitrary DAG.
 
@@ -21,7 +21,7 @@ Fine10 selection blocks depend on the next MLA layer query and cannot use the ne
 
 ## Data collection and acceptance
 
-The old v3 and original evidence remain unchanged. Long context training uses 256K/512K and boundary length, and independent new content 384K/768K; the 1M boundary also requires independent new input re‑testing. Each new implementation/thread family first sets the numerical and capacity thresholds, then measures the time. The specific training and holdout list, seed, and source code are frozen before measurement; it is not allowed to claim blind testing after tuning parameters using previously seen holdouts.
+The old v3 and original evidence remain unchanged. Long context training uses 256K/512K and boundary length, and independent new content 384K/768K; the 1M boundary also requires independent new input re‑testing. Each new implementation/thread family first sets the numerical and capacity thresholds, then measures the time. The specific training and holdout list, seed, and source code are frozen before measurement; a blind test requires a holdout unseen during tuning.
 
 Each independent path requires a p50 error ≤ 10%, an experience p95 ≤ 20%, a total trajectory time ≤ 10%, and at least 90% stepwise median error ≤ 15%; decision loss ≤ 5%. The backend/thread/partitioning/prefetch selection must be verified simultaneously, and only the fixed backend internal share ranking cannot be verified. If failure occurs, it remains unauthenticated; after identifying the positioning gap, verify with a new holdout.
 

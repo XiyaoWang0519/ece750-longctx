@@ -48,5 +48,5 @@ The run finished on November 23 (job `f602e80b`, exit 0, 65 CUDA tests passed, [
 - **Safety passed.** The asynchronous fixed-share path was bit-identical to its blocking path.
 - **The balance was found at run time.** The primary path gave the CPU a median 8.2% of the tokens. The CPU took 19.7 ms and the GPU 20.2 ms per layer.
 - **The asynchronous merge added little here.** Against the blocking two-ended path it changed time by -0.46% (-1.01 to -0.24), faster in 10 of 12 rounds.
-- **Numerical equivalence is not established.** Split logits differ from GPU-only by 1.9% to 2.3% in relative L2, with top-1 agreement on all 16 steps. This has not been shown to be rounding alone.
+- **Numerical equivalence remains open.** Split logits differ from GPU-only by 1.9% to 2.3% in relative L2, with top-1 agreement on all 16 steps. This has not been shown to be rounding alone.
 - The last quarter of this context repeats the corpus, so this run measures full-history timing and says nothing about retrieval quality.

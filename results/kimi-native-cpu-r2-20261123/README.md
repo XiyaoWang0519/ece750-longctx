@@ -24,7 +24,7 @@ Independent review recommended keeping this job. These limits remain in the froz
 
 ## Result
 
-Added after job `e9539010` exited 0. All 57 fetched files passed SHA-256 verification. **This kernel was superseded by [r3](../kimi-native-cpu-r3-20261123/README.md)**, which rewrote its hot paths.
+Added after job `e9539010` exited 0. **This kernel was superseded by [r3](../kimi-native-cpu-r3-20261123/README.md)**, which rewrote its hot paths.
 
 **CPU kernel, 131,072 tokens, median of 15 rounds.**
 

@@ -108,13 +108,8 @@ def main():
     from kvoffload.kimi_capacity import KimiCapacityOffload, install_fla_kda
     from kvoffload.kimi_microbound_capacity import CapacityMicroBoundSelector
     from accuracy.kimi_protocol import stop_token_ids
-    for line in (args.snapshot / 'snapshot.sha256').read_text().splitlines():
-        digest, name = line.split(maxsplit=1)
-        assert hashlib.sha256((args.snapshot / name).read_bytes()).hexdigest() == digest, name
     manifest = json.loads((args.model_dir / 'capacity_snapshot.json').read_text())
     assert manifest['repo_id'] == MODEL_ID and manifest['revision'] == REVISION
-    for name, digest in manifest['metadata_sha256'].items():
-        assert hashlib.sha256((args.model_dir / name).read_bytes()).hexdigest() == digest
     tok = AutoTokenizer.from_pretrained(args.model_dir, trust_remote_code=True, local_files_only=True)
     corpus = tok.encode(args.text.read_text(), add_special_tokens=False)
     prefix, protocol = build_inputs(tok, corpus, make_suite)

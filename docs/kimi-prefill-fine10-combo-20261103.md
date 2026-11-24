@@ -23,11 +23,11 @@ Timing starts from the first prefill and ends when greedy generation is finished
 |Peak allocated GiB throughout the process (maximum 12 times)|92.502|92.490|
 |Peak reserved GiB throughout the journey (maximum 12 times)|94.006|94.111|
 
-The median of the total time ratio for matching is 2.260×; it is not the median ratio of the total time of two columns. The 6/12 pair generates tokens completely consistent, while the rest of the phrases/lengths are different but the scores are correct. The scoring allows for interpretation, requiring only the appearance of a unique correct seven-digit access code; it is not equivalent to strictly outputting only the answer. The output lengths are different, so the time ratio of the generation stage cannot be interpreted as a fixed token throughput acceleration.
+The median of the total time ratio for matching is 2.260×; it is not the median ratio of the total time of two columns. The 6/12 pair generates tokens completely consistent, while the rest of the phrases/lengths are different but the scores are correct. The scoring allows for interpretation, requiring only the appearance of a unique correct seven-digit access code; it is not equivalent to strictly outputting only the answer. Output lengths differ, so the generation-stage time ratio mixes speed and length.
 
-Each decode of the combined path actually enters selected/fine10, and the layer decode number is equal to 7× the number of generated tokens. The application layer KV H2D payload is estimated to be 10.0008% of the actual total access history, which means about a 90% reduction; this is not a measurement of PCIe hardware bandwidth. The selector traffic field of reference is zero because the full path does not use this counter, so it cannot be claimed that reference has no KV transfer.
+Each decode of the combined path actually enters selected/fine10, and the layer decode number is equal to 7× the number of generated tokens. The application layer KV H2D payload is estimated to be 10.0008% of the actual total access history, which means about a 90% reduction; PCIe hardware bandwidth was not measured. The selector traffic field of reference is zero because the full path does not use this counter, so it cannot be claimed that reference has no KV transfer.
 
-OOM that did not terminate execution completed all 24 times; reserved memory is still close to the card capacity, and cannot be interpreted as a significant memory savings of about 0.012GiB of allocated difference.
+OOM that did not terminate execution completed all 24 times; reserved memory is still close to the card capacity, and the allocated difference of about 0.012GiB is negligible.
 
 ## Evidence and limitations
 

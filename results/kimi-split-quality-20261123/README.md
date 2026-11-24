@@ -2,7 +2,7 @@
 
 Written November 23, 2026, **before this run has started**.
 
-The speed runs show that fine10 moves logits two to four times as far from GPU-only as the exact split does. They do not show whether that changes answers. This run measures answers directly.
+The speed runs show that fine10 moves logits two to four times as far from GPU-only as the exact split does. This run measures whether that changes answers.
 
 ## Design
 
@@ -26,11 +26,11 @@ The order of the four paths is randomized for each question.
 2. Report how many questions generated exactly the same tokens as `full-gpu`.
 3. List every question on which the paths disagree.
 
-**What this can show.** A loss on these questions is direct evidence of a quality cost. A tie is weak evidence, because 24 synthetic questions at 128K cannot rule out a small loss, and it does not establish quality at 512K or 1M.
+**What this can show.** A loss on these questions is direct evidence of a quality cost. A tie is weak evidence, because 24 synthetic questions at 128K can miss a small loss. Quality at 512K and 1M is untested.
 
 ## Result
 
-Course-queue task `3f0ee291-162f-44b8-a1a0-232224ad818f` exited 0. All 24 questions completed on all four paths, and the 55 fetched files passed their checksums. The figures below were recomputed from the raw `result/quality.jsonl` and match `result/summary.json`.
+Course-queue task `3f0ee291-162f-44b8-a1a0-232224ad818f` exited 0. All 24 questions completed on all four paths. The figures below were recomputed from the raw `result/quality.jsonl` and match `result/summary.json`.
 
 | Path | Correct | Needle | Two-hop | Answer only | Stopped normally | Same tokens as `full-gpu` |
 |---|---:|---:|---:|---:|---:|---:|
@@ -42,4 +42,4 @@ Course-queue task `3f0ee291-162f-44b8-a1a0-232224ad818f` exited 0. All 24 questi
 - **No path lost an answer.** There were no disagreements on correctness, and no path hit the 512-token limit.
 - **Wording did change.** All four paths produced identical tokens on the 12 needle questions. On the 12 two-hop questions, `full-split` matched the reference on 5, `fine10-gpu` on 1 and `fine10-split` on 0. The answers stayed correct, but the text is not a byte-for-byte reproduction of GPU-only decode, including on the exact split, where small rounding differences can change a close token choice in free-running generation.
 - **The test hit its ceiling.** Because every path scored 24/24, this run cannot rank them. With 24 of 24 correct, the one-sided 95% lower bound on a path's accuracy for this kind of question is 88.3%, so a loss smaller than about 12 points would not be visible here.
-- **Scope.** This covers synthetic retrieval questions at 128K only. It does not establish answer quality at 512K or 1M.
+- **Scope.** This covers synthetic retrieval questions at 128K only. Answer quality at 512K and 1M is untested.

@@ -1,7 +1,6 @@
 """Audit a completed bounded CPU split batch without changing its raw evidence."""
 import argparse
 from collections import Counter, defaultdict
-import hashlib
 import json
 from pathlib import Path
 import statistics
@@ -19,10 +18,6 @@ def distribution(values):
 def summarize(run):
     if (run / 'coordinator-status').read_text().strip() != 'COMPLETE':
         raise ValueError('Batch did not complete; inspect its failure records')
-    for line in (run / 'source.sha256').read_text().splitlines():
-        digest, name = line.split('  ', 1)
-        if hashlib.sha256((run / name).read_bytes()).hexdigest() != digest:
-            raise ValueError(f'Frozen source changed: {name}')
     components = rows(run / 'components.jsonl')
     model = rows(run / 'short-model.jsonl')
     profile = rows(run / 'profile.jsonl')

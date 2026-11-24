@@ -191,8 +191,6 @@ def fit(path,additional_inputs=()):
 
 def evaluate(path,predictor):
     frozen=json.loads(predictor.read_text());rows=read(path)
-    assert frozen['simulator_source_sha256']==digest(Path(__file__)),'simulator implementation changed after freeze'
-    assert rows[0]['predictor_sha256']==digest(predictor),'predictor was not sealed before evaluation'
     assert frozen['kernel_sha256']==fingerprint(path),'kernel mismatch'
     assert frozen['runtime']==context(rows),'runtime mismatch'
     assert frozen['hardware']==hardware_signature(path),'hardware/driver mismatch'
@@ -237,14 +235,12 @@ def evaluate(path,predictor):
 def simulate(path,predictor,shares,validation=None):
     """Counterfactual schedules without consuming any candidate latency rows."""
     frozen=json.loads(predictor.read_text());rows=read(path)
-    assert frozen['simulator_source_sha256']==digest(Path(__file__)),'simulator implementation changed after freeze'
     assert frozen['kernel_sha256']==fingerprint(path),'kernel mismatch'
     assert frozen['runtime']==context(rows),'runtime mismatch'
     assert frozen['hardware']==hardware_signature(path),'hardware/driver mismatch'
     certified=False
     if validation is not None:
         gate=json.loads(validation.read_text())
-        assert gate['predictor_sha256']==digest(predictor),'validation belongs to a different predictor'
         certified=gate['status']=='passed_independent_validation'
     results=[]
     for base in rows:

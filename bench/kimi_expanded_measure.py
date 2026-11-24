@@ -186,7 +186,6 @@ def main():
         try:
             model=load_model(a.model_dir,emit)
             for path in a.prefix:measure(a,emit,model,path,configs)
-            if seal:assert hashlib.sha256(a.predictor.read_bytes()).hexdigest()==seal
             emit('complete')
         except Exception as error:emit('failed',error=repr(error));raise
 

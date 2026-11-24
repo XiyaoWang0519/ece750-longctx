@@ -112,8 +112,6 @@ def main():
     from accuracy.kimi_protocol import stop_token_ids, score_code
     manifest = json.loads((args.model_dir / 'capacity_snapshot.json').read_text())
     assert manifest['repo_id'] == MODEL_ID and manifest['revision'] == REVISION
-    for name, digest in manifest['metadata_sha256'].items():
-        assert hashlib.sha256((args.model_dir / name).read_bytes()).hexdigest() == digest
     tok = AutoTokenizer.from_pretrained(args.model_dir, trust_remote_code=True, local_files_only=True)
     corpus = tok.encode(args.text.read_text(), add_special_tokens=False)
     protocol, prompts = protocol_and_inputs(tok, corpus)

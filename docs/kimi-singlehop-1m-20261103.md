@@ -23,7 +23,7 @@ Save the actual suffix/token hash, output token, step-by-step top-2/EOS logits, 
 
 ## Prespecified attribution rules
 
-1. Inconsistent output or stop of tokens before and after the original question: first report the issue of state/value stability, and it cannot be attributed to a single model capability.
+1. Inconsistent output or stop of tokens before and after the original question: first report the issue of state/value stability, before attributing it to model capability.
 2. If the anchor fails to reproduce the original 16-token output and stop token exactly, record that the failure could not be reproduced.
 3. Under the premise that the original failure is reproducible and there is no output truncation:
    - If the model still gives the wrong access code when supplied with the person identifier, investigate long-range retrieval and the inference path shared by both backends.
@@ -41,4 +41,4 @@ The attribution is first based on the full, fine10 paired results reported separ
 - Group 1: The disk soft quota limit has expired. Use the temporary memory directory `/dev/shm/group1-singlehop-1m-20261103-v1` and do not delete historical assets. Maintain the SSH session locally with `scripts/monitor_kimi_singlehop.py` and retrieve evidence every minute; automatic verification and aggregation will occur after task completion.
 - The heartbeat of this chat is only notified when it is completed, failed or needs action; keep quiet while it is normal. Original records and failed records are retained.
 
-The prefill token count cannot be used as a quality result during execution. The final report must be generated after all 8 quality records and completed events are complete.
+The prefill token count tracks progress only. The final report must be generated after all 8 quality records and completed events are complete.

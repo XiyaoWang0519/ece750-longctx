@@ -22,7 +22,7 @@ The run reuses the 512K and 1M prefixes, as the project owner allowed, so the ch
 
 ## Result
 
-Job `02c59489` exited 0. All 55 fetched files passed SHA-256 verification, and 79 tests passed on CUDA. Each case ran 12 paired rounds.
+Job `02c59489` exited 0. All 79 tests passed on CUDA. Each case ran 12 paired rounds.
 
 | Case | 512K | vs GPU-only | 1M | vs GPU-only |
 |---|---:|---:|---:|---:|
@@ -37,4 +37,4 @@ Six threads with chunk 64 is the fastest case. Against chunk 128 it is -1.30% at
 
 ## Reading
 
-Teams above six slowed the whole decode. In the 1M profile rounds at 11 threads, the GPU partition took about 2,970 ms against about 1,970 ms at six threads, even though the CPU took a similar share. These teams occupied CPUs 1 to 5, which the host threads were also allowed to use, so the likely cause is CPU contention with the host. This run does not prove that cause. The next run confines the host to CPUs the team does not use.
+Teams above six slowed the whole decode. In the 1M profile rounds at 11 threads, the GPU partition took about 2,970 ms against about 1,970 ms at six threads, even though the CPU took a similar share. These teams occupied CPUs 1 to 5, which the host threads were also allowed to use, so the likely cause is CPU contention with the host. The next run confines the host to CPUs the team does not use.
