@@ -12,6 +12,8 @@ The report covers **decode acceleration for context that accumulates incremental
 
 ## Main result
 
+![Decode time of the four paths at 512K and 1M context](docs/figures/final-matrix.png)
+
 Median time for 16 decode steps, from one job (`a71d3a4a`) that timed every path in the same 12 shuffled rounds on one RTX PRO 6000 96 GB:
 
 | Path | 512K | vs fastest GPU-only | 1M | vs fastest GPU-only |
@@ -30,16 +32,9 @@ Median time for 16 decode steps, from one job (`a71d3a4a`) that timed every path
 
 ## How the system works
 
-```mermaid
-flowchart LR
-    Q[New token's query] --> C[CPU claims history from the front]
-    Q --> G[GPU claims history from the back]
-    H[(Compressed MLA history<br/>in CPU memory)] --> C
-    H -- PCIe copy --> G
-    C --> M[Merge the two partial results]
-    G --> M
-    M --> N[Next model layer on the GPU]
-```
+![Which part of the history the GPU and the CPU compute in each of the four paths](docs/figures/decode-methods.png)
+
+Each row is one decode path, and each bar is the history from the oldest token to the newest. The figure is a schematic: the fine10 block positions are illustrative.
 
 1. **Placement.** Model weights and the fixed-size state of the 20 KDA linear layers stay on the GPU. Only the compressed history of the 7 MLA full-attention layers lives on the CPU.
 2. **Two-ended claiming.** In each MLA layer, the CPU works through the history from the front and the GPU from the back until they meet. No CPU share is configured, so the balance point is found at run time.
