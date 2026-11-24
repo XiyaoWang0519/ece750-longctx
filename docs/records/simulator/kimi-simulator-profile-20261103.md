@@ -92,7 +92,7 @@ python3 analysis/export_kimi_sim_profile.py results/kimi-simulator-profile-20261
 python3 analysis/check_kimi_sim_logits.py results/kimi-simulator-profile-20261103 --output /tmp/sim-profile-numeric.json
 ```
 
-The last line requires torch. The command is rejected because it overwrites existing outputs. Fields and timing boundaries are see `docs/kimi-simulator-profile-data-20261103.md`, and the default matrix/resource limit is see `docs/kimi-simulator-profile-protocol-20261103.md`.
+The last line requires torch. The command is rejected because it overwrites existing outputs. Fields and timing boundaries are see `docs/records/simulator/kimi-simulator-profile-data-20261103.md`, and the default matrix/resource limit is see `docs/records/simulator/kimi-simulator-profile-protocol-20261103.md`.
 
 The revoke request of original resident-repeat did not actually stop execution; it was retained as an additional control, without deleting its numerical differences or performance samples. All tasks are executed in order by the course queue, without running performance tasks simultaneously. 88 server Kimi tests passed completely; the CPU/GPU and adapter correctness checks for each case were passed before performance measurement.
 

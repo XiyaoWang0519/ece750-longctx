@@ -1,6 +1,6 @@
 # Single-hop control on the original 1M passage
 
-On 2026-11-03, a control on the original passage was started to distinguish access-code retrieval failure from failure to compose two hops. It was cancelled to prioritize prefill optimization. The last recorded prefill position was 307200 tokens, with 0 quality records. The frozen protocol and original run plan follow. The [Flash prefill component study](kimi-prefill-flash-20261103.md) reports a separate experiment. This incomplete diagnostic provides no new attribution.
+On 2026-11-03, a control on the original passage was started to distinguish access-code retrieval failure from failure to compose two hops. It was cancelled to prioritize prefill optimization. The last recorded prefill position was 307200 tokens, with 0 quality records. The frozen protocol and original run plan follow. The [Flash prefill component study](../prefill/kimi-prefill-flash-20261103.md) reports a separate experiment. This incomplete diagnostic provides no new attribution.
 
 Task ID: `1f309cd7-9a85-4a6f-8fe6-6c830140476d`. Local evidence directory: `results/kimi-singlehop-1m-20261103/`. The latest status is `monitor-state.json`, `status`, and finally `summary.json`.
 

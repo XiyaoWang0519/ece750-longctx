@@ -2,7 +2,7 @@
 
 Review date: 2026-10-21. Sources include the instructor's Fall 2026 reading list, the paper discussions visible on Piazza while signed in, and the original papers below. The novelty of the proposed directions remains to be checked.
 
-Archive note, 2026-11-01. This document records the research assessment and proposed experiments as of October 21. The course links were not rechecked for the archive. Subsequent absorbed MLA, fine10 and 1M results are documented in the [execution plan](../PLAN.md) and [archive notes](repository-archive.md).
+Archive note, 2026-11-01. This document records the research assessment and proposed experiments as of October 21. The course links were not rechecked for the archive. Subsequent absorbed MLA, fine10 and 1M results are documented in the [execution plan](../../archive/plan-history-20261123.md) and [archive notes](../../repository-archive.md).
 
 ## Sources and course coverage
 

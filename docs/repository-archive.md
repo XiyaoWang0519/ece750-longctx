@@ -26,7 +26,7 @@ Update date: 2026-11-01. Only consolidated existing local work, with no new GPU 
 | Original experimental events and summary | Explicit tracking of frozen events.jsonl, Qwen Stage 2 results and predictions, environment, status, source code hashes; retaining failures and intermediate diagnostics |
 | Frozen source code | Preserve existing snapshot/; only exists in different source versions of the old compressed package expanded to frozen-sources/. Mapping and original compressed package hashes see results/FROZEN_SOURCES.json |
 | History round*.out | Retain existing early running records; these are historical runs, separate from the latest Kimi wheel benchmarks. |
-| Download corpus, tokenizer, tensor dump, model weights | Leave it local and ignore. The dataset is used from data/get_text.sh; the fixed model revision is in PLAN.md, and the model preparation entry point is scripts/prepare_kimi_checkpoint.py. |
+| Download corpus, tokenizer, tensor dump, model weights | Leave it local and ignore. The dataset is used from data/get_text.sh; the fixed model revision is in docs/archive/plan-history-20261123.md, and the model preparation entry point is scripts/prepare_kimi_checkpoint.py. |
 | Repeat console/GPU job logs, compressed packages, large profiler trace | Leave local and ignore. Structured events are retained; without the original trace, the complete profiler summary of the dependent trace cannot be rerun. |
 | monitor-state, live/, PID, lock, workstation SSH configuration script | Leave it local and ignore it. scripts/setup_course_group_key.py is an auxiliary configuration for personal accounts, not an experimental dependency. |
 
@@ -60,7 +60,7 @@ All fields recalculated this time are consistent with the archived summary.json.
 
 ## Reproducing historical runs
 
-The entry point is PLAN.md and the --help flag for each runner. The Kimi job script is used for the Linux CUDA environment of the course, relying on gpu-submit, prepared fixed checkpoint, KIMI_PYTHON, KIMI_MODEL_DIR, and KIMI_TEXT. The original experiment sources are listed in FROZEN_SOURCES.json.
+The entry point is docs/archive/plan-history-20261123.md and the --help flag for each runner. The Kimi job script is used for the Linux CUDA environment of the course, relying on gpu-submit, prepared fixed checkpoint, KIMI_PYTHON, KIMI_MODEL_DIR, and KIMI_TEXT. The original experiment sources are listed in FROZEN_SOURCES.json.
 
 Some failure diagnosis entry points only exist in frozen snapshots. The current development code and historical snapshot versions may differ; to reproduce the historical results, you should use the matching frozen version, environment, and data generation configuration. Archiving is not proof that all historical tasks have been re‑run, nor does it include the models and tokenizers for offline loading.
 

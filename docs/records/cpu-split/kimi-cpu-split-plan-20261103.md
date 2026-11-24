@@ -1,6 +1,6 @@
 # Kimi CPU attention and profiling: bounded development protocol
 
-Date: 2026-11-03 (America/Toronto). Scope follows `HANDOFF.md`.
+Date: 2026-11-03 (America/Toronto). Scope follows `docs/archive/handoff-log-20261123.md`.
 
 ## Parallel ownership and resource schedule
 

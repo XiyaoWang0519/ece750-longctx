@@ -36,6 +36,7 @@ Open after this phase:
 - **Numerical equivalence.** Full-history split logits differ from GPU-only by 1.6% to 2.0% in relative L2. Regrouping the same GPU-only sum moves them by 1.3% to 1.7%. The full-history paths chose the same top-1 token on 16 of 16 teacher-forced steps. No high-precision reference has been computed.
 - **A held-out configuration.** The project owner waived the fresh-prefix rule for this phase, so the final configuration was chosen and reported on the same 512K and 1M prefixes.
 - **Answer quality at long context.** All four paths answered 24 of 24 synthetic questions correctly at 128K, so that test found no loss and leaves them unranked. 512K and 1M are untested. See [section 12](#12-answer-quality-at-128k).
+  - *Update, November 24, 2026:* 512K and 1M have since been tested in jobs `ed2b47e5` and `7cb908b3`. No faster path answered fewer of 24 questions than GPU-only at either length, and the exact split matched GPU-only on every question. See the [quality status page](guide/quality-status.md).
 - **The proposal's sparsity question.** The proposal asked whether a hybrid model is more or less sensitive to KV sparsification than a standard-attention model. That comparison was not run and remains future work.
 
 ## Question

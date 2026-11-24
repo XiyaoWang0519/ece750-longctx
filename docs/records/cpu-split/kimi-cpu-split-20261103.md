@@ -83,4 +83,4 @@ python3 analysis/kimi_split_cost.py \
   --output /tmp/kimi-split-cost.json
 ```
 
-Two orders refuse to cover existing outputs. For development division/resource planning, see `docs/kimi-cpu-split-plan-20261103.md`; the original 1M quality threshold and the boundary of the previous 128K combination results remain unchanged.
+Two orders refuse to cover existing outputs. For development division/resource planning, see `docs/records/cpu-split/kimi-cpu-split-plan-20261103.md`; the original 1M quality threshold and the boundary of the previous 128K combination results remain unchanged.
