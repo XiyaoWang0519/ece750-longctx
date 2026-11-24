@@ -1,6 +1,6 @@
 # Real resident-model concurrency and independent split validation
 
-> **Label: OUT OF SCOPE, do not put in the report.** Simulator side track (phase 9). It was a planning tool, and its speed predictions were replaced by direct same-job measurements. Kept for history and for `make simulator`. See the [documentation map](../../README.md) for labels.
+> **Label: IN REPORT (methodology).** Simulator work (phase 9). Report what it found and how it shaped the method, not its speed predictions. Quote only the numbers listed in the [evidence map](../evidence-map.md#simulator-methodology). See the [documentation map](../../README.md) for labels.
 
 Declared before collecting this execution path's timings. This extends the
 serial-only proof; previous results and thresholds remain unchanged.

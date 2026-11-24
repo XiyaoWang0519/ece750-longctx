@@ -77,23 +77,23 @@ One row per experiment, oldest first within each phase. Every entry under `resul
 
 ## CPU split and simulator (phases 8 and 9)
 
-**Report use: Context for the first CPU split, Out of scope for the simulator.**
+**Report use: Context for the first CPU split, In report (methodology) for the simulator.**
 
 | Date | Experiment | Question | Outcome | Status |
 |---|---|---|---|---|
 | Nov 3 | [kimi-cpu-split-20261103](cpu-split-first-attempt/kimi-cpu-split-20261103.md) ([data](../../results/kimi-cpu-split-20261103/summary.json), [plan](cpu-split-first-attempt/kimi-cpu-split-plan-20261103.md)) | Is the split correct, and can a cost model choose it? | Correct. The cost model failed its gate. | failed |
-| Nov 3 | [kimi-simulator-profile-20261103](../3-out-of-scope/simulator/kimi-simulator-profile-20261103.md) ([protocol](../3-out-of-scope/simulator/kimi-simulator-profile-protocol-20261103.md), [data format](../3-out-of-scope/simulator/kimi-simulator-profile-data-20261103.md), [folder](../../results/kimi-simulator-profile-20261103/)) | What should a simulator measure? | 61,950 timings. Concurrent paths were unstable. | current |
-| Nov 3 to 4 | [kimi-simulator-proof-20261103](../3-out-of-scope/simulator/kimi-simulator-proof-20261103.md) ([protocol](../3-out-of-scope/simulator/kimi-simulator-proof-protocol-20261103.md), [inputs](../../results/kimi-simulator-proof-20261103/simulator-inputs.json)) | Can profiling predict a held-out length? | Passed at 64K. Two single-layer variants failed. | current |
-| Nov 4 | [kimi-concurrent-20261104](../3-out-of-scope/simulator/kimi-concurrent-20261104.md) ([protocol](../3-out-of-scope/simulator/kimi-concurrent-protocol-20261104.md), [inputs](../../results/kimi-concurrent-20261104/simulator-inputs.json)) | Does whole-model concurrency validate? | 72/72 paths and 12/12 decision groups. | current |
-| Nov 4 to 17 | [kimi-expanded-20261104](../../results/kimi-expanded-20261104/final-independent-v5-20261117/REPORT.md) ([protocol](../3-out-of-scope/simulator/kimi-expanded-profile-20261104.md), [diagnosis](../3-out-of-scope/simulator/kimi-simulator-experiment-20261117.md)) | Does v5 cover 1M, threads and prefill? | 784 of 792 decode configurations passed, so the overall test failed. | failed |
+| Nov 3 | [kimi-simulator-profile-20261103](../1-report/simulator/kimi-simulator-profile-20261103.md) ([protocol](../1-report/simulator/kimi-simulator-profile-protocol-20261103.md), [data format](../1-report/simulator/kimi-simulator-profile-data-20261103.md), [folder](../../results/kimi-simulator-profile-20261103/)) | What should a simulator measure? | 61,950 timings. Concurrent paths were unstable. | current |
+| Nov 3 to 4 | [kimi-simulator-proof-20261103](../1-report/simulator/kimi-simulator-proof-20261103.md) ([protocol](../1-report/simulator/kimi-simulator-proof-protocol-20261103.md), [inputs](../../results/kimi-simulator-proof-20261103/simulator-inputs.json)) | Can profiling predict a held-out length? | Passed at 64K. Two single-layer variants failed. | current |
+| Nov 4 | [kimi-concurrent-20261104](../1-report/simulator/kimi-concurrent-20261104.md) ([protocol](../1-report/simulator/kimi-concurrent-protocol-20261104.md), [inputs](../../results/kimi-concurrent-20261104/simulator-inputs.json)) | Does whole-model concurrency validate? | 72/72 paths and 12/12 decision groups. | current |
+| Nov 4 to 17 | [kimi-expanded-20261104](../../results/kimi-expanded-20261104/final-independent-v5-20261117/REPORT.md) ([protocol](../1-report/simulator/kimi-expanded-profile-20261104.md), [diagnosis](../1-report/simulator/kimi-simulator-experiment-20261117.md)) | Does v5 cover 1M, threads and prefill? | 784 of 792 decode configurations passed, so the overall test failed. | failed |
 | Nov 15 | [kimi-workload-dev-20261115](../../results/kimi-workload-dev-20261115/partial-independent-v1/report.md) | Can a workload simulator replay requests? | Working simulator, with training-trace comparison. | current |
-| Nov 15 | [kimi-delta-dev-20261115](../../results/kimi-delta-dev-20261115/REPORT.md) ([record](../3-out-of-scope/simulator/kimi-delta-simulator.md)) | Can predictions resolve 2% to 3% gains? | No. Neither candidate was reliable. | failed |
+| Nov 15 | [kimi-delta-dev-20261115](../../results/kimi-delta-dev-20261115/REPORT.md) ([record](../1-report/simulator/kimi-delta-simulator.md)) | Can predictions resolve 2% to 3% gains? | No. Neither candidate was reliable. | failed |
 | Nov 17 to 18 | [kimi-position-correction-v1](../../results/kimi-position-correction-v1/REPORT.md) | Can CPU position costs explain slow steps? | Recovered direction and part of the size. Replaced by v2. | superseded |
 | Nov 18 | [kimi-step-repair-v2](../../results/kimi-step-repair-v2/REPORT.md) ([result](../../results/kimi-step-repair-v2/result/REPORT.md)) | Does a whole-step model fix all eight failures? | All eight passed on a fresh prompt. | current |
 
 ## Split repair (phase 10)
 
-**Report use: Context.**
+**Report use: In report (methodology) for the config sweep, range repair and two-ended simulator. Context for the cancelled and lost runs.**
 
 | Date | Experiment | Question | Outcome | Status |
 |---|---|---|---|---|

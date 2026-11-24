@@ -1,6 +1,6 @@
 # Simulator profiling results (2026-11-03)
 
-> **Label: OUT OF SCOPE, do not put in the report.** Simulator side track (phase 9). It was a planning tool, and its speed predictions were replaced by direct same-job measurements. Kept for history and for `make simulator`. See the [documentation map](../../README.md) for labels.
+> **Label: IN REPORT (methodology).** Simulator work (phase 9). Report what it found and how it shaped the method, not its speed predictions. Quote only the numbers listed in the [evidence map](../evidence-map.md#simulator-methodology). See the [documentation map](../../README.md) for labels.
 
 On the same course server, profiling covered the fixed Kimi BF16/FP32 implementation, synthetic KV histories up to 128K, and teacher-forced decode on the real model at 8K. The archive contains **61,950 formal timings, 90 independent stage timelines and 10 CPU/CUDA traces**. All jobs completed and the keeper was released after archival. This stage left defaults unchanged and ended without a 1M run, commit or push.
 
@@ -94,7 +94,7 @@ python3 analysis/export_kimi_sim_profile.py results/kimi-simulator-profile-20261
 python3 analysis/check_kimi_sim_logits.py results/kimi-simulator-profile-20261103 --output /tmp/sim-profile-numeric.json
 ```
 
-The last line requires torch. The command is rejected because it overwrites existing outputs. Fields and timing boundaries are see `docs/3-out-of-scope/simulator/kimi-simulator-profile-data-20261103.md`, and the default matrix/resource limit is see `docs/3-out-of-scope/simulator/kimi-simulator-profile-protocol-20261103.md`.
+The last line requires torch. The command is rejected because it overwrites existing outputs. Fields and timing boundaries are see `docs/1-report/simulator/kimi-simulator-profile-data-20261103.md`, and the default matrix/resource limit is see `docs/1-report/simulator/kimi-simulator-profile-protocol-20261103.md`.
 
 The revoke request of original resident-repeat did not actually stop execution; it was retained as an additional control, without deleting its numerical differences or performance samples. All tasks are executed in order by the course queue, without running performance tasks simultaneously. 88 server Kimi tests passed completely; the CPU/GPU and adapter correctness checks for each case were passed before performance measurement.
 

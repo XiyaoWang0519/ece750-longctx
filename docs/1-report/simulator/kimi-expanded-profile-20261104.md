@@ -1,6 +1,6 @@
 # Protocol for expanding simulator coverage
 
-> **Label: OUT OF SCOPE, do not put in the report.** Simulator side track (phase 9). It was a planning tool, and its speed predictions were replaced by direct same-job measurements. Kept for history and for `make simulator`. See the [documentation map](../../README.md) for labels.
+> **Label: IN REPORT (methodology).** Simulator work (phase 9). Report what it found and how it shaped the method, not its speed predictions. Quote only the numbers listed in the [evidence map](../evidence-map.md#simulator-methodology). See the [documentation map](../../README.md) for labels.
 
 Status: On-device measurement is in progress. The official trajectory of 384 segments in 4K/32K and 4-thread with bit-by-bit numerical reference of 40 groups has been completed; the real model pre-trace has been completed; 1M real state is being captured. Long configurations and independent acceptance are still incomplete.
 

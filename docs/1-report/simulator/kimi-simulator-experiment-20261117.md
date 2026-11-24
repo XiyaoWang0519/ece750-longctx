@@ -1,6 +1,6 @@
 # Kimi simulator independent evaluation and slow-step diagnosis
 
-> **Label: OUT OF SCOPE, do not put in the report.** Simulator side track (phase 9). It was a planning tool, and its speed predictions were replaced by direct same-job measurements. Kept for history and for `make simulator`. See the [documentation map](../../README.md) for labels.
+> **Label: IN REPORT (methodology).** Simulator work (phase 9). Report what it found and how it shaped the method, not its speed predictions. Quote only the numbers listed in the [evidence map](../evidence-map.md#simulator-methodology). See the [documentation map](../../README.md) for labels.
 
 **November 17, 2026.** The frozen v5 simulator passed 784 of 792 whole-model decode configurations. It can estimate runtime and screen candidates on the tested hardware, but it missed reproducible slow steps in several low-thread-count configurations near one million tokens. Its ability to resolve a 2%–3% improvement remains unverified.
 

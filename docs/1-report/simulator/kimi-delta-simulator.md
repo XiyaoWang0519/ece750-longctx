@@ -1,6 +1,6 @@
 # Relative-runtime simulator and its resolution on training data
 
-> **Label: OUT OF SCOPE, do not put in the report.** Simulator side track (phase 9). It was a planning tool, and its speed predictions were replaced by direct same-job measurements. Kept for history and for `make simulator`. See the [documentation map](../../README.md) for labels.
+> **Label: IN REPORT (methodology).** Simulator work (phase 9). Report what it found and how it shaped the method, not its speed predictions. Quote only the numbers listed in the [evidence map](../evidence-map.md#simulator-methodology). See the [documentation map](../../README.md) for labels.
 
 `analysis/kimi_delta_simulator.py` is a local research implementation, separate from frozen v5 and workload v1. It tests whether CPU/GPU partitioning, serial/concurrent execution and prefetch schemes can be distinguished at a 2%–3% difference. This round used only the 52 raw logs listed in the frozen model's training manifest. It used no independent observations for coefficient or method selection and ran no SSH or GPU jobs.
 

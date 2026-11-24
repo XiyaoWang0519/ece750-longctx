@@ -1,6 +1,6 @@
 # Profiling protocol for simulator inputs (2026-11-03)
 
-> **Label: OUT OF SCOPE, do not put in the report.** Simulator side track (phase 9). It was a planning tool, and its speed predictions were replaced by direct same-job measurements. Kept for history and for `make simulator`. See the [documentation map](../../README.md) for labels.
+> **Label: IN REPORT (methodology).** Simulator work (phase 9). Report what it found and how it shaped the method, not its speed predictions. Quote only the numbers listed in the [evidence map](../evidence-map.md#simulator-methodology). See the [documentation map](../../README.md) for labels.
 
 This round only completes measurements within the specified range, does not develop a simulator, does not optimize the attention kernel, does not change the default settings, and does not run 1M. The frozen source and protocol are in `results/kimi-simulator-profile-20261103/run-r1/`. The original results are not covered.
 

@@ -23,6 +23,7 @@ The experiment index also gives each run a **status** (current, superseded, fail
 | [Results-to-evidence map](1-report/evidence-map.md) | Copy a headline number with its source and safe wording |
 | [Quality status](1-report/quality-status.md) | Answer-quality tables at 512K and 1M |
 | [Glossary](1-report/glossary.md) | Define project terms and gate labels |
+| [simulator/](1-report/simulator/) | **Methodology.** The simulator built to save GPU time: what it found and how it shaped the method. Quote only the numbers in the evidence map |
 | [figures/](1-report/figures/) | README and report figures, with the script that draws them |
 
 ## 2-context: CONTEXT
@@ -40,7 +41,6 @@ The experiment index also gives each run a **status** (current, superseded, fail
 | Folder | Why it is out |
 |---|---|
 | [flash-prefill/](3-out-of-scope/flash-prefill/) | FlashAttention **prefill** (phase 7). The report covers decode only. |
-| [simulator/](3-out-of-scope/simulator/) | Profiling and runtime simulator (phase 9). A planning tool whose speed predictions were replaced by direct same-job measurement. The `make simulator` guide also lives here. |
 | [operations/](3-out-of-scope/operations/) | GPU queue incident on `nebula20`, in Chinese with an English translation. Operational, not research. |
 
 ## 4-archive: ARCHIVE

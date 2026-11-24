@@ -50,9 +50,9 @@ The documentation is split by whether it belongs in the final report. Every page
 
 | Folder | Label | Contents |
 |---|---|---|
-| [docs/1-report/](docs/1-report/) | **In report** | Final record, evidence map, quality status, glossary, figures |
+| [docs/1-report/](docs/1-report/) | **In report** | Final record, evidence map, quality status, glossary, simulator methodology, figures |
 | [docs/2-context/](docs/2-context/) | Context | Timeline, experiment index, related papers, earlier attempts |
-| [docs/3-out-of-scope/](docs/3-out-of-scope/) | **Out of scope, not in the report** | Flash prefill, simulator, queue incident |
+| [docs/3-out-of-scope/](docs/3-out-of-scope/) | **Out of scope, not in the report** | Flash prefill, queue incident |
 | [docs/4-archive/](docs/4-archive/) | Archive | Original working logs |
 
 | If you want to | Read |
@@ -79,7 +79,7 @@ python -m analysis.kimi_merge_probe results/kimi-final-matrix-20261123/result/me
 python -m analysis.kimi_merge_probe results/kimi-final-matrix-20261123/result/measure-1m.jsonl --output /tmp/summary-1m.json
 ```
 
-Build the portable workload simulator from a committed checkout ([guide](docs/3-out-of-scope/simulator/kimi-workload-simulator.md)):
+Build the portable workload simulator from a committed checkout ([guide](docs/1-report/simulator/kimi-workload-simulator.md)):
 
 ```bash
 make simulator

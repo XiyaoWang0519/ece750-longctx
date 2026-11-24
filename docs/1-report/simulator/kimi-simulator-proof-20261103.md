@@ -1,6 +1,6 @@
 # Independent evaluation of the simulator and its profiling inputs
 
-> **Label: OUT OF SCOPE, do not put in the report.** Simulator side track (phase 9). It was a planning tool, and its speed predictions were replaced by direct same-job measurements. Kept for history and for `make simulator`. See the [documentation map](../../README.md) for labels.
+> **Label: IN REPORT (methodology).** Simulator work (phase 9). Report what it found and how it shaped the method, not its speed predictions. Quote only the numbers listed in the [evidence map](../evidence-map.md#simulator-methodology). See the [documentation map](../../README.md) for labels.
 
 The experiments ran on November 3–4, 2026 (Toronto time). The input manifest and protocol document the prespecified tests and subsequent addenda. [`simulator-inputs.json`](../../../results/kimi-simulator-proof-20261103/simulator-inputs.json) · [`protocol`](kimi-simulator-proof-protocol-20261103.md)
 

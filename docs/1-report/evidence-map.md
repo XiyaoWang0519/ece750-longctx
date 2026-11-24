@@ -91,9 +91,22 @@ Limits to quote with these numbers: one passage per length, the 1M passage repea
 | 44.9% / 36.6% / 17.3% | 1M decode GPU activity: attention and casts, MLA expansion, KV transfer | [Bottleneck state](../../results/kimi-bottleneck-20261020/state.json) | Current, for the original reference path |
 | 4.32 → 7.89 tokens/s, about 1.83× | Full vs fine10 at 1M, greedy decode, October 23 | [1M summary](../../results/kimi-microbound-1m-20261023/summary.json) | Current for that run. Not the final headline |
 | 3/4 | Both paths on four 1M questions | Same | **Failed gate** |
-| 784 of 792 | Simulator v5 decode configurations passed | [v5 report](../../results/kimi-expanded-20261104/final-independent-v5-20261117/REPORT.md) | **Failed overall** |
-| 72/72 | Simulator v3 held-out paths passed | [Concurrency record](../3-out-of-scope/simulator/kimi-concurrent-20261104.md) | Current for 4K to 128K |
-| 579.2 vs 520.2 ms | Repaired step-30 prediction vs measurement | [Repair report](../../results/kimi-step-repair-v2/result/REPORT.md) | Current |
+
+## Simulator methodology
+
+The simulator is reported as methodology: what it found and how it shaped the method. **Never quote its speed predictions as results.** See the [simulator folder](simulator/README.md).
+
+| Number | Meaning | Source | Supported wording |
+|---|---|---|---|
+| 72/72 | v3 held-out whole-model paths passed, 4K to 128K | [Concurrency record](simulator/kimi-concurrent-20261104.md) | "The simulator predicted 72 of 72 held-out paths within its error limits." |
+| 784 of 792 | v5 decode configurations passed. The eight failures made the evaluation fail overall | [v5 report](../../results/kimi-expanded-20261104/final-independent-v5-20261117/REPORT.md) | "The expanded version passed 784 of 792 configurations and failed overall." |
+| 8 of 8 | v5 failures that passed after the whole-step repair, on a fresh prompt | [Repair report](../../results/kimi-step-repair-v2/REPORT.md) | "A whole-step model fixed all eight failures." |
+| 579.2 vs 520.2 ms | Repaired step-30 prediction vs measurement | [Repair result](../../results/kimi-step-repair-v2/result/REPORT.md) | Detail for the repair. |
+| 730.8 of 733.9 ms (99.6%) | Extra step time from generating, deduplicating and sorting token positions | [Slow-step diagnosis](simulator/kimi-simulator-experiment-20261117.md) | "The slowdown came from CPU bookkeeping, not attention." |
+| 84 of 84 cells, 1.12× to 8.15× | Plain GPU backends beat `split` in every primary cell of the offline sweep | [Config sweep](../../results/kimi-config-sweep-20261118/README.md) | "An offline sweep, with no new GPU jobs, showed the split path itself was too slow." |
+| 10.03 s → 3.23 s | 16 decode steps at 512K after the range-based repair (4,096-token blocks, 0% CPU) | [Range repair](../../results/kimi-full-history-range-20261118/README.md) | "Repairing the split path cut 512K decode time by about 3×." |
+| 17% to 20% | Later timings slowed by a prior profiler run in the same process | [Concurrency record](simulator/kimi-concurrent-20261104.md#profiler-interference-with-subsequent-timing-runs) | "Profiling was separated from timing." |
+| 2% to 3% | Gains the relative predictor could not reliably resolve | [Delta record](simulator/kimi-delta-simulator.md) | "Small gains need same-job measurement, not prediction." |
 
 ## Limits to state in the report
 

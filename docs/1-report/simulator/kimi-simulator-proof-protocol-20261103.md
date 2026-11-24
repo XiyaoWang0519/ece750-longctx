@@ -1,6 +1,6 @@
 # Profiling adequacy: frozen replay and independent prediction
 
-> **Label: OUT OF SCOPE, do not put in the report.** Simulator side track (phase 9). It was a planning tool, and its speed predictions were replaced by direct same-job measurements. Kept for history and for `make simulator`. See the [documentation map](../../README.md) for labels.
+> **Label: IN REPORT (methodology).** Simulator work (phase 9). Report what it found and how it shaped the method, not its speed predictions. Quote only the numbers listed in the [evidence map](../evidence-map.md#simulator-methodology). See the [documentation map](../../README.md) for labels.
 
 This supersedes matrix completion as a stopping criterion. Existing evidence is immutable. Target is a host/software-specific, batch-one decode performance simulator; not a cycle-accurate device simulator, answer-quality model, or 1M extrapolation. No production kernels/defaults change.
 

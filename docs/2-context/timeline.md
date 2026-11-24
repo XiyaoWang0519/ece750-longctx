@@ -14,8 +14,8 @@ How the project moved from the submitted proposal to the final result. Each phas
 | [6](#phase-6-diagnosing-the-1m-failure-november-2-to-3) | Nov 2 to 3 | 1M failure diagnosis | Cause left open, control **cancelled** | Context |
 | [7](#phase-7-flash-prefill-november-3) | Nov 3 | Flash prefill | Promising, later **out of scope** | Out of scope |
 | [8](#phase-8-first-cpu-attention-and-split-november-3) | Nov 3 | CPU attention | Correct, but the **cost model failed** its gate | Context |
-| [9](#phase-9-profiling-and-the-simulator-november-3-to-18) | Nov 3 to 18 | Profiling and simulator | v5 **failed** on 8 of 792, then repaired | Out of scope |
-| [10](#phase-10-repairing-split-decode-november-18-to-22) | Nov 18 to 22 | Split path repair | Fixed shares were still slower than GPU-only | Context |
+| [9](#phase-9-profiling-and-the-simulator-november-3-to-18) | Nov 3 to 18 | Profiling and simulator | v5 **failed** on 8 of 792, then repaired | **In report** (methodology) |
+| [10](#phase-10-repairing-split-decode-november-18-to-22) | Nov 18 to 22 | Split path repair | Fixed shares were still slower than GPU-only | **In report** (methodology) |
 | [11](#phase-11-two-ended-cpugpu-decode-november-22-to-23) | Nov 22 to 23 | Two-ended split | **Final result** | **In report** |
 | [12](#phase-12-scope-decisions-and-remaining-work) | Nov 23 onward | Scope, 512K/1M quality and report | No faster path answered fewer questions; report and December 1 presentation | **In report** |
 
@@ -96,11 +96,11 @@ How the project moved from the submitted proposal to the final result. Each phas
 
 **Why.** We needed to predict which CPU/GPU split would help before spending scarce GPU time.
 
-- **Profiling.** Collected [61,950 timings](../3-out-of-scope/simulator/kimi-simulator-profile-20261103.md) and found concurrent paths unstable across processes.
-- **First validation.** The [joint model](../3-out-of-scope/simulator/kimi-simulator-proof-20261103.md) passed a blind 64K test with maximum errors of 5.51% (p50) and 4.87% (p95).
-- **Whole-model concurrency.** Frozen predictor v3 [passed 72/72 held-out paths](../3-out-of-scope/simulator/kimi-concurrent-20261104.md). This work also found that running the profiler left later timings 17% to 20% slower, so clean timing was separated from profiling.
-- **Expanded evaluation.** Frozen v5 [passed 784 of 792 decode configurations](../3-out-of-scope/simulator/kimi-simulator-experiment-20261117.md). **The eight failures made the overall evaluation fail.**
-- **Small effects.** The [relative predictor](../3-out-of-scope/simulator/kimi-delta-simulator.md) could not reliably resolve 2% to 3% gains.
+- **Profiling.** Collected [61,950 timings](../1-report/simulator/kimi-simulator-profile-20261103.md) and found concurrent paths unstable across processes.
+- **First validation.** The [joint model](../1-report/simulator/kimi-simulator-proof-20261103.md) passed a blind 64K test with maximum errors of 5.51% (p50) and 4.87% (p95).
+- **Whole-model concurrency.** Frozen predictor v3 [passed 72/72 held-out paths](../1-report/simulator/kimi-concurrent-20261104.md). This work also found that running the profiler left later timings 17% to 20% slower, so clean timing was separated from profiling.
+- **Expanded evaluation.** Frozen v5 [passed 784 of 792 decode configurations](../1-report/simulator/kimi-simulator-experiment-20261117.md). **The eight failures made the overall evaluation fail.**
+- **Small effects.** The [relative predictor](../1-report/simulator/kimi-delta-simulator.md) could not reliably resolve 2% to 3% gains.
 - **Diagnosis and repair.** The slow steps came from CPU position generation, deduplication and sorting. The [repaired whole-step model](../../results/kimi-step-repair-v2/REPORT.md) passed all eight on a fresh prompt.
 
 ## Phase 10: Repairing split decode (November 18 to 22)

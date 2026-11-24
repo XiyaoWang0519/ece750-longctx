@@ -10,7 +10,7 @@ The repository now holds the [two-ended CPU/GPU phase](../1-report/kimi-two-ende
 
 ## November 17, 2026 archive update
 
-The private repository contains the November 3–17 experiment entry points, candidate models, frozen predictors, example traces and audited summaries. Per-allocation source copies, large raw archives, model weights and prefix tensors are stored locally. For the latest findings and the submitted diagnostic, see the [experiment report](../3-out-of-scope/simulator/kimi-simulator-experiment-20261117.md).
+The private repository contains the November 3–17 experiment entry points, candidate models, frozen predictors, example traces and audited summaries. Per-allocation source copies, large raw archives, model weights and prefix tensors are stored locally. For the latest findings and the submitted diagnostic, see the [experiment report](../1-report/simulator/kimi-simulator-experiment-20261117.md).
 
 Git commit `1ee6129a1a44340691f076841ccb5482646c6af7` preserves the reports as published before translation. Historical evidence manifests refer to the files in their corresponding run archives. The [English Stage 2 acceptance report](../../results/stage2-20261018-0950Z/acceptance-report.txt) is the current version. Commit `61f73893cdd514615a98f9d8d937ed4e47d5c01c` preserves the original report.
 

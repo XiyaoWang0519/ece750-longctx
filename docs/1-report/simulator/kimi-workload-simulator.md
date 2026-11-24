@@ -1,6 +1,6 @@
 # Local Kimi workload simulator
 
-> **Label: OUT OF SCOPE, do not put in the report.** Simulator side track (phase 9). It was a planning tool, and its speed predictions were replaced by direct same-job measurements. Kept for history and for `make simulator`. See the [documentation map](../../README.md) for labels.
+> **Label: IN REPORT (methodology).** Simulator work (phase 9). Report what it found and how it shaped the method, not its speed predictions. Quote only the numbers listed in the [evidence map](../evidence-map.md#simulator-methodology). See the [documentation map](../../README.md) for labels.
 
 The default model combines the frozen decode and prefill predictors with whole-step timings fitted on training data for eight full-history split configurations near one million tokens. All eight passed the targeted independent evaluation. Use the simulator to estimate runtime and screen CPU/GPU partition and prefetch choices on the measured hardware. Confirm predicted gains of 2%–3% on hardware. [Independent results](../../../results/kimi-step-repair-v2/result/REPORT.md)
 

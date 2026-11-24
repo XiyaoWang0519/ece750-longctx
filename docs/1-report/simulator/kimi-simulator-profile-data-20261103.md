@@ -1,6 +1,6 @@
 # Simulator profiling data interface
 
-> **Label: OUT OF SCOPE, do not put in the report.** Simulator side track (phase 9). It was a planning tool, and its speed predictions were replaced by direct same-job measurements. Kept for history and for `make simulator`. See the [documentation map](../../README.md) for labels.
+> **Label: IN REPORT (methodology).** Simulator work (phase 9). Report what it found and how it shaped the method, not its speed predictions. Quote only the numbers listed in the [evidence map](../evidence-map.md#simulator-methodology). See the [documentation map](../../README.md) for labels.
 
 Read `run-r1/{base-a,base-b,holdout,resident}.jsonl`, do not mix the timing ranges of different events or paths. Source code, environment, and protocol are archived with the run.
 
