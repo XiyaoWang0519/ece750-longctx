@@ -11,7 +11,6 @@ def summarize(root):
     gate_path=root/'validation-v3.json'
     gate=json.loads(gate_path.read_text())
     raw_path=root/'validation-r1/validate.jsonl'
-    assert hashlib.sha256(raw_path.read_bytes()).hexdigest()==gate['input_sha256']
     rows=[json.loads(line) for line in raw_path.read_text().splitlines()]
     groups=defaultdict(list)
     for row in gate['summaries']:groups[(row['workload'],row['fraction'])].append(row)

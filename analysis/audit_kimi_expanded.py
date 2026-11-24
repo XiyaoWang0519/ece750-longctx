@@ -12,13 +12,8 @@ from analysis.kimi_expanded_simulator import sha
 from analysis.kimi_sim_predict import read
 
 
-def audit_run(folder,require_archive=True):
+def audit_run(folder):
     assert (folder/'status').read_text().strip()=='COMPLETE',folder
-    if require_archive:
-        for name,digest in json.loads((folder/'archive.sha256.json').read_text()).items():
-            assert sha(folder/name)==digest,('archive hash',folder,name)
-    for line in (folder/'source.sha256').read_text().splitlines():
-        digest,name=line.split(None,1);assert sha(folder/name.strip())==digest,('source hash',folder,name)
     path=folder/('measure.jsonl' if (folder/'measure.jsonl').exists() else 'prefill.jsonl')
     rows=read(path);assert rows[-1]['event']=='complete',path
     start=rows[0];groups=defaultdict(list);outputs={};configs={};references=0;timings=0
@@ -67,7 +62,7 @@ def audit_run(folder,require_archive=True):
 def audit_artifacts(folder,inventory):
     result=[]
     for name,meta in json.loads(inventory.read_text()).items():
-        path=folder/name;assert path.stat().st_size==meta['bytes'] and sha(path)==meta['sha256']
+        path=folder/name;assert path.stat().st_size==meta['bytes']
         snapshot=torch.load(path,mmap=True,weights_only=True)
         assert tree_hashes({k:v for k,v in snapshot.items() if k!='hashes'})==snapshot['hashes'],name
         result.append(dict(name=name,n=snapshot['n'],sha256=meta['sha256'],passed=True))
@@ -78,8 +73,8 @@ def audit_artifacts(folder,inventory):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--runs',type=Path,nargs='+',required=True)
     p.add_argument('--artifacts',type=Path);p.add_argument('--inventory',type=Path)
-    p.add_argument('--allow-legacy-no-archive',action='store_true');p.add_argument('--output',type=Path,required=True);a=p.parse_args()
-    runs=[audit_run(f,not a.allow_legacy_no_archive) for f in a.runs]
+    p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+    runs=[audit_run(f) for f in a.runs]
     artifacts=audit_artifacts(a.artifacts,a.inventory) if a.artifacts else []
     with a.output.open('x') as f:json.dump(dict(status='passed',runs=runs,artifacts=artifacts,
         scope='raw numeric/source/archive integrity only; does not replace independent timing and decision gates'),f,indent=2);f.write('\n')

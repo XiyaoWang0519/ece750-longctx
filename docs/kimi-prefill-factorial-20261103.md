@@ -48,7 +48,7 @@ More direct single-factor paired comparison:
 
 - Based on "LSE/LSE", only the boundary was changed, and the maximum relative difference of logits was **3.2938%**.
 - With the same baseline, only the merging changes, and the final maximum relative difference of logits is **4.2502%**.
-- The effects of the two interventions are also different with respect to other units: the change of the boundary under the max boundary is 4.5217%; the change of the boundary under the max merge is 5.0319%. These differences cannot be added up to "total error" and cannot be used to derive the proportion of each step.
+- The effects of the two interventions are also different with respect to other units: the change of the boundary under the max boundary is 4.5217%; the change of the boundary under the max merge is 5.0319%. These differences are not additive, so they give no per-step share of the total error.
 
 The complete sampling logits hash of the original version remains `90ca8797bb80668ac2c39f5aa9fdc59305f3187644f0ebad6bf8c0b3850bf6ef`, which is completely consistent with the previous two rounds, proving that the probe did not alter the baseline results. The hash of LSE/LSE is identical to the dense_keep_short from the previous round, confirming that the factorial connection in this round is along the same path, rather than an additional unexpected difference.
 

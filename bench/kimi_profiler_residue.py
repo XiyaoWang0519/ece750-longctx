@@ -1,6 +1,5 @@
 """Fresh-process sham vs CUPTI carryover controls, with resident real weights."""
 import argparse
-import hashlib
 import json
 import os
 from pathlib import Path

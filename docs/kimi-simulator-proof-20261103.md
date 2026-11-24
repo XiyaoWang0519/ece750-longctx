@@ -2,7 +2,7 @@
 
 The experiments ran on November 3–4, 2026 (Toronto time). The input manifest and protocol document the prespecified tests and subsequent addenda. [`simulator-inputs.json`](../results/kimi-simulator-proof-20261103/simulator-inputs.json) · [`protocol`](kimi-simulator-proof-protocol-20261103.md)
 
-The evidence supports an initial decode performance simulator for the tested hardware and software paths. It covers fixed global CPU shares in the real model, block-selection traces from the GPU baseline, serial split execution, and component paths that passed independent thresholds. Whole-model concurrency had yet to be implemented at this checkpoint. Component-level overlap cannot establish a whole-model speedup or predict arbitrary concurrent pipelines.
+The evidence supports an initial decode performance simulator for the tested hardware and software paths. It covers fixed global CPU shares in the real model, block-selection traces from the GPU baseline, serial split execution, and component paths that passed independent thresholds. Whole-model concurrency had yet to be implemented at this checkpoint. Whole-model speedup and arbitrary concurrent pipelines need separate measurement.
 
 The evaluation checked independent prediction error, numerical reproducibility and partition ranking, then investigated state drift, thread waiting, internal affinity and working-set nonlinearity. Across runs, 115,416 formal timings were collected. Acceptance depended on the validation criteria.
 
@@ -37,7 +37,7 @@ The regression coefficients are empirical parameters. Neither those coefficients
 
 Captured and reloaded state included the complete MLA prefix on CPU, selector bounds, KDA recurrent and convolution caches, input IDs, and the actual layer queries, KV, selected positions, projection weights and reference outputs. The 63 frozen tensor files totaled approximately 6.01 GB. Raw logits, timings and diagnostics were stored separately.
 
-Large tensors are not allowed to enter Git under the existing `*.pt` rules. They must be downloaded and verified before being released to the server RAM directory. During migration replication experiments, `artifacts/`, `artifacts-long/`, and `*-logits.pt` for each run must be copied together, and `evidence.sha256` must be verified; only the source code should be copied, excluding these assets.
+Large tensors are not allowed to enter Git under the existing `*.pt` rules. They must be downloaded and verified before being released to the server RAM directory. During migration replication experiments, `artifacts/`, `artifacts-long/`, and `*-logits.pt` for each run must be copied together; only the source code should be copied, excluding these assets.
 
 Independent process re-testing of the same variant is in progress: Q hash, block selection, MoE routing, and logits hash for 42 diagnostic trajectories are all consistent; logits of the complete training trajectories saved in 24 groups are consistent bit-by-bit across processes; and 396 repeated trajectories within the process are consistent bit-by-bit. All tensor contents hash, 11 source code snapshots, sample count, and original percentiles are audited.
 
@@ -93,7 +93,7 @@ CPU share is 0/.25/1, selector fraction is .1/1; the actual number of selected a
 
 The official model time is the wall clock from forward to CUDA completion, including selector, current KV append and all layers; it does not include model loading, tokenization, prefix recovery, diagnostic hash andargmax. The total time of 16 steps is the sum of forward time, not the service request delay when including all application logic.
 
-Components use real 4K/16K layer state calibration and 8K/12K independent state verification, with training prefix derived points. Packed does not include Q absorption/final value projection/selector; single-layer adapters include projection but do not include selector/current append. Components do not have complete model weights permanently resident and cannot directly replace resident model costs. Controlled core groups, waiting strategies, and execution order must match. Derived calibration covers parts with the same shape, and components leave out the test cases for new real tensors and independent processes, not claiming that all shapes have never been seen.
+Components use real 4K/16K layer state calibration and 8K/12K independent state verification, with training prefix derived points. Packed does not include Q absorption/final value projection/selector; single-layer adapters include projection but do not include selector/current append. Components do not have complete model weights permanently resident and cannot directly replace resident model costs. Controlled core groups, waiting strategies, and execution order must match. Derived calibration covers parts with the same shape, and components leave out the test cases for new real tensors and independent processes.
 
 ```bash
 python analysis/audit_kimi_sim_proof.py results/kimi-simulator-proof-20261103 --output /tmp/kimi-proof-audit.json
@@ -107,4 +107,4 @@ Requires torch/numpy. Output exclusive creation to avoid overwriting history. So
 
 Not extrapolated to 1M, other hardware/model/precision, batching, short convolution after optimization, prefill pipeline, arbitrary interleaving concurrency or layer-by-layer online partitioning. Experience p95 is not a rare tail latency SLA. The complete simulation framework and automatic calibration during production loading have not yet been implemented, and the default kernel and configuration remain unchanged.
 
-All 11 experiment snapshots are COMPLETE. Content audit details see [`audit.json`,](../results/kimi-simulator-proof-20261103/audit.json), server transmission verification details see `remote-evidence.sha256`, and final resource release details see `resource-release.json`. No 1M runs, commits/pushes, or notifications to others were performed.
+All 11 experiment snapshots are COMPLETE. Content audit details see [`audit.json`,](../results/kimi-simulator-proof-20261103/audit.json), and final resource release details see `resource-release.json`. No 1M runs, commits/pushes, or notifications to others were performed.

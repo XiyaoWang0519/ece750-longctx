@@ -5,7 +5,6 @@ set -euo pipefail
 : "${KIMI_TEXT:?Set original corpus}"
 : "${KIMI_PYTHON:?Set checked CUDA Python}"
 cd "$KIMI_DIAGNOSTIC_DIR"
-sha256sum -c source.sha256
 export TMPDIR="$KIMI_DIAGNOSTIC_DIR"
 export PYTHONDONTWRITEBYTECODE=1
 export HF_MODULES_CACHE="$KIMI_DIAGNOSTIC_DIR/hf-modules"

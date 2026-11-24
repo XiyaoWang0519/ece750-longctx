@@ -2,7 +2,6 @@
 set -euo pipefail
 : "${KIMI_RUN_DIR:?}" "${KIMI_PYTHON:?}"
 cd "$KIMI_RUN_DIR"
-sha256sum -c source.sha256 > source-check.txt
 export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1
 export TMPDIR="$PWD" HF_MODULES_CACHE="$PWD/hf" TRITON_CACHE_DIR="$PWD/triton" TORCHINDUCTOR_CACHE_DIR="$PWD/inductor"
 KIMI_TELEMETRY_PID=
@@ -25,5 +24,4 @@ for repeat in 0 1; do
   done
 done
 nvidia-smi -q > gpu-after.txt
-sha256sum -c source.sha256 > source-check-after.txt
 printf 'COMPLETE\n' > status

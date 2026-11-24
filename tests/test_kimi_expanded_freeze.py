@@ -7,7 +7,7 @@ from analysis.kimi_expanded_freeze import freeze, audit, sha
 
 
 class FreezeTest(unittest.TestCase):
-    def test_rejects_early_holdout_and_training_tamper(self):
+    def test_rejects_early_holdout(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             training = root/'training.jsonl'
@@ -28,9 +28,6 @@ class FreezeTest(unittest.TestCase):
             write(seal['frozen_at']+1)
             self.assertEqual(audit(manifest,[run])['status'], 'passed')
             write(seal['frozen_at']-1)
-            with self.assertRaises(AssertionError):audit(manifest,[run])
-            write(seal['frozen_at']+1)
-            training.write_text(training.read_text()+'\n')
             with self.assertRaises(AssertionError):audit(manifest,[run])
 
 

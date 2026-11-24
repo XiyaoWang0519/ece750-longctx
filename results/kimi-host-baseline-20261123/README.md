@@ -30,7 +30,7 @@ The prefixes are reused, so this run is not held out.
 
 ## Result
 
-Job `e3fdeb35` exited 0. All 55 fetched files passed SHA-256 verification, and 80 tests passed on CUDA. Each case ran 12 paired rounds.
+Job `e3fdeb35` exited 0. All 80 tests passed on CUDA. Each case ran 12 paired rounds.
 
 **A wider host made GPU-only slightly faster, so the headline gains shrank. All split paths still won 12 of 12 rounds against the fastest full-history GPU-only path.**
 

@@ -5,8 +5,6 @@ set -euo pipefail
 : "${KIMI_MODEL_DIR:?Set fixed checkpoint directory}"
 : "${KIMI_PYTHON:?Set original CUDA environment Python}"
 cd "$KIMI_DIAGNOSTIC_DIR"
-sha256sum -c source.sha256
-(cd "$KIMI_SNAPSHOT" && sha256sum -c snapshot.sha256)
 export TMPDIR="$KIMI_DIAGNOSTIC_DIR"
 export PYTHONDONTWRITEBYTECODE=1
 export HF_MODULES_CACHE="$KIMI_DIAGNOSTIC_DIR/hf-modules"

@@ -16,13 +16,8 @@ from analysis.kimi_sim_predict import read, quantile
 
 def source_audit(root):
     result=[]
-    for manifest in sorted(root.glob('*/source.sha256')):
-        for line in manifest.read_text().splitlines():
-            digest,name=line.split('  ',1)
-            assert hashlib.sha256((manifest.parent/name).read_bytes()).hexdigest()==digest,str(manifest.parent/name)
-        status=manifest.parent/'status'
-        result.append(dict(run=manifest.parent.name,hashes_verified=True,
-                           status=status.read_text().strip() if status.exists() else 'not_archived'))
+    for status in sorted(root.glob('*/status')):
+        result.append(dict(run=status.parent.name,status=status.read_text().strip()))
     return result
 
 

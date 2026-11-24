@@ -109,8 +109,6 @@ def main():
     args.output.parent.mkdir(parents=True,exist_ok=True)
     manifest=json.loads((args.model_dir/'capacity_snapshot.json').read_text())
     assert manifest['repo_id']==MODEL_ID and manifest['revision']==REVISION
-    for filename,digest in manifest['metadata_sha256'].items():
-        assert hashlib.sha256((args.model_dir/filename).read_bytes()).hexdigest()==digest
     torch.set_num_threads(12);torch.manual_seed(17)
     tok=AutoTokenizer.from_pretrained(args.model_dir,trust_remote_code=True)
     corpus=tok.encode(args.text.read_text(),add_special_tokens=False)

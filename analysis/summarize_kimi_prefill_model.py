@@ -1,6 +1,5 @@
 """Validate full-model paired prefill evidence, including deliberate gate stops."""
 import argparse
-import hashlib
 import json
 import math
 from pathlib import Path
@@ -18,7 +17,6 @@ def summarize(events_path, protocol_path):
     assert events[-1]['event'] in ('experiment_complete', 'validation_stopped'), 'Incomplete validation'
     start = next(e for e in events if e['event'] == 'started')
     assert start['protocol'] == protocol
-    assert start['protocol_sha256'] == hashlib.sha256(protocol_path.read_bytes()).hexdigest()
     assert protocol['protocol'] == 'kimi-prefill-model-validation-v1'
     stops = next(e for e in events if e['event'] == 'loaded')['stop_ids']
     cases = {c['id']: c for c in protocol['cases']}

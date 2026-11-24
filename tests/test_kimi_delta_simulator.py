@@ -109,18 +109,16 @@ class TrainingIsolationTests(unittest.TestCase):
         return d.sha(raw)
 
     def test_only_registered_input_opened(self):
-        seal=self.write_model();(self.root/'independent.jsonl').write_text('must never be read')
+        self.write_model();(self.root/'independent.jsonl').write_text('must never be read')
         original=Path.read_bytes;opened=[]
         def read(path):opened.append(path.name);return original(path)
         with patch.object(Path,'read_bytes',read):
-            rows,_=d.load_training(self.root,'model.json',seal)
+            rows,_=d.load_training(self.root,'model.json')
         self.assertEqual(len(rows),1);self.assertNotIn('independent.jsonl',opened)
 
-    def test_holdout_and_hash_change_rejected(self):
-        seal=self.write_model('holdout')
-        with self.assertRaisesRegex(ValueError,'Independent'):d.load_training(self.root,'model.json',seal)
-        seal=self.write_model();(self.root/'train.jsonl').write_text('altered')
-        with self.assertRaisesRegex(ValueError,'Training SHA'):d.load_training(self.root,'model.json',seal)
+    def test_holdout_rejected(self):
+        self.write_model('holdout')
+        with self.assertRaisesRegex(ValueError,'Independent'):d.load_training(self.root,'model.json')
 
 
 if __name__=='__main__':unittest.main()

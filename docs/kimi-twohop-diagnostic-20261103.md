@@ -4,7 +4,7 @@ Completed 2026-11-03, following the [offline 1M audit](kimi-1m-two-hop-audit-202
 
 ## Findings
 
-The original input can be reconstructed exactly. The model answered the previously failed question correctly with a short input. The remaining explanations involve long-context fact retrieval, two-hop composition or instruction following, and the shared inference path. The present controls cannot distinguish them.
+The original input can be reconstructed exactly. The model answered the previously failed question correctly with a short input. The remaining explanations involve long-context fact retrieval, two-hop composition or instruction following, and the shared inference path. The present controls leave all three open.
 
 1. Using the original server corpus, a fixed revision tokenizer, and a frozen generator, the common prefix and four complete prompts were reconstructed. All token hashes are completely consistent with the original events; the decoded token output is also consistent with the original prediction.
 2. In the complete passage, the failed question KEY appears once, PERSON appears twice, and the access code appears once; the original background text does not contain these strings. Two target facts match the span decoding. The question suffix is complete, the chat control characters are correct; the stop ID `163586` corresponds to `<|im_end|>`.
@@ -23,7 +23,7 @@ Only retain the two target facts and the original question format, using two ori
 
 `native` indicates native MLA attention; both backends use the same FLA KDA kernel installation path as the original experiment. It is not completely independent of the software stack used in the original implementation. The prefill for short prompts is all within a chunk and cannot cover chunk boundaries at one million tokens, long‑distance behavior, or state recovery.
 
-Only 2/8 outputs are strictly seven digits, and the rest have explanations; all scores based on pre-frozen and allowed explanations are correct. The explanation format follows the actual instability, but cannot be used to change the original failure judgment to be correct: the original failure output has no access code at all.
+Only 2/8 outputs are strictly seven digits, and the rest have explanations; all scores based on pre-frozen and allowed explanations are correct. The explanation format follows the actual instability, and the original failure stands because that output has no access code at all.
 
 The first output difference between sample 1 / code → link is zero-based step 47: the native top-2 logits are 23.25/23.0, and absorbed is 23.0/22.875, with the order of the two candidates swapped. This indicates that the two backend outputs are not universally equivalent token by token; the answer in this case remains unchanged. The top-2 and EOS logits for each step have been saved, but they are not complete logits, and the margin of the original 1M EOS has not been recalculated.
 
@@ -53,7 +53,7 @@ Result directory: `results/kimi-twohop-diagnostic-20261103/`.
 - `short-protocol.json`: Four complete prompts with fixed parameters before execution, including token IDs, order, answer, and scoring budget.
 - `events.jsonl`: 8 real quality records and step-by-step top-2/EOS logits, including start and completion events.
 - `summary.json`: A pairing summary after completeness and scoring verification.
-- `source.sha256`, `snapshot/`: The three scripts and protocols frozen in this round; the model implementation relies on the original 1M frozen snapshot. For details, see the path in `state.json`.
+- `snapshot/`: The three scripts and protocols frozen in this round; the model implementation relies on the original 1M frozen snapshot. For details, see the path in `state.json`.
 - `environment.txt`: Completely identical to the original 1M pip freeze; `nvidia-smi.txt` saves device information.
 - `state.json`: Task ID, running status, environmental issues, and processing records.
 

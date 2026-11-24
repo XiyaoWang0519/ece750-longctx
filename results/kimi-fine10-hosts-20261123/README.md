@@ -25,7 +25,7 @@ The prefixes are reused, so this run is not held out.
 
 ## Result
 
-Course-queue task `c3b72eff` exited 0, its 55 fetched files passed their checksums, and 80 CUDA tests passed.
+Course-queue task `c3b72eff` exited 0, and 80 CUDA tests passed.
 
 | Path | 512K | 1M |
 |---|---:|---:|
@@ -42,4 +42,4 @@ Against the fastest fine10 GPU-only case in this job:
 | Two-ended | -3.70%, 8/12, Unclassified | +1.29%, 5/12, Slower |
 | Paced | -4.44%, 10/12, Unclassified | -1.45%, 6/12, Unclassified |
 
-**Reading.** In this job, the split did not clearly beat the best fine10 GPU-only case at 1M. This job's fine10 timing was also about 20% faster than the jobs before and after it, for identical selected tokens, transfer bytes and logits. The cause was not identified, so its one-host figure should not be used as a stable baseline. The [final same-job matrix](../kimi-final-matrix-20261123/README.md) placed every candidate in the same rounds and supersedes this ranking.
+**Reading.** In this job, the split did not clearly beat the best fine10 GPU-only case at 1M. This job's fine10 timing was also about 20% faster than the jobs before and after it, for identical selected tokens, transfer bytes and logits. The cause is unknown, so its one-host figure is unstable as a baseline. The [final same-job matrix](../kimi-final-matrix-20261123/README.md) placed every candidate in the same rounds and supersedes this ranking.

@@ -45,7 +45,7 @@ def export(root):
         retained_failures=['replay-validation-v1.json','replay-validation-isolated-v4-audited.json'],
         evidence=dict(audit='audit.json',protocol='docs/kimi-simulator-proof-protocol-20261103.md',
                       raw_tensor_directories=['artifacts','artifacts-long'],
-                      manifest='evidence.sha256',clean_samples=sum(r['clean_samples'] for r in audit['coverage'])))
+                      clean_samples=sum(r['clean_samples'] for r in audit['coverage'])))
     contract['predictor_sha256']={name:hashlib.sha256((root/name).read_bytes()).hexdigest()
                                  for name in ('model-predictor-joint-v2.json','replay-predictor-isolated-v4.json')}
     with (root/'simulator-inputs.json').open('x') as f:json.dump(contract,f,indent=2);f.write('\n')

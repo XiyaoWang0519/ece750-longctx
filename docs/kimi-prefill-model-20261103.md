@@ -30,7 +30,7 @@ Execute only the first pair: needle/9101 with a 16K budget, actual prompt **1501
 
 The candidate indeed invoked Flash: 294 Flash tiles, 210 explicit masked tiles, across 7 MLA layers and all prefill chunks. After upload, the GPU index is approximately 0.0308 GiB.
 
-The prefill ratio for this time is **1.344×**. It is a measurement of the first-round threshold sample, not a stable speed conclusion from three repeated trials; it cannot be considered a 32K/128K or 1M acceleration ratio. timing includes CPU index construction, excluding model loading, index upload, teacher forcing, and generation. `allocated` shows a slight decrease while `reserved` shows an increase, and it cannot be used to claim that in-memory optimization has been achieved.
+The prefill ratio for this time is **1.344×**. It is a measurement of the first-round threshold sample, not a stable speed conclusion from three repeated trials; it cannot be considered a 32K/128K or 1M acceleration ratio. timing includes CPU index construction, excluding model loading, index upload, teacher forcing, and generation. `allocated` shows a slight decrease while `reserved` shows an increase, so memory use shows no clear improvement.
 
 ## Why measurement stopped
 
@@ -57,7 +57,7 @@ After the prefill arithmetic change, even if future 1M answers improve, it canno
 
 Table of contents: `results/kimi-prefill-model-20261103/`.
 
-- `protocol.json`, `snapshot/`, `source.sha256`: Input generation, thresholds, sequences, and codes were frozen before execution; 36 checklist items have been locally verified.
+- `protocol.json`, `snapshot/`: Input generation, thresholds, sequences, and codes were frozen before execution; 36 checklist items have been locally verified.
 - `events.jsonl`: 2 quality records, 1 complete pairing value record, prefill/cache entries, and threshold stop events.
 - `summary.json`: Re-scoring, hashing input, pairing completeness, token termination, speed ratio, and termination reasons are all offline reviewed.
 - `environment.txt`, `nvidia-smi.txt`, `state.json`: Environment, equipment, and final state.

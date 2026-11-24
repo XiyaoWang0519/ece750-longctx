@@ -24,7 +24,7 @@ The run reuses the 512K and 1M prefixes, as the project owner allowed, so the ch
 
 ## Result
 
-Job `de45a166` exited 0. All 55 fetched files passed SHA-256 verification, and 79 tests passed on CUDA. Each case ran 12 paired rounds.
+Job `de45a166` exited 0. All 79 tests passed on CUDA. Each case ran 12 paired rounds.
 
 | Case | 512K | vs GPU-only | 1M | vs GPU-only |
 |---|---:|---:|---:|---:|

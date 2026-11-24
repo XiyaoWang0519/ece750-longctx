@@ -1,6 +1,6 @@
 # CS 854 readings and the Kimi Linear experiment
 
-Review date: 2026-10-21. Sources include the instructor's Fall 2026 reading list, the paper discussions visible on Piazza while signed in, and the original papers below. The review does not establish the novelty of the proposed directions.
+Review date: 2026-10-21. Sources include the instructor's Fall 2026 reading list, the paper discussions visible on Piazza while signed in, and the original papers below. The novelty of the proposed directions remains to be checked.
 
 Archive note, 2026-11-01. This document records the research assessment and proposed experiments as of October 21. The course links were not rechecked for the archive. Subsequent absorbed MLA, fine10 and 1M results are documented in the [execution plan](../PLAN.md) and [archive notes](repository-archive.md).
 
@@ -8,7 +8,7 @@ Archive note, 2026-11-01. This document records the research assessment and prop
 
 - The [instructor's reading list](https://github.com/hongzhangblaze/CS854-F26) gives the schedule. Only discussions already observed on Piazza are identified as having taken place.
 - Piazza: FlexGen [@8](https://piazza.com/class/mu1teo96lgv2cp/post/8) ,KVCache Cache in the Wild [@6](https://piazza.com/class/mu1teo96lgv2cp/post/6) ,PagedAttention Q&A [@7](https://piazza.com/class/mu1teo96lgv2cp/post/7) ,Sarathi-Serve [@9](https://piazza.com/class/mu1teo96lgv2cp/post/9) ,MuxWise [@10](https://piazza.com/class/mu1teo96lgv2cp/post/10) ,AlpaServe [@12](https://piazza.com/class/mu1teo96lgv2cp/post/12) ,LoongServe [@13](https://piazza.com/class/mu1teo96lgv2cp/post/13).
-- InfiniGen is listed as required under Dec 1 / Other Important Topics on the list; DeepSeek-V3 is optional; CacheGen is optional. CacheBlend is listed as required under Nov 24. These are not claimed to have been discussed in class.
+- InfiniGen is listed as required under Dec 1 / Other Important Topics on the list; DeepSeek-V3 is optional; CacheGen is optional. CacheBlend is listed as required under Nov 24. Class discussion of these is unconfirmed.
 
 ## Papers most relevant to the experiment
 
@@ -48,7 +48,7 @@ The method of borrowing, first measuring access distribution and then designing 
 
 ## Additional references
 
-- [Sarathi-Serve](https://arxiv.org/abs/2403.02310): chunked prefill and budget. Piazza @9 special note: small chunks will increase the repeat access history and kernel launch. We can measure the size of prefill chunks, but cannot claim that because chunking is used, a new method is available, nor can we assume that stall-free batching with multiple requests benefits equally on batch1.
+- [Sarathi-Serve](https://arxiv.org/abs/2403.02310): chunked prefill and budget. Piazza @9 special note: small chunks will increase the repeat access history and kernel launch. We can measure prefill chunk size. A new method needs a contribution beyond chunking, and stall-free batching with multiple requests needs its own test on batch 1.
 - [LoongServe](https://arxiv.org/abs/2404.09526): Pre-arrange KV placement, logical unified cache pool, and phased design; its ESP and migration mechanism depend on multiple GPUs and cannot be directly ported to single-card benefits.
 - [MuxWise Classroom Discussion](https://piazza.com/class/mu1teo96lgv2cp/post/10): Phase differences, resource competition and goodput; SM allocation is not the core of KV retrieval for current single requests.
 - [CacheBlend](https://arxiv.org/abs/2405.16444): Cross-text block caching fusion and selective recomputation, primarily addressing RAG prefill/TTFT, rather than the historical KV selection for each decoding step. KDA's historical state dependencies require verification for arbitrary concatenation and reuse of mixed models.

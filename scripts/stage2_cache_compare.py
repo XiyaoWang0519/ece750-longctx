@@ -6,7 +6,6 @@ Preflight writes separate files, and only a successful full 32K forward sets its
 import argparse
 import collections
 import datetime
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -17,7 +16,6 @@ ROOT = Path(__file__).resolve().parent.parent
 os.chdir(ROOT)
 RESULTS = ROOT / 'results' / 'results.jsonl'
 MODEL = 'Qwen/Qwen3.5-2B'
-SOURCE_HASH = None
 
 
 def state(label):
@@ -113,7 +111,6 @@ def preflight():
             '--budget','.01','--storage',storage,'--cache-tokens',str(capacity)])
         assert len(rows)==2 and all(r['n']==1 for r in rows)
     Path('results/preflight.passed').write_text(datetime.datetime.now(datetime.timezone.utc).isoformat()+'\n')
-    Path('results/preflight-source.sha256').write_text(SOURCE_HASH+'\n')
     state('PREFLIGHT_PASSED')
 
 
@@ -121,14 +118,13 @@ def formal_speed(name, args, rep):
     label=f'speed-{name}-r{rep}'
     stamp = Path('results/completed') / f'{label}.json'
     if stamp.exists():
-        assert json.loads(stamp.read_text()).get('source_hash') == SOURCE_HASH, 'source changed; use a new run directory'
         return
     before=len(read_rows())
     invoke(label, ['bench/run_decode.py','--model',MODEL,'--context','32768',*args])
     rows=read_rows()[before:]
     assert len(rows)==1 and rows[0].get('ms_per_token',0)>0 and not rows[0].get('oom') and not rows[0].get('error')
     stamp.parent.mkdir(parents=True,exist_ok=True)
-    stamp.write_text(json.dumps({'record':rows[0], 'result_row':before, 'source_hash':SOURCE_HASH})+'\n')
+    stamp.write_text(json.dumps({'record':rows[0], 'result_row':before})+'\n')
     Path('results/formal.started').write_text(datetime.datetime.now(datetime.timezone.utc).isoformat()+'\n')
 
 
@@ -138,7 +134,6 @@ def formal_accuracy(name,args):
         label=f'accuracy-{name}-{task}'
         stamp=Path('results/completed')/f'{label}.json'
         if stamp.exists():
-            assert json.loads(stamp.read_text()).get('source_hash') == SOURCE_HASH, 'source changed; use a new run directory'
             continue
         before=len(read_rows())
         invoke(label, ['accuracy/ruler_lite.py','eval','--model',MODEL,'--lengths','32768',
@@ -146,23 +141,14 @@ def formal_accuracy(name,args):
         rows=read_rows()[before:]
         assert len(rows)==1 and rows[0]['n']==25 and 0<=rows[0]['score']<=100
         stamp.parent.mkdir(parents=True,exist_ok=True)
-        stamp.write_text(json.dumps({'record':rows[0], 'result_row':before, 'source_hash':SOURCE_HASH})+'\n')
+        stamp.write_text(json.dumps({'record':rows[0], 'result_row':before})+'\n')
 
 
 def main():
-    global SOURCE_HASH
-    manifest=Path('source-manifest.json')
-    if manifest.exists():
-        for name,digest in json.loads(manifest.read_text()).items():
-            assert hashlib.sha256(Path(name).read_bytes()).hexdigest()==digest, f'source mismatch: {name}'
-        SOURCE_HASH=hashlib.sha256(manifest.read_bytes()).hexdigest()
-    else:
-        raise RuntimeError('run requires an immutable source-manifest.json')
     Path('results').mkdir(exist_ok=True)
     # The launcher admits this process only on an idle GPU. The subprocesses run serially.
     if not Path('results/preflight.passed').exists():
         preflight()
-    assert Path('results/preflight-source.sha256').read_text().strip()==SOURCE_HASH
     state('EVALUATING')
     for rep in range(1,4):
         for name,args in configs():

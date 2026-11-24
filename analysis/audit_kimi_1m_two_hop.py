@@ -3,7 +3,6 @@
 Run from any directory. This does not reconstruct the tokenized passage or
 rerun inference. The early generator capture reproduces synthetic facts only.
 """
-import hashlib
 import json
 from pathlib import Path
 import runpy
@@ -16,12 +15,6 @@ RUN = BASE / 'evidence/20261023T075803Z-108173'
 
 
 def main():
-    verified = []
-    for line in (RUN / 'source.sha256').read_text().splitlines():
-        digest, name = line.split(maxsplit=1)
-        name = name.lstrip('*')
-        assert hashlib.sha256((SNAP / name).read_bytes()).hexdigest() == digest, name
-        verified.append(name)
     events = [json.loads(line) for line in (RUN / 'events.jsonl').read_text().splitlines()]
     quality = [e for e in events if e['event'] == 'quality']
     protocol = runpy.run_path(str(SNAP / 'accuracy/kimi_protocol.py'))
@@ -65,7 +58,7 @@ def main():
         assert row['prompt_tokens'] + 256 <= suite['TOTAL']
         assert all(0 <= s['start'] < s['end_exclusive'] < suite['COMMON'] for s in row['target_spans'])
     print(json.dumps({
-        'source_files_verified': len(verified), 'quality_rows_rescored': len(quality),
+        'quality_rows_rescored': len(quality),
         'synthetic_facts_reproduced': len(facts),
         'question': 'Find the person assigned to KEY_FDLAURA, then their access code. Output only its seven digits.',
         'facts': [facts['link', 5], facts['code', 5]],

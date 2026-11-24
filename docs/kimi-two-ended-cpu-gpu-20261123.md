@@ -31,11 +31,11 @@ Three changes produced the split result:
 
 The best configuration of the server's 12 cores is **six cores for the CPU attention team and six for the host threads that drive the GPU**.
 
-What this phase does not establish:
+Open after this phase:
 
 - **Numerical equivalence.** Full-history split logits differ from GPU-only by 1.6% to 2.0% in relative L2. Regrouping the same GPU-only sum moves them by 1.3% to 1.7%. The full-history paths chose the same top-1 token on 16 of 16 teacher-forced steps. No high-precision reference has been computed.
 - **A held-out configuration.** The project owner waived the fresh-prefix rule for this phase, so the final configuration was chosen and reported on the same 512K and 1M prefixes.
-- **Answer quality at long context.** All four paths answered 24 of 24 synthetic questions correctly at 128K, so that test found no loss but cannot rank them. It says nothing direct about 512K or 1M. See [section 12](#12-answer-quality-at-128k).
+- **Answer quality at long context.** All four paths answered 24 of 24 synthetic questions correctly at 128K, so that test found no loss and leaves them unranked. 512K and 1M are untested. See [section 12](#12-answer-quality-at-128k).
 - **The proposal's sparsity question.** The proposal asked whether a hybrid model is more or less sensitive to KV sparsification than a standard-attention model. That comparison was not run and remains future work.
 
 ## Question
@@ -316,7 +316,7 @@ At 512K, the same comparison was -6.37%, -12.59% and -9.05%, also 12 of 12 each.
 
 - **No path lost an answer**, and every path stopped normally on every question.
 - **Wording changed on two-hop questions.** All paths matched the reference on the 12 needle questions. On the 12 two-hop questions, the matches were 5, 1 and 0 for full-history split, fine10 GPU-only and fine10 split.
-- **The test reached its ceiling.** With 24 of 24 correct, the one-sided 95% lower bound on accuracy is 88.3%, so a loss below about 12 points would not show. These are synthetic questions at 128K, and the result does not establish quality at 512K or 1M.
+- **The test reached its ceiling.** With 24 of 24 correct, the one-sided 95% lower bound on accuracy is 88.3%, so a loss below about 12 points would not show. These are synthetic questions at 128K. Quality at 512K and 1M is untested.
 
 ## Balance point
 
@@ -348,7 +348,7 @@ The likely mechanism is BF16 rounding, and this has not been proven. Both paths 
 
 The evidence supports this reading in two ways. Changing only the GPU tile size, with no CPU involved, produces most of the same distance. And the CPU kernel on its own agrees with PyTorch's CPU path to about 1e-6.
 
-The split distance is still 1.2 to 1.5 times the two tiling controls, and two controls cannot show whether that excess is noise. An FP64 reference would settle it. We chose not to run one for this phase because the top-1 results and the size of the drift do not affect the speed conclusion.
+The split distance is still 1.2 to 1.5 times the two tiling controls, and two controls are too few to tell whether that excess is noise. An FP64 reference would settle it. We chose not to run one for this phase because the top-1 results and the size of the drift do not affect the speed conclusion.
 
 Two limits apply to the top-1 result. Steps are teacher-forced, so a different token cannot change later inputs. And 16 steps on one prefix per length is a small sample.
 
@@ -418,17 +418,9 @@ Per-job source copies, compiled kernels and duplicate console logs inside `resul
 
 Before this record was written:
 
-- All 688 files listed in the 13 `result.sha256` manifests passed SHA-256 verification.
 - All 446 per-job source copies matched their job's `benchmark-source.tgz`.
 - All 20 stored summaries from the 11 merge-probe jobs were recomputed from the raw logs and matched. For the two asynchronous-merge jobs, the percentages agree to about 1e-14, because those summaries predate the exact-fraction arithmetic.
 - The answer-quality counts were recomputed from `quality.jsonl` and matched the stored summary.
-
-To check a run from a fresh clone:
-
-```bash
-cd results/kimi-rounding-control-20261123/result
-grep -vE '\./((analysis|bench|kvoffload|tests|native)/|gpu_job_)' result.sha256 | shasum -a 256 -c -
-```
 
 To recompute a summary from the raw log, run this from the repository root:
 

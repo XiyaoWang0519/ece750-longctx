@@ -5,7 +5,6 @@ task_repo="$(cd "$(dirname "$0")/.." && pwd)"
 : "${KIMI_PYTHON:?Set the checked CUDA Python executable}"
 : "${KIMI_AFTER_RUN:?Set the original capacity validation run directory}"
 cd "$task_repo"
-sha256sum -c snapshot.sha256
 "$KIMI_PYTHON" - "$KIMI_AFTER_RUN" <<'PY'
 import json
 from pathlib import Path

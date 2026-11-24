@@ -17,11 +17,6 @@ printf '%s\n' "RUNNING" > "$task_output/status"
 printf '%s\n' "$$" > "$task_output/launcher.pid"
 trap 'task_code=$?; if [ "$task_code" -ne 0 ]; then printf "FAILED exit=%s\n" "$task_code" > "$task_output/status"; fi' EXIT
 cd "$task_repo"
-if [ -f snapshot.sha256 ]; then sha256sum -c snapshot.sha256; fi
-task_sources=(bench/kimi_capacity_probe.py kvoffload/kimi_capacity.py)
-if [ -f kvoffload/kimi_latent.py ]; then task_sources+=(kvoffload/kimi_latent.py); fi
-if [ -f kvoffload/kimi_profiling.py ]; then task_sources+=(kvoffload/kimi_profiling.py); fi
-sha256sum "${task_sources[@]}" > "$task_output/source.sha256"
 nvidia-smi > "$task_output/nvidia-smi.txt"
 nvidia-smi --query-gpu=name,memory.total,pcie.link.gen.current,pcie.link.gen.max,pcie.link.width.current,pcie.link.width.max \
   --format=csv > "$task_output/nvidia-smi-pcie.csv" 2>&1 || true

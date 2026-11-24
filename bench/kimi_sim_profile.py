@@ -291,7 +291,6 @@ def load_model(path,emit):
     from kvoffload.kimi_capacity import install_fla_kda
     manifest=json.loads((path/'capacity_snapshot.json').read_text())
     assert manifest['repo_id']==MODEL_ID and manifest['revision']==REVISION
-    for name,digest in manifest['metadata_sha256'].items():assert hashlib.sha256((path/name).read_bytes()).hexdigest()==digest
     emit('kernel_preflight',**kernel_preflight());install_fla_kda()
     KimiLinearForCausalLM._keep_in_fp32_modules_strict=['A_log','dt_bias']
     model,info=KimiLinearForCausalLM.from_pretrained(path,dtype=torch.bfloat16,device_map={'':'cpu'},attn_implementation='sdpa',output_loading_info=True)

@@ -46,7 +46,7 @@ Over 112 layer decodes, that is about 55 ms slower at 512K and 31 ms slower at 1
 
 ## Result
 
-Job `ed1deb89` exited 0. All 55 fetched files passed SHA-256 verification, and 80 tests passed on CUDA. Each case ran 12 paired rounds.
+Job `ed1deb89` exited 0. All 80 tests passed on CUDA. Each case ran 12 paired rounds.
 
 **The prediction was wrong. The split was faster on fine10 at both lengths.**
 

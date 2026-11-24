@@ -5,7 +5,6 @@ No full-model loading, no change to the concurrent frozen diagnostic.
 """
 import argparse
 import gc
-import hashlib
 import json
 from pathlib import Path
 import statistics
@@ -39,8 +38,6 @@ def main():
     torch.backends.cuda.matmul.allow_tf32 = False
     manifest = json.loads((args.model_dir / 'capacity_snapshot.json').read_text())
     assert manifest['revision'] == 'e1df551a447157d4658b573f9a695d57658590e9'
-    for name, digest in manifest['metadata_sha256'].items():
-        assert hashlib.sha256((args.model_dir / name).read_bytes()).hexdigest() == digest
     emit('started', device=torch.cuda.get_device_name(), capability=torch.cuda.get_device_capability(),
          torch_version=torch.__version__, revision=manifest['revision'],
          scope='Real projection weights, synthetic Q/KV. Component timing includes H2D, expansion, attention and merge; not full-model prefill.',

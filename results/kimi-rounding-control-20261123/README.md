@@ -21,7 +21,7 @@ This run asks how large that drift is when nothing changes except the grouping o
 
 ## Result
 
-Job `56ee7390` exited 0. All 55 fetched files passed SHA-256 verification, and 79 tests passed on CUDA. Each case ran 12 paired rounds.
+Job `56ee7390` exited 0. All 79 tests passed on CUDA. Each case ran 12 paired rounds.
 
 **Logit distance from `gpu-only`, relative L2. All cases chose the same top-1 token on 16 of 16 steps.**
 
@@ -44,5 +44,5 @@ The native split took 1,810.2 ms at 512K and 2,791.0 ms at 1M.
 ## Reading
 
 - **Most of the split difference is the size of ordinary rounding drift.** Regrouping the same GPU-only sum moved the logits by 1.3% to 1.7%, against 2.0% for the split path.
-- **This does not prove the two are the same.** The split distance is 1.2 to 1.5 times the tiling controls in this run, and two controls cannot show whether that excess is noise. A correctness claim needs an FP64 or similarly higher-precision reference.
+- **Equivalence remains open.** The split distance is 1.2 to 1.5 times the tiling controls in this run, and two controls are too few to tell whether that excess is noise. A correctness claim needs an FP64 or similarly higher-precision reference.
 - **The speedup does not depend on the baseline tile.** The most conservative comparison uses the fastest GPU-only tile, 16,384: -7.00% at 512K and -12.71% at 1M.

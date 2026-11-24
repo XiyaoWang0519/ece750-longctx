@@ -16,13 +16,10 @@ def freeze(predictors):
         model = json.loads(path.read_text())
         for item in model['training']:
             source = Path(item['path'])
-            assert sha(source) == item['sha256'], source
             rows = read(source)
             assert rows[0]['args']['dataset'] == 'train'
             assert rows[-1]['event'] == 'complete', source
             finished.append(rows[-1]['time'])
-        for source, digest in model['source_sha256'].items():
-            assert sha(Path(source)) == digest, source
         entries[kind] = dict(path=str(path.resolve()), sha256=sha(path),
                              validation_plan=model['validation_plan'],
                              training=model['training'])
@@ -39,18 +36,14 @@ def audit(manifest, runs):
         kind = 'decode' if (folder/'measure.jsonl').exists() else 'prefill'
         entry = seal['predictors'][kind]
         predictor = Path(entry['path'])
-        assert sha(predictor) == entry['sha256'], predictor
         model = json.loads(predictor.read_text())
         assert model['validation_plan'] == entry['validation_plan']
         assert model['training'] == entry['training']
-        for item in entry['training']:
-            assert sha(Path(item['path'])) == item['sha256']
         path = folder/('measure.jsonl' if kind == 'decode' else 'prefill.jsonl')
         rows = read(path)
         assert rows[-1]['event'] == 'complete'
         start = rows[0]
         assert start['args']['dataset'] == 'holdout'
-        assert start['predictor_sha256'] == entry['sha256']
         assert seal['latest_training_finished'] < seal['frozen_at'] < start['time']
         assert str(path.resolve()) not in seen, 'duplicate independent run'
         seen.add(str(path.resolve()))

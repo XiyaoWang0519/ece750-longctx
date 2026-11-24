@@ -30,7 +30,7 @@ All comparisons use the project gates over 12 paired rounds. **These figures rep
 
 ## Result
 
-Course-queue task `a71d3a4a-150c-48f1-a224-96070c9f0df7` exited 0. All 24 cases completed 12 timed rounds at both lengths, the fetched files passed their checksums, and both summaries were reproduced from the raw logs.
+Course-queue task `a71d3a4a-150c-48f1-a224-96070c9f0df7` exited 0. All 24 cases completed 12 timed rounds at both lengths, and both summaries were reproduced from the raw logs.
 
 ### Fastest case in each family
 
@@ -63,6 +63,6 @@ Two further comparisons:
 
 ### Stability
 
-Fine10 timing still moved between jobs. Three jobs ran fine10 GPU-only at the same 16K tile and six host CPUs. They selected the same 11,752,888 tokens at 1M, transferred the same bytes and produced the same logit hash, but took 2,874.7, 2,372.1 and 2,960.4 ms. The cause was not identified. Another user's CPU job was visible during this period, but it was not shown to be responsible.
+Fine10 timing still moved between jobs. Three jobs ran fine10 GPU-only at the same 16K tile and six host CPUs. They selected the same 11,752,888 tokens at 1M, transferred the same bytes and produced the same logit hash, but took 2,874.7, 2,372.1 and 2,960.4 ms. The cause was not identified. Another user's CPU job was visible during this period.
 
 At equal host size, the paced split beat fine10 GPU-only in all three jobs, in 12 of 12 rounds each time: by 6.37%, 12.59% and 9.05% at 512K, and by 15.38%, 14.12% and 17.78% at 1M. In the [fine10 host-size run](../kimi-fine10-hosts-20261123/README.md), fine10 GPU-only on one host CPU was unusually fast at 1M and the split did not clearly beat it. The same one-host case took 3,169.8 ms here. The best host size for fine10 is therefore not stable across jobs.

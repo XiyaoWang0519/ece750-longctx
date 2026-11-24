@@ -2,7 +2,6 @@
 set -euo pipefail
 : "${KIMI_RUN_DIR:?}" "${KIMI_PYTHON:?}"
 cd "$KIMI_RUN_DIR"
-sha256sum -c source.sha256 > source-check.txt
 export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
 export TMPDIR="$PWD" HF_MODULES_CACHE="$PWD/hf" TRITON_CACHE_DIR="$PWD/triton" TORCHINDUCTOR_CACHE_DIR="$PWD/inductor"
 trap 'code=$?; if [ "$code" -ne 0 ]; then printf "FAILED exit=%s\n" "$code" > status; fi' EXIT
@@ -19,5 +18,4 @@ for item in default-0 passive-0 passive-1 default-1; do
   done
 done
 nvidia-smi -q > gpu-after.txt
-sha256sum -c source.sha256 > source-check-after.txt
 printf 'COMPLETE\n' > status

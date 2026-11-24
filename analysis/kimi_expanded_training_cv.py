@@ -14,7 +14,7 @@ from analysis.kimi_expanded_simulator import points,read,sha,fit_model,predictio
 def diagnose(predictor):
     frozen=json.loads(predictor.read_text());families=defaultdict(list)
     for item in frozen['training']:
-        path=Path(item['path']);assert sha(path)==item['sha256']
+        path=Path(item['path'])
         for p in points(read(path)):
             assert p['dataset']=='train'
             families[p['family']].append(dict(p,source=str(path)))

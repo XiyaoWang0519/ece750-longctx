@@ -1,6 +1,6 @@
 # Whole-model concurrency and independent validation of CPU/GPU partitioning
 
-All 72/72 paths and 12/12 partition-selection groups passed the frozen thresholds. This validates the measured whole-model serial and within-layer concurrent paths for 4K–128K contexts, full/fine10 selection and fixed global CPU shares. The study did not establish hardware-equivalent behavior for the full 1M range or arbitrary new schedules.
+All 72/72 paths and 12/12 partition-selection groups passed the frozen thresholds. This validates the measured whole-model serial and within-layer concurrent paths for 4K–128K contexts, full/fine10 selection and fixed global CPU shares. Hardware equivalence for the full 1M range and arbitrary new schedules remains untested.
 
 Protocol: [kimi-concurrent-protocol-20261104.md](kimi-concurrent-protocol-20261104.md). Data root: `results/kimi-concurrent-20261104/`.
 
@@ -42,7 +42,7 @@ Two fresh processes ran the resident 16K model. Each recorded clean timings, ran
 
 95% interval of resampling based on the entire trajectory: the amplification of the three paths of the profiler is respectively about 19.42–19.80%, 17.16–17.72%, 18.30–19.50%; the sham interval is all within about ±1%. The hash of the same variant across phase/process logits is completely identical. [Original control summary](../results/kimi-concurrent-20261104/profiler-residue-summary.json)
 
-This demonstrates that the profiler will leave reproducible additional overheads on the forward path of subsequent threads in the same process on the software stack; it does not claim to have identified its internal implementation mechanism. Moving diagnostics outside the time interval is insufficient to isolate this impact.
+This demonstrates that the profiler will leave reproducible additional overheads on the forward path of subsequent threads in the same process on the software stack; its internal mechanism remains unidentified. Moving diagnostics outside the time interval is insufficient to isolate this impact.
 
 The corrected official calibration and verification process does not call the profiler from start to finish, and the diagnosis trace is only used as a separate concurrent evidence. The fitter explicitly rejects timing processes that contain the profiler. The initial `calibration-r1` timing and `predictor-v1/v2.json` retention are excluded from the final clean calibration, without overwriting the old data.
 
@@ -82,7 +82,7 @@ The table reports p50 whole-forward latency in milliseconds on independent input
 | 96K / full | 147.820 | 294.905 | 148.118 | CPU25% |
 | 96K / fine10 | 166.899 | 113.768 | 126.151 | CPU87.5% |
 
-In this batch, the best mixed concurrent does not exceed the best endpoint: full-biased GPU0, fine10 biased CPU100% serial. The difference between 96K/full is only about 0.20%, so it cannot be claimed that there is a stable advantage or disadvantage. The full candidate also includes CPU0's concurrent entry; this entry does not have a CPU branch, so it cannot be interpreted as overlapping benefits by comparing it with the serial 24K record that is about 0.38% faster.
+In this batch, the best mixed concurrent does not exceed the best endpoint: full-biased GPU0, fine10 biased CPU100% serial. The difference between 96K/full is only about 0.20%, so it cannot be claimed that there is a stable advantage or disadvantage. The full candidate also includes CPU0's concurrent entry; this entry has no CPU branch, so the serial 24K record being about 0.38% faster says nothing about overlap.
 
 The results are consistent with the dependencies of the current implementation: overlaps occur only in the partial stages of each of the seven MLA layers, while query D2H, join, partial H2D, merge, projection, and other model layers remain on the critical path. fine10 only processes a small number of selected KV, and CPU endpoints avoid GPU partition transfer and double branch merging; the hybrid approach may save some computation but increases fixed costs. Independent data confirmed the final selection, but did not precisely attribute the complete latency difference to each stage, and cannot express the correlation as a recognized hardware cost.
 
@@ -90,7 +90,7 @@ Six repeated paths with p50 values at the extreme low end were maximum 7.56%, an
 
 ## Simulator scope
 
-This is an experience performance simulator built to implement the current real split: for each layer of selected block trajectories in the GPU baseline input, it repartition the candidates based on share, and uses the cost surface predicted by geometric features and the training data selected to predict the complete forward pass. It does not read the timing, block selection, or MoE routing of the candidate partitioning. The CV selection model is trained within the training process; the coefficients are not independently identified as the time consumption of physical components and cannot be used to arbitrarily concatenate new scheduling DAGs.
+This is an experience performance simulator built to implement the current real split: for each layer of selected block trajectories in the GPU baseline input, it repartition the candidates based on share, and uses the cost surface predicted by geometric features and the training data selected to predict the complete forward pass. It does not read the timing, block selection, or MoE routing of the candidate partitioning. The CV selection model is trained within the training process; the coefficients are fitted jointly, so they apply to the measured schedules and do not map to individual physical components.
 
 The fixed platform was Nebula20 with a Threadripper PRO 9945WX, RTX PRO 6000 Blackwell Max-Q 96 GB, Kimi revision `e1df551a447157d4658b573f9a695d57658590e9`, BF16, batch 1, the reference short-convolution fallback, key tile 4096 and TF32 disabled. The main team used physical cores 0–3 and the worker team cores 6–9: 4 threads per team, 8 cores total. OpenMP used PASSIVE waiting and inter-op parallelism was 1. The predictor rejects mismatches in hardware, driver, numerical source, Torch/CUDA or thread context.
 
@@ -124,4 +124,4 @@ python analysis/kimi_concurrent_simulator.py simulate \
   --output /tmp/kimi-concurrent-predictions.json
 ```
 
-Input must include the frozen kernel source code and hardware records from the same run for verification. New inputs require the actual selection block trajectory on the GPU baseline; this is not a simulator that generates a complete hardware execution process based solely on context length or text. When a matching predictor record is not provided through acceptance testing, the code only outputs a performance estimate and does not enable automatic task allocation suggestions.
+Input must include the frozen kernel source code and hardware records from the same run for verification. New inputs require the actual selection block trajectory on the GPU baseline; context length or text alone is insufficient input. When a matching predictor record is not provided through acceptance testing, the code only outputs a performance estimate and does not enable automatic task allocation suggestions.

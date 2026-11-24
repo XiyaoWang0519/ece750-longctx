@@ -23,11 +23,6 @@ def main():
     args.output_dir.mkdir(parents=True, exist_ok=False)
     manifest = json.loads((args.model_dir / 'capacity_snapshot.json').read_text())
     assert manifest['revision'] == 'e1df551a447157d4658b573f9a695d57658590e9'
-    for name, digest in manifest['metadata_sha256'].items():
-        assert sha(args.model_dir / name) == digest, name
-    for line in (args.events.parent / 'source.sha256').read_text().splitlines():
-        digest, name = line.split(maxsplit=1)
-        assert sha(args.snapshot / name) == digest, name
     events = [json.loads(line) for line in args.events.read_text().splitlines()]
     started = next(e for e in events if e['event'] == 'started')
     quality = [e for e in events if e['event'] == 'quality']

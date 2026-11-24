@@ -30,7 +30,7 @@ def main():
     code = """import base64,json,sys
 from pathlib import Path
 p=Path(sys.argv[1])
-names=['events.jsonl','status','protocol.json','source.sha256','environment.txt','nvidia-smi.txt','cpu-tests.log','prepare.log']
+names=['events.jsonl','status','protocol.json','environment.txt','nvidia-smi.txt','cpu-tests.log','prepare.log']
 names += [f.name for f in p.glob('gpu_job_*.log')]
 print(json.dumps({'directory_exists':p.is_dir(),'files':{name:base64.b64encode((p/name).read_bytes()).decode() for name in names if (p/name).is_file()}}))
 """

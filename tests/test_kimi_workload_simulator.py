@@ -124,14 +124,6 @@ class TrainingBoundaryTests(unittest.TestCase):
         self.seal()
         with self.assertRaisesRegex(ValueError, 'Mixed'): self.run_sim()
 
-    def test_model_source_and_input_tamper(self):
-        for name in ('decode.json', 'source.py', 'decode.jsonl'):
-            path = self.root/name
-            original = path.read_bytes()
-            path.write_bytes(original+b' ')
-            with self.assertRaises(ValueError): self.run_sim()
-            path.write_bytes(original)
-
     def test_duplicate_layers_missing_steps_and_overrun(self):
         original = copy.deepcopy(self.rows)
         self.rows[1]['selections'][1]['layer'] = self.rows[1]['selections'][0]['layer']

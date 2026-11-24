@@ -35,7 +35,7 @@ Output is generated exclusively, and existing files will not be overwritten. `tr
 
 ## Input requirements and data separation
 
-The current manifest pins the decode predictor, prefill predictor and whole-step profile by SHA-256. Program verification model content, frozen code SHA, hardware/numerical kernel identity of two models.
+The current manifest lists the decode predictor, prefill predictor and whole-step profile. The program checks that the two models share the same hardware and numerical kernels.
 
 Each request must specify `id`, non-negative finite `arrival_ms`, `decode`, and `initialization`.
 

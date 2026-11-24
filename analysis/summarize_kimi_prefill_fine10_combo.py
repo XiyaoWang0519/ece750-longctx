@@ -1,5 +1,5 @@
 """Validate and aggregate the 128K combined-path experiment."""
-import argparse,hashlib,json,statistics
+import argparse,json,statistics
 from pathlib import Path
 from collections import Counter
 import sys
@@ -10,10 +10,6 @@ def summarize(root):
     rs=[json.loads(x) for x in (root/'events.jsonl').read_text().splitlines()]
     protocol=json.loads((root/'protocol.json').read_text())
     assert rs[-1]['event'] in ('experiment_complete','validation_stopped')
-    assert rs[0]['protocol_sha256']==hashlib.sha256((root/'protocol.json').read_bytes()).hexdigest()
-    for line in (root/'source.sha256').read_text().splitlines():
-        digest,name=line.split('  ',1)
-        assert hashlib.sha256((root/'snapshot'/name).read_bytes()).hexdigest()==digest
     q=[x for x in rs if x['event']=='quality'];pairs=[x for x in rs if x['event']=='pair_complete']
     assert len(q)==24 and len(pairs)==12
     assert len({(x['case_id'],x['backend']) for x in q})==24

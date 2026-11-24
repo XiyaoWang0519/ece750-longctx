@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
-# Submit through gpu-submit; directory must contain a frozen source.sha256.
+# Submit through gpu-submit.
 set -euo pipefail
 : "${KIMI_SPLIT_DIR:?Set isolated frozen profile directory}"
 : "${KIMI_PYTHON:?Set checked CUDA Python interpreter}"
 cd "$KIMI_SPLIT_DIR"
-sha256sum -c source.sha256
 export TMPDIR="$KIMI_SPLIT_DIR"
 export PYTHONDONTWRITEBYTECODE=1
 export OMP_NUM_THREADS=12

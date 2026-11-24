@@ -89,9 +89,6 @@ def model_validation(args):
     manifest = json.loads((args.model_dir / 'capacity_snapshot.json').read_text())
     if manifest['repo_id'] != MODEL_ID or manifest['revision'] != REVISION:
         raise ValueError('Checkpoint does not match the fixed Kimi BF16 revision')
-    for filename, digest in manifest['metadata_sha256'].items():
-        if hashlib.sha256((args.model_dir / filename).read_bytes()).hexdigest() != digest:
-            raise ValueError(f'Checkpoint metadata hash mismatch: {filename}')
     emit(args.output, 'kernel_preflight', **kernel_preflight())
     install_fla_kda()
     KimiLinearForCausalLM._keep_in_fp32_modules_strict = ['A_log', 'dt_bias']

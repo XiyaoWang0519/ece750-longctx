@@ -15,8 +15,8 @@ The backend comparison supports investigating the cost of the existing `split` e
 ## Evidence and reproduction
 
 - [Per-step data](run/steps.jsonl.gz) contains every evaluated p50/p95 prediction, original repeat number and measured step latency used here. The frozen trace paths and SHA-256 hashes in [manifest](run/manifest.json) locate the original timing, selection, environment and numerical evidence. Restoring the 52 registered trace files from the project archive is required for a rerun from a clean checkout. [Archive policy](../../docs/repository-archive.md)
-- [Independent v5 scores](run/independent-v5-scores.json) and [targeted repair scores](run/independent-repair-scores.json) preserve the scored paths including failures. The [v5 archive report](../kimi-expanded-20261104/final-independent-v5-20261117/REPORT.md) and [repair receipts](../kimi-step-repair-v2/evidence.sha256) locate the original test runs.
-- [Validation record](validation.json), [regression test output](regression-tests.txt), [scanner log](scan.txt) and [checksums](SHA256SUMS) cover the local execution and reproducibility checks. The study ran no new GPU or answer-quality jobs.
+- [Independent v5 scores](run/independent-v5-scores.json) and [targeted repair scores](run/independent-repair-scores.json) preserve the scored paths including failures. The [v5 archive report](../kimi-expanded-20261104/final-independent-v5-20261117/REPORT.md) and [targeted repair report](../kimi-step-repair-v2/REPORT.md) locate the original test runs.
+- [Validation record](validation.json), [regression test output](regression-tests.txt) and [scanner log](scan.txt) cover the local execution and reproducibility checks. The study ran no new GPU or answer-quality jobs.
 
 From the repository root, use Python 3.11 or newer with NumPy. Matplotlib is required for the figure generator. Supply new output directories.
 
@@ -26,5 +26,4 @@ PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 python3 scripts/sweep_kimi_deco
 python3 scripts/plot_kimi_decode_sweep.py \
   --grid /private/tmp/kimi-config-reproduction/primary-grid.csv \
   --output /private/tmp/kimi-config-reproduction-figures
-(cd results/kimi-config-sweep-20261118 && shasum -a 256 -c SHA256SUMS)
 ```

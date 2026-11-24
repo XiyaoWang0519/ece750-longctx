@@ -49,7 +49,6 @@ def main():
     if args.output.exists():raise ValueError('Fresh output required')
     manifest=json.loads((args.model_dir/'capacity_snapshot.json').read_text())
     assert manifest['repo_id']==MODEL_ID and manifest['revision']==REVISION
-    for f,digest in manifest['metadata_sha256'].items():assert hashlib.sha256((args.model_dir/f).read_bytes()).hexdigest()==digest
     torch.set_num_threads(12);torch.manual_seed(17)
     tok=AutoTokenizer.from_pretrained(args.model_dir,trust_remote_code=True)
     corpus=tok.encode(args.text.read_text(),add_special_tokens=False)

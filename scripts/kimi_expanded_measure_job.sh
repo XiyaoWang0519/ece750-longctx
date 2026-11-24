@@ -7,7 +7,6 @@ export TMPDIR="$PWD" HF_MODULES_CACHE="$PWD/hf" TRITON_CACHE_DIR="$PWD/triton" T
 KIMI_TELEMETRY_PID=
 trap 'code=$?; if [ -n "$KIMI_TELEMETRY_PID" ]; then kill "$KIMI_TELEMETRY_PID" 2>/dev/null || true; fi; if [ "$code" -ne 0 ]; then printf "FAILED exit=%s\n" "$code" > status; fi' EXIT
 printf 'RUNNING\n' > status
-sha256sum -c source.sha256 > source-check.txt
 nvidia-smi -q > gpu-before.txt
 lscpu > cpu.txt
 nvidia-smi --query-gpu=timestamp,temperature.gpu,power.draw,clocks.sm,clocks.mem,utilization.gpu,memory.used --format=csv -l 1 > telemetry.csv &
@@ -19,6 +18,5 @@ KIMI_PREFIXES=("$KIMI_PREFIX")
 if [ -n "${KIMI_PREFIX_2:-}" ]; then KIMI_PREFIXES+=("$KIMI_PREFIX_2"); fi
 if [ "${KIMI_DATASET:-train}" = holdout ]; then KIMI_EXTRA+=(--predictor "${KIMI_PREDICTOR:?}"); fi
 timeout --signal=TERM --kill-after=30s "${KIMI_TIMEOUT_SECONDS:-14400}s" "$KIMI_PYTHON" -u bench/kimi_expanded_measure.py --model-dir /home/group1/ece750-kimi-capacity/models/kimi-linear-bf16-e1df551 --prefix "${KIMI_PREFIXES[@]}" --configs "$KIMI_CONFIGS" --threads "$KIMI_THREADS" --steps "${KIMI_STEPS:-16}" --index-format "${KIMI_INDEX_FORMAT:-bf16_exact}" --dataset "${KIMI_DATASET:-train}" "${KIMI_EXTRA[@]}" --output measure.jsonl
-sha256sum -c source.sha256 > source-check-after.txt
 nvidia-smi -q > gpu-after.txt
 printf 'COMPLETE\n' > status
