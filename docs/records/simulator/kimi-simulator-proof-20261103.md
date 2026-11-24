@@ -1,6 +1,6 @@
 # Independent evaluation of the simulator and its profiling inputs
 
-The experiments ran on November 3–4, 2026 (Toronto time). The input manifest and protocol document the prespecified tests and subsequent addenda. [`simulator-inputs.json`](../results/kimi-simulator-proof-20261103/simulator-inputs.json) · [`protocol`](kimi-simulator-proof-protocol-20261103.md)
+The experiments ran on November 3–4, 2026 (Toronto time). The input manifest and protocol document the prespecified tests and subsequent addenda. [`simulator-inputs.json`](../../../results/kimi-simulator-proof-20261103/simulator-inputs.json) · [`protocol`](../../kimi-simulator-proof-protocol-20261103.md)
 
 The evidence supports an initial decode performance simulator for the tested hardware and software paths. It covers fixed global CPU shares in the real model, block-selection traces from the GPU baseline, serial split execution, and component paths that passed independent thresholds. Whole-model concurrency had yet to be implemented at this checkpoint. Whole-model speedup and arbitrary concurrent pipelines need separate measurement.
 
@@ -24,12 +24,12 @@ The joint predictor was fitted using 4K, 16K, 32K and 128K timings. The 64K meas
 
 Main documents:
 
-- [`model-predictor-joint-v2.json`](../results/kimi-simulator-proof-20261103/model-predictor-joint-v2.json): Non-negative geometric cost predictor for real models.
-- [`model-long-validation-v2.json`](../results/kimi-simulator-proof-20261103/model-long-validation-v2.json): 64K evaluation on data held out of fitting.
-- [`model-short-regression-v2.json`](../results/kimi-simulator-proof-20261103/model-short-regression-v2.json): Short-domain regression check of the joint model.
-- [`replay-predictor-isolated-v4.json`](../results/kimi-simulator-proof-20261103/replay-predictor-isolated-v4.json): Controlled component cost model; packed is interpolated by a proportional allocation/retrieval ratio, adapter is regression by interval/tile/token scale.
-- [`replay-validation-isolated-v4-audited.json`](../results/kimi-simulator-proof-20261103/replay-validation-isolated-v4-audited.json): Pass/reject marks per case and per path.
-- [`validation-table.csv`](../results/kimi-simulator-proof-20261103/validation-table.csv): Prediction and real-test table.
+- [`model-predictor-joint-v2.json`](../../../results/kimi-simulator-proof-20261103/model-predictor-joint-v2.json): Non-negative geometric cost predictor for real models.
+- [`model-long-validation-v2.json`](../../../results/kimi-simulator-proof-20261103/model-long-validation-v2.json): 64K evaluation on data held out of fitting.
+- [`model-short-regression-v2.json`](../../../results/kimi-simulator-proof-20261103/model-short-regression-v2.json): Short-domain regression check of the joint model.
+- [`replay-predictor-isolated-v4.json`](../../../results/kimi-simulator-proof-20261103/replay-predictor-isolated-v4.json): Controlled component cost model; packed is interpolated by a proportional allocation/retrieval ratio, adapter is regression by interval/tile/token scale.
+- [`replay-validation-isolated-v4-audited.json`](../../../results/kimi-simulator-proof-20261103/replay-validation-isolated-v4-audited.json): Pass/reject marks per case and per path.
+- [`validation-table.csv`](../../../results/kimi-simulator-proof-20261103/validation-table.csv): Prediction and real-test table.
 
 The regression coefficients are empirical parameters. Neither those coefficients nor inclusive profiler durations measure GPU busy time directly.
 
@@ -107,4 +107,4 @@ Requires torch/numpy. Output exclusive creation to avoid overwriting history. So
 
 Not extrapolated to 1M, other hardware/model/precision, batching, short convolution after optimization, prefill pipeline, arbitrary interleaving concurrency or layer-by-layer online partitioning. Experience p95 is not a rare tail latency SLA. The complete simulation framework and automatic calibration during production loading have not yet been implemented, and the default kernel and configuration remain unchanged.
 
-All 11 experiment snapshots are COMPLETE. Content audit details see [`audit.json`,](../results/kimi-simulator-proof-20261103/audit.json), and final resource release details see `resource-release.json`. No 1M runs, commits/pushes, or notifications to others were performed.
+All 11 experiment snapshots are COMPLETE. Content audit details see [`audit.json`,](../../../results/kimi-simulator-proof-20261103/audit.json), and final resource release details see `resource-release.json`. No 1M runs, commits/pushes, or notifications to others were performed.

@@ -2,7 +2,7 @@
 
 All 72/72 paths and 12/12 partition-selection groups passed the frozen thresholds. This validates the measured whole-model serial and within-layer concurrent paths for 4K–128K contexts, full/fine10 selection and fixed global CPU shares. Hardware equivalence for the full 1M range and arbitrary new schedules remains untested.
 
-Protocol: [kimi-concurrent-protocol-20261104.md](kimi-concurrent-protocol-20261104.md). Data root: `results/kimi-concurrent-20261104/`.
+Protocol: [kimi-concurrent-protocol-20261104.md](../../kimi-concurrent-protocol-20261104.md). Data root: `results/kimi-concurrent-20261104/`.
 
 ## Implementation and timing scope
 
@@ -40,7 +40,7 @@ Two fresh processes ran the resident 16K model. Each recorded clean timings, ran
 | full / CPU25% / concurrent | 60.207 ms | 70.709 ms | 17.44% | +0.13% |
 | fine10 / CPU25% / concurrent | 59.600 ms | 70.834 ms | 18.85% | -0.35% |
 
-95% interval of resampling based on the entire trajectory: the amplification of the three paths of the profiler is respectively about 19.42–19.80%, 17.16–17.72%, 18.30–19.50%; the sham interval is all within about ±1%. The hash of the same variant across phase/process logits is completely identical. [Original control summary](../results/kimi-concurrent-20261104/profiler-residue-summary.json)
+95% interval of resampling based on the entire trajectory: the amplification of the three paths of the profiler is respectively about 19.42–19.80%, 17.16–17.72%, 18.30–19.50%; the sham interval is all within about ±1%. The hash of the same variant across phase/process logits is completely identical. [Original control summary](../../../results/kimi-concurrent-20261104/profiler-residue-summary.json)
 
 This demonstrates that the profiler will leave reproducible additional overheads on the forward path of subsequent threads in the same process on the software stack; its internal mechanism remains unidentified. Moving diagnostics outside the time interval is insufficient to isolate this impact.
 
@@ -69,7 +69,7 @@ Each path had to meet four criteria: p50 error ≤10%, empirical p95 error ≤20
 | Step-by-step median error | Maximum 8.21%; 100% of steps passed for each path | At least 90% steps ≤15% |
 | Real-test losses selected by the 12 groups of candidates | Maximum 1.54%; 10 groups are precisely selected and the fastest real test is achieved | ≤5% |
 
-The 12 groups each contain two inputs, two serial, concurrent and joint candidate selection under fraction. Joint selection allows selection between two execution modes and all shares, and the worst loss of the four groups is only 0.0501%. The maximum deviation of 1.54% comes from 24K/fine10, which allows concurrent selection with CPU87.5%, and the actual best is CPU75%. The original threshold results can be seen in [validation-v3.json](../results/kimi-concurrent-20261104/validation-v3.json), all results are retained in the path and decision tables.
+The 12 groups each contain two inputs, two serial, concurrent and joint candidate selection under fraction. Joint selection allows selection between two execution modes and all shares, and the worst loss of the four groups is only 0.0501%. The maximum deviation of 1.54% comes from 24K/fine10, which allows concurrent selection with CPU87.5%, and the actual best is CPU75%. The original threshold results can be seen in [validation-v3.json](../../../results/kimi-concurrent-20261104/validation-v3.json), all results are retained in the path and decision tables.
 
 ## Measured benefit of concurrent execution
 
@@ -86,7 +86,7 @@ In this batch, the best mixed concurrent does not exceed the best endpoint: full
 
 The results are consistent with the dependencies of the current implementation: overlaps occur only in the partial stages of each of the seven MLA layers, while query D2H, join, partial H2D, merge, projection, and other model layers remain on the critical path. fine10 only processes a small number of selected KV, and CPU endpoints avoid GPU partition transfer and double branch merging; the hybrid approach may save some computation but increases fixed costs. Independent data confirmed the final selection, but did not precisely attribute the complete latency difference to each stage, and cannot express the correlation as a recognized hardware cost.
 
-Six repeated paths with p50 values at the extreme low end were maximum 7.56%, and all repeated samples and tail samples were retained. The above experience p95 is not a rare tail delay or service SLA guarantee.[Comparison and repeated fluctuation details](../results/kimi-concurrent-20261104/summary.json)
+Six repeated paths with p50 values at the extreme low end were maximum 7.56%, and all repeated samples and tail samples were retained. The above experience p95 is not a rare tail delay or service SLA guarantee.[Comparison and repeated fluctuation details](../../../results/kimi-concurrent-20261104/summary.json)
 
 ## Simulator scope
 
@@ -100,7 +100,7 @@ SHA-256 checks passed for 761 remote files, and semantic hashes matched for the 
 
 After removing the candidate timing records, the 72 predictions and four sets of joint recommendations generated by `baseline-only.jsonl` are completely consistent with the full log. All 18 component/state tests before the final hardware run passed, and the frozen fitting source code and five computational kernel hashes were verified to be consistent. All six GPU tasks were COMPLETE, with no active experimental processes; keeper has verified the identity and released it. The original file is about 5.36 GB (decimal), a locally hashed duplicate reused before repeated training prefixes. The list `evidence.sha256` covers both local analysis and the final report; `remote-evidence.sha256` retains the remote original list.
 
-Input: [simulator-inputs.json](../results/kimi-concurrent-20261104/simulator-inputs.json) , [audit.json](../results/kimi-concurrent-20261104/audit.json) , [validation-table.csv](../results/kimi-concurrent-20261104/validation-table.csv) , [decision-table.csv](../results/kimi-concurrent-20261104/decision-table.csv). The default backend has not been changed, and the 1M experiment has not been restarted.
+Input: [simulator-inputs.json](../../../results/kimi-concurrent-20261104/simulator-inputs.json) , [audit.json](../../../results/kimi-concurrent-20261104/audit.json) , [validation-table.csv](../../../results/kimi-concurrent-20261104/validation-table.csv) , [decision-table.csv](../../../results/kimi-concurrent-20261104/decision-table.csv). The default backend has not been changed, and the 1M experiment has not been restarted.
 
 ## Validation and reproduction
 
