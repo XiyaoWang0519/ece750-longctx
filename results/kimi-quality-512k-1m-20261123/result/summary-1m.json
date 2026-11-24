@@ -1,0 +1,101 @@
+{
+  "questions_planned": 24,
+  "questions_complete": 24,
+  "finished": true,
+  "paths": {
+    "full-gpu": {
+      "correct": 15,
+      "strict_answer_only": 4,
+      "normal_stops": 24,
+      "correct_by_task": {
+        "needle": 12,
+        "two_hop": 3
+      },
+      "same_tokens_as_reference": 24,
+      "median_generated_tokens": 15.0
+    },
+    "full-split": {
+      "correct": 15,
+      "strict_answer_only": 4,
+      "normal_stops": 24,
+      "correct_by_task": {
+        "needle": 12,
+        "two_hop": 3
+      },
+      "same_tokens_as_reference": 21,
+      "median_generated_tokens": 15.0
+    },
+    "fine10-gpu": {
+      "correct": 16,
+      "strict_answer_only": 4,
+      "normal_stops": 24,
+      "correct_by_task": {
+        "needle": 12,
+        "two_hop": 4
+      },
+      "same_tokens_as_reference": 18,
+      "median_generated_tokens": 15.0
+    },
+    "fine10-paced": {
+      "correct": 16,
+      "strict_answer_only": 4,
+      "normal_stops": 24,
+      "correct_by_task": {
+        "needle": 12,
+        "two_hop": 4
+      },
+      "same_tokens_as_reference": 20,
+      "median_generated_tokens": 15.0
+    }
+  },
+  "disagreements": [
+    {
+      "case_id": "1m-two_hop-10",
+      "task": "two_hop",
+      "answer": "4740515",
+      "correct": {
+        "full-gpu": true,
+        "full-split": true,
+        "fine10-gpu": false,
+        "fine10-paced": true
+      }
+    },
+    {
+      "case_id": "1m-two_hop-5",
+      "task": "two_hop",
+      "answer": "7775775",
+      "correct": {
+        "full-gpu": false,
+        "full-split": false,
+        "fine10-gpu": true,
+        "fine10-paced": false
+      }
+    },
+    {
+      "case_id": "1m-two_hop-8",
+      "task": "two_hop",
+      "answer": "9327662",
+      "correct": {
+        "full-gpu": false,
+        "full-split": false,
+        "fine10-gpu": true,
+        "fine10-paced": true
+      }
+    }
+  ],
+  "same_start_state": 24,
+  "paired_with_reference": {
+    "full-split": {
+      "lost": 0,
+      "gained": 0
+    },
+    "fine10-gpu": {
+      "lost": 1,
+      "gained": 2
+    },
+    "fine10-paced": {
+      "lost": 0,
+      "gained": 1
+    }
+  }
+}
