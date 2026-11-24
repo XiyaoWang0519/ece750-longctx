@@ -51,7 +51,7 @@ def summarize(rows):
         raise ValueError('Probe does not contain every case and repeat')
     retrieval_gpu = [case['name'] for case in start['cases'] if case.get('backend') == 'selected']
     fastest = {}
-    if start.get('case_set') == 'host_baseline':
+    if start.get('case_set') in ('host_baseline', 'fine10_hosts', 'final_matrix'):
         for label, backend in (('full', 'absorbed'), ('fine10', 'selected')):
             names = [case['name'] for case in start['cases'] if case['backend'] == backend]
             fastest[label] = min(names, key=lambda name: statistics.median(times[name].values()))

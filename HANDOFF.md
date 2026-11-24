@@ -5,15 +5,15 @@ Project directory `/Users/xiyaowang/Developer/Projects/ece750-longctx`
 
 ## November 23, 2026 | Two-ended CPU/GPU phase complete
 
-Against the fastest GPU-only baseline, including hosts of up to 24 CPU threads, two-ended decode with a native CPU kernel was 4.89% faster at 512K and 11.83% faster at 1M on the full history. With fine10 retrieval it was 12.56% and 23.35% faster. All four results won 12 of 12 paired rounds. The best full-history setup uses six CPU attention threads on CPUs 6 to 11, host threads on CPUs 0 to 5, 2,048-token claims, 64-token chunks and the asynchronous merge. [Full record](docs/kimi-two-ended-cpu-gpu-20261123.md)
+In the final same-job matrix (`a71d3a4a`), against the fastest GPU-only path, two-ended decode with a native CPU kernel was 4.33% faster at 512K (11 of 12 rounds) and 11.46% faster at 1M (12 of 12) on the full history. With fine10 retrieval and the paced split it was 13.63% and 23.08% faster, each in 12 of 12 rounds. Fine10 alone was 5.77% and 10.37% faster. The best full-history setup uses six CPU attention threads on CPUs 6 to 11, host threads on CPUs 0 to 5, 2,048-token claims, 64-token chunks and the asynchronous merge. [Full record](docs/kimi-two-ended-cpu-gpu-20261123.md)
 
-Eleven jobs are recorded, from `0c44579a` to `e3fdeb35`. Ten completed and one (`a3f7afab`) was cancelled in the queue. Earlier figures of 7.00% and 12.71% used a six-CPU GPU-only baseline and are superseded.
+Fourteen jobs are recorded, from `0c44579a` to `a71d3a4a`. Thirteen completed and one (`a3f7afab`) was cancelled in the queue. Earlier headline figures of 7.00%, 12.71%, 4.89%, 11.83%, 12.56% and 23.35% are superseded.
 
 Open items:
 
-- **Logit equivalence is unproven.** Full-history split logits are about 2% from GPU-only, against 1.3% to 1.7% for GPU tile controls. An FP64 reference was deliberately not run.
-- **Fine10 is an approximation.** Its logits are 4.2% to 8.1% from GPU-only, and answer quality was not evaluated in this phase.
-- **The fine10 baseline may not be at its best host size.** It was fastest at six host CPUs, the smallest size tested, and much slower at 12 and 24.
+- **Logit equivalence is unproven.** Full-history split logits are 1.6% to 2.0% from GPU-only, against 1.3% to 1.7% for GPU tile controls. An FP64 reference was deliberately not run.
+- **Fine10 is an approximation.** Its logits are 4.2% to 8.3% from GPU-only. All paths answered 24 of 24 synthetic questions correctly at 128K (`3f0ee291`), but that test cannot rank them and does not cover 512K or 1M.
+- **Fine10 timing is unstable across jobs.** Identical fine10 work took 2,372 to 2,960 ms at 1M, and its fastest host size changed. The cause was not identified. Another user's CPU job was running on the server, so compare paths only within one job.
 - **The configurations are not held out.** The owner waived the fresh-prefix rule for this phase.
 - **The proposal's sparsity comparison is future work.** The hybrid-versus-standard-attention experiment was not run.
 - **Server scratch expires.** About 16 GB of prefixes and run directories remain in `/dev/shm/group1-kimi-*`. Keeper PID 3777288 expires at 2026-11-25T00:02:16Z, after which they may be removed. Results are fetched and verified locally. A later rerun may need to rebuild the 512K and 1M prefixes.

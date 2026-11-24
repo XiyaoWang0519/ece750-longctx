@@ -127,9 +127,29 @@ HOST_BASELINE_CASES = (
            host_cpus=host) for host in (6, 12, 24) for tile in (None, 16384)),
     *(replace(case, host_cpus=6) for case in RETRIEVAL_CASES if case.schedule != 'fixed'),
 )
+# Fine10 GPU-only slowed above six host CPUs, so this set searches below six.
+FINE10_HOST_CASES = (
+    Case(CONTROL, 'absorbed', host_cpus=6),
+    *(Case(f'fine10-gpu{"-tile16k" if tile else ""}-h{host}', 'selected', fraction=.1, gpu_tile=tile,
+           host_cpus=host) for host in (1, 2, 3, 4, 6) for tile in (None, 16384)),
+    *(replace(case, host_cpus=6) for case in RETRIEVAL_CASES if case.fraction < 1 and case.schedule != 'fixed'),
+)
+# Every candidate in one job, because fine10 timing moved by about 20% between jobs.
+FINAL_CASES = (
+    Case(CONTROL, 'absorbed', host_cpus=6),
+    *(Case(f'gpu-only{"-tile16k" if tile else ""}-h{host}', 'absorbed', gpu_tile=tile, host_cpus=host)
+      for host, tile in ((4, 16384), (6, 16384), (12, 16384), (24, None), (24, 16384))),
+    *(Case(f'native-full-h{host}', cpu_tile=2048, schedule='two_ended', async_merge=True,
+           cpu_kernel='native', cpu_threads=6, cpu_chunk=64, host_cpus=host) for host in (4, 6)),
+    *(Case(f'fine10-gpu{"-tile16k" if tile else ""}-h{host}', 'selected', fraction=.1, gpu_tile=tile,
+           host_cpus=host) for host in (1, 2, 4, 6) for tile in (None, 16384)),
+    *(replace(case, name=f'{case.name}-h{host}', host_cpus=host) for case in RETRIEVAL_CASES
+      if case.fraction < 1 and case.schedule != 'fixed' for host in (1, 2, 4, 6)),
+)
 CASE_SETS = dict(overhead=CASES, merge=MERGE_CASES, merge_long=LONG_MERGE_CASES, native=NATIVE_CASES,
                  native_teams=NATIVE_TEAM_CASES, native_hosts=NATIVE_HOST_CASES, rounding=ROUNDING_CASES,
-                 retrieval=RETRIEVAL_CASES, host_baseline=HOST_BASELINE_CASES)
+                 retrieval=RETRIEVAL_CASES, host_baseline=HOST_BASELINE_CASES,
+                 fine10_hosts=FINE10_HOST_CASES, final_matrix=FINAL_CASES)
 
 
 def team_cpus(case):
@@ -206,14 +226,7 @@ def install_hooks(model, adapter, case, profile):
     return handles
 
 
-def trajectory(model, adapter, restore, ids, n, case, steps, profile=None):
-    if case.host_cpus:
-        pin_host(case.host_cpus)
-    cache = restore()
-    selector = adapter.selector
-    if selector is not None:
-        selector.fraction = case.fraction
-    before = dict(selector.metrics) if selector is not None and case.fraction < 1 else None
+def configure(adapter, case):
     adapter.decode_backend = case.backend
     adapter.split_cpu_share = case.share
     adapter.split_schedule = case.schedule
@@ -224,6 +237,17 @@ def trajectory(model, adapter, restore, ids, n, case, steps, profile=None):
     adapter.split_execution = 'concurrent' if case.share or case.schedule != 'fixed' else 'serial'
     adapter.decode_key_tile = case.gpu_tile or GPU_TILE
     adapter.split_cpu_key_tile = case.cpu_tile
+
+
+def trajectory(model, adapter, restore, ids, n, case, steps, profile=None):
+    if case.host_cpus:
+        pin_host(case.host_cpus)
+    cache = restore()
+    selector = adapter.selector
+    if selector is not None:
+        selector.fraction = case.fraction
+    before = dict(selector.metrics) if selector is not None and case.fraction < 1 else None
+    configure(adapter, case)
     adapter.split_observer = profile.stage if profile is not None else None
     handles = install_hooks(model, adapter, case, profile)
     timings, logits = [], []

@@ -4,22 +4,24 @@ Record of the experiment phase from November 22 to 23, 2026. All measurements ra
 
 ## Summary
 
-**Against the fastest GPU-only baseline we measured, exact CPU/GPU split decode is 4.89% faster at 512K and 11.83% faster at 1M. Adding fine10 retrieval raises the gain to 12.56% and 23.35%, with a larger logit difference.** The split paths below won all 12 paired rounds against that baseline.
+**In one job that timed every candidate in the same shuffled rounds, exact CPU/GPU split decode was 4.33% faster than the fastest GPU-only path at 512K and 11.46% faster at 1M. Fine10 retrieval alone was 5.77% and 10.37% faster. Fine10 with the paced split was 13.63% and 23.08% faster, with a larger logit difference.**
 
 | Method | 512K | Change | 1M | Change | Logit distance, 512K / 1M |
 |---|---:|---:|---:|---:|---:|
-| Fastest GPU-only | 1,929.5 ms | | 3,158.6 ms | | 1.64% / 1.68% |
-| Fine10 retrieval alone | 1,830.1 ms | -5.78%, 11/12 | 2,874.7 ms | -8.93%, 12/12 | 4.44% / 7.91% |
-| **CPU/GPU split, full history** | **1,850.9 ms** | **-4.89%, 12/12** | **2,793.4 ms** | **-11.83%, 12/12** | **1.94% / 1.95%** |
-| Fine10 + two-ended split | 1,747.6 ms | -11.16%, 12/12 | 2,493.3 ms | -20.92%, 12/12 | 4.36% / 8.00% |
-| **Fine10 + paced split** | **1,705.7 ms** | **-12.56%, 12/12** | **2,434.5 ms** | **-23.35%, 12/12** | **4.24% / 7.73%** |
+| Fastest GPU-only | 1,927.7 ms | | 3,155.6 ms | | 1.64% / 0% |
+| Fine10 retrieval alone | 1,825.6 ms | -5.77%, 9/12 | 2,816.9 ms | -10.37%, 12/12 | 4.44% / 7.93% |
+| **CPU/GPU split, full history** | **1,847.1 ms** | **-4.33%, 11/12** | **2,795.4 ms** | **-11.46%, 12/12** | **2.00% / 1.56%** |
+| Fine10 + two-ended split | 1,671.3 ms | -12.42%, 12/12 | 2,472.1 ms | -22.07%, 12/12 | 4.25% / 8.14% |
+| **Fine10 + paced split** | **1,666.0 ms** | **-13.63%, 12/12** | **2,419.2 ms** | **-23.08%, 12/12** | **4.28% / 8.20%** |
 
-Times are the median total of 16 decode steps (112 MLA layer decodes), from [job `e3fdeb35`](../results/kimi-host-baseline-20261123/README.md). The fastest GPU-only path used a 16K GPU tile, with 12 host CPUs at 512K and 24 at 1M. Logit distance is relative L2 from the 32K-tile GPU-only path.
+Times are the median total of 16 decode steps (112 MLA layer decodes), from the [final same-job matrix, job `a71d3a4a`](../results/kimi-final-matrix-20261123/README.md). Each row is the fastest case in its family. The fastest GPU-only path used 24 host CPUs, with a 16K GPU tile at 512K and a 32K tile at 1M. Logit distance is relative L2 from the 32K-tile GPU-only path. Under the project gates, the two 512K results that did not win all 12 rounds (full-history split and fine10 alone) are Unclassified, and every other change above is Faster.
 
 The result offers two operating points:
 
-- **Exact.** Full history with the split approximates nothing, and gains 4.89% at 512K and 11.83% at 1M.
-- **Fastest.** Fine10 with the split gains 12.56% and 23.35%, but its logits move two to four times as far from GPU-only.
+- **Exact.** Full history with the split uses no retrieval approximation, and gains 4.33% at 512K and 11.46% at 1M. At 1M it is as fast as fine10 alone.
+- **Fastest.** Fine10 with the split gains 13.63% and 23.08%, but its logits move two to five times as far from GPU-only.
+
+**Fine10 timing is less stable than full-history timing.** The same fine10 computation took between 2,372 and 2,960 ms at 1M across three jobs, and the cause was not identified. At equal host size, the paced split beat fine10 alone in all three jobs, in every round. In one of those jobs, fine10 on a single host CPU was unusually fast, and the split did not clearly beat that case. See [section 11](#11-final-same-job-matrix).
 
 Three changes produced the split result:
 
@@ -31,9 +33,9 @@ The best configuration of the server's 12 cores is **six cores for the CPU atten
 
 What this phase does not establish:
 
-- **Numerical equivalence.** Split logits differ from GPU-only by about 2.0% in relative L2. Regrouping the same GPU-only sum moves them by 1.3% to 1.7%. All paths chose the same top-1 token on 16 of 16 teacher-forced steps. No high-precision reference has been computed.
+- **Numerical equivalence.** Full-history split logits differ from GPU-only by 1.6% to 2.0% in relative L2. Regrouping the same GPU-only sum moves them by 1.3% to 1.7%. The full-history paths chose the same top-1 token on 16 of 16 teacher-forced steps. No high-precision reference has been computed.
 - **A held-out configuration.** The project owner waived the fresh-prefix rule for this phase, so the final configuration was chosen and reported on the same 512K and 1M prefixes.
-- **Answer quality.** This phase measures decode time and logit agreement. It does not evaluate answers, so the cost of fine10's larger logit difference is unknown.
+- **Answer quality at long context.** All four paths answered 24 of 24 synthetic questions correctly at 128K, so that test found no loss but cannot rank them. It says nothing direct about 512K or 1M. See [section 12](#12-answer-quality-at-128k).
 - **The proposal's sparsity question.** The proposal asked whether a hybrid model is more or less sensitive to KV sparsification than a standard-attention model. That comparison was not run and remains future work.
 
 ## Question
@@ -120,7 +122,10 @@ A candidate is compared with its control round by round.
 | 8 | [Host and team placement](../results/kimi-native-hosts-20261123/README.md) | `de45a166` | Was the slowdown core contention? | Yes for the partition time. Six and six is the best split. |
 | 9 | [Rounding control](../results/kimi-rounding-control-20261123/README.md) | `56ee7390` | Which GPU tile is fastest, and how large is rounding drift? | -7.00% and -12.71% against the fastest six-CPU GPU tile. |
 | 10 | [Fine10 split](../results/kimi-retrieval-split-20261123/README.md) | `ed1deb89` | Does the split help on the retrieved set? | Yes. The written prediction of a tie or loss was wrong. |
-| 11 | [Host-core baseline](../results/kimi-host-baseline-20261123/README.md) | `e3fdeb35` | Do the gains survive a GPU-only baseline with every core? | Yes, smaller. **These are the headline figures.** |
+| 11 | [Host-core baseline](../results/kimi-host-baseline-20261123/README.md) | `e3fdeb35` | Do the gains survive a GPU-only baseline with every core? | Yes, smaller. Superseded by run 14. |
+| 12 | [Fine10 host sizes](../results/kimi-fine10-hosts-20261123/README.md) | `c3b72eff` | Is fine10 faster on fewer host CPUs? | In this job, yes, and the split no longer clearly beat it at 1M. Did not repeat. |
+| 13 | [Answer quality](../results/kimi-split-quality-20261123/README.md) | `3f0ee291` | Do the paths change answers? | All four paths 24/24 at 128K. |
+| 14 | [Final same-job matrix](../results/kimi-final-matrix-20261123/README.md) | `a71d3a4a` | Which path wins when all run in the same rounds? | **These are the headline figures.** |
 
 ## Results
 
@@ -239,6 +244,8 @@ The proposal's design splits attention over the retrieved part of the history, s
 
 ### 9. Fair host-core baseline
 
+The figures in this section are superseded by [section 11](#11-final-same-job-matrix). They are kept because they show why the host size matters.
+
 A GPU-only path has no CPU team, so it could use cores that the split path gives to that team. [Job `e3fdeb35`](../results/kimi-host-baseline-20261123/README.md) gave each GPU-only path 6, 12 and 24 host CPUs at two GPU tiles.
 
 | Path, 16K GPU tile | 6 host CPUs | 12 | 24 |
@@ -249,11 +256,67 @@ A GPU-only path has no CPU team, so it could use cores that the split path gives
 | Fine10 GPU-only, 1M | **2,874.7 ms** | 3,750.8 ms | 4,278.4 ms |
 
 - **More host cores helped GPU-only by 1% to 3%.** That reduced the split's gain from 7.00% to 4.89% at 512K and from 12.71% to 11.83% at 1M. The paired wins stayed at 12 of 12.
-- **Fine10 got much slower with more host threads.** This run did not find the cause, and it did not test fewer than six.
+- **Fine10 got much slower with more host threads.** This run did not find the cause, and it did not test fewer than six. Sections 10 and 11 test smaller hosts.
 - **Exact split and fine10 alone are close.** Against fine10 GPU-only, the full-history split was +1.18% at 512K (faster in 4 of 12 rounds) and -2.47% at 1M (9 of 12). Neither result is a clear win, and the previous job's ordering at 512K was reversed.
 - **The combination is fastest.** Fine10 with the paced split beat fine10 alone by 6.37% at 512K and 15.38% at 1M, and beat the exact split by 8.28% and 12.80%, each in 12 of 12 rounds.
 
 Choosing the paced split from two split variants on these prefixes can flatter it slightly. The two-ended variant gives the more cautious combined figures: -11.16% and -20.92%.
+
+### 10. Fine10 on fewer host CPUs
+
+[Job `c3b72eff`](../results/kimi-fine10-hosts-20261123/README.md) tested fine10 GPU-only on 1, 2, 3, 4 and 6 host CPUs at two GPU tiles.
+
+| | 512K | 1M |
+|---|---:|---:|
+| Full-history GPU-only, 6 host CPUs | 1,935.9 ms | 3,050.3 ms |
+| Fastest fine10 GPU-only | 1,763.1 ms (16K tile, 4 host) | 2,086.0 ms (32K tile, 1 host) |
+| Fine10 two-ended split | 1,662.9 ms | 2,086.3 ms |
+| Fine10 paced split | 1,681.9 ms | 2,026.5 ms |
+
+Against the fastest fine10 GPU-only case, neither split clearly won at 1M: two-ended was +1.29% (5/12, Slower) and paced was -1.45% (6/12, Unclassified). At 512K they were -3.70% (8/12) and -4.44% (10/12), both Unclassified.
+
+This job's fine10 timing was about 20% faster than the jobs on either side of it, which is why the next run put every candidate in one job.
+
+### 11. Final same-job matrix
+
+[Job `a71d3a4a`](../results/kimi-final-matrix-20261123/README.md) timed 24 cases in the same 12 shuffled rounds at each length. The reading was written before the run.
+
+| Comparison, fastest case in each family | 512K | 1M |
+|---|---|---|
+| Exact split vs full-history GPU-only | -4.33%, 11/12, Unclassified | **-11.46%, 12/12, Faster** |
+| Fine10 GPU-only vs full-history GPU-only | -5.77%, 9/12, Unclassified | **-10.37%, 12/12, Faster** |
+| Fine10 paced split vs fine10 GPU-only | -8.31%, 11/12, Unclassified | **-16.51%, 12/12, Faster** |
+| Fine10 paced split vs full-history GPU-only | **-13.63%, 12/12, Faster** | **-23.08%, 12/12, Faster** |
+| Fine10 GPU-only vs exact split | -1.38%, 7/12, Unclassified | +0.78%, 5/12, Tie |
+
+- **The exact split and fine10 alone are about equally fast.** The exact split reaches that speed without a retrieval approximation.
+- **Retrieval and the split stack in this job.** The combination is the fastest path at both lengths.
+- **The two-ended variant is close.** It gives the more cautious combined figures of -12.42% and -22.07%, in 12 of 12 rounds.
+
+**Stability across jobs.** Three jobs ran fine10 GPU-only with a 16K tile on six host CPUs. At 1M they selected the same 11,752,888 tokens, transferred the same bytes and produced the same logit hash, so the work was identical. Their times differ:
+
+| Job | Full GPU-only, 6 host | Fine10 GPU-only, 16K, 6 host | Fine10 paced split, 6 host | Split vs fine10, same host |
+|---|---:|---:|---:|---:|
+| `e3fdeb35` | 3,208.9 ms | 2,874.7 ms | 2,434.5 ms | -15.38%, 12/12 |
+| `c3b72eff` | 3,050.3 ms | 2,372.1 ms | 2,026.5 ms | -14.12%, 12/12 |
+| `a71d3a4a` | 3,174.3 ms | 2,960.4 ms | 2,451.8 ms | -17.78%, 12/12 |
+
+At 512K, the same comparison was -6.37%, -12.59% and -9.05%, also 12 of 12 each. So at equal host size, the split's gain over fine10 repeated in all three jobs. The fastest host size for fine10 did not: one host CPU took 2,086.0 ms in `c3b72eff` and 3,169.8 ms in `a71d3a4a`. The cause of the job-to-job movement was not identified. A read-only check during these runs showed another user's CPU job using about 3.3 cores, but no run isolated it as the cause.
+
+### 12. Answer quality at 128K
+
+[Job `3f0ee291`](../results/kimi-split-quality-20261123/README.md) ran 24 synthetic questions (12 needle, 12 two-hop) with one shared prefill per question, then free-running greedy decode of up to 512 tokens on each path.
+
+| Path | Correct | Same tokens as full-history GPU-only |
+|---|---:|---:|
+| Full-history GPU-only | 24/24 | reference |
+| Full-history split | 24/24 | 17 |
+| Fine10 GPU-only | 24/24 | 13 |
+| Fine10 split | 24/24 | 12 |
+
+- **No path lost an answer**, and every path stopped normally on every question.
+- **Wording changed on two-hop questions.** All paths matched the reference on the 12 needle questions. On the 12 two-hop questions, the matches were 5, 1 and 0 for full-history split, fine10 GPU-only and fine10 split.
+- **The test reached its ceiling.** With 24 of 24 correct, the one-sided 95% lower bound on accuracy is 88.3%, so a loss below about 12 points would not show. These are synthetic questions at 128K, and the result does not establish quality at 512K or 1M.
 
 ## Balance point
 
@@ -291,7 +354,7 @@ Two limits apply to the top-1 result. Steps are teacher-forced, so a different t
 
 **Safe wording for the exact split:** "Logit differences are the same order as the rounding drift from regrouping the GPU-only sum, with top-1 agreement on all 16 steps." Do not say the outputs are identical.
 
-**Retrieval is a different kind of difference.** Fine10 discards about 90% of history blocks. Its logits are 4.2% to 4.4% from GPU-only at 512K and 7.7% to 8.1% at 1M. At 512K, some fine10 paths agreed on the top-1 token in 15 of 16 steps. The split adds little beyond that: split and GPU-only fine10 paths differ by 1.2% to 2.9%, similar to the 1.4% to 2.5% between fine10 GPU tiles.
+**Retrieval is a different kind of difference.** Fine10 discards about 90% of history blocks. Across the runs, its logits are 4.2% to 4.4% from GPU-only at 512K and 7.7% to 8.3% at 1M. At 512K, some fine10 paths agreed on the top-1 token in 15 of 16 steps. The split adds little beyond that: split and GPU-only fine10 paths differ by 0.9% to 3.0%, similar to the 1.4% to 2.5% between fine10 GPU tiles.
 
 ## Limits
 
@@ -303,7 +366,9 @@ Two limits apply to the top-1 result. Steps are teacher-forced, so a different t
 - **The split uses more of the machine.** It keeps six more CPU cores busy than GPU-only. Power and energy were not measured.
 - **Defaults are unchanged.** The new paths are opt-in. The default schedule is `fixed` and the default CPU kernel is `torch`.
 - **Thread scaling is below linear.** The cause (clock speed, memory or cache) was not measured.
-- **The fine10 baseline may not be at its best host size.** It was fastest at six host CPUs, the smallest size tested, and slowed sharply above that. A smaller host could change the fine10 comparisons. The full-history headline does not depend on this.
+- **Fine10 timing moved between jobs.** Identical fine10 work took 2,372 to 2,960 ms at 1M across three jobs, and its fastest host size changed. The cause was not identified. Use the same-job comparisons, and do not quote a fine10 time from one job against another.
+- **The CPU was not isolated.** We had the GPU to ourselves during the final runs, but another user's CPU job used about 3.3 cores on the same server.
+- **Picking the fastest case favors each family.** Each headline row is the fastest of up to eight configurations, chosen on the same rounds it is reported on.
 - **The hybrid-versus-standard sparsity comparison was not run.** It is future work.
 
 ## Mistakes and corrections
@@ -317,6 +382,8 @@ Two limits apply to the top-1 result. Steps are teacher-forced, so a different t
 | Early progress reports quoted -8.07% and -13.33%. | These used the 32K-tile control, which is not the fastest GPU-only baseline. | Replaced first by -7.00% and -12.71%, then by the host-core baseline below. |
 | Every GPU-only baseline used six host CPUs while the split used twelve cores. | The -7.00% and -12.71% figures overstated the gain. | Job `e3fdeb35` gave GPU-only up to 24 host CPUs. The headline is now -4.89% and -11.83%. |
 | We predicted the split would tie or lose on fine10. | The prediction was wrong. It assumed fine10 cuts attention time to about 10%. | The prediction and its failure are kept in the [run README](../results/kimi-retrieval-split-20261123/README.md). |
+| After job `c3b72eff`, a progress report said the split added no clear gain on top of fine10 at 1M. | That reading compared the split with a one-host fine10 time that did not repeat. | The [final matrix](../results/kimi-final-matrix-20261123/README.md) measured -16.51%, 12/12. The earlier job's result is kept and listed as a limit. |
+| Figures of -4.89%, -11.83%, -12.56% and -23.35% were the headline after job `e3fdeb35`. | They came from a job that did not include fine10's smaller host sizes. | Replaced by the same-job figures of -4.33%, -11.46%, -13.63% and -23.08%. |
 
 ## Using the new paths
 
@@ -351,9 +418,10 @@ Per-job source copies, compiled kernels and duplicate console logs inside `resul
 
 Before this record was written:
 
-- All 523 files listed in the ten `result.sha256` manifests passed SHA-256 verification.
-- All 337 per-job source copies matched their job's `benchmark-source.tgz`.
-- Every median, paired change, win count and gate for the nine merge-probe jobs was recomputed from the raw logs and matched the stored summaries. For the two asynchronous-merge jobs, the percentages agree to about 1e-14, because those summaries predate the exact-fraction arithmetic.
+- All 688 files listed in the 13 `result.sha256` manifests passed SHA-256 verification.
+- All 446 per-job source copies matched their job's `benchmark-source.tgz`.
+- All 20 stored summaries from the 11 merge-probe jobs were recomputed from the raw logs and matched. For the two asynchronous-merge jobs, the percentages agree to about 1e-14, because those summaries predate the exact-fraction arithmetic.
+- The answer-quality counts were recomputed from `quality.jsonl` and matched the stored summary.
 
 To check a run from a fresh clone:
 

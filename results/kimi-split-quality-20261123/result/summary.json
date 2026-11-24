@@ -1,0 +1,52 @@
+{
+  "questions_planned": 24,
+  "questions_complete": 24,
+  "finished": true,
+  "paths": {
+    "full-gpu": {
+      "correct": 24,
+      "strict_answer_only": 10,
+      "normal_stops": 24,
+      "correct_by_task": {
+        "needle": 12,
+        "two_hop": 12
+      },
+      "same_tokens_as_reference": 24,
+      "median_generated_tokens": 95.5
+    },
+    "full-split": {
+      "correct": 24,
+      "strict_answer_only": 10,
+      "normal_stops": 24,
+      "correct_by_task": {
+        "needle": 12,
+        "two_hop": 12
+      },
+      "same_tokens_as_reference": 17,
+      "median_generated_tokens": 93.0
+    },
+    "fine10-gpu": {
+      "correct": 24,
+      "strict_answer_only": 10,
+      "normal_stops": 24,
+      "correct_by_task": {
+        "needle": 12,
+        "two_hop": 12
+      },
+      "same_tokens_as_reference": 13,
+      "median_generated_tokens": 77.5
+    },
+    "fine10-split": {
+      "correct": 24,
+      "strict_answer_only": 10,
+      "normal_stops": 24,
+      "correct_by_task": {
+        "needle": 12,
+        "two_hop": 12
+      },
+      "same_tokens_as_reference": 12,
+      "median_generated_tokens": 92.5
+    }
+  },
+  "disagreements": []
+}

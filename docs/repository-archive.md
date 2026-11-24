@@ -4,7 +4,7 @@ Write all project reports in English, including generated Markdown reports, inte
 
 ## November 23, 2026 archive update
 
-The repository now holds the [two-ended CPU/GPU phase](kimi-two-ended-cpu-gpu-20261123.md): source, tests, READMEs, job scripts, receipts, frozen `benchmark-source.tgz` files, raw `measure*.jsonl` logs, summaries and hardware records. This includes the fine10 split and host-core baseline runs. Per-job source copies, compiled kernels and console logs under each `result/` folder stay local through `.gitignore`, and each job's source remains in its `benchmark-source.tgz`. Their entries in `result.sha256` therefore need the filter shown in the record when checking a fresh clone.
+The repository now holds the [two-ended CPU/GPU phase](kimi-two-ended-cpu-gpu-20261123.md): source, tests, READMEs, job scripts, receipts, frozen `benchmark-source.tgz` files, raw `measure*.jsonl` logs, summaries and hardware records. This includes the fine10 split, host-core baseline, fine10 host-size, answer-quality and final same-job matrix runs. Per-job source copies, compiled kernels and console logs under each `result/` folder stay local through `.gitignore`, and each job's source remains in its `benchmark-source.tgz`. Their entries in `result.sha256` therefore need the filter shown in the record when checking a fresh clone.
 
 ## November 17, 2026 archive update
 

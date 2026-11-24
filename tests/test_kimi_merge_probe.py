@@ -1,7 +1,8 @@
 import unittest
 
 from analysis.kimi_merge_probe import paired, summarize, verdict
-from bench.kimi_overhead_probe import (HOST_BASELINE_CASES, LONG_MERGE_CASES, MERGE_CASES,
+from bench.kimi_overhead_probe import (FINAL_CASES, FINE10_HOST_CASES, HOST_BASELINE_CASES,
+                                       LONG_MERGE_CASES, MERGE_CASES,
                                        NATIVE_CASES, NATIVE_CPUS, NATIVE_HOST_CASES,
                                        NATIVE_TEAM_CASES, RETRIEVAL_CASES, ROUNDING_CASES, team_cpus)
 from dataclasses import asdict
@@ -166,6 +167,30 @@ class MergeProbeTests(unittest.TestCase):
             if case.cpu_threads:
                 self.assertEqual(case.host_cpus, 6)
                 self.assertFalse(set(team_cpus(case)) & set(range(case.host_cpus)))
+
+    def test_fine10_host_cases_search_below_six_cpus(self):
+        names = [case.name for case in FINE10_HOST_CASES]
+        self.assertEqual(len(names), len(set(names)))
+        grid = {(case.host_cpus, case.gpu_tile) for case in FINE10_HOST_CASES if case.backend == 'selected'}
+        self.assertEqual(grid, {(host, tile) for host in (1, 2, 3, 4, 6) for tile in (None, 16384)})
+        splits = [case for case in FINE10_HOST_CASES if case.backend == 'split']
+        self.assertEqual(len(splits), 2)
+        self.assertTrue(all(case.host_cpus == 6 and case.fraction == .1 for case in splits))
+
+    def test_final_matrix_holds_every_candidate(self):
+        names = [case.name for case in FINAL_CASES]
+        self.assertEqual(len(names), 24)
+        self.assertEqual(len(names), len(set(names)))
+        self.assertTrue(all(case.host_cpus for case in FINAL_CASES))
+        fine = {(case.host_cpus, case.gpu_tile) for case in FINAL_CASES if case.backend == 'selected'}
+        self.assertEqual(fine, {(host, tile) for host in (1, 2, 4, 6) for tile in (None, 16384)})
+        for case in FINAL_CASES:
+            if case.cpu_threads:
+                team = team_cpus(case)
+                self.assertEqual(team, (6, 7, 8, 9, 10, 11))
+                self.assertFalse(set(team) & set(range(case.host_cpus)))
+        retrieved = [case for case in FINAL_CASES if case.backend == 'split' and case.fraction < 1]
+        self.assertEqual(sorted(case.host_cpus for case in retrieved), [1, 1, 2, 2, 4, 4, 6, 6])
 
     def test_host_baseline_compares_with_the_fastest_gpu_path(self):
         times = {case.name: 1000. for case in HOST_BASELINE_CASES}

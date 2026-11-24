@@ -1,0 +1,1 @@
+/dev/shm/group1-kimi-fair-split-512k-r2.OVqdKRzD/prefix/train-524288.pt: OK
