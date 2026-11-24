@@ -1,56 +1,65 @@
 # Documentation map
 
-Start with the [project README](../README.md). If you are co-writing the final report, read the guide pages in the order below.
+Start with the [project README](../README.md). The folders are numbered in reading order, and every page opens with a **Label** line that says whether it belongs in the final report.
 
-## Guide
+The report covers **decode acceleration for context that accumulates incrementally**, using the two-ended CPU/GPU split on Kimi Linear. Anything outside that line is labeled Context, Out of scope or Archive.
+
+## Labels
+
+| Label | Folder | Meaning |
+|---|---|---|
+| **IN REPORT** | [1-report/](1-report/) | The main line. Write the report from these pages and cite numbers only through the [evidence map](1-report/evidence-map.md). |
+| **CONTEXT** | [2-context/](2-context/) | Project history and background. Use it for motivation, related work or limitations, not as a reported result. |
+| **OUT OF SCOPE** | [3-out-of-scope/](3-out-of-scope/) | Side tracks. **Do not put them in the report.** Kept for history. |
+| **ARCHIVE** | [4-archive/](4-archive/) | Original working logs, preserved as written. Numbers may be superseded. |
+
+The experiment index also gives each run a **status** (current, superseded, failed or cancelled). Status says whether a result still stands. The label says whether it belongs in the report. A current result can still be out of scope, as the flash prefill runs are.
+
+## 1-report: IN REPORT
 
 | Page | Use it to |
 |---|---|
-| [Timeline](guide/timeline.md) | Follow each phase, why the direction changed and what failed |
-| [Experiment index](guide/experiments.md) | Find any experiment, its outcome and its status |
-| [Results-to-evidence map](guide/evidence-map.md) | Copy a headline number with its source and safe wording |
-| [Glossary](guide/glossary.md) | Look up project terms and gate labels |
-| [Quality status](guide/quality-status.md) | Find the full answer-quality tables at 512K and 1M |
+| [Two-ended CPU/GPU decode](1-report/kimi-two-ended-cpu-gpu-20261123.md) | **Authoritative final record**: method, all 14 runs, configuration |
+| [Results-to-evidence map](1-report/evidence-map.md) | Copy a headline number with its source and safe wording |
+| [Quality status](1-report/quality-status.md) | Answer-quality tables at 512K and 1M |
+| [Glossary](1-report/glossary.md) | Define project terms and gate labels |
+| [figures/](1-report/figures/) | README and report figures, with the script that draws them |
 
-## Current records
+## 2-context: CONTEXT
 
-These files stay directly under `docs/` because code, frozen results or the `Makefile` cite these exact paths. **Do not move or rename them.**
-
-| Record | Topic | Cited by |
-|---|---|---|
-| [kimi-two-ended-cpu-gpu-20261123.md](kimi-two-ended-cpu-gpu-20261123.md) | **Authoritative final record** | Two run READMEs |
-| [kimi-simulator-experiment-20261117.md](kimi-simulator-experiment-20261117.md) | Simulator v5 evaluation and the step 23/30 diagnosis | Two run reports |
-| [kimi-workload-simulator.md](kimi-workload-simulator.md) | Simulator user guide | `Makefile` |
-| [kimi-delta-simulator.md](kimi-delta-simulator.md) | Relative-runtime predictor study | One run report |
-| [kimi-simulator-proof-protocol-20261103.md](kimi-simulator-proof-protocol-20261103.md) | Protocol for the first simulator validation | Export script and frozen JSON |
-| [kimi-concurrent-protocol-20261104.md](kimi-concurrent-protocol-20261104.md) | Protocol for the concurrency validation | Export script and frozen JSON |
-| [repository-archive.md](repository-archive.md) | What is archived and how to reproduce it | One run README |
-
-## Dated records by topic
-
-| Folder | Contents |
+| Page | Use it to |
 |---|---|
-| [records/background/](records/background/) | Related-paper review |
-| [records/1m-quality-diagnosis/](records/1m-quality-diagnosis/) | Diagnosis of the failed 1M two-hop question |
-| [records/prefill/](records/prefill/) | Flash prefill work, now outside the report's scope |
-| [records/cpu-split/](records/cpu-split/) | First CPU attention and split implementation |
-| [records/simulator/](records/simulator/) | Profiling, simulator validation and concurrency |
-| [records/operations/](records/operations/) | GPU queue incident record, in Chinese with an English translation |
+| [Timeline](2-context/timeline.md) | Follow each phase and why the direction changed. Each phase has a **Report use** column |
+| [Experiment index](2-context/experiments.md) | Find any run under `results/`, with its status and report use |
+| [related-papers/](2-context/related-papers/) | CS 854 reading review, for the related-work section |
+| [cpu-split-first-attempt/](2-context/cpu-split-first-attempt/) | First CPU attention and fixed split (phase 8), the precursor of the final method |
+| [1m-quality-diagnosis/](2-context/1m-quality-diagnosis/) | Diagnosis of the failed 1M two-hop question (phase 6), for the limitations section |
 
-## Archive
+## 3-out-of-scope: OUT OF SCOPE
 
-These files are the original working logs. Their content is preserved, and only their links were updated. Use them for history. For current claims, use the guide and the final record.
+| Folder | Why it is out |
+|---|---|
+| [flash-prefill/](3-out-of-scope/flash-prefill/) | FlashAttention **prefill** (phase 7). The report covers decode only. |
+| [simulator/](3-out-of-scope/simulator/) | Profiling and runtime simulator (phase 9). A planning tool whose speed predictions were replaced by direct same-job measurement. The `make simulator` guide also lives here. |
+| [operations/](3-out-of-scope/operations/) | GPU queue incident on `nebula20`, in Chinese with an English translation. Operational, not research. |
+
+## 4-archive: ARCHIVE
 
 | File | Was |
 |---|---|
-| [archive/readme-history-20261123.md](archive/readme-history-20261123.md) | Root `README.md`, including the Qwen implementation notes |
-| [archive/plan-history-20261123.md](archive/plan-history-20261123.md) | Root `PLAN.md` |
-| [archive/handoff-log-20261123.md](archive/handoff-log-20261123.md) | Root `HANDOFF.md`, the full agent log |
+| [readme-history-20261123.md](4-archive/readme-history-20261123.md) | Old root `README.md`, including the Qwen implementation notes |
+| [plan-history-20261123.md](4-archive/plan-history-20261123.md) | Old root `PLAN.md` |
+| [handoff-log-20261123.md](4-archive/handoff-log-20261123.md) | Old root `HANDOFF.md`, the full agent log |
+| [repository-archive.md](4-archive/repository-archive.md) | What the repository archives and how to reproduce older runs |
 
-## Naming rules
+## Redirect stubs at the top of `docs/`
 
-- **Guide pages** use a short lowercase name with no date, because they are kept up to date.
-- **Dated records** use `<topic>-<YYYYMMDD>.md`, with the date the work ran. They live in `records/<topic>/`. Records describe what was true at that date, so correct them only by adding a dated note.
+The six `kimi-*.md` and `repository-archive.md` files directly under `docs/` are **one-line redirects**, not documents. They stay because frozen files under `results/` cite those exact paths. Do not edit them or link to them; follow the link inside to the real page.
+
+## Rules for new pages
+
+- **Put each new page in the folder that matches its label**, and start it with the same `> **Label: ...**` line as its neighbors.
+- **Guide pages** (timeline, index, evidence map, glossary, quality status) have short lowercase names with no date, because they are kept up to date.
+- **Dated records** use `<topic>-<YYYYMMDD>.md`, with the date the work ran. They describe what was true at that date, so correct them only by adding a dated note.
 - **Protocols** end in `-protocol-<YYYYMMDD>.md` and are written before the run they describe.
-- **Archive files** end in `-history-<YYYYMMDD>.md` or `-log-<YYYYMMDD>.md`, with the date they were retired.
-- **Run folders** under `results/` keep their original names. Index them in the [experiment index](guide/experiments.md) and never rename them.
+- **Run folders** under `results/` keep their original names. Index them in the [experiment index](2-context/experiments.md) and never rename or edit them.

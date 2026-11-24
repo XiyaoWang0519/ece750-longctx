@@ -12,7 +12,7 @@ The report covers **decode acceleration for context that accumulates incremental
 
 ## Main result
 
-![Decode time of the four paths at 512K and 1M context](docs/figures/final-matrix.png)
+![Decode time of the four paths at 512K and 1M context](docs/1-report/figures/final-matrix.png)
 
 Median time for 16 decode steps, from one job (`a71d3a4a`) that timed every path in the same 12 shuffled rounds on one RTX PRO 6000 96 GB:
 
@@ -23,16 +23,16 @@ Median time for 16 decode steps, from one job (`a71d3a4a`) that timed every path
 | **CPU/GPU split, full history** | **1,847.1 ms** | **-4.33%, 11/12** | **2,795.4 ms** | **-11.46%, 12/12** |
 | **Fine10 + paced split** | **1,666.0 ms** | **-13.63%, 12/12** | **2,419.2 ms** | **-23.08%, 12/12** |
 
-`9/12` means the path was faster in 9 of 12 paired rounds. Each percentage is the median of the per-round changes, so it differs slightly from the ratio of the two medians shown. Before quoting a number, check the [results-to-evidence map](docs/guide/evidence-map.md).
+`9/12` means the path was faster in 9 of 12 paired rounds. Each percentage is the median of the per-round changes, so it differs slightly from the ratio of the two medians shown. Before quoting a number, check the [results-to-evidence map](docs/1-report/evidence-map.md).
 
 - **Full-history split.** Uses no retrieval approximation. Its logits differ from GPU-only by 1.6% to 2.0%, against 1.3% to 1.7% from regrouping the same GPU-only sum.
 - **Fine10 + paced split.** The fastest path. It attends to about 10% of the history, and its logits differ from GPU-only by 4.2% to 8.3%.
 - **Answer quality.** All four tested paths answered 24 of 24 synthetic questions correctly at 128K. At 512K and 1M, none of the faster paths answered fewer questions than GPU-only decode on 24 synthetic questions per length, and the exact split matched GPU-only on every question. At 512K every path scored 23/24. At 1M, GPU-only and the exact split scored 15/24 and both fine10 paths 16/24. The low 1M score comes from two-hop questions, where GPU-only itself answered 3 of 12.
-- **Quality limits.** Each length uses one passage, the 1M passage repeats part of the corpus, and 24 questions cannot rule out a small loss. Full tables are on the [quality status page](docs/guide/quality-status.md).
+- **Quality limits.** Each length uses one passage, the 1M passage repeats part of the corpus, and 24 questions cannot rule out a small loss. Full tables are on the [quality status page](docs/1-report/quality-status.md).
 
 ## How the system works
 
-![Which part of the history the GPU and the CPU compute in each of the four paths](docs/figures/decode-methods.png)
+![Which part of the history the GPU and the CPU compute in each of the four paths](docs/1-report/figures/decode-methods.png)
 
 Each row is one decode path, and each bar is the history from the oldest token to the newest. The figure is a schematic: the fine10 block positions are illustrative.
 
@@ -42,19 +42,28 @@ Each row is one decode path, and each bar is the history from the oldest token t
 4. **Native CPU kernel.** A C and AVX-512 kernel runs the CPU side 2.85 times as fast as PyTorch at six threads in the same run.
 5. **Optional retrieval.** Fine10 picks about 10% of the history for each query. The split can run on that selected set too.
 
-The best use of the server's 12 cores is six for CPU attention and six for the host threads that drive the GPU. New terms are defined in the [glossary](docs/guide/glossary.md).
+The best use of the server's 12 cores is six for CPU attention and six for the host threads that drive the GPU. New terms are defined in the [glossary](docs/1-report/glossary.md).
 
 ## Where to read next
+
+The documentation is split by whether it belongs in the final report. Every page opens with its label.
+
+| Folder | Label | Contents |
+|---|---|---|
+| [docs/1-report/](docs/1-report/) | **In report** | Final record, evidence map, quality status, glossary, figures |
+| [docs/2-context/](docs/2-context/) | Context | Timeline, experiment index, related papers, earlier attempts |
+| [docs/3-out-of-scope/](docs/3-out-of-scope/) | **Out of scope, not in the report** | Flash prefill, simulator, queue incident |
+| [docs/4-archive/](docs/4-archive/) | Archive | Original working logs |
 
 | If you want to | Read |
 |---|---|
 | Find any document | [Documentation map](docs/README.md) |
-| Understand how the project got here | [Project timeline](docs/guide/timeline.md) |
-| Look up one experiment | [Experiment index](docs/guide/experiments.md) |
-| Write a number into the report | [Results-to-evidence map](docs/guide/evidence-map.md) |
-| Look up a term | [Glossary](docs/guide/glossary.md) |
-| Check answer quality at 512K and 1M | [Quality status](docs/guide/quality-status.md) |
-| Read the full final record | [Two-ended CPU/GPU decode](docs/kimi-two-ended-cpu-gpu-20261123.md) |
+| Write a number into the report | [Results-to-evidence map](docs/1-report/evidence-map.md) |
+| Read the full final record | [Two-ended CPU/GPU decode](docs/1-report/kimi-two-ended-cpu-gpu-20261123.md) |
+| Check answer quality at 512K and 1M | [Quality status](docs/1-report/quality-status.md) |
+| Look up a term | [Glossary](docs/1-report/glossary.md) |
+| Understand how the project got here | [Project timeline](docs/2-context/timeline.md) |
+| Look up one experiment | [Experiment index](docs/2-context/experiments.md) |
 
 ## Reproduce
 
@@ -70,7 +79,7 @@ python -m analysis.kimi_merge_probe results/kimi-final-matrix-20261123/result/me
 python -m analysis.kimi_merge_probe results/kimi-final-matrix-20261123/result/measure-1m.jsonl --output /tmp/summary-1m.json
 ```
 
-Build the portable workload simulator from a committed checkout ([guide](docs/kimi-workload-simulator.md)):
+Build the portable workload simulator from a committed checkout ([guide](docs/3-out-of-scope/simulator/kimi-workload-simulator.md)):
 
 ```bash
 make simulator
@@ -82,7 +91,7 @@ Run the test suite, which also needs PyTorch and the packages in `requirements.t
 PYTHONPATH=.:tests python -m unittest discover -s tests -p 'test_*.py'
 ```
 
-A new GPU measurement needs the course server, the `gpu-submit` queue, the model weights and the prefix tensors, which are not in this repository. The configuration is in [Using the new paths](docs/kimi-two-ended-cpu-gpu-20261123.md#using-the-new-paths), and the archive rules are in [Repository archive](docs/repository-archive.md).
+A new GPU measurement needs the course server, the `gpu-submit` queue, the model weights and the prefix tensors, which are not in this repository. The configuration is in [Using the new paths](docs/1-report/kimi-two-ended-cpu-gpu-20261123.md#using-the-new-paths), and the archive rules are in [Repository archive](docs/4-archive/repository-archive.md).
 
 ## Repository layout
 
@@ -96,4 +105,4 @@ A new GPU measurement needs the course server, the `gpu-submit` queue, the model
 | `scripts/` | Job scripts and helpers |
 | `examples/` | Simulator example inputs |
 | `results/` | Frozen run evidence. **Do not rename or edit.** |
-| `docs/` | Project documentation |
+| `docs/` | Project documentation, grouped by report label. Start at [docs/README.md](docs/README.md) |
