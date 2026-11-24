@@ -4,6 +4,8 @@
 transformers==5.19.0
 accelerate
 numpy
+matplotlib
+safetensors
 # Optional, installed by scripts/round1.sh and checked by bench/check_gdn.py:
 #   flash-linear-attention, causal-conv1d  (fused GDN kernels)
 #   bitsandbytes                           (9B in NF4)
