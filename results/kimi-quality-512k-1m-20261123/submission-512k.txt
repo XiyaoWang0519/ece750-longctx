@@ -1,0 +1,4 @@
+keeper 121581
+Job queued successfully.
+Task ID : ed2b47e5-7028-4717-9c20-5a67e0c2ba5a
+Log file: /dev/shm/group1-kimi-quality-long.iUPpnViI/gpu_job_121582.log

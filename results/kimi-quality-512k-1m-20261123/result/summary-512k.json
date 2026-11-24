@@ -1,0 +1,67 @@
+{
+  "questions_planned": 24,
+  "questions_complete": 24,
+  "finished": true,
+  "paths": {
+    "full-gpu": {
+      "correct": 23,
+      "strict_answer_only": 12,
+      "normal_stops": 24,
+      "correct_by_task": {
+        "needle": 12,
+        "two_hop": 11
+      },
+      "same_tokens_as_reference": 24,
+      "median_generated_tokens": 13.5
+    },
+    "full-split": {
+      "correct": 23,
+      "strict_answer_only": 12,
+      "normal_stops": 24,
+      "correct_by_task": {
+        "needle": 12,
+        "two_hop": 11
+      },
+      "same_tokens_as_reference": 22,
+      "median_generated_tokens": 13.0
+    },
+    "fine10-gpu": {
+      "correct": 23,
+      "strict_answer_only": 12,
+      "normal_stops": 24,
+      "correct_by_task": {
+        "needle": 12,
+        "two_hop": 11
+      },
+      "same_tokens_as_reference": 23,
+      "median_generated_tokens": 13.5
+    },
+    "fine10-paced": {
+      "correct": 23,
+      "strict_answer_only": 12,
+      "normal_stops": 24,
+      "correct_by_task": {
+        "needle": 12,
+        "two_hop": 11
+      },
+      "same_tokens_as_reference": 24,
+      "median_generated_tokens": 13.5
+    }
+  },
+  "disagreements": [],
+  "same_start_state": 24,
+  "paired_with_reference": {
+    "full-split": {
+      "lost": 0,
+      "gained": 0
+    },
+    "fine10-gpu": {
+      "lost": 0,
+      "gained": 0
+    },
+    "fine10-paced": {
+      "lost": 0,
+      "gained": 0
+    }
+  }
+}

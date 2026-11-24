@@ -1,0 +1,3 @@
+Job queued successfully.
+Task ID : 7cb908b3-2fa6-4514-8027-33f5c5485665
+Log file: /dev/shm/group1-kimi-quality-long.iUPpnViI/gpu_job_121810.log
