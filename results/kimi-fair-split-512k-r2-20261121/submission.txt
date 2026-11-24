@@ -1,0 +1,10 @@
+SHA_OK files=26
+SCRATCH=/dev/shm/group1-kimi-fair-split-512k-r2.OVqdKRzD
+Job queued successfully.
+Task ID : 3dfd5679-6a5b-4006-9f10-5e86b8332183
+Log file: /dev/shm/group1-kimi-fair-split-512k-r2.OVqdKRzD/gpu_job_3777422.log
+keeper_pid=3777288
+keeper_start_ticks=391653740
+keeper_started_utc=2026-11-22T00:02:16Z
+keeper_duration_s=259200
+source_run=kimi-fair-split-512k-20261119

@@ -1,0 +1,265 @@
+{
+  "git_head": "ac0eeafafb1334214f20aaded73877ef5bd816d5",
+  "python": "3.14.4",
+  "numpy": "2.4.1",
+  "execution_platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "tested_hardware": {
+    "Driver Version": "595.45.04",
+    "CUDA Version": "13.2",
+    "Product Name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+    "GPU UUID": "GPU-7594cd02-558e-7301-e9fb-f2e0caee42ef",
+    "On-line CPU(s) list": "0-23",
+    "Model name": "AMD Ryzen Threadripper PRO 9945WX 12-Cores",
+    "Thread(s) per core": "2",
+    "Core(s) per socket": "12",
+    "Socket(s)": "1"
+  },
+  "steps": 16,
+  "models": {
+    "decode": {
+      "path": "results/kimi-expanded-20261104/training-refined-v5.json",
+      "sha256": "17c18a5ed94b0c913e17215e4b791720b38f75fed26c8801bae5c4e6fc33a0c4"
+    },
+    "prefill": {
+      "path": "results/kimi-expanded-20261104/prefill-training-refined-v5.json",
+      "sha256": "2f7e1e7c6fb8e8ed8ab418cd9277858a20876aa19ad5c276c5098347b6edc636"
+    },
+    "whole_step_profile": {
+      "path": "results/kimi-step-repair-v2/result/candidate.json",
+      "sha256": "b2c5e665dfbad97c32668530c5716e301a33d6032c62bfeb3b711db6f525083f"
+    }
+  },
+  "training_inputs": [
+    {
+      "path": "results/kimi-expanded-20261104/calibration-1m-t4-r2/measure.jsonl",
+      "sha256": "9989fdbc445fa0f9349bb216117ddcdf0dbbc89279e81bcf872e480eae4c3dc6"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/calibration-mid-t1-r1/measure.jsonl",
+      "sha256": "e472b470d8e44d8fc3fe9491e1e524f16a715b04e2ec08d2c5cb876cbb10c64e"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/calibration-mid-t2-r1/measure.jsonl",
+      "sha256": "08d27bcdbdb68efb4658e702822b81fa6ffd88e18316f9386c0b961679e0fe96"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/calibration-mid-t4-r1/measure.jsonl",
+      "sha256": "64c919cac6f6f124a252944835613dcbb233c7d377b69f449289c7cece05a05d"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/calibration-short-t1-r1/measure.jsonl",
+      "sha256": "5740d1c6aaa89a4a40b54e6339e5fca3325ab394386d9bd5ee0fe0b31e1478d8"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/calibration-short-t12-r1/measure.jsonl",
+      "sha256": "9c9e37a8f5f85a3366fe83fc32acfa0a304976866a13bda7b8010c9be93e8fbc"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/calibration-short-t2-r1/measure.jsonl",
+      "sha256": "eec9b0bfdc15d4c62260870539cbe64b69967d7062943cde6d3523230974c1d4"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/calibration-short-t4-r2/measure.jsonl",
+      "sha256": "29a7e5367a3bedfb575973b34ccf78a0b2c58abde38a488c3befc190aaf49b5c"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/calibration-short-t6-r1/measure.jsonl",
+      "sha256": "4fd82642b6dfcbfe0a60a368a8afc326e68ee8f4a019a3974e83f6999887598d"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/calibration-short-t8-r1/measure.jsonl",
+      "sha256": "144d185f37d1a385bd7810b8504fe396a1336ebefb62c0fe3cfa8da909ed5ef9"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/calibration-mid-t6-r1/measure.jsonl",
+      "sha256": "384246d8aa6b39ccc0ad127cef88a8e71b57b727d9a7d1f479a8433470ba1c3e"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/calibration-mid-t8-r1/measure.jsonl",
+      "sha256": "4d24591602bda690fe16bec331c65eb1f8a4de407ade645a289c0ce2217d6820"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/calibration-mid-t12-r1/measure.jsonl",
+      "sha256": "ab263acab051ec6258bb3112d807f9138d14e8b12ab2b0c731facbf1011c7c5a"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/calibration-1m-t1-r1/measure.jsonl",
+      "sha256": "93661703f7c9acdfd75a3644ddbca1aa4562449d63c52eb4c120ef9df989a234"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/calibration-1m-t2-r1/measure.jsonl",
+      "sha256": "ad79b90370251b543b5db29deb7188546eaed5d9e83f21e7bf64fdcd991879bc"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/calibration-1m-t6-r1/measure.jsonl",
+      "sha256": "755d237007dc43d6a813f1e276c357b9e1a9047470e9a308e7b3c0942a5b2b7a"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/calibration-1m-t8-r1/measure.jsonl",
+      "sha256": "61855c5f3cb5611e2857554d860826a0eb79fcab8d4ba8f607c918c1d9360114"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/calibration-1m-t12-r1/measure.jsonl",
+      "sha256": "b282ea1494a7147722bff7e492601ca8f0c7f829e36df8022d485df4c531b7b3"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/refine-share-short-t4-r1/measure.jsonl",
+      "sha256": "7f29f4f7b5d9fd5e3ec547ac910f26cfeeda8400bf0f91855f9821d13df7cebe"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/refine-share-short-t1-r1/measure.jsonl",
+      "sha256": "d86d4d5e175ee325185c2cd375db1f79571c3bf6fb629154a375402fd3a5400e"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/refine-share-short-t2-r1/measure.jsonl",
+      "sha256": "674a37b0c6d7934d6089540a4ffe2c7a57bf49619d19495da21fc6f84b2f0eb8"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/refine-share-short-t6-r1/measure.jsonl",
+      "sha256": "fe908d5849af116f7e65d556daff817376af43b58e52856c4cbd5a039db7d6f2"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/calibration-short-t8-repeat-r1/measure.jsonl",
+      "sha256": "2ab9748ab1ee8dbfc3047bcc5cff74297cfc5a7d7fbc0ddcb42529579482be78"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/refine-share-mid-t4-r1/measure.jsonl",
+      "sha256": "b7982ed7261a4fad657bddf8ff282b1737adeb6cb425d57060ba6ba7c25a7a40"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/refine-share-mid-t1-r1/measure.jsonl",
+      "sha256": "bdeea8ae110e90d1b2f66577d8183c74a67b40e4d4f56cb6b9bd2f0ee7d8ecba"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/refine-share-mid-t2-r1/measure.jsonl",
+      "sha256": "7389d2125188c4a03669753689ac46cf0abebf61558c6266cef47b20649de986"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/refine-share-mid-t6-r1/measure.jsonl",
+      "sha256": "76141cf9a9623f1661a18638ed4f847b342f1c5c6255ffd96ed2036aeaf1bd5f"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/refine-share-1m-t4-r1/measure.jsonl",
+      "sha256": "8bafd7e1a117742fbd4e9eec2435e042a30cb24d3f55899be77dd2c4a3941867"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/refine-share-1m-t1-r1/measure.jsonl",
+      "sha256": "c0ee54aca32b7b79fa9fedbda8177991d0967f541c6c2e5a4307fb23b5e16937"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/refine-share-1m-t2-r1/measure.jsonl",
+      "sha256": "7e0ec0180b308fa0c039e3ad0e029b2015aae952ba5dd07bbcb129db0ec2d436"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/refine-share-1m-t6-r1/measure.jsonl",
+      "sha256": "536683082254676a31a45d9217e062a6932e2d1d56afc256c5b82d290583a226"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/gap-cache-t1-r1/measure.jsonl",
+      "sha256": "def39f333b8902eb91f914ba0e0b59f103b61e111106ea51e1f81f762ea93ff9"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/gap-cache-t2-r1/measure.jsonl",
+      "sha256": "99efa26603e0e02e533967c4a156972dfb77d3aa465d6d1ca5bbaaff4653205a"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/gap-cache-t4-r1/measure.jsonl",
+      "sha256": "6365db5aab7ee2a6a5a2748c55b46f13e80eac5e9436e6aa61042ef63f857b55"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/gap-cache-t6-r1/measure.jsonl",
+      "sha256": "a325a05ce57f38ff113b0be1ce08600b0697dd4c17b9904b5a4cd22c60411628"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/gap-cache-t8-r1/measure.jsonl",
+      "sha256": "be16357bcf0bb42610c55b8f407eb697e1c8aa2dd20eba9d72db8219d1bd3f62"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/gap-cache-t12-r1/measure.jsonl",
+      "sha256": "3e2afafa37533e3e74f8577fbe1e9a1c2f6e636bfca91acecbaf7957f55f2714"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/gap-share-short-t1-r1/measure.jsonl",
+      "sha256": "decb127f1b5881e08815e82eb1876ae092421f66e4a514421c08094a5c6bf5c1"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/gap-share-mid-t1-r1/measure.jsonl",
+      "sha256": "c5ff9079a3c70cebcf96236024a87de5ee4c083676674ea2ca7333107dc95f81"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/gap-share-1m-t1-r1/measure.jsonl",
+      "sha256": "1c1aeb1ae6b66997cbc54a0f43fb81d512423a45b62fb7767fdc0430e4741e2c"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/gap-share-short-t6-r1/measure.jsonl",
+      "sha256": "d4d5858aca21a3ca1b626b040b7de5f64f569a53644a8b14fcf4be66fa27bb19"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/gap-share-mid-t6-r1/measure.jsonl",
+      "sha256": "fafae1f6cbcc476ab5fe5a7c0988ee8f57162b3061f119fccdb4790dcb032419"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/gap-share-1m-t6-r1/measure.jsonl",
+      "sha256": "cbfee8aa8c41daff57f831be3598c275ebba19d62c3b465d26ab7fd92b6b5eeb"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/crossover-short-t2-r1/measure.jsonl",
+      "sha256": "1408847f9ae24b116d135f132756b6a7488804dd895f1042db07967f3be8eb78"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/crossover-cache-t2-r1/measure.jsonl",
+      "sha256": "2d9f352abde862051a0b1c1a7e757604225d3215ba39f0ebbc0c16390e6368c1"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/crossover-mid-t2-r1/measure.jsonl",
+      "sha256": "25c372fb2fe186aae76cfc78d352c8cf53ff4e742fbd98272c58a907a039c970"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/crossover-1m-t2-r1/measure.jsonl",
+      "sha256": "2cc20876fc9e8d6dcaadf321b95d8b50e8d889189b6d04971019e08db4a01605"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/crossover-short-t4-r1/measure.jsonl",
+      "sha256": "e519149c62b6fcf6a7990bbcc308ddbbd2134f5d326cf4adc72a4716ef9820cd"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/crossover-cache-t4-r1/measure.jsonl",
+      "sha256": "e595c394dc6b8ae354099fbdc1ff35536e6cb32620251cbc630ffd0a18b9e08e"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/crossover-mid-t4-r1/measure.jsonl",
+      "sha256": "a13c6412d8f7f14a677cb7a675ea7095fd53e45582788e3636f140e0b12d703a"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/crossover-1m-t4-r1/measure.jsonl",
+      "sha256": "17ade6a6bcbe4d71c6b70082ca456f4d9cb4a41c126c93bf672acc738092d8a7"
+    },
+    {
+      "path": "results/kimi-expanded-20261104/crossover-cache-t1-r1/measure.jsonl",
+      "sha256": "b36a10efd1711706b22f7cb3174f4a11db5ff88cb85829866ae1300308e604fa"
+    }
+  ],
+  "inputs": {
+    "results/kimi-step-repair-v2/result/models.json": "67c5aa6567ba55b102128c6c4a7d104f176eb8badbdae22aba7cd1787a27a34c",
+    "results/kimi-expanded-20261104/final-independent-v5-20261117/local-decode-acceptance.json": "b167666107577ef5d07a993d15218a332ba7c7131301d2ca2f529285502467aa",
+    "results/kimi-step-repair-v2/result/evaluation.json": "5aa541235958e848b8430dd4e726411fa20db488383fae297ac2fa71f75f2ccf",
+    "results/kimi-step-repair-v2/evidence.sha256": "f47f8975d04edba94f32ecf0417f5b7c973acfeedc60d3ae0f1f626f15518af1",
+    "results/kimi-config-sweep-20261118/PROTOCOL.md": "12391b383735552e23621be32a17683019d4a7ce265665802f81609ad3b57640",
+    "scripts/sweep_kimi_decode_configs.py": "ae896d360bebcf2d8ca926fbb7e1eee3218aba35f346b18bb875357dedc292f8",
+    "analysis/kimi_workload_simulator.py": "92f46f8e1f55b2f7bb1721687d85bae8eb0997ce8582e26dd2d43038a3d4e12b"
+  },
+  "files": {
+    "all-decisions.csv": "c535e2d006a1faced1a706fe52132bd6e73bd4d1f8f46388fb7c5b7936625192",
+    "independent-repair-scores.json": "5aa541235958e848b8430dd4e726411fa20db488383fae297ac2fa71f75f2ccf",
+    "independent-v5-decisions.csv": "c763fd3a55502867563677de982ab8dc1a526a65fda295fee2449da82e5f4f93",
+    "independent-v5-scores.json": "b167666107577ef5d07a993d15218a332ba7c7131301d2ca2f529285502467aa",
+    "paths.csv": "290b69350e8457062a63929ae9b1f5473eddd0740dee6dc37a6ca881041bc96a",
+    "primary-grid.csv": "c1400683a90631a515e12fac5df84b0295e066a5cf46d9b20587a82d46f71a9b",
+    "steps.jsonl.gz": "ea75949b22ebf5e6c5ac248fa36be49d69c13f4434b8157ea5900c05ddb97f0a",
+    "unsupported.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "predictions": 1602,
+  "unsupported": 0,
+  "trace_decisions": 132,
+  "primary_decisions": 84
+}

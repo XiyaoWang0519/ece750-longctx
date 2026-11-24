@@ -1,0 +1,5 @@
+SCRATCH=/dev/shm/group1-kimi-fair-split-512k.Jtm4g67E
+Job queued successfully.
+Task ID : 31151bd8-2e94-423f-b9ef-059eb0b970ad
+Log file: /dev/shm/group1-kimi-fair-split-512k.Jtm4g67E/gpu_job_3366206.log
+Superseded Task ID (cancelled): e14ac7d6-f259-4be1-8281-5b92a9e14bf5

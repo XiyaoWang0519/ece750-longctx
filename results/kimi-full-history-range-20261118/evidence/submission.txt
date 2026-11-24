@@ -1,0 +1,3 @@
+Job queued successfully.
+Task ID : 90cfcbd7-17f0-4b5a-9e68-9e092a70ac8f
+Log file: /dev/shm/group1-kimi-full-range.Jstsor3P/gpu_job_3171975.log

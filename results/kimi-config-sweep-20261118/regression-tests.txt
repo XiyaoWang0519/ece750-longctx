@@ -1,0 +1,21 @@
+test_fifo_arrivals_ties_idle_and_conservation (test_kimi_workload_simulator.SchedulingTests.test_fifo_arrivals_ties_idle_and_conservation) ... ok
+test_invalid_costs_and_requests (test_kimi_workload_simulator.SchedulingTests.test_invalid_costs_and_requests) ... ok
+test_prefill_partition (test_kimi_workload_simulator.SchedulingTests.test_prefill_partition) ... ok
+test_composition_and_no_timing_leak (test_kimi_workload_simulator.TrainingBoundaryTests.test_composition_and_no_timing_leak) ... ok
+test_duplicate_layers_missing_steps_and_overrun (test_kimi_workload_simulator.TrainingBoundaryTests.test_duplicate_layers_missing_steps_and_overrun) ... ok
+test_holdout_even_if_registered_rejected (test_kimi_workload_simulator.TrainingBoundaryTests.test_holdout_even_if_registered_rejected) ... ok
+test_mixed_dataset_rejected (test_kimi_workload_simulator.TrainingBoundaryTests.test_mixed_dataset_rejected) ... ok
+test_model_source_and_input_tamper (test_kimi_workload_simulator.TrainingBoundaryTests.test_model_source_and_input_tamper) ... ok
+test_unknown_policy_config_and_capacity (test_kimi_workload_simulator.TrainingBoundaryTests.test_unknown_policy_config_and_capacity) ... ok
+test_unregistered_path_rejected_before_open (test_kimi_workload_simulator.TrainingBoundaryTests.test_unregistered_path_rejected_before_open) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.015s
+
+OK
+test_freeze_simulate_and_score_separate_inputs (test_kimi_step_repair.WholeStepRepairTests.test_freeze_simulate_and_score_separate_inputs) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.197s
+
+OK

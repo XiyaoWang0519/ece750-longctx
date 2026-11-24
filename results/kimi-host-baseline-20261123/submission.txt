@@ -1,0 +1,4 @@
+Job queued successfully.
+Task ID : e3fdeb35-63bf-4eff-b6f7-78c75b5437d1
+Log file: /dev/shm/group1-kimi-host-baseline.dmVRKYEq/gpu_job_110635.log
+QUEUE waiting=0 running=1

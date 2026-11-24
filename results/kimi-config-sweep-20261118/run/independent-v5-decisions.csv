@@ -1,0 +1,9 @@
+context_tokens,fraction,predicted_choice,predicted_threads,measured_choice,measured_threads,regret,passed
+49152,0.1,selected-fine10,6,selected-fine10,1,0.01076714928168121,True
+49152,1.0,absorbed-full,12,absorbed-full,8,0.004750819996697242,True
+393216,1.0,absorbed-full,4,absorbed-full,12,0.006790853089927884,True
+393216,0.1,selected-fine10,1,selected-fine10,1,0.0,True
+786432,1.0,absorbed-full,4,absorbed-full,6,0.004699723504006048,True
+786432,0.1,selected-fine10,1,selected-fine10,1,0.0,True
+1048544,1.0,absorbed-full,12,absorbed-full,8,0.000551288596793098,True
+1048544,0.1,selected-fine10,1,selected-fine10,1,0.0,True

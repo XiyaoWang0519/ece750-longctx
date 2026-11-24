@@ -1,0 +1,4 @@
+Job queued successfully.
+Task ID : ed1deb89-e6c3-4f82-beaf-b4acb99f15ec
+Log file: /dev/shm/group1-kimi-retrieval.ro6LchzQ/gpu_job_109854.log
+QUEUE waiting=0 running=1

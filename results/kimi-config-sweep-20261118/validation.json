@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "verified_frozen_training_hashes": 52,
+  "configurations": 1602,
+  "verified_step_predictions": 25632,
+  "verified_measured_step_observations": 153792,
+  "verified_split_decisions": 132,
+  "complete_primary_cells": 84,
+  "byte_identical_replay_files": 9,
+  "identical_replay_log": true,
+  "regression_tests_passed": 11,
+  "plot_source_sha256": "5ff0986b77945ce2e3832386d44240a3eb4b267f70f08efbb38850abdce56c7b",
+  "figure_files": {
+    "endpoint-latency-reduction.pdf": "ea681421581866c8d95366657c4deec0f04052aab5c6efddb790684e96ac6b0f",
+    "endpoint-latency-reduction.png": "2445309b919ea3d30cc48bd67d1aa844922bfb5075d8f5a22be3313912f8e1ee",
+    "plot-versions.json": "d4c2ccdc41233f0c84265cea73f8d635b371593a864c32c48e646889aa5dd408",
+    "split-vs-existing-backend.pdf": "f79fe1eb2bedcc725ba363bc76caf170525196f7b89c33196f2c498116453611",
+    "split-vs-existing-backend.png": "7c6440c53d541f874d79ffdc6e3fe1220772f7d491379069c61fa89161026a40",
+    "winning-cpu-share.pdf": "129a47b7c017582f68c5aa32d6d63d0c37d1e3bc0978c138c3d59b17eb5c889d",
+    "winning-cpu-share.png": "874c7dbc450aba3343f7b8bbedde5665a649f0573f199a26e502aab1de0b26c4"
+  }
+}

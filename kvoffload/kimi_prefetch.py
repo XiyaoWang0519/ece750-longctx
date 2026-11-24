@@ -2,8 +2,9 @@
 
 Only full-history split is supported: next-layer query-dependent selection is
 never guessed. Two bounded slots per MLA layer have explicit producer/consumer
-events. The original partition implementation and arithmetic remain unchanged.
+events. The decode paths consume the prefetched cache through the same slices.
 """
+from contextlib import contextmanager
 from types import SimpleNamespace
 import torch
 
@@ -60,8 +61,9 @@ class TileCache:
 class FullHistoryPrefetch:
     def __init__(self,adapter):
         import kvoffload.kimi_split as split
-        self.adapter=adapter;self.caches={};self.handles=[];self.original=split._partition_partial
+        self.adapter=adapter;self.caches={};self.handles=[];self.original=split._gpu_storage
         if adapter.decode_backend!='split':raise ValueError('prefetch requires split backend')
+        if getattr(adapter,'split_schedule','fixed')!='fixed':raise ValueError('prefetch requires a fixed split')
         if adapter.selector is not None and adapter.selector.fraction!=1.:
             raise ValueError('query-dependent selection cannot be prefetched as full history')
         if getattr(split,'_prefetch_installed',False):raise RuntimeError('one prefetch adapter per process')
@@ -69,13 +71,20 @@ class FullHistoryPrefetch:
         class Slice:
             def __init__(self,cache,store,key):self.cache,self.store,self.key=cache,store,key
             def __getitem__(self,sl):return self.cache.read(self.store,self.key,sl)
-        def partition(q_latent,q_shared,storage,*args,**kwargs):
-            cache=self.caches.get(id(storage)) if q_latent.is_cuda else None
-            if cache is None:return self.original(q_latent,q_shared,storage,*args,**kwargs)
-            proxy=SimpleNamespace(latent=Slice(cache,storage,'latent'),shared=Slice(cache,storage,'shared'))
-            try:return self.original(q_latent,q_shared,proxy,*args,**kwargs)
-            finally:cache.finish()
-        self.partition=partition;split._partition_partial=partition
+        @contextmanager
+        def gpu_storage(storage,query):
+            cache=self.caches.get(id(storage)) if query.is_cuda else None
+            if cache is None:
+                with self.original(storage,query) as source:
+                    yield source
+                return
+            proxy=SimpleNamespace(latent=Slice(cache,storage,'latent'),shared=Slice(cache,storage,'shared'),
+                                  length=storage.length)
+            try:
+                yield proxy
+            finally:
+                cache.finish()
+        self.gpu_storage=gpu_storage;split._gpu_storage=gpu_storage
         for idx in adapter.originals:
             if idx==0:continue
             def before(module,args,kwargs,idx=idx):
@@ -99,6 +108,6 @@ class FullHistoryPrefetch:
         import kvoffload.kimi_split as split
         for h in self.handles:h.remove()
         for cache in self.caches.values():cache.close()
-        if split._partition_partial is not self.partition:raise RuntimeError('partition hook changed')
-        split._partition_partial=self.original;split._prefetch_installed=False
+        if split._gpu_storage is not self.gpu_storage:raise RuntimeError('prefetch storage hook changed')
+        split._gpu_storage=self.original;split._prefetch_installed=False
         self.caches.clear()

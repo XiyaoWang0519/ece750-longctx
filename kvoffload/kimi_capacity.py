@@ -114,7 +114,18 @@ class KimiCapacityOffload:
     def __init__(self, model, capacity, query_tile=64, key_tile=8192,
                  decode_backend="expanded", history_fraction=1.0, decode_key_tile=32768, selector=None,
                  prefill_backend="reference", split_cpu_share=0.,
-                 split_execution="serial", split_worker_cpus=None):
+                 split_execution="serial", split_worker_cpus=None, split_cpu_key_tile=None,
+                 split_schedule="fixed", split_async_merge=False, split_cpu_kernel="torch"):
+        if split_schedule not in ("fixed", "two_ended", "two_ended_paced"):
+            raise ValueError("Unknown split schedule")
+        if split_cpu_kernel not in ("torch", "native"):
+            raise ValueError("Unknown split CPU kernel")
+        self.split_schedule = split_schedule
+        self.split_async_merge = split_async_merge
+        self.split_cpu_kernel = split_cpu_kernel
+        self.split_native_cpus = None  # Overrides split_worker_cpus and the team size.
+        self.split_native_chunk = None
+        self.split_native_workers = {}
         if decode_backend not in ("expanded", "absorbed", "selected", "split") or not 0 < history_fraction <= 1:
             raise ValueError("Unknown decode backend or invalid history fraction")
         if history_fraction != 1 and decode_backend != "absorbed":
@@ -129,7 +140,10 @@ class KimiCapacityOffload:
         self.key_tile = key_tile
         if decode_key_tile < 1:
             raise ValueError("Decode key tile must be positive")
+        if split_cpu_key_tile is not None and (isinstance(split_cpu_key_tile, bool) or split_cpu_key_tile < 1):
+            raise ValueError("Split CPU key tile must be positive")
         self.decode_key_tile = decode_key_tile
+        self.split_cpu_key_tile = split_cpu_key_tile
         self.diagnostics = None
         self.decode_backend = decode_backend
         self.history_fraction = history_fraction
@@ -196,13 +210,31 @@ class KimiCapacityOffload:
                     owner.diagnostics.transfer("d2h", (latent.numel() + shared.numel()) * latent.element_size())
             if count == 1 and owner.decode_backend == "split":
                 from kvoffload.kimi_split import split_decode, SplitCPUWorker
-                if owner.split_execution == 'concurrent' and owner.split_worker is None:
-                    owner.split_worker = SplitCPUWorker(owner.split_worker_cpus,
-                                                        torch.get_num_threads())
+                worker = None
+                if owner.split_execution == 'concurrent' and owner.split_cpu_kernel == 'native':
+                    cpus = owner.split_native_cpus or owner.split_worker_cpus
+                    cpus = None if cpus is None else tuple(cpus)  # Part of the cache key.
+                    key = (cpus, owner.split_native_chunk)
+                    if key not in owner.split_native_workers:
+                        threads = len(cpus) if owner.split_native_cpus else torch.get_num_threads()
+                        owner.split_native_workers[key] = SplitCPUWorker(
+                            cpus, threads, native=True, chunk=owner.split_native_chunk)
+                    worker = owner.split_native_workers[key]
+                elif owner.split_execution == 'concurrent':
+                    if owner.split_worker is None:
+                        owner.split_worker = SplitCPUWorker(owner.split_worker_cpus,
+                                                            torch.get_num_threads())
+                    worker = owner.split_worker
+                elif owner.split_cpu_kernel == 'native':
+                    raise ValueError("The native CPU kernel needs concurrent split execution")
+                schedule = {} if owner.split_schedule == 'fixed' else {'schedule': owner.split_schedule}
+                if owner.split_async_merge:
+                    schedule['async_merge'] = True
                 output = split_decode(module, query, store, owner.decode_key_tile,
                                       owner.split_cpu_share, owner.selector, owner.split_stats,
-                                      cpu_worker=owner.split_worker if owner.split_execution == 'concurrent' else None,
-                                      observer=owner.split_observer)
+                                      cpu_worker=worker,
+                                      observer=owner.split_observer,
+                                      cpu_key_tile=owner.split_cpu_key_tile, **schedule)
             elif count == 1 and owner.decode_backend == "selected":
                 output = owner.selector.decode(module, query, store, owner.decode_key_tile)
             elif count == 1 and owner.decode_backend == "absorbed":
@@ -232,6 +264,9 @@ class KimiCapacityOffload:
         if self.split_worker is not None:
             self.split_worker.close()
             self.split_worker = None
+        for worker in self.split_native_workers.values():
+            worker.close()
+        self.split_native_workers.clear()
         for idx, original in self.originals.items():
             self.model.model.layers[idx].self_attn.forward = original
         self.clear()

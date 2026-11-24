@@ -3,6 +3,32 @@
 Original handoff dated November 5, 2026 (America/Toronto)
 Project directory `/Users/xiyaowang/Developer/Projects/ece750-longctx`
 
+## November 23, 2026 | Two-ended CPU/GPU phase complete
+
+In the final same-job matrix (`a71d3a4a`), against the fastest GPU-only path, two-ended decode with a native CPU kernel was 4.33% faster at 512K (11 of 12 rounds) and 11.46% faster at 1M (12 of 12) on the full history. With fine10 retrieval and the paced split it was 13.63% and 23.08% faster, each in 12 of 12 rounds. Fine10 alone was 5.77% and 10.37% faster. The best full-history setup uses six CPU attention threads on CPUs 6 to 11, host threads on CPUs 0 to 5, 2,048-token claims, 64-token chunks and the asynchronous merge. [Full record](docs/kimi-two-ended-cpu-gpu-20261123.md)
+
+Fourteen jobs are recorded, from `0c44579a` to `a71d3a4a`. Thirteen completed and one (`a3f7afab`) was cancelled in the queue. Earlier headline figures of 7.00%, 12.71%, 4.89%, 11.83%, 12.56% and 23.35% are superseded.
+
+Open items:
+
+- **Logit equivalence is unproven.** Full-history split logits are 1.6% to 2.0% from GPU-only, against 1.3% to 1.7% for GPU tile controls. An FP64 reference was deliberately not run.
+- **Fine10 is an approximation.** Its logits are 4.2% to 8.3% from GPU-only. All paths answered 24 of 24 synthetic questions correctly at 128K (`3f0ee291`), but that test cannot rank them and does not cover 512K or 1M.
+- **Fine10 timing is unstable across jobs.** Identical fine10 work took 2,372 to 2,960 ms at 1M, and its fastest host size changed. The cause was not identified. Another user's CPU job was running on the server, so compare paths only within one job.
+- **The configurations are not held out.** The owner waived the fresh-prefix rule for this phase.
+- **The proposal's sparsity comparison is future work.** The hybrid-versus-standard-attention experiment was not run.
+- **Server scratch expires.** About 16 GB of prefixes and run directories remain in `/dev/shm/group1-kimi-*`. Keeper PID 3777288 expires at 2026-11-25T00:02:16Z, after which they may be removed. Results are fetched and verified locally. A later rerun may need to rebuild the 512K and 1M prefixes.
+- **The presentation is on December 1.** Use the wording in the record's [numerical section](docs/kimi-two-ended-cpu-gpu-20261123.md#numerical-behavior).
+
+## November 18, 2026 | Full-history CPU/GPU preparation repair
+
+Full-history decode now passes ranges to the CPU/GPU calculation. A 0% CPU share uses the existing GPU attention implementation with the configured block size. The full local suite passed 163 tests and skipped five CUDA-only checks. The local CPU preparation timings, exact 512K prefix hash, paired GPU protocol and course submission receipt are preserved with the experiment. [Repair evidence](results/kimi-full-history-range-20261118/README.md)
+
+The single submitted comparison `90cfcbd7-17f0-4b5a-9e68-9e092a70ac8f` completed at 23:59 Toronto time. It passed 25 CUDA tests and produced 864 formal timed steps. On the original 512K prefix at a fixed 4,096-token block size, the 0% CPU path improved from 10.03 seconds to 6.22 seconds using ranges, and to 3.23 seconds after returning to the existing GPU calculation. The repaired 25% path took 5.59 seconds at that block size and reduced logical KV transfers by 25%. With 32,768-token blocks, the GPU-only and 25% CPU paths took 2.13 and 8.15 seconds, respectively. Raw records, paired contrasts and the figure are archived. [Final GPU results](results/kimi-full-history-range-20261118/README.md#measured-time)
+
+## November 18, 2026 | Offline split configuration sweep
+
+The released simulator replayed 52 registered training traces and produced 1,602 path predictions. The 84-cell primary grid showed limited mixed-share gains within `split`. The corresponding `absorbed` or `selected` reference was faster in all 84 archived comparisons. The archive contains the full per-step predictions and repeats, frozen input hashes, independent score records, test logs, figures, and reproduction commands. [Sweep evidence](results/kimi-config-sweep-20261118/README.md)
+
 ## November 18, 2026 | Simulator release
 
 Both training batches and both independent batches finished and passed archive verification. The validated whole-step profile is now the local simulator default. Build with `make simulator`. The targeted evaluation passed on all eight paths, including the original step-30 gap check. The periodic GPU check has ended. [Release guide](docs/kimi-workload-simulator.md) · [Independent evaluation](results/kimi-step-repair-v2/result/REPORT.md)

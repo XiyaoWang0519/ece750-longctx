@@ -1,0 +1,1487 @@
+{
+  "control_ms": 1961.277551,
+  "rounds": 12,
+  "cases": {
+    "gpu-only": {
+      "median_ms": 1961.277551
+    },
+    "gpu-only-tile16k-h4": {
+      "median_ms": 1970.6193505,
+      "versus_gpu_only": {
+        "median_change_pct": 0.13397523022967633,
+        "faster_rounds": 6,
+        "rounds": 12,
+        "verdict": "tie"
+      }
+    },
+    "gpu-only-tile16k-h6": {
+      "median_ms": 1976.6642855,
+      "versus_gpu_only": {
+        "median_change_pct": 1.7746937314295974,
+        "faster_rounds": 4,
+        "rounds": 12,
+        "verdict": "slower"
+      }
+    },
+    "gpu-only-tile16k-h12": {
+      "median_ms": 1946.089801,
+      "versus_gpu_only": {
+        "median_change_pct": -0.9049831577675335,
+        "faster_rounds": 8,
+        "rounds": 12,
+        "verdict": "tie"
+      }
+    },
+    "gpu-only-h24": {
+      "median_ms": 1929.9947929999998,
+      "versus_gpu_only": {
+        "median_change_pct": -0.8663224371185959,
+        "faster_rounds": 8,
+        "rounds": 12,
+        "verdict": "tie"
+      }
+    },
+    "gpu-only-tile16k-h24": {
+      "median_ms": 1927.7222980000001,
+      "versus_gpu_only": {
+        "median_change_pct": -1.2543983648529446,
+        "faster_rounds": 10,
+        "rounds": 12,
+        "verdict": "unclassified"
+      }
+    },
+    "native-full-h4": {
+      "median_ms": 1879.7192525,
+      "versus_gpu_only": {
+        "median_change_pct": -3.5370938551818702,
+        "faster_rounds": 11,
+        "rounds": 12,
+        "verdict": "unclassified"
+      },
+      "versus_blocking": {
+        "median_change_pct": 0.0,
+        "faster_rounds": 0,
+        "rounds": 12,
+        "verdict": "tie"
+      },
+      "balance": {
+        "balance_share": 0.18749713902070586,
+        "cpu_partition_ms": 8.827029960229993,
+        "gpu_partition_ms": 9.489855766296387,
+        "balance_gap_ms": -0.6701237764209509
+      },
+      "versus_fastest_gpu": {
+        "full": {
+          "reference": "gpu-only-tile16k-h24",
+          "median_change_pct": -2.8235927934003695,
+          "faster_rounds": 8,
+          "rounds": 12,
+          "verdict": "unclassified"
+        },
+        "fine10": {
+          "reference": "fine10-gpu-tile16k-h4",
+          "median_change_pct": 3.3943591176481887,
+          "faster_rounds": 4,
+          "rounds": 12,
+          "verdict": "slower"
+        }
+      }
+    },
+    "native-full-h6": {
+      "median_ms": 1847.0752885,
+      "versus_gpu_only": {
+        "median_change_pct": -5.734848303782313,
+        "faster_rounds": 12,
+        "rounds": 12,
+        "verdict": "faster"
+      },
+      "versus_blocking": {
+        "median_change_pct": 0.0,
+        "faster_rounds": 0,
+        "rounds": 12,
+        "verdict": "tie"
+      },
+      "balance": {
+        "balance_share": 0.18749749663834292,
+        "cpu_partition_ms": 8.80968407727778,
+        "gpu_partition_ms": 9.475200176239014,
+        "balance_gap_ms": -0.6719149481505156
+      },
+      "versus_fastest_gpu": {
+        "full": {
+          "reference": "gpu-only-tile16k-h24",
+          "median_change_pct": -4.3252226616034095,
+          "faster_rounds": 11,
+          "rounds": 12,
+          "verdict": "unclassified"
+        },
+        "fine10": {
+          "reference": "fine10-gpu-tile16k-h4",
+          "median_change_pct": 1.4032634579925802,
+          "faster_rounds": 5,
+          "rounds": 12,
+          "verdict": "slower"
+        }
+      }
+    },
+    "fine10-gpu-h1": {
+      "median_ms": 2076.3192415,
+      "versus_gpu_only": {
+        "median_change_pct": 4.959572448780458,
+        "faster_rounds": 3,
+        "rounds": 12,
+        "verdict": "slower"
+      },
+      "retrieval": {
+        "selected_tokens": 5864376.0,
+        "kv_h2d_bytes": 6755761152.0
+      }
+    },
+    "fine10-gpu-tile16k-h1": {
+      "median_ms": 2088.583128,
+      "versus_gpu_only": {
+        "median_change_pct": 5.21004096116255,
+        "faster_rounds": 4,
+        "rounds": 12,
+        "verdict": "slower"
+      },
+      "retrieval": {
+        "selected_tokens": 5864376.0,
+        "kv_h2d_bytes": 6755761152.0
+      }
+    },
+    "fine10-gpu-h2": {
+      "median_ms": 2111.8138934999997,
+      "versus_gpu_only": {
+        "median_change_pct": 8.188300172341936,
+        "faster_rounds": 0,
+        "rounds": 12,
+        "verdict": "slower"
+      },
+      "retrieval": {
+        "selected_tokens": 5864376.0,
+        "kv_h2d_bytes": 6755761152.0
+      }
+    },
+    "fine10-gpu-tile16k-h2": {
+      "median_ms": 2164.106661,
+      "versus_gpu_only": {
+        "median_change_pct": 9.982924068020651,
+        "faster_rounds": 0,
+        "rounds": 12,
+        "verdict": "slower"
+      },
+      "retrieval": {
+        "selected_tokens": 5864376.0,
+        "kv_h2d_bytes": 6755761152.0
+      }
+    },
+    "fine10-gpu-h4": {
+      "median_ms": 1838.74379,
+      "versus_gpu_only": {
+        "median_change_pct": -5.586720143554094,
+        "faster_rounds": 12,
+        "rounds": 12,
+        "verdict": "faster"
+      },
+      "retrieval": {
+        "selected_tokens": 5864376.0,
+        "kv_h2d_bytes": 6755761152.0
+      }
+    },
+    "fine10-gpu-tile16k-h4": {
+      "median_ms": 1825.5704435,
+      "versus_gpu_only": {
+        "median_change_pct": -6.737585152678921,
+        "faster_rounds": 11,
+        "rounds": 12,
+        "verdict": "unclassified"
+      },
+      "retrieval": {
+        "selected_tokens": 5864376.0,
+        "kv_h2d_bytes": 6755761152.0
+      }
+    },
+    "fine10-gpu-h6": {
+      "median_ms": 1876.850887,
+      "versus_gpu_only": {
+        "median_change_pct": -4.31846495191283,
+        "faster_rounds": 9,
+        "rounds": 12,
+        "verdict": "unclassified"
+      },
+      "retrieval": {
+        "selected_tokens": 5864376.0,
+        "kv_h2d_bytes": 6755761152.0
+      }
+    },
+    "fine10-gpu-tile16k-h6": {
+      "median_ms": 1873.5318820000002,
+      "versus_gpu_only": {
+        "median_change_pct": -3.7248304510843964,
+        "faster_rounds": 8,
+        "rounds": 12,
+        "verdict": "unclassified"
+      },
+      "retrieval": {
+        "selected_tokens": 5864376.0,
+        "kv_h2d_bytes": 6755761152.0
+      }
+    },
+    "fine10-native-t4k-c1024-h1": {
+      "median_ms": 2026.9995255,
+      "versus_gpu_only": {
+        "median_change_pct": 3.16415888971301,
+        "faster_rounds": 1,
+        "rounds": 12,
+        "verdict": "slower"
+      },
+      "versus_blocking": {
+        "median_change_pct": 0.0,
+        "faster_rounds": 0,
+        "rounds": 12,
+        "verdict": "tie"
+      },
+      "versus_torch_kernel": {
+        "median_change_pct": 0.0,
+        "faster_rounds": 0,
+        "rounds": 12,
+        "verdict": "tie"
+      },
+      "balance": {
+        "balance_share": 0.5280971845513237,
+        "cpu_partition_ms": 6.18247059173882,
+        "gpu_partition_ms": 6.72704005241394,
+        "balance_gap_ms": -0.4474662020802498
+      },
+      "retrieval": {
+        "selected_tokens": 5864376.0,
+        "kv_h2d_bytes": 3304991232.0
+      },
+      "versus_retrieval_gpu": {
+        "fine10-gpu-h1": {
+          "median_change_pct": -2.2420265699800512,
+          "faster_rounds": 8,
+          "rounds": 12,
+          "verdict": "unclassified"
+        },
+        "fine10-gpu-tile16k-h1": {
+          "median_change_pct": -2.213293040071644,
+          "faster_rounds": 7,
+          "rounds": 12,
+          "verdict": "unclassified"
+        },
+        "fine10-gpu-h2": {
+          "median_change_pct": -4.346521795683668,
+          "faster_rounds": 12,
+          "rounds": 12,
+          "verdict": "faster"
+        },
+        "fine10-gpu-tile16k-h2": {
+          "median_change_pct": -6.16393950552616,
+          "faster_rounds": 12,
+          "rounds": 12,
+          "verdict": "faster"
+        },
+        "fine10-gpu-h4": {
+          "median_change_pct": 10.417150132991253,
+          "faster_rounds": 0,
+          "rounds": 12,
+          "verdict": "slower"
+        },
+        "fine10-gpu-tile16k-h4": {
+          "median_change_pct": 11.22759246190996,
+          "faster_rounds": 0,
+          "rounds": 12,
+          "verdict": "slower"
+        },
+        "fine10-gpu-h6": {
+          "median_change_pct": 8.375373686630267,
+          "faster_rounds": 0,
+          "rounds": 12,
+          "verdict": "slower"
+        },
+        "fine10-gpu-tile16k-h6": {
+          "median_change_pct": 8.623981008474383,
+          "faster_rounds": 1,
+          "rounds": 12,
+          "verdict": "slower"
+        }
+      },
+      "versus_fastest_gpu": {
+        "full": {
+          "reference": "gpu-only-tile16k-h24",
+          "median_change_pct": 5.186700893145659,
+          "faster_rounds": 0,
+          "rounds": 12,
+          "verdict": "slower"
+        },
+        "fine10": {
+          "reference": "fine10-gpu-tile16k-h4",
+          "median_change_pct": 11.22759246190996,
+          "faster_rounds": 0,
+          "rounds": 12,
+          "verdict": "slower"
+        }
+      }
+    },
+    "fine10-native-t4k-c1024-h2": {
+      "median_ms": 2027.2215845,
+      "versus_gpu_only": {
+        "median_change_pct": 2.430047100028162,
+        "faster_rounds": 2,
+        "rounds": 12,
+        "verdict": "slower"
+      },
+      "versus_blocking": {
+        "median_change_pct": 0.0,
+        "faster_rounds": 0,
+        "rounds": 12,
+        "verdict": "tie"
+      },
+      "versus_torch_kernel": {
+        "median_change_pct": 0.0,
+        "faster_rounds": 0,
+        "rounds": 12,
+        "verdict": "tie"
+      },
+      "balance": {
+        "balance_share": 0.5279862503580636,
+        "cpu_partition_ms": 6.211754400283098,
+        "gpu_partition_ms": 6.795264005661011,
+        "balance_gap_ms": -0.45333062298595905
+      },
+      "retrieval": {
+        "selected_tokens": 5864376.0,
+        "kv_h2d_bytes": 3276220032.0
+      },
+      "versus_retrieval_gpu": {
+        "fine10-gpu-h1": {
+          "median_change_pct": -1.2059975932860458,
+          "faster_rounds": 8,
+          "rounds": 12,
+          "verdict": "unclassified"
+        },
+        "fine10-gpu-tile16k-h1": {
+          "median_change_pct": -2.124481249170027,
+          "faster_rounds": 8,
+          "rounds": 12,
+          "verdict": "unclassified"
+        },
+        "fine10-gpu-h2": {
+          "median_change_pct": -4.373713212553618,
+          "faster_rounds": 12,
+          "rounds": 12,
+          "verdict": "faster"
+        },
+        "fine10-gpu-tile16k-h2": {
+          "median_change_pct": -6.310607099157172,
+          "faster_rounds": 12,
+          "rounds": 12,
+          "verdict": "faster"
+        },
+        "fine10-gpu-h4": {
+          "median_change_pct": 7.408888841520926,
+          "faster_rounds": 2,
+          "rounds": 12,
+          "verdict": "slower"
+        },
+        "fine10-gpu-tile16k-h4": {
+          "median_change_pct": 11.158595641183549,
+          "faster_rounds": 2,
+          "rounds": 12,
+          "verdict": "slower"
+        },
+        "fine10-gpu-h6": {
+          "median_change_pct": 8.81796691597518,
+          "faster_rounds": 2,
+          "rounds": 12,
+          "verdict": "slower"
+        },
+        "fine10-gpu-tile16k-h6": {
+          "median_change_pct": 6.9990256163521325,
+          "faster_rounds": 3,
+          "rounds": 12,
+          "verdict": "slower"
+        }
+      },
+      "versus_fastest_gpu": {
+        "full": {
+          "reference": "gpu-only-tile16k-h24",
+          "median_change_pct": 5.376606478289839,
+          "faster_rounds": 2,
+          "rounds": 12,
+          "verdict": "slower"
+        },
+        "fine10": {
+          "reference": "fine10-gpu-tile16k-h4",
+          "median_change_pct": 11.158595641183549,
+          "faster_rounds": 2,
+          "rounds": 12,
+          "verdict": "slower"
+        }
+      }
+    },
+    "fine10-native-t4k-c1024-h4": {
+      "median_ms": 1711.085039,
+      "versus_gpu_only": {
+        "median_change_pct": -13.146397007583232,
+        "faster_rounds": 12,
+        "rounds": 12,
+        "verdict": "faster"
+      },
+      "versus_blocking": {
+        "median_change_pct": 0.0,
+        "faster_rounds": 0,
+        "rounds": 12,
+        "verdict": "tie"
+      },
+      "versus_torch_kernel": {
+        "median_change_pct": 0.0,
+        "faster_rounds": 0,
+        "rounds": 12,
+        "verdict": "tie"
+      },
+      "balance": {
+        "balance_share": 0.45241687515517276,
+        "cpu_partition_ms": 5.605396581813693,
+        "gpu_partition_ms": 6.0485920906066895,
+        "balance_gap_ms": -0.3574939724057913
+      },
+      "retrieval": {
+        "selected_tokens": 5864376.0,
+        "kv_h2d_bytes": 3618530496.0
+      },
+      "versus_retrieval_gpu": {
+        "fine10-gpu-h1": {
+          "median_change_pct": -16.864453868131573,
+          "faster_rounds": 9,
+          "rounds": 12,
+          "verdict": "unclassified"
+        },
+        "fine10-gpu-tile16k-h1": {
+          "median_change_pct": -16.728916546883994,
+          "faster_rounds": 9,
+          "rounds": 12,
+          "verdict": "unclassified"
+        },
+        "fine10-gpu-h2": {
+          "median_change_pct": -19.109727228661768,
+          "faster_rounds": 12,
+          "rounds": 12,
+          "verdict": "faster"
+        },
+        "fine10-gpu-tile16k-h2": {
+          "median_change_pct": -19.717697038015064,
+          "faster_rounds": 12,
+          "rounds": 12,
+          "verdict": "faster"
+        },
+        "fine10-gpu-h4": {
+          "median_change_pct": -5.609297587696903,
+          "faster_rounds": 11,
+          "rounds": 12,
+          "verdict": "unclassified"
+        },
+        "fine10-gpu-tile16k-h4": {
+          "median_change_pct": -7.847234874058944,
+          "faster_rounds": 10,
+          "rounds": 12,
+          "verdict": "unclassified"
+        },
+        "fine10-gpu-h6": {
+          "median_change_pct": -8.24942476966631,
+          "faster_rounds": 12,
+          "rounds": 12,
+          "verdict": "faster"
+        },
+        "fine10-gpu-tile16k-h6": {
+          "median_change_pct": -9.992215663837698,
+          "faster_rounds": 11,
+          "rounds": 12,
+          "verdict": "unclassified"
+        }
+      },
+      "versus_fastest_gpu": {
+        "full": {
+          "reference": "gpu-only-tile16k-h24",
+          "median_change_pct": -11.092440069573367,
+          "faster_rounds": 12,
+          "rounds": 12,
+          "verdict": "faster"
+        },
+        "fine10": {
+          "reference": "fine10-gpu-tile16k-h4",
+          "median_change_pct": -7.847234874058944,
+          "faster_rounds": 10,
+          "rounds": 12,
+          "verdict": "unclassified"
+        }
+      }
+    },
+    "fine10-native-t4k-c1024-h6": {
+      "median_ms": 1671.2644795,
+      "versus_gpu_only": {
+        "median_change_pct": -15.087641236656012,
+        "faster_rounds": 12,
+        "rounds": 12,
+        "verdict": "faster"
+      },
+      "versus_blocking": {
+        "median_change_pct": 0.0,
+        "faster_rounds": 0,
+        "rounds": 12,
+        "verdict": "tie"
+      },
+      "versus_torch_kernel": {
+        "median_change_pct": 0.0,
+        "faster_rounds": 0,
+        "rounds": 12,
+        "verdict": "tie"
+      },
+      "balance": {
+        "balance_share": 0.45240641711229945,
+        "cpu_partition_ms": 5.585627630352974,
+        "gpu_partition_ms": 6.014224052429199,
+        "balance_gap_ms": -0.3619985580444336
+      },
+      "retrieval": {
+        "selected_tokens": 5864376.0,
+        "kv_h2d_bytes": 3670191936.0
+      },
+      "versus_retrieval_gpu": {
+        "fine10-gpu-h1": {
+          "median_change_pct": -20.379660004497662,
+          "faster_rounds": 10,
+          "rounds": 12,
+          "verdict": "unclassified"
+        },
+        "fine10-gpu-tile16k-h1": {
+          "median_change_pct": -16.761762690082254,
+          "faster_rounds": 10,
+          "rounds": 12,
+          "verdict": "unclassified"
+        },
+        "fine10-gpu-h2": {
+          "median_change_pct": -20.594769618835812,
+          "faster_rounds": 12,
+          "rounds": 12,
+          "verdict": "faster"
+        },
+        "fine10-gpu-tile16k-h2": {
+          "median_change_pct": -22.779885766775987,
+          "faster_rounds": 12,
+          "rounds": 12,
+          "verdict": "faster"
+        },
+        "fine10-gpu-h4": {
+          "median_change_pct": -7.972862678661069,
+          "faster_rounds": 12,
+          "rounds": 12,
+          "verdict": "faster"
+        },
+        "fine10-gpu-tile16k-h4": {
+          "median_change_pct": -8.092792623403536,
+          "faster_rounds": 12,
+          "rounds": 12,
+          "verdict": "faster"
+        },
+        "fine10-gpu-h6": {
+          "median_change_pct": -8.173871657102145,
+          "faster_rounds": 12,
+          "rounds": 12,
+          "verdict": "faster"
+        },
+        "fine10-gpu-tile16k-h6": {
+          "median_change_pct": -10.93423399407419,
+          "faster_rounds": 12,
+          "rounds": 12,
+          "verdict": "faster"
+        }
+      },
+      "versus_fastest_gpu": {
+        "full": {
+          "reference": "gpu-only-tile16k-h24",
+          "median_change_pct": -12.421489924058227,
+          "faster_rounds": 12,
+          "rounds": 12,
+          "verdict": "faster"
+        },
+        "fine10": {
+          "reference": "fine10-gpu-tile16k-h4",
+          "median_change_pct": -8.092792623403536,
+          "faster_rounds": 12,
+          "rounds": 12,
+          "verdict": "faster"
+        }
+      }
+    },
+    "fine10-native-paced-t16k-c1024-h1": {
+      "median_ms": 2005.0159465000002,
+      "versus_gpu_only": {
+        "median_change_pct": 2.8026828481499844,
+        "faster_rounds": 3,
+        "rounds": 12,
+        "verdict": "slower"
+      },
+      "versus_blocking": {
+        "median_change_pct": 0.0,
+        "faster_rounds": 0,
+        "rounds": 12,
+        "verdict": "tie"
+      },
+      "versus_torch_kernel": {
+        "median_change_pct": 0.0,
+        "faster_rounds": 0,
+        "rounds": 12,
+        "verdict": "tie"
+      },
+      "balance": {
+        "balance_share": 0.3741787624140565,
+        "cpu_partition_ms": 4.669808084145188,
+        "gpu_partition_ms": 6.2932798862457275,
+        "balance_gap_ms": -1.4097827393561602
+      },
+      "retrieval": {
+        "selected_tokens": 5864376.0,
+        "kv_h2d_bytes": 4115380032.0
+      },
+      "versus_retrieval_gpu": {
+        "fine10-gpu-h1": {
+          "median_change_pct": -3.7865782362987614,
+          "faster_rounds": 10,
+          "rounds": 12,
+          "verdict": "unclassified"
+        },
+        "fine10-gpu-tile16k-h1": {
+          "median_change_pct": -4.8166772401916536,
+          "faster_rounds": 8,
+          "rounds": 12,
+          "verdict": "unclassified"
+        },
+        "fine10-gpu-h2": {
+          "median_change_pct": -5.091523556496674,
+          "faster_rounds": 11,
+          "rounds": 12,
+          "verdict": "unclassified"
+        },
+        "fine10-gpu-tile16k-h2": {
+          "median_change_pct": -7.40134277114649,
+          "faster_rounds": 11,
+          "rounds": 12,
+          "verdict": "unclassified"
+        },
+        "fine10-gpu-h4": {
+          "median_change_pct": 9.141384673444353,
+          "faster_rounds": 2,
+          "rounds": 12,
+          "verdict": "slower"
+        },
+        "fine10-gpu-tile16k-h4": {
+          "median_change_pct": 9.538430695365735,
+          "faster_rounds": 2,
+          "rounds": 12,
+          "verdict": "slower"
+        },
+        "fine10-gpu-h6": {
+          "median_change_pct": 4.348464841791326,
+          "faster_rounds": 2,
+          "rounds": 12,
+          "verdict": "slower"
+        },
+        "fine10-gpu-tile16k-h6": {
+          "median_change_pct": 7.440249330694526,
+          "faster_rounds": 2,
+          "rounds": 12,
+          "verdict": "slower"
+        }
+      },
+      "versus_fastest_gpu": {
+        "full": {
+          "reference": "gpu-only-tile16k-h24",
+          "median_change_pct": 3.8354919280056685,
+          "faster_rounds": 2,
+          "rounds": 12,
+          "verdict": "slower"
+        },
+        "fine10": {
+          "reference": "fine10-gpu-tile16k-h4",
+          "median_change_pct": 9.538430695365735,
+          "faster_rounds": 2,
+          "rounds": 12,
+          "verdict": "slower"
+        }
+      }
+    },
+    "fine10-native-paced-t16k-c1024-h2": {
+      "median_ms": 2015.7478995000001,
+      "versus_gpu_only": {
+        "median_change_pct": 3.2598341948532097,
+        "faster_rounds": 2,
+        "rounds": 12,
+        "verdict": "slower"
+      },
+      "versus_blocking": {
+        "median_change_pct": 0.0,
+        "faster_rounds": 0,
+        "rounds": 12,
+        "verdict": "tie"
+      },
+      "versus_torch_kernel": {
+        "median_change_pct": 0.0,
+        "faster_rounds": 0,
+        "rounds": 12,
+        "verdict": "tie"
+      },
+      "balance": {
+        "balance_share": 0.3741787624140565,
+        "cpu_partition_ms": 4.692577524110675,
+        "gpu_partition_ms": 6.186831951141357,
+        "balance_gap_ms": -1.3106660339981318
+      },
+      "retrieval": {
+        "selected_tokens": 5864376.0,
+        "kv_h2d_bytes": 4137747264.0
+      },
+      "versus_retrieval_gpu": {
+        "fine10-gpu-h1": {
+          "median_change_pct": -3.4927412740490476,
+          "faster_rounds": 8,
+          "rounds": 12,
+          "verdict": "unclassified"
+        },
+        "fine10-gpu-tile16k-h1": {
+          "median_change_pct": -2.407496091036704,
+          "faster_rounds": 7,
+          "rounds": 12,
+          "verdict": "unclassified"
+        },
+        "fine10-gpu-h2": {
+          "median_change_pct": -4.201203248033811,
+          "faster_rounds": 12,
+          "rounds": 12,
+          "verdict": "faster"
+        },
+        "fine10-gpu-tile16k-h2": {
+          "median_change_pct": -6.296262171979783,
+          "faster_rounds": 12,
+          "rounds": 12,
+          "verdict": "faster"
+        },
+        "fine10-gpu-h4": {
+          "median_change_pct": 8.859480266689289,
+          "faster_rounds": 1,
+          "rounds": 12,
+          "verdict": "slower"
+        },
+        "fine10-gpu-tile16k-h4": {
+          "median_change_pct": 9.854791487154715,
+          "faster_rounds": 1,
+          "rounds": 12,
+          "verdict": "slower"
+        },
+        "fine10-gpu-h6": {
+          "median_change_pct": 8.72406174598457,
+          "faster_rounds": 1,
+          "rounds": 12,
+          "verdict": "slower"
+        },
+        "fine10-gpu-tile16k-h6": {
+          "median_change_pct": 6.283229929809816,
+          "faster_rounds": 2,
+          "rounds": 12,
+          "verdict": "slower"
+        }
+      },
+      "versus_fastest_gpu": {
+        "full": {
+          "reference": "gpu-only-tile16k-h24",
+          "median_change_pct": 5.082425436385132,
+          "faster_rounds": 1,
+          "rounds": 12,
+          "verdict": "slower"
+        },
+        "fine10": {
+          "reference": "fine10-gpu-tile16k-h4",
+          "median_change_pct": 9.854791487154715,
+          "faster_rounds": 1,
+          "rounds": 12,
+          "verdict": "slower"
+        }
+      }
+    },
+    "fine10-native-paced-t16k-c1024-h4": {
+      "median_ms": 1665.9618380000002,
+      "versus_gpu_only": {
+        "median_change_pct": -14.826571167455386,
+        "faster_rounds": 12,
+        "rounds": 12,
+        "verdict": "faster"
+      },
+      "versus_blocking": {
+        "median_change_pct": 0.0,
+        "faster_rounds": 0,
+        "rounds": 12,
+        "verdict": "tie"
+      },
+      "versus_torch_kernel": {
+        "median_change_pct": 0.0,
+        "faster_rounds": 0,
+        "rounds": 12,
+        "verdict": "tie"
+      },
+      "balance": {
+        "balance_share": 0.3741787624140565,
+        "cpu_partition_ms": 4.665491636842489,
+        "gpu_partition_ms": 6.147296190261841,
+        "balance_gap_ms": -1.1238747760653496
+      },
+      "retrieval": {
+        "selected_tokens": 5864376.0,
+        "kv_h2d_bytes": 3957399360.0
+      },
+      "versus_retrieval_gpu": {
+        "fine10-gpu-h1": {
+          "median_change_pct": -18.068715752636503,
+          "faster_rounds": 10,
+          "rounds": 12,
+          "verdict": "unclassified"
+        },
+        "fine10-gpu-tile16k-h1": {
+          "median_change_pct": -19.07698438638067,
+          "faster_rounds": 11,
+          "rounds": 12,
+          "verdict": "unclassified"
+        },
+        "fine10-gpu-h2": {
+          "median_change_pct": -21.48919360006408,
+          "faster_rounds": 12,
+          "rounds": 12,
+          "verdict": "faster"
+        },
+        "fine10-gpu-tile16k-h2": {
+          "median_change_pct": -22.573486418109823,
+          "faster_rounds": 12,
+          "rounds": 12,
+          "verdict": "faster"
+        },
+        "fine10-gpu-h4": {
+          "median_change_pct": -10.021712602217068,
+          "faster_rounds": 11,
+          "rounds": 12,
+          "verdict": "unclassified"
+        },
+        "fine10-gpu-tile16k-h4": {
+          "median_change_pct": -8.313338115501987,
+          "faster_rounds": 11,
+          "rounds": 12,
+          "verdict": "unclassified"
+        },
+        "fine10-gpu-h6": {
+          "median_change_pct": -11.29552117404215,
+          "faster_rounds": 11,
+          "rounds": 12,
+          "verdict": "unclassified"
+        },
+        "fine10-gpu-tile16k-h6": {
+          "median_change_pct": -9.950119771716176,
+          "faster_rounds": 12,
+          "rounds": 12,
+          "verdict": "faster"
+        }
+      },
+      "versus_fastest_gpu": {
+        "full": {
+          "reference": "gpu-only-tile16k-h24",
+          "median_change_pct": -13.629696471184623,
+          "faster_rounds": 12,
+          "rounds": 12,
+          "verdict": "faster"
+        },
+        "fine10": {
+          "reference": "fine10-gpu-tile16k-h4",
+          "median_change_pct": -8.313338115501987,
+          "faster_rounds": 11,
+          "rounds": 12,
+          "verdict": "unclassified"
+        }
+      }
+    },
+    "fine10-native-paced-t16k-c1024-h6": {
+      "median_ms": 1688.0075155,
+      "versus_gpu_only": {
+        "median_change_pct": -13.720434932117586,
+        "faster_rounds": 12,
+        "rounds": 12,
+        "verdict": "faster"
+      },
+      "versus_blocking": {
+        "median_change_pct": 0.0,
+        "faster_rounds": 0,
+        "rounds": 12,
+        "verdict": "tie"
+      },
+      "versus_torch_kernel": {
+        "median_change_pct": 0.0,
+        "faster_rounds": 0,
+        "rounds": 12,
+        "verdict": "tie"
+      },
+      "balance": {
+        "balance_share": 0.3742026660555365,
+        "cpu_partition_ms": 4.689292516559362,
+        "gpu_partition_ms": 6.4034881591796875,
+        "balance_gap_ms": -1.3955630473792553
+      },
+      "retrieval": {
+        "selected_tokens": 5864376.0,
+        "kv_h2d_bytes": 3999849984.0
+      },
+      "versus_retrieval_gpu": {
+        "fine10-gpu-h1": {
+          "median_change_pct": -17.68003813528747,
+          "faster_rounds": 10,
+          "rounds": 12,
+          "verdict": "unclassified"
+        },
+        "fine10-gpu-tile16k-h1": {
+          "median_change_pct": -17.83120056252538,
+          "faster_rounds": 9,
+          "rounds": 12,
+          "verdict": "unclassified"
+        },
+        "fine10-gpu-h2": {
+          "median_change_pct": -20.168293465497975,
+          "faster_rounds": 12,
+          "rounds": 12,
+          "verdict": "faster"
+        },
+        "fine10-gpu-tile16k-h2": {
+          "median_change_pct": -20.89968353758022,
+          "faster_rounds": 12,
+          "rounds": 12,
+          "verdict": "faster"
+        },
+        "fine10-gpu-h4": {
+          "median_change_pct": -8.343070631273024,
+          "faster_rounds": 11,
+          "rounds": 12,
+          "verdict": "unclassified"
+        },
+        "fine10-gpu-tile16k-h4": {
+          "median_change_pct": -8.314318391240601,
+          "faster_rounds": 11,
+          "rounds": 12,
+          "verdict": "unclassified"
+        },
+        "fine10-gpu-h6": {
+          "median_change_pct": -9.73439398953891,
+          "faster_rounds": 12,
+          "rounds": 12,
+          "verdict": "faster"
+        },
+        "fine10-gpu-tile16k-h6": {
+          "median_change_pct": -9.052115150310298,
+          "faster_rounds": 12,
+          "rounds": 12,
+          "verdict": "faster"
+        }
+      },
+      "versus_fastest_gpu": {
+        "full": {
+          "reference": "gpu-only-tile16k-h24",
+          "median_change_pct": -12.799578511225238,
+          "faster_rounds": 12,
+          "rounds": 12,
+          "verdict": "faster"
+        },
+        "fine10": {
+          "reference": "fine10-gpu-tile16k-h4",
+          "median_change_pct": -8.314318391240601,
+          "faster_rounds": 11,
+          "rounds": 12,
+          "verdict": "unclassified"
+        }
+      }
+    }
+  },
+  "retrieval_numerics": {
+    "fine10-gpu-h1": {
+      "bit_equal": true,
+      "relative_l2": 0.0,
+      "argmax_matches": 16
+    },
+    "fine10-gpu-tile16k-h1": {
+      "bit_equal": false,
+      "relative_l2": 0.013471834361553192,
+      "argmax_matches": 16
+    },
+    "fine10-gpu-h2": {
+      "bit_equal": true,
+      "relative_l2": 0.0,
+      "argmax_matches": 16
+    },
+    "fine10-gpu-tile16k-h2": {
+      "bit_equal": false,
+      "relative_l2": 0.013471834361553192,
+      "argmax_matches": 16
+    },
+    "fine10-gpu-h4": {
+      "bit_equal": true,
+      "relative_l2": 0.0,
+      "argmax_matches": 16
+    },
+    "fine10-gpu-tile16k-h4": {
+      "bit_equal": false,
+      "relative_l2": 0.013471834361553192,
+      "argmax_matches": 16
+    },
+    "fine10-gpu-h6": {
+      "bit_equal": true,
+      "relative_l2": 0.0,
+      "argmax_matches": 16
+    },
+    "fine10-gpu-tile16k-h6": {
+      "bit_equal": false,
+      "relative_l2": 0.013471834361553192,
+      "argmax_matches": 16
+    },
+    "fine10-native-t4k-c1024-h1": {
+      "bit_equal": false,
+      "relative_l2": 0.011247648857533932,
+      "argmax_matches": 15
+    },
+    "fine10-native-t4k-c1024-h2": {
+      "bit_equal": false,
+      "relative_l2": 0.01154709979891777,
+      "argmax_matches": 16
+    },
+    "fine10-native-t4k-c1024-h4": {
+      "bit_equal": false,
+      "relative_l2": 0.009142497554421425,
+      "argmax_matches": 16
+    },
+    "fine10-native-t4k-c1024-h6": {
+      "bit_equal": false,
+      "relative_l2": 0.013263441622257233,
+      "argmax_matches": 15
+    },
+    "fine10-native-paced-t16k-c1024-h1": {
+      "bit_equal": false,
+      "relative_l2": 0.013224327936768532,
+      "argmax_matches": 15
+    },
+    "fine10-native-paced-t16k-c1024-h2": {
+      "bit_equal": false,
+      "relative_l2": 0.013890376314520836,
+      "argmax_matches": 16
+    },
+    "fine10-native-paced-t16k-c1024-h4": {
+      "bit_equal": false,
+      "relative_l2": 0.012506707571446896,
+      "argmax_matches": 15
+    },
+    "fine10-native-paced-t16k-c1024-h6": {
+      "bit_equal": false,
+      "relative_l2": 0.015465163625776768,
+      "argmax_matches": 16
+    }
+  },
+  "paired_bit_checks": {},
+  "numerics": {
+    "gpu-only": {
+      "bit_equal": true,
+      "relative_l2": 0.0,
+      "argmax_matches": 16
+    },
+    "gpu-only-tile16k-h4": {
+      "bit_equal": false,
+      "relative_l2": 0.01643512025475502,
+      "argmax_matches": 16
+    },
+    "gpu-only-tile16k-h6": {
+      "bit_equal": false,
+      "relative_l2": 0.01643512025475502,
+      "argmax_matches": 16
+    },
+    "gpu-only-tile16k-h12": {
+      "bit_equal": false,
+      "relative_l2": 0.01643512025475502,
+      "argmax_matches": 16
+    },
+    "gpu-only-h24": {
+      "bit_equal": true,
+      "relative_l2": 0.0,
+      "argmax_matches": 16
+    },
+    "gpu-only-tile16k-h24": {
+      "bit_equal": false,
+      "relative_l2": 0.01643512025475502,
+      "argmax_matches": 16
+    },
+    "native-full-h4": {
+      "bit_equal": false,
+      "relative_l2": 0.018379632383584976,
+      "argmax_matches": 16
+    },
+    "native-full-h6": {
+      "bit_equal": false,
+      "relative_l2": 0.019958462566137314,
+      "argmax_matches": 16
+    },
+    "fine10-gpu-h1": {
+      "bit_equal": false,
+      "relative_l2": 0.04304293915629387,
+      "argmax_matches": 15
+    },
+    "fine10-gpu-tile16k-h1": {
+      "bit_equal": false,
+      "relative_l2": 0.04436241090297699,
+      "argmax_matches": 15
+    },
+    "fine10-gpu-h2": {
+      "bit_equal": false,
+      "relative_l2": 0.04304293915629387,
+      "argmax_matches": 15
+    },
+    "fine10-gpu-tile16k-h2": {
+      "bit_equal": false,
+      "relative_l2": 0.04436241090297699,
+      "argmax_matches": 15
+    },
+    "fine10-gpu-h4": {
+      "bit_equal": false,
+      "relative_l2": 0.04304293915629387,
+      "argmax_matches": 15
+    },
+    "fine10-gpu-tile16k-h4": {
+      "bit_equal": false,
+      "relative_l2": 0.04436241090297699,
+      "argmax_matches": 15
+    },
+    "fine10-gpu-h6": {
+      "bit_equal": false,
+      "relative_l2": 0.04304293915629387,
+      "argmax_matches": 15
+    },
+    "fine10-gpu-tile16k-h6": {
+      "bit_equal": false,
+      "relative_l2": 0.04436241090297699,
+      "argmax_matches": 15
+    },
+    "fine10-native-t4k-c1024-h1": {
+      "bit_equal": false,
+      "relative_l2": 0.04255519434809685,
+      "argmax_matches": 16
+    },
+    "fine10-native-t4k-c1024-h2": {
+      "bit_equal": false,
+      "relative_l2": 0.043744128197431564,
+      "argmax_matches": 15
+    },
+    "fine10-native-t4k-c1024-h4": {
+      "bit_equal": false,
+      "relative_l2": 0.04363449662923813,
+      "argmax_matches": 15
+    },
+    "fine10-native-t4k-c1024-h6": {
+      "bit_equal": false,
+      "relative_l2": 0.04249690845608711,
+      "argmax_matches": 16
+    },
+    "fine10-native-paced-t16k-c1024-h1": {
+      "bit_equal": false,
+      "relative_l2": 0.043336112052202225,
+      "argmax_matches": 16
+    },
+    "fine10-native-paced-t16k-c1024-h2": {
+      "bit_equal": false,
+      "relative_l2": 0.04198376089334488,
+      "argmax_matches": 15
+    },
+    "fine10-native-paced-t16k-c1024-h4": {
+      "bit_equal": false,
+      "relative_l2": 0.042777273803949356,
+      "argmax_matches": 16
+    },
+    "fine10-native-paced-t16k-c1024-h6": {
+      "bit_equal": false,
+      "relative_l2": 0.042649779468774796,
+      "argmax_matches": 15
+    }
+  },
+  "profiles": {
+    "gpu-only-tile16k-h24": {
+      "mla_host_ms": 4.549034999999996,
+      "mla_gpu_ms": 11.355328559875488,
+      "between_host_ms": 12.737839,
+      "between_gpu_ms": 5.914623260498047,
+      "host_lead_ms": 6.791141088867187,
+      "stages_ms": {}
+    },
+    "fine10-native-paced-t16k-c1024-h6": {
+      "mla_host_ms": 8.642430999999998,
+      "mla_gpu_ms": 8.643087387084961,
+      "between_host_ms": 6.169936499999999,
+      "between_gpu_ms": 6.168430328369141,
+      "host_lead_ms": -0.015485077026365701,
+      "stages_ms": {
+        "cpu_partition": 4.5812085000000025,
+        "gpu_partition": 6.712713000000001,
+        "partial_h2d_merge": 0.23442199999999858,
+        "query_absorption": 0.05772799999999734,
+        "query_d2h": 0.03995100000000207,
+        "value_projection": 0.11708800000000075,
+        "wait_cpu": 0.00644450000000063
+      }
+    },
+    "fine10-gpu-tile16k-h2": {
+      "mla_host_ms": 9.948949999999996,
+      "mla_gpu_ms": 9.969276428222656,
+      "between_host_ms": 9.2746015,
+      "between_gpu_ms": 9.266449451446533,
+      "host_lead_ms": -0.021887552001953026,
+      "stages_ms": {}
+    },
+    "gpu-only-tile16k-h4": {
+      "mla_host_ms": 4.579326,
+      "mla_gpu_ms": 11.369068145751953,
+      "between_host_ms": 12.639084999999994,
+      "between_gpu_ms": 5.906116485595703,
+      "host_lead_ms": 6.777740334472657,
+      "stages_ms": {}
+    },
+    "fine10-native-paced-t16k-c1024-h1": {
+      "mla_host_ms": 7.818692499999999,
+      "mla_gpu_ms": 7.819920539855957,
+      "between_host_ms": 6.660935,
+      "between_gpu_ms": 6.656512260437012,
+      "host_lead_ms": -0.0192715356445321,
+      "stages_ms": {
+        "cpu_partition": 4.4001929999999945,
+        "gpu_partition": 5.944548499999998,
+        "partial_h2d_merge": 0.21514200000000372,
+        "query_absorption": 0.0500009999999973,
+        "query_d2h": 0.038273000000000224,
+        "value_projection": 0.10931600000000152,
+        "wait_cpu": 0.006309500000000412
+      }
+    },
+    "fine10-gpu-h1": {
+      "mla_host_ms": 9.110569,
+      "mla_gpu_ms": 9.212673664093018,
+      "between_host_ms": 9.561735500000005,
+      "between_gpu_ms": 9.357362747192383,
+      "host_lead_ms": 0.18496200747680547,
+      "stages_ms": {}
+    },
+    "fine10-native-paced-t16k-c1024-h4": {
+      "mla_host_ms": 8.177668999999998,
+      "mla_gpu_ms": 8.17924690246582,
+      "between_host_ms": 6.557192499999999,
+      "between_gpu_ms": 6.5542402267456055,
+      "host_lead_ms": -0.01474727777099627,
+      "stages_ms": {
+        "cpu_partition": 4.492458499999998,
+        "gpu_partition": 6.090050999999999,
+        "partial_h2d_merge": 0.24262499999999676,
+        "query_absorption": 0.05469299999999677,
+        "query_d2h": 0.040200999999996156,
+        "value_projection": 0.12380300000000233,
+        "wait_cpu": 0.006479999999999819
+      }
+    },
+    "gpu-only-h24": {
+      "mla_host_ms": 2.6056665000000043,
+      "mla_gpu_ms": 11.393342971801758,
+      "between_host_ms": 14.606670999999999,
+      "between_gpu_ms": 5.829596996307373,
+      "host_lead_ms": 8.766003288421631,
+      "stages_ms": {}
+    },
+    "fine10-gpu-h6": {
+      "mla_host_ms": 9.654858000000003,
+      "mla_gpu_ms": 10.023215532302856,
+      "between_host_ms": 7.001298500000001,
+      "between_gpu_ms": 6.630352973937988,
+      "host_lead_ms": 0.3630812482910155,
+      "stages_ms": {}
+    },
+    "gpu-only-tile16k-h12": {
+      "mla_host_ms": 4.623043000000003,
+      "mla_gpu_ms": 11.357601165771484,
+      "between_host_ms": 12.368979000000003,
+      "between_gpu_ms": 5.719280242919922,
+      "host_lead_ms": 6.718925417175293,
+      "stages_ms": {}
+    },
+    "fine10-gpu-tile16k-h6": {
+      "mla_host_ms": 9.8374355,
+      "mla_gpu_ms": 9.850624561309814,
+      "between_host_ms": 6.834408499999995,
+      "between_gpu_ms": 6.734689235687256,
+      "host_lead_ms": -0.014890227905272724,
+      "stages_ms": {}
+    },
+    "fine10-native-t4k-c1024-h1": {
+      "mla_host_ms": 8.979189,
+      "mla_gpu_ms": 8.98142385482788,
+      "between_host_ms": 8.722613499999994,
+      "between_gpu_ms": 8.723552703857422,
+      "host_lead_ms": -0.027372764953614848,
+      "stages_ms": {
+        "cpu_partition": 5.881002499999999,
+        "gpu_partition": 6.6595830000000005,
+        "partial_h2d_merge": 0.2771915000000078,
+        "query_absorption": 0.054583000000000936,
+        "query_d2h": 0.038869500000005885,
+        "value_projection": 0.14556199999999464,
+        "wait_cpu": 0.007391500000004214
+      }
+    },
+    "gpu-only": {
+      "mla_host_ms": 2.6661139999999968,
+      "mla_gpu_ms": 11.409168243408203,
+      "between_host_ms": 14.5564395,
+      "between_gpu_ms": 5.84791898727417,
+      "host_lead_ms": 8.729242468261717,
+      "stages_ms": {}
+    },
+    "fine10-native-paced-t16k-c1024-h2": {
+      "mla_host_ms": 8.377363,
+      "mla_gpu_ms": 8.380527973175049,
+      "between_host_ms": 6.6505695000000005,
+      "between_gpu_ms": 6.650079727172852,
+      "host_lead_ms": -0.01788238970947198,
+      "stages_ms": {
+        "cpu_partition": 4.498543999999997,
+        "gpu_partition": 6.280946500000002,
+        "partial_h2d_merge": 0.24574400000000196,
+        "query_absorption": 0.05052199999999907,
+        "query_d2h": 0.03785249999999962,
+        "value_projection": 0.12336249999999893,
+        "wait_cpu": 0.006590000000000984
+      }
+    },
+    "native-full-h4": {
+      "mla_host_ms": 10.420363,
+      "mla_gpu_ms": 10.427633285522461,
+      "between_host_ms": 6.077506499999998,
+      "between_gpu_ms": 6.063870906829834,
+      "host_lead_ms": -0.013570444580079055,
+      "stages_ms": {
+        "cpu_partition": 8.702032000000003,
+        "gpu_partition": 9.443791,
+        "partial_h2d_merge": 0.22319000000000244,
+        "query_absorption": 0.07735299999999512,
+        "query_d2h": 0.04262500000000102,
+        "value_projection": 0.12659750000000258,
+        "wait_cpu": 0.0065750000000051045
+      }
+    },
+    "fine10-gpu-h4": {
+      "mla_host_ms": 9.823724499999997,
+      "mla_gpu_ms": 10.11391830444336,
+      "between_host_ms": 6.919653500000003,
+      "between_gpu_ms": 6.546462059020996,
+      "host_lead_ms": 0.35800193383789036,
+      "stages_ms": {}
+    },
+    "fine10-gpu-tile16k-h4": {
+      "mla_host_ms": 9.447101500000004,
+      "mla_gpu_ms": 9.52358627319336,
+      "between_host_ms": 6.982499499999999,
+      "between_gpu_ms": 6.952624320983887,
+      "host_lead_ms": -0.014025280883789293,
+      "stages_ms": {}
+    },
+    "fine10-gpu-h2": {
+      "mla_host_ms": 9.299276500000001,
+      "mla_gpu_ms": 9.509760856628418,
+      "between_host_ms": 9.2150785,
+      "between_gpu_ms": 8.882158279418945,
+      "host_lead_ms": 0.1914008408203074,
+      "stages_ms": {}
+    },
+    "fine10-gpu-tile16k-h1": {
+      "mla_host_ms": 9.495399999999997,
+      "mla_gpu_ms": 9.533439636230469,
+      "between_host_ms": 9.486250500000004,
+      "between_gpu_ms": 9.426610946655273,
+      "host_lead_ms": -0.015465037109372304,
+      "stages_ms": {}
+    },
+    "fine10-native-t4k-c1024-h2": {
+      "mla_host_ms": 9.267778500000002,
+      "mla_gpu_ms": 9.269058227539062,
+      "between_host_ms": 8.689091999999995,
+      "between_gpu_ms": 8.685104370117188,
+      "host_lead_ms": -0.018502928222652315,
+      "stages_ms": {
+        "cpu_partition": 6.0444520000000015,
+        "gpu_partition": 6.794408500000003,
+        "partial_h2d_merge": 0.27925499999999914,
+        "query_absorption": 0.07522449999999736,
+        "query_d2h": 0.04732199999999587,
+        "value_projection": 0.13940750000000435,
+        "wait_cpu": 0.0072659999999942215
+      }
+    },
+    "native-full-h6": {
+      "mla_host_ms": 10.405355499999999,
+      "mla_gpu_ms": 10.408223152160645,
+      "between_host_ms": 5.645103500000005,
+      "between_gpu_ms": 5.631246566772461,
+      "host_lead_ms": -0.013301850769044776,
+      "stages_ms": {
+        "cpu_partition": 8.719008000000002,
+        "gpu_partition": 9.4470315,
+        "partial_h2d_merge": 0.21992499999999993,
+        "query_absorption": 0.0712085000000009,
+        "query_d2h": 0.041543000000004326,
+        "value_projection": 0.12646200000000007,
+        "wait_cpu": 0.006790500000001032
+      }
+    },
+    "gpu-only-tile16k-h6": {
+      "mla_host_ms": 4.629222499999999,
+      "mla_gpu_ms": 11.365488052368164,
+      "between_host_ms": 12.563045,
+      "between_gpu_ms": 5.932079315185547,
+      "host_lead_ms": 6.706890121582035,
+      "stages_ms": {}
+    },
+    "fine10-native-t4k-c1024-h4": {
+      "mla_host_ms": 8.814493500000005,
+      "mla_gpu_ms": 8.821441650390625,
+      "between_host_ms": 6.725052999999999,
+      "between_gpu_ms": 6.722959995269775,
+      "host_lead_ms": -0.01699160583496173,
+      "stages_ms": {
+        "cpu_partition": 6.008080999999997,
+        "gpu_partition": 6.6938200000000005,
+        "partial_h2d_merge": 0.2342915000000012,
+        "query_absorption": 0.06025700000000178,
+        "query_d2h": 0.040541499999999786,
+        "value_projection": 0.12628300000000614,
+        "wait_cpu": 0.006605000000003969
+      }
+    },
+    "fine10-native-t4k-c1024-h6": {
+      "mla_host_ms": 8.954216000000002,
+      "mla_gpu_ms": 8.955774307250977,
+      "between_host_ms": 6.668231,
+      "between_gpu_ms": 6.667231559753418,
+      "host_lead_ms": -0.018466445465085357,
+      "stages_ms": {
+        "cpu_partition": 6.1588905,
+        "gpu_partition": 7.005098999999998,
+        "partial_h2d_merge": 0.23888350000000003,
+        "query_absorption": 0.059690999999997274,
+        "query_d2h": 0.0411429999999946,
+        "value_projection": 0.12773949999999523,
+        "wait_cpu": 0.006624999999999659
+      }
+    }
+  }
+}

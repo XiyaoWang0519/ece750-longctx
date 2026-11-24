@@ -49,6 +49,8 @@ Each request must specify `id`, non-negative finite `arrival_ms`, `decode`, and 
 
 ## Scope and further validation
 
+The released latency bundle describes the archived runtime measured before the [full-history preparation repair](../results/kimi-full-history-range-20261118/README.md). The same configuration names now reach different code in full-history split decode. Predictions from this bundle remain reproducible for the archived implementation. Reusing it to tune the repaired runtime requires new cost measurements.
+
 This version is a **training trajectory driven workload simulation**, not a generation of text, quality evaluation of answers, cycle-accurate hardware models, or multi-request concurrent serving implementation.
 
 The prefill multi-block combination is a cost combination that has not yet been independently verified; the captured decode is teacher-forced and cannot indicate the actual generation selection trajectory. Output name `time_to_first_decode_completion_ms` is deliberately not called TTFT: the prefill first token logits, sampling, etc., are not modeled separately. Weight loading, prefix restoration, request state cleanup/switching between requests, and memory capacity feasibility are not included in the prediction. Reserved capacity matches the upload training shape, but the caching behavior of combining into a complete request still requires end-to-end verification later.

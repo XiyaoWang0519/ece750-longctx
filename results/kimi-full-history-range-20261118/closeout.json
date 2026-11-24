@@ -1,0 +1,19 @@
+{
+  "checked_at_utc": "2026-11-19T05:01:45.607043+00:00",
+  "task_id": "90cfcbd7-17f0-4b5a-9e68-9e092a70ac8f",
+  "scheduler_state": "SUCCESS",
+  "completed_at_utc": "2026-11-19 04:59:01.934233+00:00",
+  "benchmark_steps_per_trajectory": 16,
+  "formal_trajectories": 54,
+  "formal_step_count": 864,
+  "warmup_trajectories": 9,
+  "cuda_tests_passed": 25,
+  "recorded_exact_numerical_comparisons": 24,
+  "previous_collector_wait_timeout_seconds": 10800,
+  "replacement_collector_used_same_task": true,
+  "raw_step_log_sha256": "cc85ec3912ae3278fa14c3aceb24fc2a5965dd7eab687db58d6dd84da832e02d",
+  "gpu_evidence_archive_sha256": "37e44974164b8b808bace9daf62b48ea916ec5f74d9149238b349e9fb1bf45c8",
+  "exact_source_archive_sha256": "7c4c451219f71475511d68b0d331bde35c77dfe4dc7343de8d1fa3bac32c9e98",
+  "temporary_server_prefix_released": true,
+  "dedicated_ssh_connection_closed": true
+}

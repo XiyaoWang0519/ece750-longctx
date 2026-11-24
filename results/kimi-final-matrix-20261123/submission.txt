@@ -1,0 +1,4 @@
+Job queued successfully.
+Task ID : a71d3a4a-150c-48f1-a224-96070c9f0df7
+Log file: /dev/shm/group1-kimi-final-matrix.E0q87dlV/gpu_job_115644.log
+QUEUE waiting=1 running=1

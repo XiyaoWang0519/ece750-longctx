@@ -1,0 +1,4 @@
+Job queued successfully.
+Task ID : 3f0ee291-162f-44b8-a1a0-232224ad818f
+Log file: /dev/shm/group1-kimi-split-quality.mGJZhkNa/gpu_job_115195.log
+QUEUE waiting=0 running=1
