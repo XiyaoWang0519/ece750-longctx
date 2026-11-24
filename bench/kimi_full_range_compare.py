@@ -59,7 +59,13 @@ def load_legacy(path):
     spec = importlib.util.spec_from_file_location('kimi_original_split', path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    return module.split_decode
+
+    def legacy_split(*args, cpu_key_tile=None, **kwargs):
+        # The archived signature predates separate CPU tiles, so an explicit value cannot apply.
+        if cpu_key_tile is not None:
+            raise ValueError('The archived split has no separate CPU key tile')
+        return module.split_decode(*args, **kwargs)
+    return legacy_split
 
 
 def keep_original_math(module, query, storage, key_tile):
