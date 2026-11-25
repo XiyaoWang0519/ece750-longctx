@@ -1,0 +1,14 @@
+2026-11-25T05:04:52Z
+ 05:04:52 up 48 days, 12:58,  7 users,  load average: 1.02, 1.01, 1.00
+USER         %CPU ELAPSED COMMAND
+root          0.0 4193893 kswapd0
+redis         0.0 1031411 redis-server
+root          0.0 4193893 kcompactd0
+gpu-worker    0.0  514007 celery
+root          0.0 4193893 rcu_preempt
+root          0.0   94159 kworker/14:2-events
+root          0.0 1031413 multipathd
+root          0.0   83071 fwupd
+ollama        0.0 1031413 ollama
+root          0.0 4193893 systemd
+root          0.0 4193889 systemd-logind

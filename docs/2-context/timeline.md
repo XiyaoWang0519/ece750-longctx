@@ -119,7 +119,7 @@ How the project moved from the submitted proposal to the final result. Each phas
 
 ## Phase 11: Two-ended CPU/GPU decode (November 22 to 23)
 
-Eighteen measured runs and one queued job, recorded in full in the [final record](../1-report/kimi-two-ended-cpu-gpu-20261123.md#runs).
+Nineteen measured runs, recorded in full in the [final record](../1-report/kimi-two-ended-cpu-gpu-20261123.md#runs).
 
 1. **Fixed cost.** The penalty of splitting was only 0.71 ms per layer, which corrected a written expectation of a 17% to 22% slowdown at 512K.
 2. **Asynchronous merge.** It removed host waiting. Two-ended decode tied GPU-only at 512K and won by 3.52% at 1M.
@@ -131,7 +131,7 @@ Eighteen measured runs and one queued job, recorded in full in the [final record
 8. **Final matrix (`a71d3a4a`).** It reported 4.33% and 11.46% for the full-history split, and 13.63% and 23.08% for fine10 plus the paced split. Superseded by step 10.
 9. **Fine10 stage profile (`b82e21e2`, `81ff0768`).** Asked why the combination gained more than its two parts. 71% to 73% of fine10's GPU-only time is a single-thread host copy, and on an idle server fine10 was about 30% faster than in step 8.
 10. **Final matrix on an idle server (`82f62bc9`).** The [headline result](../1-report/evidence-map.md#headline-speed): 10.33% and 14.00% for the full-history split, 32.67% and 38.71% for fine10 alone, and 38.07% and 45.64% for fine10 plus the paced split. The gains are less than additive.
-11. **Parallel copy and batched CPU claims (November 24 to 25).** The fine10 copy was moved to a native thread team, and the split's CPU side began passing each claim to the kernel in one call. With the course queue full for more than seven hours, the cases ran on a rented machine with the same GPU. Both changes were Faster, and then **the split was 4.4% to 4.6% slower than fine10 alone**, refuting the written prediction. The same cases are queued on `nebula20` as `dc2a7a6e`. [Section 15](../1-report/kimi-two-ended-cpu-gpu-20261123.md#15-parallel-copy-and-batched-cpu-claims)
+11. **Parallel copy and batched CPU claims (November 24 to 25).** The fine10 copy was moved to a native thread team, and the split's CPU side began passing each claim to the kernel in one call. While the course queue was full, the cases first ran on a rented machine with the same GPU, where both changes were Faster but the split became 4.4% to 4.6% slower than fine10 alone. **On `nebula20` (`dc2a7a6e`) the split stayed ahead: 9.05% and 11.01% faster than optimized fine10 GPU-only, and 45.91% and 56.07% faster than full-history GPU-only.** The rented machine's CPU team was a quarter to two fifths as fast. [Section 15](../1-report/kimi-two-ended-cpu-gpu-20261123.md#15-parallel-copy-and-batched-cpu-claims)
 
 ## Phase 12: Scope decisions and remaining work
 

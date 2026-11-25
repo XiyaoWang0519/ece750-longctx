@@ -131,7 +131,7 @@ Run numbers match the [final record](../1-report/kimi-two-ended-cpu-gpu-20261123
 | 16 | Nov 24 | [kimi-fine10-stages-r2-20261124](../../results/kimi-fine10-stages-r2-20261124/README.md) | `81ff0768` | Was run 15's timing a one-off? | No. Every case within 1%. | current |
 | 17 | Nov 24 | [kimi-final-matrix-r2-20261124](../../results/kimi-final-matrix-r2-20261124/README.md) | `82f62bc9` | What does the matrix measure on an idle server? | **Headline figures.** | current |
 | 18 | Nov 25 | [kimi-fine10-optimized-runpod-20261124](../../results/kimi-fine10-optimized-runpod-20261124/README.md) | RunPod `8cgdgfouxtst55` | Does the split still help fine10 once the copy is fixed? | Both changes Faster. The optimized split is 4.4% to 4.6% slower than optimized fine10. Rented machine, same GPU. | current |
-| 19 | Nov 24 | [kimi-fine10-optimized-20261124](../../results/kimi-fine10-optimized-20261124/README.md) | `dc2a7a6e` | Does run 18 hold on `nebula20`? | Queued. | queued |
+| 19 | Nov 25 | [kimi-fine10-optimized-20261124](../../results/kimi-fine10-optimized-20261124/README.md) | `dc2a7a6e` | Does run 18 hold on `nebula20`? | No. Both changes Faster, and the optimized split is 9.05% (12/12) and 11.01% (11/12) faster than optimized fine10 GPU-only. | current |
 
 ## Answer quality at 512K and 1M
 

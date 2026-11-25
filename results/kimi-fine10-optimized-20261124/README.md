@@ -51,3 +51,72 @@ At 1M:
 - **The copy team helps GPU-only fine10 more than it helps the split**, because the split's CPU side already skips the copy.
 
 A staged `gather` above 6 ms with four copy threads, or batched claims that do not raise the CPU's tokens per ms by half, would refute the diagnosis.
+
+## Result
+
+Job `dc2a7a6e` waited about 8.5 hours in the queue, started at 05:04 UTC on November 25 and exited 0 at 05:26. All 86 tests passed on CUDA, the source and both prefixes passed their checks, and both summaries reproduce byte for byte with `python3 -m analysis.kimi_merge_probe`. At all three load records, the only processes shown are system services at 0.0% CPU; the load average was 1.02 before the run. `gpu.txt` shows no other GPU process at the start. The copy in this directory was verified against `result.sha256` (`fetch-verify.txt`).
+
+**Each optimization against the same path without it**, 12 paired rounds.
+
+| Change | Path | 512K | 1M |
+|---|---|---|---|
+| Copy team of 4 | staged fine10 GPU-only, 4 host CPUs | -14.45%, 12/12, Faster | -17.84%, 12/12, Faster |
+| Copy team of 4 | streamed fine10 GPU-only, 4 host CPUs | -11.66%, 12/12, Faster | -21.23%, 12/12, Faster |
+| Batched claims | paced split, 1 host CPU | -6.97%, 12/12, Faster | -13.57%, 12/12, Faster |
+| Batched claims | paced split, 4 host CPUs | -6.37%, 12/12, Faster | -14.46%, 12/12, Faster |
+| Copy team of 4 | paced split, 4 host CPUs | -10.37%, 12/12, Faster | -17.75%, 12/12, Faster |
+| Both | paced split, 4 host CPUs | -14.62%, 12/12, Faster | -22.99%, 12/12, Faster |
+
+**Fastest paths**, median of 12 rounds.
+
+| Path | 512K | vs full-history GPU-only | 1M | vs full-history GPU-only |
+|---|---:|---:|---:|---:|
+| Full-history GPU-only | 1,729.0 ms | | 2,911.3 ms | |
+| Full-history split, 6 host CPUs | 1,551.4 ms | -10.30%, 12/12 | 2,495.7 ms | -14.27%, 12/12 |
+| Fine10 GPU-only, unchanged, best host size (1 CPU, staged) | 1,151.4 ms | | 1,797.1 ms | |
+| Fine10 GPU-only with a copy team (streamed runs, 4 threads) | 1,027.0 ms | -40.56%, 12/12 | 1,436.6 ms | -50.65%, 12/12 |
+| Fine10 paced split with both changes (4 host CPUs, 2,048-token CPU claims) | 935.6 ms | -45.91%, 12/12 | 1,279.0 ms | -56.07%, 12/12 |
+
+**The fastest split against the fastest GPU-only fine10**: -9.05%, 12/12, Faster at 512K, and -11.01%, 11/12, Unclassified at 1M. Against the fastest staged GPU-only fine10 with a copy team it is -10.00% (12/12) and -20.37% (12/12).
+
+Synchronized stage profile, ms per MLA layer at 1M:
+
+| Case | `gather` or GPU partition | Attention | CPU partition | MLA |
+|---|---:|---:|---:|---:|
+| Staged fine10, 1 host CPU | 7.97 | 2.44 | | 11.68 |
+| Staged fine10, 4 host CPUs | 9.19 | 2.49 | | 12.97 |
+| Staged fine10, copy team of 4 | 5.77 | 2.63 | | 9.73 |
+| Streamed fine10, copy team of 4 | 6.13 | | | 7.88 |
+| Paced split, both changes, 2,048-token claims | 4.46 | | 4.24 | 6.59 |
+| Full-history GPU-only | | 21.64 | | 21.86 |
+
+Median CPU rate in the paced split, tokens per ms of CPU partition, with the CPU's median share of the selected history:
+
+| Case | 512K | 1M |
+|---|---:|---:|
+| 1 host CPU, unchanged | 3,679 (23.5%) | 4,435 (30.4%) |
+| 1 host CPU, batched claims | 7,407 (37.4%) | 8,584 (44.3%) |
+| 4 host CPUs, unchanged | 3,924 (27.4%) | 4,576 (33.6%) |
+| 4 host CPUs, batched claims | 7,383 (37.4%) | 8,680 (46.4%) |
+| Full-history split, same team | 11,534 (18.8%) | 12,166 (19.3%) |
+
+The copy team changes no bits: every fine10 GPU-only case is bit-equal to the unchanged staged path, with 16 of 16 top-1 matches. The split cases differ from it by 1.24% to 1.76% relative L2 at 512K and 1.97% to 2.87% at 1M, with 15 or 16 of 16 top-1 matches.
+
+## Reading
+
+Against the pre-run prediction at 1M:
+
+| Quantity | Predicted | Measured |
+|---|---:|---:|
+| Staged `gather` span, copy team of 4 | 2.5 to 4 ms | 5.77 ms, missed |
+| Staged fine10 GPU-only, copy team of 4 | 1,250 to 1,450 ms | 1,607.0 ms, missed. The streamed path with a copy team took 1,436.6 ms |
+| CPU tokens per ms, batched claims | 8,000 to 12,000 | 8,680, hit |
+| Paced split with both | 1,000 to 1,200 ms | 1,279.0 ms, missed |
+| Against the fastest optimized GPU-only fine10 | 8% to 16% faster, 12 of 12 | 11.01% faster, 11 of 12 |
+
+- **Both changes work on `nebula20`.** Every pairing is Faster. Batched claims nearly doubled the CPU's rate at both lengths and both host sizes, so the diagnosis that one kernel call per run starved the team holds.
+- **The split still helps fine10 after the copy is fixed.** The gain over the fastest optimized GPU-only fine10 is 9.05% at 512K in every round and 11.01% at 1M in 11 of 12 rounds. The size falls inside the predicted 8% to 16%. The 1M result misses the Faster gate by one round.
+- **This reverses the rented machine's result.** [Run 18](../kimi-fine10-optimized-runpod-20261124/README.md) found the optimized split 4.40% and 4.62% slower. Its CPU team ran at 2,238 tokens per ms in the fastest split at 1M, against 8,908 here, and took 17.6% of the history instead of 37.1%. Its full-history split also gained only -4.51% at 1M, against -14.27% here. The split's value depends on how fast the CPU team is; the copy team does not remove it on this server.
+- **The copy is still the largest fine10 GPU-only stage.** Four copy threads cut the staged `gather` from 9.19 to 5.77 ms per layer, not to the predicted 2.5 to 4 ms. The diagnosis is not refuted, since the refutation line was 6 ms.
+- **The copy team helps GPU-only fine10 about as much as it helps the split.** At 512K it helped staged GPU-only more (-14.45% against -10.37%), and at 1M about the same (-17.84% against -17.75%).
+- **The full-history controls repeat.** Full-history GPU-only at 1M took 2,911.3 ms, against 2,910.0 ms in job `82f62bc9`, and the full-history split gained 14.27% against 14.00%.
