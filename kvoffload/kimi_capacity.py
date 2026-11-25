@@ -122,6 +122,7 @@ class KimiCapacityOffload:
             raise ValueError("Unknown split CPU kernel")
         self.split_schedule = split_schedule
         self.split_async_merge = split_async_merge
+        self.split_batch_spans = False  # One native call per CPU claim instead of one per run.
         self.split_cpu_kernel = split_cpu_kernel
         self.split_native_cpus = None  # Overrides split_worker_cpus and the team size.
         self.split_native_chunk = None
@@ -231,6 +232,8 @@ class KimiCapacityOffload:
                 schedule = {} if owner.split_schedule == 'fixed' else {'schedule': owner.split_schedule}
                 if owner.split_async_merge:
                     schedule['async_merge'] = True
+                if owner.split_batch_spans:
+                    schedule['batch_spans'] = True
                 output = split_decode(module, query, store, owner.decode_key_tile,
                                       owner.split_cpu_share, owner.selector, owner.split_stats,
                                       cpu_worker=worker,

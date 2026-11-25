@@ -4,7 +4,7 @@ import torch
 
 from bench.kimi_cpu_kernel_probe import check_round
 from kvoffload.kimi_cpu_attention import prepare_absorbed_query
-from kvoffload.kimi_latent import absorbed_decode
+from kvoffload.kimi_latent import absorbed_decode, set_copier
 from kvoffload.kimi_microbound import MicroBoundSelector
 from kvoffload.kimi_native import NativeCpuKernel
 from kvoffload.kimi_split import SplitCPUWorker, _OnlineSoftmax, split_decode
@@ -213,6 +213,66 @@ class NativeKernelTests(unittest.TestCase):
         torch.testing.assert_close(lse, expected_lse, atol=5e-5, rtol=2e-5)
 
 
+class NativeSpanTests(unittest.TestCase):
+    SPANS = ((3, 40), (40, 41), (100, 228), (228, 228), (300, 575), (600, 664), (900, 1000))
+
+    def test_batched_spans_are_bit_identical_to_one_update_per_span(self):
+        ql, qs, latent, shared = problem()
+        for threads in (1, 2, 5):
+            kernel = NativeCpuKernel(threads, chunk=64)
+            try:
+                state = kernel.softmax(ql, qs, .11)
+                for begin, end in self.SPANS:
+                    state.update(latent[begin:end], shared[begin:end])
+                expected = state.finish()
+                state = kernel.softmax(ql, qs, .11)
+                state.update_spans(latent, shared, self.SPANS)
+                whole = state.finish()
+                state = kernel.softmax(ql, qs, .11)
+                state.update_spans(latent, shared, self.SPANS[:3])
+                state.update_spans(latent, shared, ())
+                state.update_spans(latent, shared, self.SPANS[3:])
+                parts = state.finish()
+                for actual in (whole, parts):
+                    self.assertTrue(torch.equal(actual[0], expected[0]))
+                    self.assertTrue(torch.equal(actual[1], expected[1]))
+            finally:
+                kernel.close()
+
+    def test_spans_outside_the_history_are_rejected(self):
+        ql, qs, latent, shared = problem(tokens=50)
+        kernel = NativeCpuKernel(2)
+        try:
+            state = kernel.softmax(ql, qs, .11)
+            for spans in (((0, 51),), ((-1, 3),), ((9, 4),)):
+                with self.assertRaises(ValueError):
+                    state.update_spans(latent, shared, spans)
+            with self.assertRaises(ValueError):
+                state.update_spans(latent.float(), shared, ((0, 4),))
+        finally:
+            kernel.close()
+
+    def test_gather_packs_spans_in_order_on_any_team(self):
+        _, _, latent, shared = problem()
+        expected = [torch.cat([tensor[begin:end] for begin, end in self.SPANS]) for tensor in (latent, shared)]
+        for threads in (1, 4):
+            kernel = NativeCpuKernel(threads)
+            try:
+                to_latent, to_shared = torch.zeros_like(latent), torch.zeros_like(shared)
+                copied = kernel.gather(latent, shared, to_latent, to_shared, self.SPANS, piece=50)
+                self.assertEqual(copied, expected[0].shape[0])
+                self.assertTrue(torch.equal(to_latent[:copied], expected[0]))
+                self.assertTrue(torch.equal(to_shared[:copied], expected[1]))
+                self.assertEqual(to_latent[copied:].abs().sum().item(), 0)
+                self.assertEqual(kernel.gather(latent, shared, to_latent, to_shared, ()), 0)
+                with self.assertRaises(ValueError):
+                    kernel.gather(latent, shared, to_latent[:10], to_shared, self.SPANS)
+                with self.assertRaises(ValueError):
+                    kernel.gather(latent, shared, to_latent.float(), to_shared, self.SPANS)
+            finally:
+                kernel.close()
+
+
 class NativeDecodeTests(unittest.TestCase):
     setUp = test_kimi_split.SplitTests.setUp
     fixture = test_kimi_split.SplitTests.fixture
@@ -252,13 +312,33 @@ class NativeDecodeTests(unittest.TestCase):
         worker = SplitCPUWorker(threads=2, native=True)
         try:
             for schedule in ('two_ended', 'two_ended_paced'):
-                stats = []
-                actual = split_decode(module, query, store, 3, selector=selector, cpu_worker=worker,
-                                      cpu_key_tile=2, stats=stats, schedule=schedule, async_merge=True)
-                torch.testing.assert_close(actual.float(), expected, atol=2e-3, rtol=2e-3)
-                self.assertEqual(stats[0]['cpu_tokens'] + stats[0]['gpu_tokens'], selected)
+                for batch_spans in (False, True):
+                    stats = []
+                    actual = split_decode(module, query, store, 3, selector=selector, cpu_worker=worker,
+                                          cpu_key_tile=2, stats=stats, schedule=schedule, async_merge=True,
+                                          batch_spans=batch_spans)
+                    torch.testing.assert_close(actual.float(), expected, atol=2e-3, rtol=2e-3)
+                    self.assertEqual(stats[0]['cpu_tokens'] + stats[0]['gpu_tokens'], selected)
         finally:
             worker.close()
+
+    @torch.inference_mode()
+    def test_native_copier_does_not_change_selected_decode(self):
+        module, store, query = self.bf16_fixture()
+        selector = MicroBoundSelector(29, block_size=4, micro_size=2, fraction=.3,
+                                      sink_blocks=1, recent_blocks=1)
+        selector.observe(module, store, store.latent[None, None], store.shared[None, None], 0)
+        expected = selector.decode(module, query, store, key_tile=3)
+        kernel = NativeCpuKernel(3)
+        set_copier(kernel)
+        try:
+            self.assertTrue(torch.equal(selector.decode(module, query, store, key_tile=3), expected))
+            streamed = split_decode(module, query, store, 3, selector=selector)
+            set_copier(None)
+            self.assertTrue(torch.equal(split_decode(module, query, store, 3, selector=selector), streamed))
+        finally:
+            set_copier(None)
+            kernel.close()
 
     def test_workers_keep_their_thread_counts(self):
         before = torch.get_num_threads()

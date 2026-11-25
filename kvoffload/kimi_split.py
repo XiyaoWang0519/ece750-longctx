@@ -278,7 +278,7 @@ def _partition_partial(q_latent, q_shared, storage, positions, query_positions,
 
 
 def _two_ended_attention(module, query, storage, runs, key_tile, cpu_key_tile,
-                         cpu_worker, stage, paced=False, async_merge=False):
+                         cpu_worker, stage, paced=False, async_merge=False, batch_spans=False):
     """Let the CPU and GPU consume the history from opposite ends until they meet."""
     with stage('query_absorption'):
         q_latent, q_shared = prepare_absorbed_query(module, query)
@@ -292,7 +292,14 @@ def _two_ended_attention(module, query, storage, runs, key_tile, cpu_key_tile,
         with stage('cpu_partition'):
             state = cpu_worker.softmax(*cpu_query, module.scaling)
             tokens = 0
+            # One call per claim gives the whole team every window. One call per span leaves
+            # most of the team idle when retrieval has cut the history into short runs.
+            batched = batch_spans and hasattr(state, 'update_spans')
             while (spans := claims.claim_front(cpu_key_tile)) is not None:
+                if batched:
+                    state.update_spans(storage.latent, storage.shared, spans)
+                    tokens += sum(end - begin for begin, end in spans)
+                    continue
                 for begin, end in spans:
                     state.update(storage.latent[begin:end], storage.shared[begin:end])
                     tokens += end - begin
@@ -413,7 +420,7 @@ def _split_attention(module, query, storage, cpu_positions, gpu_positions,
 def split_decode(module, query, storage, key_tile=4096, cpu_share=0.,
                  selector=None, stats=None, selected_positions=None,
                  cpu_worker=None, observer=None, cpu_key_tile=None, schedule='fixed',
-                 async_merge=False):
+                 async_merge=False, batch_spans=False):
     """Decode one token over full history or a selector's shared block union.
 
 With ``schedule='fixed'``, ``cpu_share`` is a load-time setting and a
@@ -493,7 +500,7 @@ per-token position tensors.
         result, query_bytes, partial_bytes, balance = _two_ended_attention(
             module, query, storage, list(_runs(gpu_positions)), key_tile,
             effective_cpu_tile, cpu_worker, stage, paced=schedule == 'two_ended_paced',
-            async_merge=async_merge)
+            async_merge=async_merge, batch_spans=batch_spans)
         cpu_tokens, gpu_tokens = balance['cpu_tokens'], balance['gpu_tokens']
     elif selected_tokens == storage.length and not cpu_tokens:
         with stage('gpu_partition'), _gpu_storage(storage, query) as gpu_storage:

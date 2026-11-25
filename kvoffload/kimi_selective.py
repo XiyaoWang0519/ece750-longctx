@@ -9,7 +9,7 @@ from contextlib import nullcontext
 import math
 from types import SimpleNamespace
 import torch
-from kvoffload.kimi_latent import absorbed_decode
+from kvoffload.kimi_latent import absorbed_decode, pack_runs
 
 
 class SharedBlockSelector:
@@ -118,12 +118,8 @@ class SharedBlockSelector:
                 runs[-1] = (runs[-1][0], end)
             else:
                 runs.append((begin,end))
-        for begin,end in runs:
-            n = end-begin
-            latent[offset:offset+n].copy_(storage.latent[begin:end])
-            shared[offset:offset+n].copy_(storage.shared[begin:end])
-            offset += n
-        return SimpleNamespace(latent=latent[:offset], shared=shared[:offset], length=offset)
+        latent, shared = pack_runs(storage, runs, latent, shared)
+        return SimpleNamespace(latent=latent, shared=shared, length=latent.shape[0])
 
     def decode(self, module, query, storage, key_tile=32768):
         ids = self.select_blocks(module, query, storage)

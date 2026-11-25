@@ -8,7 +8,9 @@ from transformers.cache_utils import DynamicCache
 
 from analysis.kimi_overhead_probe import summarize, timeline
 from bench.kimi_capacity_probe import tiny_model
-from bench.kimi_overhead_probe import CASES, Profile, RETRIEVAL_CASES, STAGE_CASES, trajectory
+from bench.kimi_overhead_probe import (CASES, COPIERS, OPTIMIZED_CASES, Profile, RETRIEVAL_CASES,
+                                       STAGE_CASES, trajectory)
+from kvoffload import kimi_latent
 from kvoffload.kimi_capacity import KimiCapacityOffload, install_reference_kda
 from kvoffload.kimi_microbound import MicroBoundSelector
 
@@ -140,6 +142,19 @@ class RetrievalTrajectoryTests(unittest.TestCase):
                     self.assertEqual(synchronize.call_count, plain + 2*len(bounded)*synced)
                 self.assertIsNone(selector.observer)
                 self.assertIsNone(adapter.decode_observer)
+            # Optimized cases: a native copy team and batched CPU claims leave the logits alone.
+            for case in OPTIMIZED_CASES:
+                unpinned = replace(case, cpu_kernel='torch', cpu_threads=None, cpu_chunk=None, host_cpus=None,
+                                   gpu_tile=case.gpu_tile and 8, cpu_tile=case.cpu_tile and 4)
+                with patch('torch.cuda.synchronize'):
+                    logits, _ = trajectory(model, adapter, restore, ids, 80, unpinned, 3)
+                reference = results['fine10-gpu' if case.fraction < 1 else 'gpu-only'][0]
+                torch.testing.assert_close(logits, reference, atol=2e-4, rtol=2e-3)
+                self.assertIsNone(kimi_latent._COPIER)
+                self.assertFalse(adapter.split_batch_spans)
+            self.assertEqual(sorted(COPIERS), [2, 4, 6])
+            while COPIERS:
+                COPIERS.popitem()[1].close()
             layers = 3*len(adapter.originals)
             for synced in (False, True):
                 self.assertEqual(stages['gpu-only', synced], ['attention']*layers)

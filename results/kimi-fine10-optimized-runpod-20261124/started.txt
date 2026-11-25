@@ -1,0 +1,14 @@
+2026-11-25T03:37:25Z
+RUNNING
+analysis
+bench
+job.status
+kvoffload
+prefix-1m-check.txt
+prefix-512k-check.txt
+run-pod.sh
+run.log
+source-check.txt
+source.sha256
+tests
+attempt 1 exited at model load (capacity_snapshot.json missing from the downloaded model dir); copied it from nebula20, all 28 file sizes match; restarted 2026-11-25T03:38:39Z. Attempt 1 files kept on the pod in /root/attempt1.

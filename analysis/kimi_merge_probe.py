@@ -53,7 +53,7 @@ def summarize(rows):
     retrieval_gpu = [case['name'] for case in start['cases'] if case.get('backend') == 'selected'
                      or case.get('fraction', 1) < 1 and case.get('schedule') == 'fixed' and not case.get('share')]
     fastest = {}
-    if start.get('case_set') in ('host_baseline', 'fine10_hosts', 'final_matrix', 'fine10_stages'):
+    if start.get('case_set') in ('host_baseline', 'fine10_hosts', 'final_matrix', 'fine10_stages', 'fine10_optimized'):
         for label, backend in (('full', 'absorbed'), ('fine10', 'selected')):
             names = [case['name'] for case in start['cases'] if case['backend'] == backend]
             fastest[label] = min(names, key=lambda name: statistics.median(times[name].values()))

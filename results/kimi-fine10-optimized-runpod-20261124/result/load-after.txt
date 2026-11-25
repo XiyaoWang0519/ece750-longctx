@@ -1,0 +1,5 @@
+2026-11-25T04:11:08Z
+ 04:11:08 up 6 days, 23:25,  0 user,  load average: 16.82, 18.17, 17.79
+host-wide busy % on mapped CPUs: {47: 2, 46: 3, 45: 2, 44: 2, 42: 2, 41: 2, 48: 29, 50: 2, 51: 2, 52: 2, 53: 2, 54: 2}
+host-wide busy % on their SMT siblings: {175: 3, 174: 2, 173: 3, 172: 2, 170: 2, 169: 2, 176: 1, 178: 2, 179: 2, 180: 2, 181: 2, 182: 2}
+host CPUs above 20% busy: 20 of 256

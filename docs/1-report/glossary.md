@@ -63,6 +63,10 @@
 | **Host CPUs** | The cores running the threads that drive the GPU. |
 | **CPU team** | The cores running CPU attention. The best setup uses CPUs 6 to 11 for the team and CPUs 0 to 5 for the host. |
 | **Balance point** | The split where `CPU compute time = KV transfer time + GPU compute time`. |
+| **Run (selected run)** | A stretch of consecutive selected blocks. Fine10's runs are mostly a single 128-token block. Also called a span. |
+| **Staging copy (`gather`)** | Fine10 GPU-only packs every selected run into one pinned buffer before the GPU transfer. |
+| **Copy team** | `copy_threads`. A native thread team that does the staging copy and other run packing in parallel. |
+| **Batched claims** | `batch_spans`. The split's CPU side passes all runs of one claim to the native kernel in one call, instead of one call per run. |
 
 ## Prefill terms
 
@@ -108,6 +112,8 @@ A path can have a large median gain and still be Unclassified. For example, the 
 | Term | Meaning |
 |---|---|
 | **nebula20** | The course GPU server: Threadripper PRO 9945WX, 12 cores, RTX PRO 6000 96 GB. |
+| **Rented machine** | A RunPod container used for run 18: the same RTX PRO 6000 96 GB GPU, a 2-socket EPYC 9554 shared with other tenants. |
+| **`KIMI_CPU_MAP`** | Maps the probe's CPU numbers 0 to 11, laid out for `nebula20`, to another machine's CPUs. |
 | **`gpu-submit`** | The course job queue. It has no help flag, and `gpu-submit --help` queues a job. |
 | **Job ID** | The queue's task ID, written by its first eight characters, such as `a71d3a4a`. |
 | **Keeper** | A long-lived session that keeps `/dev/shm` run files from being removed. |

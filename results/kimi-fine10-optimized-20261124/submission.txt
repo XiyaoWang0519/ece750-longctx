@@ -1,0 +1,4 @@
+Job queued successfully.
+Task ID : dc2a7a6e-f5b2-46ca-98c3-648eae6e1ced
+Log file: /dev/shm/group1-kimi-fine10-optimized.ls95JGUj/gpu_job_139715.log
+QUEUE waiting=2 running=1

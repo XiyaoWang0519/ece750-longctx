@@ -35,6 +35,23 @@ def _pinned_stage_slots(max_tile, rank, shared_dim, dtype, pin):
     return cached
 
 
+_COPIER = None
+
+
+def set_copier(copier):
+    """Pack selected runs with a native thread team (``NativeCpuKernel``), or None for PyTorch."""
+    global _COPIER
+    _COPIER = copier
+
+
+def pack_runs(storage, runs, stage_l, stage_s):
+    """Copy ``(start, stop)`` runs of the history, in order, to the start of the staging tensors."""
+    if _COPIER is not None:
+        offset = _COPIER.gather(storage.latent, storage.shared, stage_l, stage_s, runs)
+        return stage_l[:offset], stage_s[:offset]
+    return _pack_batch_cpu(storage, runs, stage_l, stage_s)
+
+
 def _pack_batch_cpu(storage, batch, stage_l, stage_s):
     offset = 0
     for start, stop in batch:
@@ -116,7 +133,7 @@ def iter_gpu_batches(storage, batches, device):
                     max_tile, probe_l.shape[-1], probe_s.shape[-1],
                     probe_l.dtype, probe_l.is_pinned())
                 cpu_stages[0], cpu_stages[1] = cached[0], cached[1]
-            src_l, src_s = _pack_batch_cpu(storage, batch, *cpu_stages[slot])
+            src_l, src_s = pack_runs(storage, batch, *cpu_stages[slot])
             used_cpu_stage = True
 
         n = src_l.shape[0]
@@ -206,7 +223,7 @@ def iter_gpu_claims(storage, claim, max_tile, device):
                 cpu_stages[0], cpu_stages[1] = _pinned_stage_slots(
                     max_tile, probe_l.shape[-1], probe_s.shape[-1],
                     probe_l.dtype, probe_l.is_pinned())
-            src_l, src_s = _pack_batch_cpu(storage, batch, *cpu_stages[slot])
+            src_l, src_s = pack_runs(storage, batch, *cpu_stages[slot])
             stage_used[slot] = True
         if gpu_slots[slot] is None:
             buf_l = torch.empty((max_tile, src_l.shape[-1]), dtype=src_l.dtype, device=device)

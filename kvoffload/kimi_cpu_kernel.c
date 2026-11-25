@@ -54,7 +54,7 @@ typedef struct {
     _Alignas(ALIGNMENT) uint64_t busy_ns;
 } kimi_counter;
 
-enum { JOB_CHUNKS, JOB_FOLD };
+enum { JOB_CHUNKS, JOB_FOLD, JOB_COPY };
 
 struct kimi_pool {
     int threads, spin_us;
@@ -74,7 +74,17 @@ struct kimi_pool {
     int64_t state_tokens;
 
     const uint16_t *job_latent, *job_shared;
-    int64_t job_tokens, job_chunks, job_items;
+    int64_t job_chunks, job_items;
+    /* One window of chunks. A chunk never crosses a span, so batching spans into one
+     * window folds the same chunks in the same order as one update per span. */
+    int64_t job_begin[WINDOW_CHUNKS];
+    int job_length[WINDOW_CHUNKS];
+
+    /* A gather: pieces of selected history copied into one contiguous destination. */
+    const char *copy_from_latent, *copy_from_shared;
+    char *copy_to_latent, *copy_to_shared;
+    size_t copy_row_latent, copy_row_shared;
+    int64_t *piece_from, *piece_to, *piece_tokens, piece_capacity;
     int job_kind, profile;
     uint64_t compute_ns, fold_ns, windows;
     kimi_counter *counters;
@@ -209,8 +219,8 @@ ALWAYS_INLINE void add_values(vf *restrict numerator, const float *restrict pack
 ALWAYS_INLINE int chunk_kernel(const kimi_pool *p, int64_t index, vf *restrict scores, const int vectors) {
     const int rank = p->rank, shared = p->shared;
     const size_t stride = (size_t)rank + shared;
-    const int64_t begin = index * p->chunk;
-    const int tokens = (int)((p->job_tokens - begin < p->chunk) ? p->job_tokens - begin : p->chunk);
+    const int64_t begin = p->job_begin[index];
+    const int tokens = p->job_length[index];
     const uint16_t *latent = p->job_latent + begin * rank;
     const uint16_t *shared_keys = p->job_shared + begin * shared;
     const float scale = p->scale;
@@ -296,6 +306,15 @@ static void run_job(kimi_pool *p, vf *scratch, int thread) {
             fold_columns(p, index);
             continue;
         }
+        if (p->job_kind == JOB_COPY) {
+            const size_t from = (size_t)p->piece_from[index], to = (size_t)p->piece_to[index];
+            const size_t tokens = (size_t)p->piece_tokens[index];
+            memcpy(p->copy_to_latent + to * p->copy_row_latent,
+                   p->copy_from_latent + from * p->copy_row_latent, tokens * p->copy_row_latent);
+            memcpy(p->copy_to_shared + to * p->copy_row_shared,
+                   p->copy_from_shared + from * p->copy_row_shared, tokens * p->copy_row_shared);
+            continue;
+        }
         int status = p->vectors == 2 ? chunk_two(p, index, scratch) : chunk_any(p, index, scratch);
         if (status != KIMI_OK) atomic_store_explicit(&p->error, status, memory_order_relaxed);
     }
@@ -375,6 +394,9 @@ void kimi_pool_destroy(kimi_pool *p) {
     free(p->state_max);
     free(p->state_denominator);
     free(p->counters);
+    free(p->piece_from);
+    free(p->piece_to);
+    free(p->piece_tokens);
     free(p);
 }
 
@@ -509,31 +531,102 @@ static void fold_window(kimi_pool *p) {
     run_team(p, JOB_FOLD, (p->rank + FOLD_COLUMNS - 1) / FOLD_COLUMNS);
 }
 
-int kimi_update(kimi_pool *p, const uint16_t *latent, const uint16_t *shared, int64_t tokens) {
-    if (!p || !p->heads || !latent || !shared || tokens < 0) return KIMI_INVALID;
-    int64_t done = 0;
-    while (done < tokens) {
-        int64_t window = tokens - done;
-        if (window > (int64_t)WINDOW_CHUNKS * p->chunk) window = (int64_t)WINDOW_CHUNKS * p->chunk;
-        p->job_latent = latent + done * p->rank;
-        p->job_shared = shared + done * p->shared;
-        p->job_tokens = window;
-        p->job_chunks = (window + p->chunk - 1) / p->chunk;
-        atomic_store_explicit(&p->error, KIMI_OK, memory_order_relaxed);
-        const uint64_t began = p->profile ? now_ns() : 0;
-        run_team(p, JOB_CHUNKS, p->job_chunks);
-        const uint64_t computed = p->profile ? now_ns() : 0;
-        int status = atomic_load_explicit(&p->error, memory_order_relaxed);
-        if (status != KIMI_OK) return status;
-        fold_window(p);
-        if (p->profile) {
-            p->compute_ns += computed - began;
-            p->fold_ns += now_ns() - computed;
-            p->windows++;
-        }
-        done += window;
+static int run_window(kimi_pool *p, int64_t chunks) {
+    p->job_chunks = chunks;
+    atomic_store_explicit(&p->error, KIMI_OK, memory_order_relaxed);
+    const uint64_t began = p->profile ? now_ns() : 0;
+    run_team(p, JOB_CHUNKS, chunks);
+    const uint64_t computed = p->profile ? now_ns() : 0;
+    int status = atomic_load_explicit(&p->error, memory_order_relaxed);
+    if (status != KIMI_OK) return status;
+    fold_window(p);
+    if (p->profile) {
+        p->compute_ns += computed - began;
+        p->fold_ns += now_ns() - computed;
+        p->windows++;
     }
-    p->state_tokens += tokens;
+    return KIMI_OK;
+}
+
+/* spans holds count pairs of token offsets (begin, end) into latent and shared. The whole
+ * team works on every window, however short the individual spans are. */
+int kimi_update_spans(kimi_pool *p, const uint16_t *latent, const uint16_t *shared,
+                      const int64_t *spans, int64_t count) {
+    if (!p || !p->heads || !latent || !shared || count < 0 || (count && !spans)) return KIMI_INVALID;
+    int64_t total = 0;
+    for (int64_t i = 0; i < count; i++) {
+        if (spans[2 * i] < 0 || spans[2 * i + 1] < spans[2 * i]) return KIMI_INVALID;
+        total += spans[2 * i + 1] - spans[2 * i];
+    }
+    p->job_latent = latent;
+    p->job_shared = shared;
+    int64_t filled = 0;
+    for (int64_t i = 0; i < count; i++)
+        for (int64_t at = spans[2 * i]; at < spans[2 * i + 1]; at += p->chunk) {
+            const int64_t left = spans[2 * i + 1] - at;
+            p->job_begin[filled] = at;
+            p->job_length[filled] = (int)(left < p->chunk ? left : p->chunk);
+            if (++filled == WINDOW_CHUNKS) {
+                int status = run_window(p, filled);
+                if (status != KIMI_OK) return status;
+                filled = 0;
+            }
+        }
+    if (filled) {
+        int status = run_window(p, filled);
+        if (status != KIMI_OK) return status;
+    }
+    p->state_tokens += total;
+    return KIMI_OK;
+}
+
+int kimi_update(kimi_pool *p, const uint16_t *latent, const uint16_t *shared, int64_t tokens) {
+    if (tokens < 0) return KIMI_INVALID;
+    const int64_t span[2] = {0, tokens};
+    return kimi_update_spans(p, latent, shared, span, 1);
+}
+
+/* Copy the spans, in order, to the start of the destination, with every thread of the team.
+ * Row sizes are in bytes. Returns the number of tokens copied through *copied. */
+int kimi_gather(kimi_pool *p, const void *from_latent, const void *from_shared, void *to_latent,
+                void *to_shared, int64_t row_latent, int64_t row_shared, const int64_t *spans,
+                int64_t count, int64_t piece, int64_t *copied) {
+    if (!p || !from_latent || !from_shared || !to_latent || !to_shared || row_latent < 1
+            || row_shared < 1 || count < 0 || (count && !spans) || piece < 1 || !copied)
+        return KIMI_INVALID;
+    int64_t pieces = 0;
+    for (int64_t i = 0; i < count; i++) {
+        if (spans[2 * i] < 0 || spans[2 * i + 1] < spans[2 * i]) return KIMI_INVALID;
+        pieces += (spans[2 * i + 1] - spans[2 * i] + piece - 1) / piece;
+    }
+    if (pieces > p->piece_capacity) {
+        free(p->piece_from);
+        free(p->piece_to);
+        free(p->piece_tokens);
+        p->piece_capacity = 0;
+        p->piece_from = malloc((size_t)pieces * sizeof(int64_t));
+        p->piece_to = malloc((size_t)pieces * sizeof(int64_t));
+        p->piece_tokens = malloc((size_t)pieces * sizeof(int64_t));
+        if (!p->piece_from || !p->piece_to || !p->piece_tokens) return KIMI_NO_MEMORY;
+        p->piece_capacity = pieces;
+    }
+    int64_t filled = 0, to = 0;
+    for (int64_t i = 0; i < count; i++)
+        for (int64_t at = spans[2 * i]; at < spans[2 * i + 1]; at += piece) {
+            const int64_t left = spans[2 * i + 1] - at, tokens = left < piece ? left : piece;
+            p->piece_from[filled] = at;
+            p->piece_to[filled] = to;
+            p->piece_tokens[filled++] = tokens;
+            to += tokens;
+        }
+    p->copy_from_latent = from_latent;
+    p->copy_from_shared = from_shared;
+    p->copy_to_latent = to_latent;
+    p->copy_to_shared = to_shared;
+    p->copy_row_latent = (size_t)row_latent;
+    p->copy_row_shared = (size_t)row_shared;
+    if (filled) run_team(p, JOB_COPY, filled);
+    *copied = to;
     return KIMI_OK;
 }
 

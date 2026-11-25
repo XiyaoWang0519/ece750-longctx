@@ -69,6 +69,14 @@ def _load():
                                        ctypes.c_float, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_int)
         library.kimi_update.restype = ctypes.c_int
         library.kimi_update.argtypes = (ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_int64)
+        library.kimi_update_spans.restype = ctypes.c_int
+        library.kimi_update_spans.argtypes = (ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p,
+                                              ctypes.POINTER(ctypes.c_int64), ctypes.c_int64)
+        library.kimi_gather.restype = ctypes.c_int
+        library.kimi_gather.argtypes = (ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p,
+                                        ctypes.c_void_p, ctypes.c_int64, ctypes.c_int64,
+                                        ctypes.POINTER(ctypes.c_int64), ctypes.c_int64, ctypes.c_int64,
+                                        ctypes.POINTER(ctypes.c_int64))
         library.kimi_finish.restype = ctypes.c_int
         library.kimi_finish.argtypes = (ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p)
         library.kimi_set_profile.restype = None
@@ -77,6 +85,17 @@ def _load():
         library.kimi_read_profile.argtypes = (ctypes.c_void_p, ctypes.POINTER(ctypes.c_uint64))
         _libraries[path] = library
     return _libraries[path]
+
+
+def _flat_spans(spans, length):
+    """Non-empty in-range spans as a C array of (begin, end) pairs, or None if there are none."""
+    values = []
+    for begin, end in spans:
+        if not 0 <= begin <= end <= length:
+            raise ValueError('Span lies outside the history')
+        if end > begin:
+            values += (begin, end)
+    return (ctypes.c_int64 * len(values))(*values) if values else None
 
 
 class NativeSoftmax:
@@ -121,6 +140,29 @@ class NativeSoftmax:
             self.kernel._active = None
             raise
 
+    def update_spans(self, latent, shared, spans):
+        """Fold every ``(begin, end)`` span of the history in one call, in span order.
+
+        The result is bit-identical to one ``update`` per span. The whole team shares each
+        window, where a short span on its own occupies only one or two threads.
+        """
+        self._require_active()
+        if (latent.dtype != torch.bfloat16 or shared.dtype != torch.bfloat16
+                or latent.device.type != 'cpu' or shared.device.type != 'cpu'):
+            raise ValueError('Native softmax needs BF16 history on CPU')
+        if (latent.shape != (latent.shape[0], self.rank) or shared.shape != (latent.shape[0], self.shared)
+                or not latent.is_contiguous() or not shared.is_contiguous()):
+            raise ValueError('History shape disagrees with the query')
+        flat = _flat_spans(spans, latent.shape[0])
+        if flat is None:
+            return
+        try:
+            self.kernel._check(self.kernel.library.kimi_update_spans(
+                self.kernel.pool, latent.data_ptr(), shared.data_ptr(), flat, len(flat)//2))
+        except RuntimeError:
+            self.kernel._active = None
+            raise
+
     def finish(self):
         self._require_active()
         output = torch.empty((self.heads, 1, self.rank), dtype=torch.float32, device='cpu')
@@ -152,6 +194,31 @@ class NativeCpuKernel:
 
     def softmax(self, q_latent, q_shared, scale):
         return NativeSoftmax(self, q_latent, q_shared, scale)
+
+    def gather(self, latent, shared, to_latent, to_shared, spans, piece=256):
+        """Copy the spans of the history, in order, to the start of the destination tensors.
+
+        Every thread of the team copies. Returns the number of tokens copied.
+        """
+        for source, target in ((latent, to_latent), (shared, to_shared)):
+            if (source.device.type != 'cpu' or target.device.type != 'cpu' or source.dtype != target.dtype
+                    or source.dim() != 2 or source.shape[1:] != target.shape[1:]
+                    or not source.is_contiguous() or not target.is_contiguous()):
+                raise ValueError('Gather needs matching contiguous CPU tensors')
+        if latent.shape[0] != shared.shape[0] or piece < 1:
+            raise ValueError('Gather needs latent and shared history of one length')
+        flat = _flat_spans(spans, latent.shape[0])
+        if flat is None:
+            return 0
+        total = sum(flat[1::2]) - sum(flat[0::2])
+        if total > min(to_latent.shape[0], to_shared.shape[0]):
+            raise ValueError('Gather destination is too small')
+        copied = ctypes.c_int64()
+        self._check(self.library.kimi_gather(
+            self.pool, latent.data_ptr(), shared.data_ptr(), to_latent.data_ptr(), to_shared.data_ptr(),
+            latent.shape[1]*latent.element_size(), shared.shape[1]*shared.element_size(),
+            flat, len(flat)//2, piece, ctypes.byref(copied)))
+        return copied.value
 
     def set_profile(self, enabled):
         """Reset the phase and per-thread timers, and turn them on or off."""

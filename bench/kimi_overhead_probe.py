@@ -19,6 +19,7 @@ from bench.kimi_sim_frozen import compare, restore_prefix, tensor_hash, tree_has
 from bench.kimi_sim_profile import affinity_snapshot, load_model, sample
 from kvoffload.kimi_capacity import KimiCapacityOffload
 from kvoffload.kimi_compact_index import CompactCapacityMicroBoundSelector
+from kvoffload.kimi_latent import set_copier
 from kvoffload.kimi_split import resolve_balance
 
 
@@ -44,6 +45,8 @@ class Case:
     host_cpus: int | None = None  # When set, host threads are confined to this many CPUs.
     gpu_tile: int | None = None  # Overrides GPU_TILE, to regroup the same FP32 sums.
     fraction: float = 1.  # Share of history blocks kept by retrieval. 0.1 is fine10.
+    batch_spans: bool = False  # The CPU team takes each claim's runs in one native call.
+    copy_threads: int | None = None  # Native team that packs selected runs for the GPU.
 
 
 CASES = (
@@ -161,24 +164,56 @@ STAGE_CASES = (
     *(replace(case, name=f'{case.name}-h{host}', host_cpus=host) for case in RETRIEVAL_CASES
       if case.schedule == 'two_ended_paced' for host in (4, 6)),
 )
+# The two fine10 optimizations, each next to the path it changes. Copy teams run on the host
+# CPUs, so every copy case gives the host as many CPUs as it has copy threads.
+PACED = next(case for case in RETRIEVAL_CASES if case.schedule == 'two_ended_paced')
+OPTIMIZED_CASES = (
+    Case(CONTROL, 'absorbed', host_cpus=6),
+    Case('native-full-h6', cpu_tile=2048, schedule='two_ended', async_merge=True,
+         cpu_kernel='native', cpu_threads=6, cpu_chunk=64, host_cpus=6),
+    *(Case(f'fine10-gpu-tile16k-h{host}', 'selected', fraction=.1, gpu_tile=16384, host_cpus=host)
+      for host in (1, 4)),
+    *(Case(f'fine10-gpu-tile16k-h{host}-copy{host}', 'selected', fraction=.1, gpu_tile=16384,
+           host_cpus=host, copy_threads=host) for host in (2, 4, 6)),
+    Case('fine10-runs-gpu-tile16k-h4', fraction=.1, gpu_tile=16384, host_cpus=4),
+    Case('fine10-runs-gpu-tile16k-h4-copy4', fraction=.1, gpu_tile=16384, host_cpus=4, copy_threads=4),
+    *(replace(PACED, name=f'{PACED.name}-h{host}', host_cpus=host) for host in (1, 4)),
+    replace(PACED, name=f'{PACED.name}-h1-spans', host_cpus=1, batch_spans=True),
+    replace(PACED, name=f'{PACED.name}-h4-spans', host_cpus=4, batch_spans=True),
+    replace(PACED, name=f'{PACED.name}-h4-copy4', host_cpus=4, copy_threads=4),
+    *(replace(PACED, name=f'{PACED.name}-h{host}-spans-copy{host}', host_cpus=host, batch_spans=True,
+              copy_threads=host) for host in (2, 4, 6)),
+    replace(PACED, name='fine10-native-paced-t16k-c2048-h4-spans-copy4', cpu_tile=2048, host_cpus=4,
+            batch_spans=True, copy_threads=4),
+)
 CASE_SETS = dict(overhead=CASES, merge=MERGE_CASES, merge_long=LONG_MERGE_CASES, native=NATIVE_CASES,
                  native_teams=NATIVE_TEAM_CASES, native_hosts=NATIVE_HOST_CASES, rounding=ROUNDING_CASES,
                  retrieval=RETRIEVAL_CASES, host_baseline=HOST_BASELINE_CASES,
                  fine10_hosts=FINE10_HOST_CASES, final_matrix=FINAL_CASES,
-                 fine10_stages=STAGE_CASES)
+                 fine10_stages=STAGE_CASES, fine10_optimized=OPTIMIZED_CASES)
+
+
+# The CPU numbers above are logical slots laid out for nebula20. KIMI_CPU_MAP, a
+# comma-separated list, maps slot i to a machine CPU on other hosts; unset is identity.
+CPU_MAP = tuple(int(c) for c in os.environ['KIMI_CPU_MAP'].split(',')) if os.environ.get('KIMI_CPU_MAP') else None
+
+
+def cpu_id(slot):
+    return CPU_MAP[slot] if CPU_MAP else slot
 
 
 def team_cpus(case):
-    return (DISJOINT_CPUS if case.host_cpus else NATIVE_CPUS)[:case.cpu_threads]
+    return tuple(cpu_id(c) for c in (DISJOINT_CPUS if case.host_cpus else NATIVE_CPUS)[:case.cpu_threads])
 
 
 def pin_host(count):
     """Confine every thread outside a pinned native team to the first `count` CPUs."""
+    team = {cpu_id(c) for c in NATIVE_CPUS}
     for tid, cpus in affinity_snapshot().items():
-        if len(cpus) == 1 and cpus[0] in NATIVE_CPUS:
+        if len(cpus) == 1 and cpus[0] in team:
             continue
         try:
-            os.sched_setaffinity(int(tid), set(range(count)))
+            os.sched_setaffinity(int(tid), {cpu_id(c) for c in range(count)})
         except ProcessLookupError:
             pass
     torch.set_num_threads(count)
@@ -254,7 +289,22 @@ def install_hooks(model, adapter, case, profile):
     return handles
 
 
+COPIERS = {}
+
+
+def copier(threads):
+    """One unpinned native team per size. Its threads follow the host affinity of each case."""
+    if threads is None:
+        return None
+    if threads not in COPIERS:
+        from kvoffload.kimi_native import NativeCpuKernel
+        COPIERS[threads] = NativeCpuKernel(threads)
+    return COPIERS[threads]
+
+
 def configure(adapter, case):
+    set_copier(copier(case.copy_threads))
+    adapter.split_batch_spans = case.batch_spans
     adapter.decode_backend = case.backend
     adapter.split_cpu_share = case.share
     adapter.split_schedule = case.schedule
@@ -317,6 +367,8 @@ def trajectory(model, adapter, restore, ids, n, case, steps, profile=None, synce
             selector.fraction = 1.
             selector.observer = None
         adapter.split_observer = adapter.decode_observer = None
+        adapter.split_batch_spans = False
+        set_copier(None)
         adapter.split_schedule = 'fixed'
         adapter.split_async_merge = False
         adapter.split_cpu_kernel = 'torch'
@@ -386,7 +438,7 @@ def measure(model, path, args, emit):
             for case in order:
                 profile = Profile()
                 # Odd rounds synchronize around each serial stage; even rounds leave the queue alone.
-                synced = args.case_set == 'fine10_stages' and profile_round % 2 == 1
+                synced = args.case_set in ('fine10_stages', 'fine10_optimized') and profile_round % 2 == 1
                 _, measured = trajectory(model, adapter, restore, ids, n, case, args.steps, profile,
                                          synced)
                 emit('stage_profile', context_tokens=n, round=profile_round, case=case.name, synced=synced,
@@ -394,6 +446,8 @@ def measure(model, path, args, emit):
         emit('prefix_complete', context_tokens=n)
     finally:
         adapter.close()
+        while COPIERS:
+            COPIERS.popitem()[1].close()
 
 
 @torch.inference_mode()
@@ -414,7 +468,7 @@ def main():
     if os.environ.get('OMP_WAIT_POLICY') != 'PASSIVE':
         parser.error('Set OMP_WAIT_POLICY=PASSIVE')
     for tid in affinity_snapshot():
-        os.sched_setaffinity(int(tid), set(range(args.threads)))
+        os.sched_setaffinity(int(tid), {cpu_id(c) for c in range(args.threads)})
     torch.set_num_threads(args.threads)
     torch.set_num_interop_threads(1)
     torch.backends.cuda.matmul.allow_tf32 = False
@@ -426,7 +480,8 @@ def main():
         emit('started', case_set=args.case_set, cases=[asdict(case) for case in CASE_SETS[args.case_set]],
              steps=args.steps, repeats=args.repeats,
              profile_rounds=args.profile_rounds, threads=args.threads, seed=args.seed,
-             torch=torch.__version__, cuda=torch.version.cuda, device=torch.cuda.get_device_name())
+             torch=torch.__version__, cuda=torch.version.cuda, device=torch.cuda.get_device_name(),
+             **({'cpu_map': list(CPU_MAP)} if CPU_MAP else {}))
         try:
             model = load_model(args.model_dir, emit)
             measure(model, args.prefix, args, emit)
