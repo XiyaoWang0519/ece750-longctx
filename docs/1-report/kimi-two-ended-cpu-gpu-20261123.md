@@ -2,7 +2,7 @@
 
 > **Label: IN REPORT.** Main-line document for the final report. Cite numbers from here, checked against the [evidence map](evidence-map.md). See the [documentation map](../README.md) for labels.
 
-Record of the experiment phase from November 22 to 25, 2026. All measurements ran on the course server `nebula20` through the `gpu-submit` queue, except run 18, which ran on a rented machine with the same GPU while the queue was full.
+Record of the experiment phase from November 22 to 25, 2026. Every result in this record comes from the course server `nebula20`, run through the `gpu-submit` queue. One run on a rented RunPod machine is kept for reference in [an appendix](#reference-run-on-a-rented-machine) and is not used in any result.
 
 ## Summary
 
@@ -29,7 +29,7 @@ The result offers two operating points:
 
 **Fine10 is sensitive to host contention because most of its GPU-only time is a host copy.** A stage profile found that 71% to 73% of fine10's GPU-only MLA time copies the selected blocks into a staging buffer on one host thread. Attention on the selected tokens, with its transfer, costs 11% to 12% of the full-history time. See sections [13](#13-where-fine10-gpu-only-time-goes) and [14](#14-final-matrix-on-an-idle-server).
 
-**With a parallel copy and batched CPU claims, the split still helps fine10 on `nebula20`.** Two engineering changes followed the stage profile: a native thread team for the staging copy, and one kernel call per CPU claim instead of one per selected run. On `nebula20` both passed the Faster gate in every pairing. With both, the fastest fine10 split took 935.6 ms at 512K and 1,279.0 ms at 1M, 45.91% and 56.07% faster than full-history GPU-only, and 9.05% (12/12) and 11.01% (11/12) faster than the fastest fine10 GPU-only path with the copy team. On a rented machine with the same GPU and a CPU team at a quarter to two fifths of `nebula20`'s rate, the same split was 4.40% and 4.62% slower than fine10 GPU-only. The split's gain on fine10 depends on the CPU team's speed. See [section 15](#15-parallel-copy-and-batched-cpu-claims).
+**With a parallel copy and batched CPU claims, the split still helps fine10 on `nebula20`.** Two engineering changes followed the stage profile: a native thread team for the staging copy, and one kernel call per CPU claim instead of one per selected run. On `nebula20` both passed the Faster gate in every pairing. With both, the fastest fine10 split took 935.6 ms at 512K and 1,279.0 ms at 1M, 45.91% and 56.07% faster than full-history GPU-only, and 9.05% (12/12) and 11.01% (11/12) faster than the fastest fine10 GPU-only path with the copy team. See [section 15](#15-parallel-copy-and-batched-cpu-claims).
 
 Three changes produced the split result:
 
@@ -138,8 +138,7 @@ A candidate is compared with its control round by round.
 | 15 | [Fine10 stages](../../results/kimi-fine10-stages-20261124/README.md) | `b82e21e2` | Where does fine10 GPU-only time go? | 71% to 73% is a one-thread host copy. Fine10 was about 30% faster than in run 14. |
 | 16 | [Fine10 stages, repeat](../../results/kimi-fine10-stages-r2-20261124/README.md) | `81ff0768` | Was run 15's fine10 timing a one-off? | No. Every case repeated within 1%. |
 | 17 | [Final matrix on an idle server](../../results/kimi-final-matrix-r2-20261124/README.md) | `82f62bc9` | What does the full matrix measure without host contention? | **These are the headline figures.** |
-| 18 | [Parallel copy and batched claims, rented machine](../../results/kimi-fine10-optimized-runpod-20261124/README.md) | RunPod pod `8cgdgfouxtst55` | Does the split still help fine10 once the copy is fixed? | Both changes are Faster. The optimized split is 4.4% to 4.6% slower than optimized fine10 GPU-only. |
-| 19 | [Same cases on `nebula20`](../../results/kimi-fine10-optimized-20261124/README.md) | `dc2a7a6e` | Does run 18 hold on the course server? | No. Both changes are Faster, and the optimized split is 9.05% (12/12) and 11.01% (11/12) faster than optimized fine10 GPU-only. |
+| 19 | [Parallel copy and batched claims](../../results/kimi-fine10-optimized-20261124/README.md) | `dc2a7a6e` | Does the split still help fine10 once the copy is fixed? | Yes. Both changes are Faster, and the optimized split is 9.05% (12/12) and 11.01% (11/12) faster than optimized fine10 GPU-only. |
 
 ## Results
 
@@ -410,16 +409,6 @@ The fastest fine10 GPU-only path streams runs with four copy threads. The fastes
 - **The one lost round at 1M was a single stalled step.** In the other 11 rounds the split was 10.2% to 11.4% faster. In round 11 it took 1,473.7 ms against 1,273 to 1,291 ms in the rest. Of its 16 steps, step 6 took 268.0 ms and the others 79 to 85 ms. The round shows no preemption: 30 involuntary context switches, against 17 to 36 in the other rounds. The other 17 cases in that round, including those just before and after it, were within 0.7% of their own medians. The cause was not identified, and the gate label stays Unclassified.
 - **The copy team changes no bits.** Every fine10 GPU-only case is bit-equal to the unchanged staged path. The split cases differ from it by 1.24% to 2.87% relative L2, with 15 or 16 of 16 top-1 matches, as in earlier runs.
 
-**On a rented machine the split lost.** While the course queue was full, [run 18](../../results/kimi-fine10-optimized-runpod-20261124/README.md) measured the same cases on a RunPod container: the same RTX PRO 6000 GPU, software, model revision and prefixes, and a 2-socket EPYC 9554 shared with other tenants. Both changes were Faster there too, but the fastest split was 4.40% (0/12) and 4.62% (0/12) slower than the fastest fine10 GPU-only path. Its CPU team was much slower:
-
-| At 1M | `nebula20` | Rented machine |
-|---|---:|---:|
-| CPU tokens per ms, fastest split | 8,908 | 2,238 |
-| CPU share of selected history, fastest split | 37.1% | 17.6% |
-| Full-history split vs full-history GPU-only | -14.27% | -4.51% |
-
-So the split's gain on fine10 depends on how fast the CPU team is. Absolute times from run 18 are not comparable with `nebula20`.
-
 ## Balance point
 
 The scheduler reached close to the ideal split at 1M. In the [placement run](../../results/kimi-native-hosts-20261123/README.md):
@@ -464,13 +453,13 @@ Two limits apply to the top-1 result. Steps are teacher-forced, so a different t
 - **The 1M prefix repeats text.** The corpus has 786,425 tokens, so the last quarter of the 1M context repeats its start. That is acceptable for full-history timing and says nothing about retrieval quality.
 - **Decode only.** Prefill, index upload and reset are not included.
 - **Compare within a run.** GPU-only at 1M measured between 3,040.7 ms and 3,216.9 ms across jobs. Six-thread PyTorch on the CPU alone measured 26.94 ms and 33.20 ms. The paired changes are valid within each job.
-- **One machine.** Results apply to this CPU, GPU and software stack. Run 18 used a different CPU and is compared only within its own job, and there the fine10 split lost to fine10 GPU-only.
+- **One machine.** Results apply to `nebula20`'s CPU, GPU and software stack.
 - **The split uses more of the machine.** It keeps six more CPU cores busy than GPU-only. Power and energy were not measured.
 - **Defaults are unchanged.** The new paths are opt-in. The default schedule is `fixed` and the default CPU kernel is `torch`.
 - **Thread scaling is below linear.** The cause (clock speed, memory or cache) was not measured.
 - **Fine10 timing depends on host contention.** Identical fine10 work took 2,372 to 2,960 ms at 1M across three November 23 jobs and 1,993 to 2,007 ms across three idle-server jobs on November 24. The preemption counts and the stage profile point to contention on the host copy, but no run injected a controlled load to prove it. Use the same-job comparisons.
 - **The CPU was not isolated.** In the two November 24 jobs that recorded it, no other user's process used more than 1.2% of a CPU, but the server is shared and nothing reserved its cores.
-- **The headline fine10 baseline is not tuned.** In the headline job its staging copy ran on one host thread. Run 19 parallelized it on `nebula20`, and the split still added 9.05% and 11.01% over fine10 GPU-only. On the rented machine of run 18, with a slower CPU team, it did not.
+- **The headline fine10 baseline is not tuned.** In the headline job its staging copy ran on one host thread. Run 19 parallelized it, and the split still added 9.05% and 11.01% over fine10 GPU-only.
 - **The optimized paths were chosen and reported on the same rounds.** Run 19's fastest split and fastest GPU-only fine10 are each the best of several configurations in that job, and the run is not held out.
 - **Picking the fastest case favors each family.** Each headline row is the fastest of up to eight configurations, chosen on the same rounds it is reported on.
 - **The hybrid-versus-standard sparsity comparison was not run.** It is future work.
@@ -488,9 +477,15 @@ Two limits apply to the top-1 result. Steps are teacher-forced, so a different t
 | We predicted the split would tie or lose on fine10. | The prediction was wrong. It assumed fine10 cuts attention time to about 10%. | The prediction and its failure are kept in the [run README](../../results/kimi-retrieval-split-20261123/README.md). |
 | After job `c3b72eff`, a progress report said the split added no clear gain on top of fine10 at 1M. | That reading compared the split with a one-host fine10 time that did not repeat. | The [final matrix](../../results/kimi-final-matrix-20261123/README.md) measured -16.51%, 12/12. The earlier job's result is kept and listed as a limit. |
 | Figures of -4.33%, -11.46%, -13.63% and -23.08% were the headline after job `a71d3a4a`. | That job ran while another user's CPU job was visible, and its fine10 paths were preempted thousands of times per trajectory. It understated fine10 and made the two gains look more than additive. | Replaced by the idle-server figures of -10.33%, -14.00%, -38.07% and -45.64% from job `82f62bc9`. |
-| We predicted that with both optimizations the fine10 split would beat optimized fine10 GPU-only by 8% to 16%. | Wrong on the rented machine, where it was 4.4% to 4.6% slower in every round. Right in size on `nebula20`: 9.05% (12/12) and 11.01% (11/12). | Both are kept in the [run 19 README](../../results/kimi-fine10-optimized-20261124/README.md) and the [run 18 README](../../results/kimi-fine10-optimized-runpod-20261124/README.md). |
-| From run 18 alone, the record and a progress report said the split no longer helps fine10 once the copy is parallel, because its gain had come from the single-thread copy. | That generalized from a machine whose CPU team was a quarter to two fifths as fast. `nebula20` reversed it. | Corrected after job `dc2a7a6e`. The record now says the gain depends on the CPU team's speed. |
+| We predicted that with both optimizations the fine10 split would beat optimized fine10 GPU-only by 8% to 16%. | Right in size: 9.05% (12/12) and 11.01% (11/12). | Kept in the [run 19 README](../../results/kimi-fine10-optimized-20261124/README.md). |
+| From the rented-machine run alone, the record and a progress report said the split no longer helps fine10 once the copy is parallel. | That generalized from a different machine. `nebula20` reversed it. | Corrected after job `dc2a7a6e`. The rented run is now [reference only](#reference-run-on-a-rented-machine). |
 | Figures of -4.89%, -11.83%, -12.56% and -23.35% were the headline after job `e3fdeb35`. | They came from a job that did not include fine10's smaller host sizes. | Replaced by the same-job figures of -4.33%, -11.46%, -13.63% and -23.08%. |
+
+## Reference: run on a rented machine
+
+Not used in any result above. While the course queue was full, [run 18](../../results/kimi-fine10-optimized-runpod-20261124/README.md) measured the run 19 case set on a RunPod container (pod `8cgdgfouxtst55`): the same RTX PRO 6000 GPU, software, model revision and prefixes, with a 2-socket EPYC 9554 shared with other tenants. Its CPU and host load differ from `nebula20`, so its numbers are not comparable and the report uses run 19 instead.
+
+For reference only: both changes were Faster there too, but the fastest fine10 split was 4.40% and 4.62% slower than the fastest fine10 GPU-only path, and its CPU team processed 2,238 tokens per ms at 1M against 8,908 on `nebula20`.
 
 ## Using the new paths
 

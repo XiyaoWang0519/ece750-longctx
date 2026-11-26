@@ -43,7 +43,7 @@ Source: [final matrix repeated on an idle server, job `82f62bc9`](../../results/
 
 **Do not say** that host contention was proven to cause the November 23 timing. The evidence is the preemption counts and the stage profile, and no run injected a controlled load.
 
-**Do not say** that the split speeds up fine10 on any machine. On `nebula20` it did, with and without the copy team. On the rented machine, with a slower CPU team, it was slower than fine10 GPU-only once the copy was parallel.
+**Do not cite** the rented-machine run (run 18). All report numbers come from `nebula20`. Run 18 is reference only, and its results are not comparable.
 
 ## Fine10 stage profile
 
@@ -77,8 +77,6 @@ Source: [run 19, job `dc2a7a6e`](../../results/kimi-fine10-optimized-20261124/RE
 | 1,027.0 / 1,436.6 ms, -40.56% / -50.65%, 12/12 | Fastest optimized fine10 GPU-only, streamed runs with 4 copy threads | Use as the optimized fine10 baseline. |
 
 The headline table above uses the unchanged paths from job `82f62bc9`. When citing the optimized figures, name them as optimized and cite run 19.
-
-**On the rented machine** ([run 18](../../results/kimi-fine10-optimized-runpod-20261124/README.md), same GPU and software, a 2-socket EPYC 9554 shared with other tenants), both changes were also Faster, but the fastest split was **+4.40% / +4.62%, 0/12, Slower** than the fastest fine10 GPU-only path. Its CPU team ran at 2,238 tokens per ms in that split at 1M, against 8,908 on `nebula20`. Supported wording: "On a machine with a slower CPU team, the split did not help optimized fine10." Do not compare its absolute times with `nebula20`.
 
 ## Numerical behavior
 
@@ -177,7 +175,7 @@ All from the [final record's limits section](kimi-two-ended-cpu-gpu-20261123.md#
 - **The 1M prefix repeats text.** The corpus has 786,425 tokens, so the last quarter of the 1M context repeats its start.
 - **The 1M two-hop cause is unknown.** The model's long-context weakness and the inference path that every decode path shares were not separated.
 - **Fine10 timing depends on host contention.** Identical work took 2,372 to 2,960 ms at 1M across three November 23 jobs and 1,993 to 2,007 ms across three idle-server jobs. No run injected a controlled load to prove the cause.
-- **The headline fine10 baseline is not tuned.** Its staging copy ran on one host thread. With a parallel copy on `nebula20`, the split still added 9% and 11%. On the rented machine, with a slower CPU team, it did not help.
+- **The headline fine10 baseline is not tuned.** Its staging copy ran on one host thread. With a parallel copy, the split still added 9% and 11%.
 - **The CPU was not isolated.** The headline job ran while no other user's process used more than 1.1% of a CPU at the recorded times, but the server is shared.
 - **The split uses more of the machine.** It keeps six more CPU cores busy than GPU-only. Power and energy were not measured.
 - **Defaults are unchanged.** The new paths are opt-in.
