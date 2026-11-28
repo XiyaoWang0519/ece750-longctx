@@ -332,6 +332,7 @@ At 512K, the same comparison was -6.37%, -12.59% and -9.05%, also 12 of 12 each.
 - **No path lost an answer**, and every path stopped normally on every question.
 - **Wording changed on two-hop questions.** All paths matched the reference on the 12 needle questions. On the 12 two-hop questions, the matches were 5, 1 and 0 for full-history split, fine10 GPU-only and fine10 split.
 - **The test reached its ceiling.** With 24 of 24 correct, the one-sided 95% lower bound on accuracy is 88.3%, so a loss below about 12 points would not show. These are synthetic questions at 128K. Quality at 512K and 1M is untested.
+  - *Update, November 24, 2026:* 512K and 1M have since been tested in jobs `ed2b47e5` and `7cb908b3`. See the [quality status page](quality-status.md).
 
 ### 13. Where fine10 GPU-only time goes
 

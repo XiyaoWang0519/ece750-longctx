@@ -119,7 +119,7 @@ How the project moved from the submitted proposal to the final result. Each phas
 
 ## Phase 11: Two-ended CPU/GPU decode (November 22 to 23)
 
-Nineteen measured runs, recorded in full in the [final record](../1-report/kimi-two-ended-cpu-gpu-20261123.md#runs).
+Eighteen runs on `nebula20`, numbered 1 to 19 because run 18 is the rented-machine reference, recorded in full in the [final record](../1-report/kimi-two-ended-cpu-gpu-20261123.md#runs).
 
 1. **Fixed cost.** The penalty of splitting was only 0.71 ms per layer, which corrected a written expectation of a 17% to 22% slowdown at 512K.
 2. **Asynchronous merge.** It removed host waiting. Two-ended decode tied GPU-only at 512K and won by 3.52% at 1M.
